@@ -1,0 +1,2 @@
+# * * * * * echo "Hello php-fpm continer" >> /dev/stdout 2>&1
+# * * * * * /usr/local/bin/php /var/www/html/bin/console symfony:command >> /dev/stdout 2>&1

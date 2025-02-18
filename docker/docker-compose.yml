@@ -1,0 +1,44 @@
+services:
+  app:
+    container_name: ${COMPOSE_PROJECT_NAME}-app
+    build:
+      context: .
+      target: ${TARGET:-dev}
+      args:
+        - PUID=${PUID}
+        - PGID=${PGID}
+    image: ${COMPOSE_PROJECT_NAME}-app:1.0.0
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    working_dir: /var/www/html
+    tty: true
+    ports:
+      - 127.0.0.1:${HTTP_PORT}:80
+    environment:
+      TZ: Asia/Tashkent
+    volumes:
+      - ./../project/:/var/www/html:rw
+    depends_on:
+      - db
+  db:
+    container_name: ${COMPOSE_PROJECT_NAME}-pgsql
+    image: "postgres:17.3-alpine3.20"
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "${DB_USERNAME:-postgres}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-postgres}"
+      POSTGRES_DB: "${DB_DATABASE:-example}"
+      TZ: Asia/Tashkent
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./db/postgresql.conf:/etc/postgresql.conf:ro
+    ports:
+      - "127.0.0.1:${DB_PORT}:5432"
+    command:
+      - "postgres"
+      - "-c"
+      - "config_file=/etc/postgresql.conf"
+
+volumes:
+  db_data:
