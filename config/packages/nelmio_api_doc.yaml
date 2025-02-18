@@ -1,8 +1,8 @@
 nelmio_api_doc:
     documentation:
         info:
-            title: MCRM API
-            description: API for mcrm.uz
+            title: Mulkim API
+            description: API for mulkim.uz
             version: 1.0.0
         components:
             securitySchemes:
@@ -24,7 +24,7 @@ nelmio_api_doc:
                                 schema:
                                     type: object
                                     properties:
-                                        email:
+                                        phone:
                                             type: string
                                         password:
                                             type: string
