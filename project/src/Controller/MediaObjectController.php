@@ -60,8 +60,31 @@ class MediaObjectController extends AbstractController
                 response: 400,
                 description: 'File upload failed.',
                 content: new OA\JsonContent(
-                    type: 'string',
-                    example: 'File upload failed.'
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'error',
+                            type: 'array',
+                            items: new OA\Items(
+                                type: 'object',
+                                properties: [
+                                    new OA\Property(
+                                        property: 'path',
+                                        type: 'string',
+                                        example: 'Media Object',
+                                        description: 'The path of the file that caused the error.'
+                                    ),
+                                    new OA\Property(
+                                        property: 'error',
+                                        type: 'string',
+                                        example: 'File too large',
+                                        description: 'The error message.'
+                                    ),
+                                ]
+                            )
+                        )
+                    ]
+
                 )
             ),
         ]
