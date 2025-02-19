@@ -49,7 +49,7 @@ class ExceptionListener
             $response->setStatusCode($exception->getStatusCode());
             $response->headers->replace($exception->getHeaders());
         } else {
-            $error = $this->kernel->getEnvironment() === 'prod' ? $exception->getMessage() : $exception->getTrace();
+            $error = $this->kernel->getEnvironment() === 'prod' ? $exception->getMessage() : ['message' => $exception->getMessage(), 'trace' => $exception->getTrace()];
             $response->setData(["error" => [["path" => "Server", "error" => $error]]]);
             $response->setStatusCode(Response::HTTP_INTERNAL_SERVER_ERROR);
         }
