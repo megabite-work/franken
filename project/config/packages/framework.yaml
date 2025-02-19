@@ -1,8 +1,13 @@
-# see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
     secret: '%env(APP_SECRET)%'
+    http_client:
+        scoped_clients:
+            playmobile.client:
+                base_uri: '%env(resolve:PLAYMOBILE_ENDPOINT)%'
+                auth_basic: '%env(PLAYMOBILE_AUTH)%'
+                headers:
+                    Content-Type: 'application/json'
 
-    # Note that the session will be started ONLY if you read or write from it.
     session: true
 
     #esi: true
