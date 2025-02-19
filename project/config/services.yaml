@@ -1,4 +1,14 @@
 parameters:
+  minio:
+    public_endpoint: '%env(resolve:MINIO_PUBLIC_ENDPOINT)%'
+    endpoint: '%env(resolve:MINIO_ENDPOINT)%'
+    access_key: '%env(MINIO_ACCESS_KEY)%'
+    secret_key: '%env(MINIO_SECRET_KEY)%'
+    bucket: '%env(MINIO_BUCKET)%'
+    region: '%env(MINIO_REGION)%'
+    secure: '%env(bool:MINIO_SECURE)%'
+    version: "latest"
+    use_path_style_endpoint: true
 
 services:
   _defaults:
@@ -19,3 +29,7 @@ services:
       - { name: doctrine.event_listener, event: "loadClassMetadata" }
     calls:
       - [setAnnotationReader, ["@gedmo.mapping.driver.attribute"]]
+
+  App\Service\MinioService:
+    arguments:
+      $config: "%minio%"
