@@ -6,17 +6,13 @@ framework:
             default_serializer: messenger.transport.symfony_serializer
 
         transports:
-            playmobile: 
-                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
-                options:
-                    queues:
-                        playmobile: ~
+            playmobile: '%env(MESSENGER_TRANSPORT_DSN)%'
  
             # async: '%env(MESSENGER_TRANSPORT_DSN)%'
             # failed: 'doctrine://default?queue_name=failed'
             # sync: 'sync://'
         routing:
-            'App\Message\SmsMessage': playmobile
+            # 'App\Message\SmsMessage': playmobile
 
 # when@test:
 #    framework:

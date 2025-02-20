@@ -7,7 +7,7 @@ namespace App\Service;
 use App\Exception\ErrorException;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-class SmsService
+class SmsNotificationService
 {
     public function __construct(
         private HttpClientInterface $playmobileClient

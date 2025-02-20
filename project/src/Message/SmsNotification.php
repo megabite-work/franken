@@ -7,7 +7,7 @@ namespace App\Message;
 use Symfony\Component\Messenger\Attribute\AsMessage;
 
 #[AsMessage(transport: 'playmobile')]
-final class SmsMessage
+final class SmsNotification
 {
     public function __construct(
         private string $phone,
