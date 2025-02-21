@@ -5,7 +5,6 @@ namespace App\Entity;
 use App\Repository\CategoryRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -24,11 +23,14 @@ class Category
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $title = null;
+    #[ORM\Column(length: 255, nullable: true)]
+    protected ?string $titleUz = null;
 
-    #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private ?string $description = null;
+    #[ORM\Column(length: 255, nullable: true)]
+    protected ?string $titleRu = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    protected ?string $titleEn = null;
 
     #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'childrens')]
     private ?self $parent = null;
@@ -49,26 +51,36 @@ class Category
         return $this->id;
     }
 
-    public function getTitle(): ?string
+    public function getTitleUz(): ?string
     {
-        return $this->title;
+        return $this->titleUz;
     }
 
-    public function setTitle(string $title): static
+    public function setTitleUz(string $titleUz): void
     {
-        $this->title = $title;
+        $this->titleUz = $titleUz;
+    }
+
+    public function getTitleRu(): ?string
+    {
+        return $this->titleRu;
+    }
+
+    public function setTitleRu(?string $titleRu): static
+    {
+        $this->titleRu = $titleRu;
 
         return $this;
     }
 
-    public function getDescription(): ?string
+    public function getTitleEn(): ?string
     {
-        return $this->description;
+        return $this->titleEn;
     }
 
-    public function setDescription(?string $description): static
+    public function setTitleEn(?string $titleEn): static
     {
-        $this->description = $description;
+        $this->titleEn = $titleEn;
 
         return $this;
     }

@@ -23,6 +23,8 @@ RUN apk add --no-cache \
   shadow \
   openssl-dev \
   --update linux-headers && \
+  pecl install -o -f redis && \
+  docker-php-ext-enable redis && \
   docker-php-ext-configure intl && \
   docker-php-ext-install \
   intl \
@@ -31,7 +33,8 @@ RUN apk add --no-cache \
   pcntl \
   zip && \
   groupmod -o -g ${PGID} www-data && \
-  usermod -o -u ${PUID} -g www-data www-data
+  usermod -o -u ${PUID} -g www-data www-data && \
+  rm -rf /tmp/pear
 
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY nginx/default.conf /etc/nginx/conf.d/
