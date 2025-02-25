@@ -2,13 +2,13 @@
 
 namespace App\Entity;
 
+use App\Entity\File;
 use App\Repository\IdentificationRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
-use Symfony\Component\Mime\Part\File;
 
 #[ORM\Entity(repositoryClass: IdentificationRepository::class)]
 #[Gedmo\SoftDeleteable]

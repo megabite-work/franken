@@ -9,7 +9,7 @@ use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Ramsey\Uuid\Uuid;
 
-final class IdentificationManager
+class IdentificationManager
 {
     public function __construct(private EntityManagerInterface $entityManager)
     {

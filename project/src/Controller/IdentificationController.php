@@ -17,7 +17,10 @@ use Symfony\Component\Routing\Annotation\Route;
 #[OA\Tag(name: 'Identification')]
 class IdentificationController extends AbstractController
 {
-    public function __construct(private EntityManagerInterface $entityManager, private IdentificationManager $identificationManager) {}
+    public function __construct(
+        private EntityManagerInterface $entityManager,
+        private IdentificationManager $identificationManager
+    ) {}
 
     #[Route('/challenge', name: 'challenge', methods: ['POST'])]
     #[OA\RequestBody(
