@@ -1,0 +1,188 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\TransportRepository;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: TransportRepository::class)]
+class Transport
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $model = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $color = null;
+
+    #[ORM\Column]
+    private ?int $manufacturingYear = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $autoType = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $bodyNumber = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $shassiNumber = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $regNumber = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $regDate = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $division = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $owner = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $ownerAddress = null;
+
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'transports')]
+    private ?User $user = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getModel(): ?string
+    {
+        return $this->model;
+    }
+
+    public function setModel(?string $model): self
+    {
+        $this->model = $model;
+
+        return $this;
+    }
+
+    public function getColor(): ?string
+    {
+        return $this->color;
+    }
+
+    public function setColor(?string $color): self
+    {
+        $this->color = $color;
+
+        return $this;
+    }
+
+    public function getManufacturingYear(): ?int
+    {
+        return $this->manufacturingYear;
+    }
+
+    public function setManufacturingYear(?int $manufacturingYear): self
+    {
+        $this->manufacturingYear = $manufacturingYear;
+
+        return $this;
+    }
+
+    public function getAutoType(): ?string
+    {
+        return $this->autoType;
+    }
+
+    public function setAutoType(?string $autoType): self
+    {
+        $this->autoType = $autoType;
+
+        return $this;
+    }
+
+    public function getBodyNumber(): ?string
+    {
+        return $this->bodyNumber;
+    }
+
+    public function setBodyNumber(?string $bodyNumber): self
+    {
+        $this->bodyNumber = $bodyNumber;
+
+        return $this;
+    }
+
+    public function getShassiNumber(): ?string
+    {
+        return $this->shassiNumber;
+    }
+
+    public function setShassiNumber(?string $shassiNumber): self
+    {
+        $this->shassiNumber = $shassiNumber;
+
+        return $this;
+    }
+
+    public function getRegNumber(): ?string
+    {
+        return $this->regNumber;
+    }
+
+    public function setRegNumber(?string $regNumber): self
+    {
+        $this->regNumber = $regNumber;
+
+        return $this;
+    }
+
+    public function getRegDate(): ?string
+    {
+        return $this->regDate;
+    }
+
+    public function setRegDate(?string $regDate): self
+    {
+        $this->regDate = $regDate;
+
+        return $this;
+    }
+
+    public function getOwner(): ?string
+    {
+        return $this->owner;
+    }
+
+    public function setOwner(?string $owner): self
+    {
+        $this->owner = $owner;
+
+        return $this;
+    }
+
+    public function getOwnerAddress(): ?string
+    {
+        return $this->ownerAddress;
+    }
+
+    public function setOwnerAddress(?string $ownerAddress): self
+    {
+        $this->ownerAddress = $ownerAddress;
+
+        return $this;
+    }
+    
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): self
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+}

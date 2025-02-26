@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -34,6 +36,23 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(nullable: true)]
     private ?int $pincode = null;
+
+    #[ORM\OneToMany(targetEntity: RealEstate::class, mappedBy: 'user')]
+    private Collection $realEstates;
+
+    #[ORM\OneToMany(targetEntity: Transport::class, mappedBy: 'user')]
+    private Collection $transports;
+
+    #[ORM\ManyToMany(targetEntity: Service::class, inversedBy: 'users')]
+    #[ORM\JoinTable(name: 'user_service')]
+    private Collection $services;
+
+    public function __construct()
+    {
+        $this->realEstates = new ArrayCollection();
+        $this->transports = new ArrayCollection();
+        $this->services = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -103,5 +122,31 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function eraseCredentials(): void
     {
         //
+    }
+
+    public function getRealEstates(): Collection
+    {
+        return $this->realEstates;
+    }
+
+    public function getTransports(): Collection
+    {
+        return $this->transports;
+    }
+
+    public function getServices(): Collection
+    {
+        return $this->services;
+    }
+    public function addService(Service $service): void
+    {
+        $this->services->add($service);
+    }
+
+    public function removeService(Service $service): void
+    {
+        if ($this->services->contains($service)) {
+            $this->services->removeElement($service);
+        }
     }
 }

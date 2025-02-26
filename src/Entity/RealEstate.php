@@ -1,0 +1,140 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\RealEstateRepository;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: RealEstateRepository::class)]
+class RealEstate
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $cadastreCode = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $title = null;
+
+    #[ORM\Column(type: 'json_unicode')]
+    private ?array $address = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $invCost = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?float $totalArea = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?float $landArea = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?float $percentage = null;
+
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'realEstates')]
+    private ?User $user = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getCadastreCode(): ?string
+    {
+        return $this->cadastreCode;
+    }
+
+    public function setCadastreCode(?string $cadastreCode): self
+    {
+        $this->cadastreCode = $cadastreCode;
+
+        return $this;
+    }
+
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+
+    public function setTitle(?string $title): self
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    public function getAddress(): ?array
+    {
+        return $this->address;
+    }
+
+    public function setAddress(?array $address): self
+    {
+        $this->address = $address;
+
+        return $this;
+    }
+
+    public function getInvCost(): ?int
+    {
+        return $this->invCost;
+    }
+
+    public function setInvCost(?int $invCost): self
+    {
+        $this->invCost = $invCost;
+
+        return $this;
+    }
+
+    public function getTotalArea(): ?float
+    {
+        return $this->totalArea;
+    }
+
+    public function setTotalArea(?float $totalArea): self
+    {
+        $this->totalArea = $totalArea;
+
+        return $this;
+    }
+
+    public function getLandArea(): ?float
+    {
+        return $this->landArea;
+    }
+
+    public function setLandArea(?float $landArea): self
+    {
+        $this->landArea = $landArea;
+
+        return $this;
+    }
+
+    public function getPercentage(): ?float
+    {
+        return $this->percentage;
+    }
+
+    public function setPercentage(?float $percentage): self
+    {
+        $this->percentage = $percentage;
+
+        return $this;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): self
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+}
