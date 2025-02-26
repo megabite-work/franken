@@ -11,7 +11,7 @@ final class SmsNotification
 {
     public function __construct(
         private string $phone,
-        private string $text
+        private mixed $data
     ) {}
 
     public function getPhone(): string
@@ -19,8 +19,8 @@ final class SmsNotification
         return $this->phone;
     }
 
-    public function getText(): string
+    public function getData(): mixed
     {
-        return $this->text;
+        return $this->data;
     }
 }
