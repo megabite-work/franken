@@ -2,8 +2,8 @@ parameters:
   minio:
     public_endpoint: '%env(resolve:MINIO_PUBLIC_ENDPOINT)%'
     endpoint: '%env(resolve:MINIO_ENDPOINT)%'
-    access_key: '%env(MINIO_ACCESS_KEY)%'
-    secret_key: '%env(MINIO_SECRET_KEY)%'
+    access_key: '%env(MINIO_USER)%'
+    secret_key: '%env(MINIO_PASSWORD)%'
     bucket: '%env(MINIO_BUCKET)%'
     region: '%env(MINIO_REGION)%'
     secure: '%env(bool:MINIO_SECURE)%'

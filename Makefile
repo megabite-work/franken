@@ -1,6 +1,14 @@
-include docker/.env
+ifneq ("$(wildcard .env.local)", "")
+    ENV_FILE := .env.local
+else
+    ENV_FILE := .env
+endif
 
-DC = docker compose -f ./docker/docker-compose.yml
+export ENV_FILE
+
+include $(ENV_FILE)
+
+DC = docker compose --env-file $(ENV_FILE)
 APP = $(DC) exec -u www-data app
 DB = $(DC) exec -it db
 CI = composer install --prefer-dist --no-progress --no-scripts --no-interaction --ignore-platform-req=ext-gd
@@ -42,6 +50,9 @@ app_bash:
 
 db_bash:
 	@$(DB) bash
+
+psql:
+	@$(DB) psql -U $(DB_USER) -d $(DB_NAME)
 
 ci:
 	@$(APP) $(CI)

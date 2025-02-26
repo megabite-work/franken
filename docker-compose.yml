@@ -5,8 +5,8 @@ services:
       context: .
       target: ${TARGET:-dev}
       args:
-        - PUID=${PUID}
-        - PGID=${PGID}
+        - PUID=${PUID:-1000}
+        - PGID=${PGID:-1000}
     image: ${COMPOSE_PROJECT_NAME}-app:1.0.0
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -18,7 +18,7 @@ services:
     environment:
       TZ: Asia/Tashkent
     volumes:
-      - "./../project/:/var/www/html:rw"
+      - "./:/var/www/html:rw"
     depends_on:
       - db
 
@@ -33,7 +33,7 @@ services:
       TZ: Asia/Tashkent
     volumes:
       - "db_data:/var/lib/postgresql/data"
-      - "./db/postgresql.conf:/etc/postgresql.conf:ro"
+      - "docker/db/postgresql.conf:/etc/postgresql.conf:ro"
     ports:
       - "127.0.0.1:${DB_PORT}:5432"
     command:
