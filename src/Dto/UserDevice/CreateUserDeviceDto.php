@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Dto\UserDevice;
+
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
+
+#[UniqueEntity(
+    ['deviceToken'],
+    message: 'This device is already registered',
+    entityClass: 'App\Entity\UserDevice'
+)]
+final readonly class CreateUserDeviceDto
+{
+    public function __construct(
+        #[Assert\NotBlank]
+        public string $deviceToken,
+        #[Assert\NotBlank]
+        #[Assert\Choice(choices: ["ios", "android", "web"])]
+        public string $deviceType,
+    ) {}
+}

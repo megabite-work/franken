@@ -13,6 +13,7 @@
         "doctrine/orm": "^3.3",
         "gedmo/doctrine-extensions": "^3.18",
         "gesdinet/jwt-refresh-token-bundle": "^1.4",
+        "kreait/firebase-bundle": "^5.6",
         "league/flysystem-aws-s3-v3": "^3.29",
         "lexik/jwt-authentication-bundle": "^3.1",
         "nelmio/api-doc-bundle": "^4.37",
