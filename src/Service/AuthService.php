@@ -7,6 +7,7 @@ namespace App\Service;
 use App\Dto\Auth\PhoneVerifyDto;
 use App\Dto\Auth\PincodeDto;
 use App\Dto\Auth\RegisterDto;
+use App\Dto\Auth\ResetPasswordDto;
 use App\Entity\PhoneVerifyToken;
 use App\Entity\User;
 use App\Exception\ErrorException;
@@ -82,6 +83,13 @@ final class AuthService
     {
         $user = $this->userRepository->findOneBy(['phone' => $dto->phone]);
         $user->setPincode(password_hash($dto->pincode, PASSWORD_DEFAULT));
+        $this->em->flush();
+    }
+
+    public function resetPasssword(ResetPasswordDto $dto): void
+    {
+        $user = $this->userRepository->findOneBy(['phone' => $dto->phone]);
+        $user->setPassword($this->passwordHasher->hashPassword($user, $dto->password));
         $this->em->flush();
     }
 }

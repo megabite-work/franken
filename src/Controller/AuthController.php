@@ -7,8 +7,10 @@ namespace App\Controller;
 use App\Dto\Auth\PhoneVerifyDto;
 use App\Dto\Auth\PincodeDto;
 use App\Dto\Auth\RegisterDto;
+use App\Dto\Auth\ResetPasswordDto;
 use App\Service\AuthService;
 use Nelmio\ApiDocBundle\Attribute\Model;
+use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use OpenApi\Attributes\Tag;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -69,6 +71,7 @@ class AuthController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function verifyCode(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['verify_code']],
@@ -143,6 +146,7 @@ class AuthController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function checkVerifyCode(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['check_code']],
@@ -200,6 +204,7 @@ class AuthController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function register(#[MapRequestPayload] RegisterDto $dto): JsonResponse
     {
         $this->authService->register($dto);
@@ -253,6 +258,7 @@ class AuthController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function pincode(#[MapRequestPayload] PincodeDto $dto): JsonResponse
     {
         $this->authService->setPincode($dto);
@@ -306,6 +312,7 @@ class AuthController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function forgot(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['forgot']],
@@ -313,6 +320,60 @@ class AuthController extends AbstractController
         )] PhoneVerifyDto $dto
     ): JsonResponse {
         $this->authService->sendVerifyCode($dto);
+
+        return $this->emptyResponse();
+    }
+
+    #[Route(path: "/reset-password", methods: ["PATCH"])]
+    #[OA\Post(
+        summary: 'Reset password',
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(ref: new Model(type: ResetPasswordDto::class)),
+            description: "Reset password data.",
+            required: true
+        ),
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'error',
+                            type: 'array',
+                            items: new OA\Items(
+                                type: 'object',
+                                properties: [
+                                    new OA\Property(
+                                        property: 'path',
+                                        type: 'string',
+                                        example: 'Error path',
+                                        description: 'The path of the file that caused the error.'
+                                    ),
+                                    new OA\Property(
+                                        property: 'error',
+                                        type: 'string',
+                                        example: 'Error message',
+                                        description: 'The error message.'
+                                    ),
+                                ]
+                            )
+                        )
+                    ]
+
+                )
+            ),
+        ]
+    )]
+    #[Security(name: null)]
+    public function resetPassword(#[MapRequestPayload] ResetPasswordDto $dto): JsonResponse
+    {
+        $this->authService->resetPasssword($dto);
 
         return $this->emptyResponse();
     }
