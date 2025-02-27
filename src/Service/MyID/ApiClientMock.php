@@ -1,6 +1,6 @@
 <?php
 
-namespace Common\Component\MyID;
+namespace App\Service\MyID;
 
 class ApiClientMock implements ApiClientInterface
 {

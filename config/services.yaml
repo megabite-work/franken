@@ -1,12 +1,12 @@
 parameters:
   minio:
-    public_endpoint: '%env(resolve:MINIO_PUBLIC_ENDPOINT)%'
-    endpoint: '%env(resolve:MINIO_ENDPOINT)%'
-    access_key: '%env(MINIO_USER)%'
-    secret_key: '%env(MINIO_PASSWORD)%'
-    bucket: '%env(MINIO_BUCKET)%'
-    region: '%env(MINIO_REGION)%'
-    secure: '%env(bool:MINIO_SECURE)%'
+    public_endpoint: "%env(resolve:MINIO_PUBLIC_ENDPOINT)%"
+    endpoint: "%env(resolve:MINIO_ENDPOINT)%"
+    access_key: "%env(MINIO_USER)%"
+    secret_key: "%env(MINIO_PASSWORD)%"
+    bucket: "%env(MINIO_BUCKET)%"
+    region: "%env(MINIO_REGION)%"
+    secure: "%env(bool:MINIO_SECURE)%"
     version: "latest"
     use_path_style_endpoint: true
 
@@ -20,6 +20,7 @@ services:
       - "../src/DependencyInjection/"
       - "../src/Entity/"
       - "../src/Kernel.php"
+
   gedmo.mapping.driver.attribute:
     class: Gedmo\Mapping\Driver\AttributeReader
   gedmo.listener.softdeleteable:
@@ -33,3 +34,7 @@ services:
   App\Service\MinioService:
     arguments:
       $config: "%minio%"
+
+  app.custom_authenticator:
+    class: App\Security\CustomAuthenticator
+    parent: lexik_jwt_authentication.security.jwt_authenticator

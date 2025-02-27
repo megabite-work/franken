@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Entity\User;
-use Common\Component\MyID\Manager\IdentificationManager;
+use App\Service\MyID\Manager\IdentificationManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Model\Model;
 use OpenApi\Attributes as OA;
@@ -22,27 +22,27 @@ class IdentificationController extends AbstractController
         private IdentificationManager $identificationManager
     ) {}
 
-    #[Route('/challenge', name: 'challenge', methods: ['POST'])]
-    #[OA\RequestBody(
-        description: 'Challenge user.',
-        content: new Model(type: ChallengeType::class)
-    )]
-    public function challenge(Request $request): JsonResponse
-    {
-        /** @var User $user */
-        $user = $this->getUser();
-        if (!$user) {
-            return ApiErrorResponse::createWithCode(ErrorCode::UNAUTHORIZED);
-        }
+    // #[Route('/challenge', name: 'challenge', methods: ['POST'])]
+    // // #[OA\RequestBody(
+    // //     description: 'Challenge user.',
+    // //     content: new Model(type: ChallengeType::class)
+    // // )]
+    // public function challenge(Request $request): JsonResponse
+    // {
+    //     /** @var User $user */
+    //     $user = $this->getUser();
+    //     if (!$user) {
+    //         return ApiErrorResponse::createWithCode(ErrorCode::UNAUTHORIZED);
+    //     }
 
-        $identification = $this->identificationManager->initialize($user, $request->getClientIp());
-        $this->entityManager->flush();
+    //     $identification = $this->identificationManager->initialize($user, $request->getClientIp());
+    //     $this->entityManager->flush();
 
-        return new ApiResponse([
-            'requestId' => $identification->getChallenge(),
-            'client' => \base64_encode(\json_encode($this->myidClientSdkOptions)),
-            'ttl' => $identification->getExpireTtl(),
-            'ip' => $identification->getIp(),
-        ]);
-    }
+    //     return new ApiResponse([
+    //         'requestId' => $identification->getChallenge(),
+    //         'client' => \base64_encode(\json_encode($this->myidClientSdkOptions)),
+    //         'ttl' => $identification->getExpireTtl(),
+    //         'ip' => $identification->getIp(),
+    //     ]);
+    // }
 }

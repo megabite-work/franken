@@ -20,7 +20,7 @@ class PhoneVerifyToken
     private ?int $code = null;
 
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
-    private ?\DateTime $expiresAt = null;
+    private ?\DateTimeImmutable $expiresAt = null;
 
     public function getId(): ?int
     {
@@ -51,12 +51,12 @@ class PhoneVerifyToken
         return $this;
     }
 
-    public function getExpiresAt(): ?\DateTime
+    public function getExpiresAt(): ?\DateTimeImmutable
     {
         return $this->expiresAt;
     }
 
-    public function setExpiresAt(?\DateTime $expiresAt): self
+    public function setExpiresAt(?\DateTimeImmutable $expiresAt): self
     {
         $this->expiresAt = $expiresAt;
 
@@ -68,9 +68,7 @@ class PhoneVerifyToken
         if ($this->expiresAt === null) {
             return true;
         }
-
-        $expiresAt = (clone $this->getExpiresAt())->modify('+2 minutes');
         
-        return new \DateTime() > $expiresAt;
+        return new \DateTimeImmutable() > $this->getExpiresAt();
     }
 }

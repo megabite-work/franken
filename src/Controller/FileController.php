@@ -5,22 +5,21 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Service\MinioService;
-use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapUploadedFile;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[Route('/api/media-object')]
-#[OA\Tag(name: 'Media Object')]
-class MediaObjectController extends AbstractController
+#[Route('/api/files')]
+#[OA\Tag(name: 'File')]
+class FileController extends AbstractController
 {
     public function __construct(
         private MinioService $minioService
     ) {}
 
-    #[Route('/upload', methods: ['POST'])]
+    #[Route('', methods: ['POST'])]
     #[OA\Post(
         summary: 'Upload a files',
         requestBody: new OA\RequestBody(
@@ -89,7 +88,6 @@ class MediaObjectController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function upload(
         #[MapUploadedFile(
             new Assert\File(

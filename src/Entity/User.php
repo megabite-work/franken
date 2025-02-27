@@ -31,11 +31,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private ?string $password = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
+    #[ORM\Column(length: 255)]
     private ?string $username = null;
 
-    #[ORM\Column(nullable: true)]
-    private ?int $pincode = null;
+    #[ORM\Column(length: 255, Fnullable: true)]
+    private ?string $pincode = null;
 
     #[ORM\OneToMany(targetEntity: RealEstate::class, mappedBy: 'user')]
     private Collection $realEstates;
@@ -95,12 +95,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getPincode(): ?int
+    public function getPincode(): ?string
     {
         return $this->pincode;
     }
 
-    public function setPincode(?int $pincode): static
+    public function setPincode(?string $pincode): static
     {
         $this->pincode = $pincode;
 

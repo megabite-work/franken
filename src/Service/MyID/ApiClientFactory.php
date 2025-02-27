@@ -1,13 +1,11 @@
 <?php
 
-namespace Common\Component\MyID;
+namespace App\Service\MyID;
 
-use Common\Mode\Manager\Mode;
 
 readonly class ApiClientFactory
 {
     public function __construct(
-        // private Mode $mode,
         private ApiClient $apiClient,
         private ApiClientMock $apiClientMock
     ) {

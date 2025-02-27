@@ -1,6 +1,6 @@
 <?php
 
-namespace Common\Component\MyID\Exception;
+namespace App\Service\MyID\Exception;
 
 class ClientException extends \Exception
 {

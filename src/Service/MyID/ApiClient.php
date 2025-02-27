@@ -1,8 +1,8 @@
 <?php
 
-namespace Common\Component\MyID;
+namespace App\Service\MyID;
 
-use Common\Component\MyID\Exception\ClientException;
+use App\Service\MyID\Exception\ClientException;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mime\Part\Multipart\FormDataPart;

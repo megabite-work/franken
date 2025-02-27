@@ -4,48 +4,84 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Dto\PhoneVerifyDto;
+use App\Dto\Auth\PhoneVerifyDto;
+use App\Dto\Auth\PincodeDto;
+use App\Dto\Auth\RegisterDto;
 use App\Entity\PhoneVerifyToken;
+use App\Entity\User;
 use App\Exception\ErrorException;
 use App\Message\SmsNotification;
 use App\Repository\PhoneVerifyTokenRepository;
+use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 final class AuthService
 {
     public function __construct(
         private EntityManagerInterface $em,
         private PhoneVerifyTokenRepository $phoneVerifyTokenRepository,
-        private MessageBusInterface $bus
+        private MessageBusInterface $bus,
+        private UserPasswordHasherInterface $passwordHasher,
+        private UserRepository $userRepository
     ) {}
 
-    public function phoneVerify(PhoneVerifyDto $dto): void
+    public function sendVerifyCode(PhoneVerifyDto $dto): void
     {
         try {
-            $phoneVerifyToken = $this->phoneVerifyTokenRepository->findOneBy(["phone" => $dto->phone]);
+            $verifyToken = $this->phoneVerifyTokenRepository->findOneBy(["phone" => $dto->phone]);
             $code = random_int(1000, 9999);
 
-            if ($phoneVerifyToken !== null) {
-                if (! $phoneVerifyToken->isTokenExpired()) {
+            if ($verifyToken !== null) {
+                if (! $verifyToken->isTokenExpired()) {
                     return;
                 }
 
-                $phoneVerifyToken
+                $verifyToken
                     ->setCode($code)
-                    ->setExpiresAt(new \DateTime());
+                    ->setExpiresAt(new \DateTimeImmutable('+2 minutes'));
             } else {
-                $phoneVerifyToken = (new PhoneVerifyToken())
+                $verifyToken = (new PhoneVerifyToken())
                     ->setPhone($dto->phone)
                     ->setCode($code)
-                    ->setExpiresAt(new \DateTime());
-                $this->em->persist($phoneVerifyToken);
+                    ->setExpiresAt(new \DateTimeImmutable('+2 minutes'));
+                $this->em->persist($verifyToken);
             }
 
             $this->em->flush();
             $this->bus->dispatch(new SmsNotification($dto->phone, $code));
         } catch (\Throwable $th) {
-            throw new ErrorException('Phone Verify', 'Failed to verify phone with: ' . $th->getMessage());
+            throw new ErrorException('Verify Code', 'Failed to verify code with: ' . $th->getMessage());
         }
+    }
+
+    public function checkVerifyCode(PhoneVerifyDto $dto): bool
+    {
+        $verifyToken = $this->phoneVerifyTokenRepository->findOneBy(['phone' => $dto->phone, 'code' => $dto->code]);
+
+        if ($verifyToken === null || $verifyToken->isTokenExpired()) {
+            return false;
+        }
+
+        $this->em->remove($verifyToken);
+        $this->em->flush();
+
+        return true;
+    }
+
+    public function register(RegisterDto $dto): void
+    {
+        $user = (new User())->setPhone($dto->phone)->setUsername($dto->username);
+        $user->setPassword($this->passwordHasher->hashPassword($user, $dto->password));
+        $this->em->persist($user);
+        $this->em->flush();
+    }
+
+    public function setPincode(PincodeDto $dto): void
+    {
+        $user = $this->userRepository->findOneBy(['phone' => $dto->phone]);
+        $user->setPincode(password_hash($dto->pincode, PASSWORD_DEFAULT));
+        $this->em->flush();
     }
 }

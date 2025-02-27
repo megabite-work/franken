@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Common\Component\MyID\Manager;
+namespace App\Service\MyID\Manager;
 
 use App\Entity\Identification;
 use App\Entity\User;
@@ -18,7 +18,7 @@ class IdentificationManager
     public function initialize(User $user, string $ip): Identification
     {
         $identification = new Identification();
-        $identification->setChallenge(Uuid::v4()->toRfc4122());
+        // $identification->setChallenge(Uuid::v4()->toRfc4122());
         $identification->setIp($ip);
         $identification->setExpiredAt(\time() + Identification::DEFAULT_EXPIRATION_TIME);
         $this->entityManager->persist($identification);
