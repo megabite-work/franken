@@ -26,8 +26,7 @@ security:
         check_path: api_refresh_token
 
   access_control:
-    - { path: ^/api/auth/(login$|refresh-token$), roles: PUBLIC_ACCESS }
-    - { path: ^/api/media-object/upload, roles: PUBLIC_ACCESS }
+    - { path: ^/api/auth/.+, roles: PUBLIC_ACCESS }
     - { path: ^/api/(doc$|doc.json$), roles: PUBLIC_ACCESS }
     - { path: ^/api/.+, roles: IS_AUTHENTICATED_FULLY }
 
