@@ -78,7 +78,7 @@ class AuthController extends AbstractController
             validationGroups: ['verify_code']
         )] PhoneVerifyDto $dto
     ): JsonResponse {
-        $this->authService->sendVerifyCode($dto);
+        $this->authService->sendOtp($dto);
 
         return $this->emptyResponse();
     }
@@ -153,7 +153,7 @@ class AuthController extends AbstractController
             validationGroups: ['check_code']
         )] PhoneVerifyDto $dto
     ): JsonResponse {
-        $success = $this->authService->checkVerifyCode($dto);
+        $success = $this->authService->checkOtp($dto);
 
         return $this->successResponse(compact('success'));
     }
@@ -319,7 +319,7 @@ class AuthController extends AbstractController
             validationGroups: ['forgot']
         )] PhoneVerifyDto $dto
     ): JsonResponse {
-        $this->authService->sendVerifyCode($dto);
+        $this->authService->sendOtp($dto);
 
         return $this->emptyResponse();
     }

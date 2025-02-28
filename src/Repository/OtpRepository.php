@@ -2,22 +2,22 @@
 
 namespace App\Repository;
 
-use App\Entity\PhoneVerifyToken;
+use App\Entity\Otp;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<PhoneVerifyToken>
+ * @extends ServiceEntityRepository<Otp>
  */
-class PhoneVerifyTokenRepository extends ServiceEntityRepository
+class OtpRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, PhoneVerifyToken::class);
+        parent::__construct($registry, Otp::class);
     }
 
     //    /**
-    //     * @return PhoneVerifyToken[] Returns an array of PhoneVerifyToken objects
+    //     * @return Otp[] Returns an array of Otp objects
     //     */
     //    public function findByExampleField($value): array
     //    {
@@ -31,7 +31,7 @@ class PhoneVerifyTokenRepository extends ServiceEntityRepository
     //        ;
     //    }
 
-    //    public function findOneBySomeField($value): ?PhoneVerifyToken
+    //    public function findOneBySomeField($value): ?Otp
     //    {
     //        return $this->createQueryBuilder('c')
     //            ->andWhere('c.exampleField = :val')

@@ -2,11 +2,11 @@
 
 namespace App\Entity;
 
-use App\Repository\PhoneVerifyTokenRepository;
+use App\Repository\OtpRepository;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity(repositoryClass: PhoneVerifyTokenRepository::class)]
-class PhoneVerifyToken
+#[ORM\Entity(repositoryClass: OtpRepository::class)]
+class Otp
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -63,12 +63,12 @@ class PhoneVerifyToken
         return $this;
     }
 
-    public function isTokenExpired(): bool
+    public function isExpired(): bool
     {
         if ($this->expiresAt === null) {
             return true;
         }
         
-        return new \DateTimeImmutable() > $this->getExpiresAt();
+        return new \DateTimeImmutable() > $this->expiresAt;
     }
 }

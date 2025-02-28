@@ -8,11 +8,11 @@ use App\Dto\Auth\PhoneVerifyDto;
 use App\Dto\Auth\PincodeDto;
 use App\Dto\Auth\RegisterDto;
 use App\Dto\Auth\ResetPasswordDto;
-use App\Entity\PhoneVerifyToken;
+use App\Entity\Otp;
 use App\Entity\User;
 use App\Exception\ErrorException;
 use App\Message\SmsNotification;
-use App\Repository\PhoneVerifyTokenRepository;
+use App\Repository\OtpRepository;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -22,32 +22,32 @@ final class AuthService
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private PhoneVerifyTokenRepository $phoneVerifyTokenRepository,
+        private OtpRepository $otpRepository,
         private MessageBusInterface $bus,
         private UserPasswordHasherInterface $passwordHasher,
         private UserRepository $userRepository
     ) {}
 
-    public function sendVerifyCode(PhoneVerifyDto $dto): void
+    public function sendOtp(PhoneVerifyDto $dto): void
     {
         try {
-            $verifyToken = $this->phoneVerifyTokenRepository->findOneBy(["phone" => $dto->phone]);
+            $otp = $this->otpRepository->findOneBy(["phone" => $dto->phone]);
             $code = random_int(1000, 9999);
 
-            if ($verifyToken !== null) {
-                if (! $verifyToken->isTokenExpired()) {
+            if ($otp !== null) {
+                if (! $otp->isTokenExpired()) {
                     return;
                 }
 
-                $verifyToken
+                $otp
                     ->setCode($code)
                     ->setExpiresAt(new \DateTimeImmutable('+2 minutes'));
             } else {
-                $verifyToken = (new PhoneVerifyToken())
+                $otp = (new Otp())
                     ->setPhone($dto->phone)
                     ->setCode($code)
                     ->setExpiresAt(new \DateTimeImmutable('+2 minutes'));
-                $this->em->persist($verifyToken);
+                $this->em->persist($otp);
             }
 
             $this->em->flush();
@@ -57,15 +57,15 @@ final class AuthService
         }
     }
 
-    public function checkVerifyCode(PhoneVerifyDto $dto): bool
+    public function checkOtp(PhoneVerifyDto $dto): bool
     {
-        $verifyToken = $this->phoneVerifyTokenRepository->findOneBy(['phone' => $dto->phone, 'code' => $dto->code]);
+        $otp = $this->otpRepository->findOneBy(['phone' => $dto->phone, 'code' => $dto->code]);
 
-        if ($verifyToken === null || $verifyToken->isTokenExpired()) {
+        if ($otp === null || $otp->isExpired()) {
             return false;
         }
 
-        $this->em->remove($verifyToken);
+        $this->em->remove($otp);
         $this->em->flush();
 
         return true;

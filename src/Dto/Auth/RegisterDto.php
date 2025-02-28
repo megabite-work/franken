@@ -8,7 +8,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\SerializedPath;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[UniqueEntity(fields: ['username'], message: 'Bunday foydalanuvchi mavjud', errorPath: 'username', entityClass: 'App\Entity\User')]
+#[UniqueEntity(fields: ['username', 'phone'], message: 'Bunday foydalanuvchi mavjud', entityClass: 'App\Entity\User')]
 final readonly class RegisterDto
 {
     public function __construct(
