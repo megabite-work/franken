@@ -11,7 +11,6 @@ use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: CategoryRepository::class)]
-#[ORM\Table(name: 'category')]
 #[Gedmo\SoftDeleteable]
 class Category
 {
@@ -23,21 +22,12 @@ class Category
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    protected ?string $titleUz = null;
-
-    #[ORM\Column(length: 255, nullable: true)]
-    protected ?string $titleRu = null;
-
-    #[ORM\Column(length: 255, nullable: true)]
-    protected ?string $titleEn = null;
+    #[ORM\Column(type: 'json_unicode')]
+    protected ?array $title = null;
 
     #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'childrens')]
     private ?self $parent = null;
 
-    /**
-     * @var Collection<int, self>
-     */
     #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'parent')]
     private Collection $childrens;
 
@@ -51,41 +41,19 @@ class Category
         return $this->id;
     }
 
-    public function getTitleUz(): ?string
+    public function getTitle(): ?array
     {
-        return $this->titleUz;
+        return $this->title;
     }
 
-    public function setTitleUz(string $titleUz): void
+    public function setTitle(array $title): static
     {
-        $this->titleUz = $titleUz;
-    }
-
-    public function getTitleRu(): ?string
-    {
-        return $this->titleRu;
-    }
-
-    public function setTitleRu(?string $titleRu): static
-    {
-        $this->titleRu = $titleRu;
+        $this->title = $title;
 
         return $this;
     }
 
-    public function getTitleEn(): ?string
-    {
-        return $this->titleEn;
-    }
-
-    public function setTitleEn(?string $titleEn): static
-    {
-        $this->titleEn = $titleEn;
-
-        return $this;
-    }
-
-    public function getParent(): ?self
+    public function getParent(): ?static
     {
         return $this->parent;
     }
@@ -97,9 +65,6 @@ class Category
         return $this;
     }
 
-    /**
-     * @return Collection<int, self>
-     */
     public function getChildrens(): Collection
     {
         return $this->childrens;

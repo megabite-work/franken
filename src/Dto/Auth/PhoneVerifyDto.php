@@ -13,19 +13,19 @@ use Symfony\Component\Validator\Constraints as Assert;
     message: 'Bunday foydalanuvchi mavjud',
     errorPath: 'phone',
     entityClass: 'App\Entity\User',
-    groups: ['verify_code']
+    groups: ['verify']
 )]
 final readonly class PhoneVerifyDto
 {
     public function __construct(
-        #[Groups(["verify_code", "check_code", "forgot"])]
-        #[Assert\NotBlank(groups: ["verify_code", "check_code", "forgot"])]
-        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14}$/', groups: ["verify_code", "check_code", "forgot"])]
+        #[Groups(["verify", "check", "forgot"])]
+        #[Assert\NotBlank(groups: ["verify", "check", "forgot"])]
+        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14}$/', groups: ["verify", "check", "forgot"])]
         public string $phone = '+998991234567',
-        #[Groups(["check_code"])]
-        #[Assert\NotBlank(groups: ["check_code"])]
-        #[Assert\Regex(pattern: '/^\d{4}$/', groups: ["check_code"])]
-        #[Assert\Length(min: 4, max: 4, groups: ['check_code'])]
+        #[Groups(["check"])]
+        #[Assert\NotBlank(groups: ["check"])]
+        #[Assert\Regex(pattern: '/^\d{4}$/', groups: ["check"])]
+        #[Assert\Length(min: 4, max: 4, groups: ['check'])]
         public ?int $code = 5879,
     ) {}
 }

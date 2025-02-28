@@ -29,7 +29,7 @@ class AuthController extends AbstractController
     #[OA\Post(
         summary: 'Send verify code',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: PhoneVerifyDto::class, groups: ['verify_code'])),
+            content: new OA\JsonContent(ref: new Model(type: PhoneVerifyDto::class, groups: ['verify'])),
             description: "Phone number",
             required: true
         ),
@@ -74,8 +74,8 @@ class AuthController extends AbstractController
     #[Security(name: null)]
     public function verifyCode(
         #[MapRequestPayload(
-            serializationContext: ['groups' => ['verify_code']],
-            validationGroups: ['verify_code']
+            serializationContext: ['groups' => ['verify']],
+            validationGroups: ['verify']
         )] PhoneVerifyDto $dto
     ): JsonResponse {
         $this->authService->sendOtp($dto);
@@ -87,7 +87,7 @@ class AuthController extends AbstractController
     #[OA\Post(
         summary: 'Check verify code',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: PhoneVerifyDto::class, groups: ['check_code'])),
+            content: new OA\JsonContent(ref: new Model(type: PhoneVerifyDto::class, groups: ['check'])),
             description: "Phone number and verify code.",
             required: true
         ),
@@ -149,8 +149,8 @@ class AuthController extends AbstractController
     #[Security(name: null)]
     public function checkVerifyCode(
         #[MapRequestPayload(
-            serializationContext: ['groups' => ['check_code']],
-            validationGroups: ['check_code']
+            serializationContext: ['groups' => ['check']],
+            validationGroups: ['check']
         )] PhoneVerifyDto $dto
     ): JsonResponse {
         $success = $this->authService->checkOtp($dto);

@@ -42,11 +42,6 @@ final class UserDeviceService
     public function delete(int $id): void
     {
         $device = $this->userDeviceRepository->find($id);
-
-        if ($device === null) {
-            throw new ErrorException('User device', sprintf('User Device with id "%s" not found', $id));
-        }
-
         $this->em->remove($device);
         $this->em->flush();
     }

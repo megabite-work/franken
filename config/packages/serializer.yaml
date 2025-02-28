@@ -4,4 +4,4 @@ framework:
         default_context:
             skip_null_values: true
             datetime_format: 'Y-m-d H:i:s'
-            circular_reference_limit: 1
+            circular_reference_limit: 0

@@ -19,8 +19,15 @@ class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
 
     public function loadUserByIdentifier(string $identifier): UserInterface
     {
-        return $this->em->getRepository(User::class)->findOneBy(['phone' => $identifier]) ??
-            throw new UserNotFoundException(sprintf('User with identifier "%s" not found.', $identifier));
+        return $this->em
+            ->createQuery(
+                'SELECT u 
+                FROM App\Entity\User u 
+                WHERE u.username = :identifier OR u.phone = :identifier'
+            )
+            ->setParameter('identifier', $identifier)
+            ->getOneOrNullResult()
+            ?? throw new UserNotFoundException(sprintf('User with identifier "%s" not found.', $identifier));
     }
 
     public function refreshUser(UserInterface $user): UserInterface

@@ -179,6 +179,7 @@ class UserDeviceController extends AbstractController
     )]
     public function delete(int $id)
     {
+        $this->existsValidate($id, 'App\Entity\UserDevice');
         $this->userDeviceService->delete($id);
 
         return $this->emptyResponse();

@@ -2,8 +2,10 @@
 
 namespace App\Repository;
 
+use App\Dto\Category\CategoryQueryDto;
 use App\Entity\Category;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -16,28 +18,65 @@ class CategoryRepository extends ServiceEntityRepository
         parent::__construct($registry, Category::class);
     }
 
-    //    /**
-    //     * @return Category[] Returns an array of Category objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    public function findAllByQuery(CategoryQueryDto $dto): array
+    {
+        $qb = $this->createQueryBuilder('c')
+            ->select('c');
+        $qb = $this->filter($qb, $dto);
 
-    //    public function findOneBySomeField($value): ?Category
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        return $qb->getQuery()->getResult();
+    }
+
+    public function findById(int $id): ?Category
+    {
+        $dql = 'SELECT c, p, ch
+            FROM App\EntityCategory c
+            LEFT JOIN c.parent p
+            LEFT JOIN c.childrens ch
+            WHERE c.id = :id';
+
+        return $this->getEntityManager()
+            ->createQuery($dql)
+            ->setParameter('id', $id)
+            ->getOneOrNullResult();
+    }
+
+    public function findByIdWithParent(int $id): ?Category
+    {
+        $dql = 'SELECT c, p
+            FROM App\EntityCategory c
+            LEFT JOIN c.parent p
+            WHERE c.id = :id';
+
+        return $this->getEntityManager()
+            ->createQuery($dql)
+            ->setParameter('id', $id)
+            ->getOneOrNullResult();
+    }
+
+    private function filter(QueryBuilder $qb, CategoryQueryDto $dto): QueryBuilder
+    {
+        if ($dto->withParent) {
+            $qb->addSelect('p')
+                ->leftJoin('c.parent', 'p');
+        }
+        if ($dto->withChildrens) {
+            $qb->addSelect('ch')
+                ->leftJoin('c.childrens', 'ch');
+        }
+        if ($dto->parentId) {
+            $parent = $this->getEntityManager()->getReference(Category::class, $dto->parentId);
+            $qb->andWhere('c.parent = :parent')
+                ->setParameter('parent', $parent);
+        }
+        if ($dto->title) {
+            $qb->andWhere($qb->expr()->orX(
+                $qb->expr()->like("(c.title->>'uz')", ':title'),
+                $qb->expr()->like("(c.title->>'ru')", ':title'),
+                $qb->expr()->like("(c.title->>'en')", ':title')
+            ))->setParameter('title', '%' . $dto->title . '%');
+        }
+
+        return $qb;
+    }
 }
