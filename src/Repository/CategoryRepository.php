@@ -30,7 +30,7 @@ class CategoryRepository extends ServiceEntityRepository
     public function findById(int $id): ?Category
     {
         $dql = 'SELECT c, p, ch
-            FROM App\EntityCategory c
+            FROM App\Entity\Category c
             LEFT JOIN c.parent p
             LEFT JOIN c.childrens ch
             WHERE c.id = :id';
@@ -44,7 +44,7 @@ class CategoryRepository extends ServiceEntityRepository
     public function findByIdWithParent(int $id): ?Category
     {
         $dql = 'SELECT c, p
-            FROM App\EntityCategory c
+            FROM App\Entity\Category c
             LEFT JOIN c.parent p
             WHERE c.id = :id';
 

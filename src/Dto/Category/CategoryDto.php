@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Dto\Category;
 
 use App\Entity\Category;
-use stdClass;
 
 final readonly class CategoryDto
 {
@@ -59,5 +58,13 @@ final readonly class CategoryDto
                 title: $entity->getTitle(),
             )
             : null;
+    }
+
+    public static function fromEntities(array $entities = []): array
+    {
+        return array_map(
+            fn(Category $entity) => static::fromEntity($entity),
+            $entities
+        );
     }
 }

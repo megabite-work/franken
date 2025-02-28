@@ -2,8 +2,10 @@
 
 namespace App\Repository;
 
+use App\Dto\Attribute\AttributeQueryDto;
 use App\Entity\Attribute;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -16,28 +18,69 @@ class AttributeRepository extends ServiceEntityRepository
         parent::__construct($registry, Attribute::class);
     }
 
-    //    /**
-    //     * @return Attribute[] Returns an array of Attribute objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    public function findAllByQuery(AttributeQueryDto $dto): array
+    {
+        $qb = $this->createQueryBuilder('a')
+            ->select('a');
+        $qb = $this->filter($qb, $dto);
 
-    //    public function findOneBySomeField($value): ?Attribute
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        return $qb->getQuery()->getResult();
+    }
+
+    public function findById(int $id): ?Attribute
+    {
+        $dql = 'SELECT a, c
+            FROM App\Entity\Attribute a
+            LEFT JOIN a.categories c
+            WHERE a.id = :id';
+
+        return $this->getEntityManager()
+            ->createQuery($dql)
+            ->setParameter('id', $id)
+            ->getOneOrNullResult();
+    }
+
+    public function findByIdWithCategoriesAndValues(int $id): ?Attribute
+    {
+        $dql = 'SELECT a, c, v
+            FROM App\Entity\Attribute a
+            LEFT JOIN a.categories c
+            LEFT JOIN a.values v
+            WHERE c.id = :id';
+
+        return $this->getEntityManager()
+            ->createQuery($dql)
+            ->setParameter('id', $id)
+            ->getOneOrNullResult();
+    }
+
+    private function filter(QueryBuilder $qb, AttributeQueryDto $dto): QueryBuilder
+    {
+        if ($dto->withCategories) {
+            $qb->addSelect('c')
+                ->leftJoin('a.categories', 'c');
+        }
+        if ($dto->withValues) {
+            $qb->addSelect('v')
+                ->leftJoin('c.values', 'v');
+        }
+        if ($dto->type) {
+            $qb->andWhere('type = :type')
+                ->setParameter('type', $dto->type);
+        }
+        if ($dto->categoryId) {
+            $category = $this->getEntityManager()->getReference(Attribute::class, $dto->categoryId);
+            $qb->andWhere('a.categories = :category')
+                ->setParameter('category', $category);
+        }
+        if ($dto->title) {
+            $qb->andWhere($qb->expr()->orX(
+                $qb->expr()->like("(a.title->>'uz')", ':title'),
+                $qb->expr()->like("(a.title->>'ru')", ':title'),
+                $qb->expr()->like("(a.title->>'en')", ':title')
+            ))->setParameter('title', '%' . $dto->title . '%');
+        }
+
+        return $qb;
+    }
 }

@@ -27,6 +27,7 @@ security:
 
   access_control:
     - { path: ^/api/auth/.+, roles: PUBLIC_ACCESS }
+    - { path: ^/api/categories($|/\d+$), roles: PUBLIC_ACCESS, methods: ['GET'] }
     - { path: ^/api/(doc$|doc.json$), roles: PUBLIC_ACCESS }
     - { path: ^/api/.+, roles: IS_AUTHENTICATED_FULLY }
 

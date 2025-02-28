@@ -10,7 +10,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 final readonly class CategoryQueryDto
 {
     public function __construct(
-        #[Exists('App\Entity\Category', groups: ['create', 'update'])]
+        #[Exists('App\Entity\Category')]
         public ?int $parentId = null,
         #[Assert\Type(type: ['string', 'null'])]
         public ?string $title = null,

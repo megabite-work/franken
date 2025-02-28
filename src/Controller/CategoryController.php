@@ -21,7 +21,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class CategoryController extends AbstractController
 {
     public function __construct(
-        private CategoryService $catgoryService
+        private CategoryService $categoryService
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
@@ -80,7 +80,7 @@ class CategoryController extends AbstractController
     #[Security(name: null)]
     public function list(#[MapQueryString] CategoryQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->catgoryService->list($dto));
+        return $this->indexResponse($this->categoryService->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -139,7 +139,7 @@ class CategoryController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\Category');
 
-        return $this->successResponse($this->catgoryService->show($id));
+        return $this->successResponse($this->categoryService->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -194,7 +194,7 @@ class CategoryController extends AbstractController
             validationGroups: ['create']
         )] CategoryRequestDto $dto
     ): JsonResponse {
-        $this->catgoryService->create($dto);
+        $this->categoryService->create($dto);
 
         return $this->emptyResponse();
     }
@@ -253,7 +253,7 @@ class CategoryController extends AbstractController
         int $id
     ): JsonResponse {
         $this->existsValidate($id, 'App\Entity\Category');
-        $this->catgoryService->update($id, $dto);
+        $this->categoryService->update($id, $dto);
 
         return $this->emptyResponse();
     }
@@ -302,7 +302,7 @@ class CategoryController extends AbstractController
     public function delete(int $id): JsonResponse
     {
         $this->existsValidate($id, 'App\Entity\Category');
-        $this->catgoryService->delete($id);
+        $this->categoryService->delete($id);
 
         return $this->emptyResponse();
     }

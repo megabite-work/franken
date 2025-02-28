@@ -88,9 +88,13 @@ class Attribute
     {
         return $this->categories;
     }
-    public function addCategory(Category $category): void
+    public function addCategory(Category $category): self
     {
-        $this->categories->add($category);
+        if (! $this->categories->contains($category)) {
+            $this->categories->add($category);
+        }
+
+        return $this;
     }
 
     public function removeCategory(Category $category): void
