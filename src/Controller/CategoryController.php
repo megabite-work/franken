@@ -144,7 +144,7 @@ class CategoryController extends AbstractController
 
     #[Route(path: "", methods: ["POST"])]
     #[OA\Post(
-        summary: 'Create category.',
+        summary: 'Create category',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: CategoryRequestDto::class, groups: ['create'])),
             description: "Category data.",
@@ -201,7 +201,7 @@ class CategoryController extends AbstractController
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
     #[OA\Patch(
-        summary: 'Update category.',
+        summary: 'Update category',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: CategoryRequestDto::class, groups: ['update'])),
             description: "Category data.",
