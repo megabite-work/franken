@@ -138,9 +138,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         return $this->services;
     }
-    public function addService(Service $service): void
+    public function addService(Service $service): static
     {
-        $this->services->add($service);
+        if (! $this->services->contains($service)) {
+            $this->services->add($service);
+        }
+
+        return $this;
     }
 
     public function removeService(Service $service): void

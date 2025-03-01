@@ -16,7 +16,7 @@ class Service
 {
     use TimestampableEntity;
     use SoftDeleteableEntity;
-    
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -28,28 +28,25 @@ class Service
     #[ORM\Column]
     protected ?float $price = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
-    protected ?array $images = null;
-
-    #[ORM\Column(type: 'text', nullable: true)]
-    protected ?string $description = null;
+    #[ORM\Column(nullable: true)]
+    protected ?string $image = null;
 
     #[ORM\Column(type: 'json_unicode', nullable: true)]
-    protected ?array $attributes = null;
+    protected ?array $description = null;
 
-    #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'childrens')]
-    private ?self $parent = null;
-
-    #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'parent')]
-    private Collection $childrens;
+    #[ORM\Column]
+    protected ?bool $isMain = false;
 
     #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'services')]
     private Collection $users;
 
+    #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'services')]
+    private Collection $categories;
+
     public function __construct()
     {
-        $this->childrens = new ArrayCollection();
         $this->users = new ArrayCollection();
+        $this->categories = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -81,61 +78,65 @@ class Service
         return $this;
     }
 
-    public function getImages(): ?array
+    public function getImage(): ?string
     {
-        return $this->images;
+        return $this->image;
     }
 
-    public function setImages(?array $images): self
+    public function setImage(?string $image): self
     {
-        $this->images = $images;
+        $this->image = $image;
 
         return $this;
     }
 
-    public function getDescription(): ?string
+    public function getDescription(): ?array
     {
         return $this->description;
     }
 
-    public function setDescription(?string $description): self
+    public function setDescription(?array $description): self
     {
         $this->description = $description;
 
         return $this;
     }
 
-    public function getAttributes(): ?array
-    {
-        return $this->attributes;
-    }
-
-    public function setAttributes(?array $attributes): self
-    {
-        $this->attributes = $attributes;
-
-        return $this;
-    }
-
-    public function getParent(): ?self
-    {
-        return $this->parent;
-    }
-
-    public function setParent(?self $parent): static
-    {
-        $this->parent = $parent;
-
-        return $this;
-    }
-
-    public function getChildrens(): Collection
-    {
-        return $this->childrens;
-    }
-
     public function getUsers(): Collection
     {
         return $this->users;
+    }
+
+    public function getCategories(): Collection
+    {
+        return $this->categories;
+    }
+
+    public function addCategory(Category $category): self
+    {
+        if (! $this->categories->contains($category)) {
+            $this->categories->add($category);
+        }
+
+        return $this;
+    }
+
+    public function removeCategory(Category $category): void
+    {
+        if ($this->categories->contains($category)) {
+            $this->categories->removeElement($category);
+        }
+    }
+
+    public function getIsMain(): ?bool
+    {
+        return $this->isMain;
+    }
+
+    public function setIsMain(?bool $isMain): self
+    {
+        $this->isMain = $isMain;
+
+        return $this;
     }
 }

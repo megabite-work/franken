@@ -65,11 +65,11 @@ class AttributeRepository extends ServiceEntityRepository
                 ->leftJoin('c.values', 'v');
         }
         if ($dto->type) {
-            $qb->andWhere('type = :type')
+            $qb->andWhere('a.type = :type')
                 ->setParameter('type', $dto->type);
         }
         if ($dto->categoryId) {
-            $category = $this->getEntityManager()->getReference(Attribute::class, $dto->categoryId);
+            $category = $this->getEntityManager()->getReference('App\Entity\Category', $dto->categoryId);
             $qb->andWhere('a.categories = :category')
                 ->setParameter('category', $category);
         }

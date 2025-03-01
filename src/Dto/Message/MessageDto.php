@@ -13,7 +13,7 @@ final readonly class MessageDto
         public ?string $title = 'Premium',
         public ?string $image = 'https://via.placeholder.com/150',
         public ?string $body = 'Lorem ipsum dolor sit amet.',
-        public ?bool $isPublished = false,
+        public bool $isPublished = false,
         public \DateTimeInterface|string $createdAt = '2025-01-01 00:00:00',
     ) {}
 
