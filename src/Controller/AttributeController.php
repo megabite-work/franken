@@ -146,7 +146,12 @@ class AttributeController extends AbstractController
     #[OA\Post(
         summary: 'Create Attribute',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: AttributeRequestDto::class, groups: ['create'])),
+            content: new OA\JsonContent(
+                type: 'array',
+                items: new OA\Items(
+                    ref: new Model(type: AttributeRequestDto::class, groups: ['create'])
+                )
+            ),
             description: "Attribute data.",
             required: true
         ),
@@ -191,10 +196,11 @@ class AttributeController extends AbstractController
     public function create(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
-            validationGroups: ['create']
-        )] AttributeRequestDto $dto
+            validationGroups: ['create'],
+            type: AttributeRequestDto::class,
+        )] array $dtos
     ): JsonResponse {
-        $this->attributeService->create($dto);
+        $this->attributeService->createAttributes($dtos);
 
         return $this->emptyResponse();
     }

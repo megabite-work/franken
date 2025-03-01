@@ -13,8 +13,8 @@ final readonly class UserDeviceDto
         public int $id,
         public string $deviceToken,
         public string $deviceType,
-        public \DateTime $createdAt,
-        public \DateTimeImmutable $lastActiveAt,
+        public \DateTimeInterface|string $createdAt = '2025-01-01 00:00:00',
+        public \DateTimeInterface|string $lastActiveAt = '2025-01-01 00:00:00',
     ) {}
 
     public static function fromEntity(?UserDevice $entity): ?static

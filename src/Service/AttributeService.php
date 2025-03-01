@@ -11,6 +11,7 @@ use App\Dto\Base\ListResponseDto;
 use App\Entity\Attribute;
 use App\Entity\Category;
 use App\Entity\Value;
+use App\Exception\ErrorException;
 use App\Repository\AttributeRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -21,10 +22,32 @@ final class AttributeService
         private AttributeRepository $attributeRepository
     ) {}
 
-    public function create(AttributeRequestDto $dto): void
+    public function createAttributes(array $dtos): void
+    {
+        try {
+            $this->em->beginTransaction();
+            $attributes = array_map(
+                fn(AttributeRequestDto $dto) => $this->create($dto),
+                $dtos
+            );
+            $this->em->flush();
+            $this->em->commit();
+        } catch (\Throwable $th) {
+            $this->em->rollback();
+            throw new ErrorException('Attribute', $th->getMessage());
+        }
+
+        foreach ($attributes as $attribute) {
+            $attribute->setKey('key_' . $attribute->getId());
+        }
+
+        $this->em->flush();
+    }
+
+    public function create(AttributeRequestDto $dto): Attribute
     {
         $attribute = (new Attribute())
-            ->setTitle($dto->getTitle())
+            ->setTitle($dto->title)
             ->setType($dto->type);
 
         if ($dto->categoryId !== null) {
@@ -33,7 +56,6 @@ final class AttributeService
         }
 
         $this->em->persist($attribute);
-        $this->em->flush();
 
         if ($dto->getValues()) {
             foreach ($dto->getValues() as $value) {
@@ -45,14 +67,13 @@ final class AttributeService
             }
         }
 
-        $attribute->setKey('key_' . $attribute->getId());
-        $this->em->flush();
+        return $attribute;
     }
 
     public function update(int $id, AttributeRequestDto $dto): void
     {
         $attribute = $this->attributeRepository->findById($id);
-        $attribute->setTitle($dto->getTitle())->setType($dto->type);
+        $attribute->setTitle($dto->title)->setType($dto->type);
 
         if ($dto->categoryId !== null) {
             $category = $this->em->getReference(Category::class, $dto->categoryId);

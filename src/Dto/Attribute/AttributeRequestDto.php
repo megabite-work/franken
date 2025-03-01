@@ -6,7 +6,7 @@ namespace App\Dto\Attribute;
 
 use App\Validator\Exists;
 use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Validator\Constraints as Assert;;
+use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class AttributeRequestDto
 {
@@ -17,40 +17,34 @@ final readonly class AttributeRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(max: 255, groups: ['create', 'update'])]
-        public string $titleUz,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Length(max: 255, groups: ['create', 'update'])]
-        public string $titleRu,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Length(max: 255, groups: ['create', 'update'])]
-        public string $titleEn,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Length(max: 255, groups: ['create', 'update'])]
         #[Assert\Choice(choices: ['text', 'number', 'date', 'checkbox', 'select'])]
         public string $type,
+        #[Groups(['create', 'update'])]
+        #[Assert\Collection(
+            fields: [
+                'uz' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
+                'ru' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
+                'en' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
+            ],
+            groups: ['create', 'update']
+        )]
+        public array $title = ['uz' => 'nomlanishi', 'ru' => 'название', 'en' => 'title'],
+        #[Groups(['create'])]
         #[Assert\All(
             constraints: [
                 new Assert\Collection(
                     fields: [
-                        'value_uz' => [new Assert\NotBlank(allowNull: true, groups: ['create']), new Assert\Length(max: 255, groups: ['create'])],
-                        'value_ru' => [new Assert\NotBlank(allowNull: true, groups: ['create']), new Assert\Length(max: 255, groups: ['create'])],
-                        'value_en' => [new Assert\NotBlank(allowNull: true, groups: ['create']), new Assert\Length(max: 255, groups: ['create'])],
+                        'uz' => [new Assert\NotBlank(allowNull: true, groups: ['create']), new Assert\Length(max: 255, groups: ['create'])],
+                        'ru' => [new Assert\NotBlank(allowNull: true, groups: ['create']), new Assert\Length(max: 255, groups: ['create'])],
+                        'en' => [new Assert\NotBlank(allowNull: true, groups: ['create']), new Assert\Length(max: 255, groups: ['create'])],
                     ],
                     groups: ['create']
                 )
             ],
             groups: ['create']
         )]
-        public ?array $values = [],
+        public ?array $values = [['uz' => null, 'ru' => null, 'en' => null]],
     ) {}
-
-    public function getTitle(): array
-    {
-        return ['uz' => $this->titleUz, 'ru' => $this->titleRu, 'en' => $this->titleEn];
-    }
 
     public function getValues(): ?array
     {
@@ -58,9 +52,15 @@ final readonly class AttributeRequestDto
             return null;
         }
 
-        return array_map(
-            fn($value) => ['uz' => $value['value_uz'], 'ru' => $value['value_ru'], 'en' => $value['value_en']],
+        return array_filter(array_map(
+            function ($value) {
+                if ($value['uz'] === null) {
+                    return null;
+                }
+
+                return ['uz' => $value['uz'], 'ru' => $value['ru'], 'en' => $value['en']];
+            },
             $this->values
-        );
+        ));
     }
 }

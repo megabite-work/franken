@@ -15,21 +15,14 @@ final readonly class ValueRequestDto
         #[Exists('App\Entity\Attribute', groups: ['create', 'update'])]
         public ?int $attributeId,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Length(max: 255, groups: ['create', 'update'])]
-        public string $titleUz,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Length(max: 255, groups: ['create', 'update'])]
-        public string $titleRu,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Length(max: 255, groups: ['create', 'update'])]
-        public string $titleEn,
+        #[Assert\Collection(
+            fields: [
+                'uz' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
+                'ru' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
+                'en' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
+            ],
+            groups: ['create', 'update']
+        )]
+        public array $title = ['uz' => 'nomlanishi', 'ru' => 'название', 'en' => 'title'],
     ) {}
-
-    public function getTitle(): array
-    {
-        return ['uz' => $this->titleUz, 'ru' => $this->titleRu, 'en' => $this->titleEn];
-    }
 }

@@ -9,11 +9,10 @@ use App\Entity\Category;
 final readonly class CategoryDto
 {
     public function __construct(
-        public int $id = 1,
+        public int $id = 2,
         public array $title = ['uz' => 'kategoriya', 'ru' => 'категория', 'en' => 'category'],
-        public ?int $parentId = null,
-        public ?object $parent = null,
-        public ?array $childrens = [],
+        public object|array|null $parent = ['id' => 1, 'title' => ['uz' => 'kategoriya', 'ru' => 'категория', 'en' => 'category']],
+        public ?array $childrens = [['id' => 3, 'title' => ['uz' => 'kategoriya', 'ru' => 'категория', 'en' => 'category']]],
     ) {}
 
     public static function fromEntityFull(?Category $entity): ?static
@@ -22,8 +21,8 @@ final readonly class CategoryDto
             ? new static(
                 id: $entity->getId(),
                 title: $entity->getTitle(),
-                parent: $entity->getParent() ? new static($entity->getParent()->getId(), $entity->getParent()->getTitle()) : null,
-                childrens: $entity->getChildrens()->toArray(),
+                parent: CategoryDto::fromEntity($entity->getParent()),
+                childrens: CategoryDto::fromEntities($entity->getChildrens()->toArray()),
             )
             : null;
     }
@@ -34,7 +33,8 @@ final readonly class CategoryDto
             ? new static(
                 id: $entity->getId(),
                 title: $entity->getTitle(),
-                parent: $entity->getParent() ? new static($entity->getParent()->getId(), $entity->getParent()->getTitle()) : null,
+                parent: CategoryDto::fromEntity($entity->getParent()),
+                childrens: null,
             )
             : null;
     }
@@ -45,7 +45,8 @@ final readonly class CategoryDto
             ? new static(
                 id: $entity->getId(),
                 title: $entity->getTitle(),
-                childrens: $entity->getChildrens()->toArray(),
+                childrens: CategoryDto::fromEntities($entity->getChildrens()->toArray()),
+                parent: null,
             )
             : null;
     }
@@ -56,6 +57,8 @@ final readonly class CategoryDto
             ? new static(
                 id: $entity->getId(),
                 title: $entity->getTitle(),
+                parent: null,
+                childrens: null,
             )
             : null;
     }

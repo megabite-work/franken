@@ -146,7 +146,12 @@ class ValueController extends AbstractController
     #[OA\Post(
         summary: 'Create Value',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: ValueRequestDto::class, groups: ['create'])),
+            content: new OA\JsonContent(
+                type: 'array',
+                items: new OA\Items(
+                    ref: new Model(type: ValueRequestDto::class, groups: ['create'])
+                )
+            ),
             description: "Value data.",
             required: true
         ),
@@ -191,10 +196,11 @@ class ValueController extends AbstractController
     public function create(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
-            validationGroups: ['create']
-        )] ValueRequestDto $dto
+            validationGroups: ['create'],
+            type: ValueRequestDto::class
+        )] array $dtos
     ): JsonResponse {
-        $this->valueService->create($dto);
+        $this->valueService->createValues($dtos);
 
         return $this->emptyResponse();
     }

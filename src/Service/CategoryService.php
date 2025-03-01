@@ -21,7 +21,7 @@ final class CategoryService
 
     public function create(CategoryRequestDto $dto): void
     {
-        $category = (new Category())->setTitle($dto->getTitle());
+        $category = (new Category())->setTitle($dto->title);
 
         if ($dto->parentId !== null) {
             $parent = $this->em->getReference(Category::class, $dto->parentId);
@@ -35,7 +35,7 @@ final class CategoryService
     public function update(int $id, CategoryRequestDto $dto): void
     {
         $category = $this->categoryRepository->findById($id);
-        $category->setTitle($dto->getTitle());
+        $category->setTitle($dto->title);
         
         if ($dto->parentId !== null && $category->getParent()?->getId() !== $dto->parentId) {
             $parent = $this->em->getReference(Category::class, $dto->parentId);
