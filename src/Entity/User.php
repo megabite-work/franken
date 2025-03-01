@@ -43,6 +43,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Transport::class, mappedBy: 'user')]
     private Collection $transports;
 
+    #[ORM\OneToMany(targetEntity: UserFavorite::class, mappedBy: 'user')]
+    private Collection $favorites;
+
     #[ORM\ManyToMany(targetEntity: Service::class, inversedBy: 'users')]
     #[ORM\JoinTable(name: 'user_service')]
     private Collection $services;
@@ -138,6 +141,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         return $this->services;
     }
+    
     public function addService(Service $service): static
     {
         if (! $this->services->contains($service)) {
@@ -152,5 +156,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         if ($this->services->contains($service)) {
             $this->services->removeElement($service);
         }
+    }
+
+    public function getFavorites(): Collection
+    {
+        return $this->favorites;
     }
 }

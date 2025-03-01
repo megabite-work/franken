@@ -1,0 +1,88 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\UserFavoriteRepository;
+use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Timestampable\Traits\TimestampableEntity;
+
+#[ORM\Entity(repositoryClass: UserFavoriteRepository::class)]
+class UserFavorite
+{
+    use TimestampableEntity;
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(type: 'text', nullable: true)]
+    private ?string $search = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?string $title = null;
+
+    #[ORM\Column]
+    private ?bool $isActive = true;
+
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'favorites')]
+    private ?User $user;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getSearch(): ?string
+    {
+        return $this->search;
+    }
+
+    public function setSearch(?string $search): self
+    {
+        $this->search = $search;
+
+        return $this;
+    }
+
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+
+    public function setTitle(?string $title): self
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    public function getIsActive(): ?bool
+    {
+        return $this->isActive;
+    }
+
+    public function setIsActive(?bool $isActive): self
+    {
+        $this->isActive = $isActive;
+
+        return $this;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): self
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    public function getAnnouncementId(): ?int
+    {
+        return null;
+    }
+}
