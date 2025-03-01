@@ -15,6 +15,10 @@ final readonly class AttributeDto
         public array $title = ['uz' => 'attribut', 'ru' => 'атрибут', 'en' => 'attribute'],
         public ?string $key = 'unique-key',
         public ?string $type = 'text',
+        public ?int $order = 1,
+        public bool $hasOther = false,
+        public bool $hasComment = false,
+        public bool $isMultipleSelect = false,
         public ?array $values = [],
         public ?array $categories = [],
     ) {}
@@ -27,6 +31,10 @@ final readonly class AttributeDto
                 title: $entity->getTitle(),
                 key: $entity->getKey(),
                 type: $entity->getType(),
+                order: $entity->getOrder(),
+                hasOther: $entity->getHasOther(),
+                hasComment: $entity->getHasComment(),
+                isMultipleSelect: $entity->getIsMultipleSelect(),
                 values: ValueDto::fromEntities($entity->getValues()->toArray()),
                 categories: CategoryDto::fromEntities($entity->getCategories()->toArray()),
             )
@@ -41,6 +49,10 @@ final readonly class AttributeDto
                 title: $entity->getTitle(),
                 key: $entity->getKey(),
                 type: $entity->getType(),
+                order: $entity->getOrder(),
+                hasOther: $entity->getHasOther(),
+                hasComment: $entity->getHasComment(),
+                isMultipleSelect: $entity->getIsMultipleSelect(),
                 values: ValueDto::fromEntities($entity->getValues()->toArray()),
             )
             : null;
@@ -54,6 +66,10 @@ final readonly class AttributeDto
                 title: $entity->getTitle(),
                 key: $entity->getKey(),
                 type: $entity->getType(),
+                order: $entity->getOrder(),
+                hasOther: $entity->getHasOther(),
+                hasComment: $entity->getHasComment(),
+                isMultipleSelect: $entity->getIsMultipleSelect(),
                 categories: CategoryDto::fromEntities($entity->getCategories()->toArray()),
             )
             : null;
@@ -67,6 +83,10 @@ final readonly class AttributeDto
                 title: $entity->getTitle(),
                 key: $entity->getKey(),
                 type: $entity->getType(),
+                order: $entity->getOrder(),
+                hasOther: $entity->getHasOther(),
+                hasComment: $entity->getHasComment(),
+                isMultipleSelect: $entity->getIsMultipleSelect(),
             )
             : null;
     }

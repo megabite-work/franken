@@ -20,6 +20,21 @@ final readonly class AttributeRequestDto
         #[Assert\Choice(choices: ['text', 'number', 'date', 'checkbox', 'select'])]
         public string $type,
         #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
+        #[Assert\PositiveOrZero(groups: ['create', 'update'])]
+        public ?int $order,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Type(type: ['bool'])]
+        public bool $hasOther = false,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Type(type: ['bool'])]
+        public bool $hasComment = false,
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Type(type: ['bool'])]
+        public bool $isMultipleSelect = false,
+        #[Groups(['create', 'update'])]
         #[Assert\Collection(
             fields: [
                 'uz' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],

@@ -4,11 +4,21 @@ security:
   providers:
     app_user_provider:
       id: App\Security\UserProvider
+    in_memory:
+      memory:
+        users:
+          swagger:
+            password: '$2y$13$mMkjrvnxag7xtK5won0z4OCRzrNywGYSLA08qzp/dJXNZAJc5guJG' # ochilaqol
+            roles: [ROLE_ADMIN]
 
   firewalls:
     dev:
       pattern: ^/(_(profiler|wdt)|css|images|js)/
       security: false
+    api_doc:
+      pattern: ^/api/doc($|\.json$)
+      http_basic: ~
+      provider: in_memory
     api:
       pattern: ^/api
       stateless: true
@@ -27,8 +37,12 @@ security:
 
   access_control:
     - { path: ^/api/auth/.+, roles: PUBLIC_ACCESS }
-    - { path: ^/api/categories($|/\d+$), roles: PUBLIC_ACCESS, methods: ['GET'] }
-    - { path: ^/api/(doc$|doc.json$), roles: PUBLIC_ACCESS }
+    - {
+        path: ^/api/categories($|/\d+$),
+        roles: PUBLIC_ACCESS,
+        methods: ["GET"],
+      }
+    - { path: ^/api/(doc$|doc.json$), roles: ROLE_ADMIN }
     - { path: ^/api/.+, roles: IS_AUTHENTICATED_FULLY }
 
 when@test:

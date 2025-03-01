@@ -1,0 +1,117 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\TariffRepository;
+use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
+use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
+use Gedmo\Timestampable\Traits\TimestampableEntity;
+
+#[ORM\Entity(repositoryClass: TariffRepository::class)]
+#[Gedmo\SoftDeleteable]
+class Tariff
+{
+    use TimestampableEntity;
+    use SoftDeleteableEntity;
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $title = null;
+
+    #[ORM\Column]
+    private ?int $limit = 0;
+
+    #[ORM\Column]
+    private ?float $price = 0;
+
+    #[ORM\Column]
+    private ?float $sale = 0;
+
+    #[ORM\Column]
+    private ?string $billingCycle = 'monthly';
+
+    #[ORM\Column]
+    private ?\DateTimeInterface $expiresAt = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+
+    public function setTitle(?string $title): self
+    {
+        $this->title = $title;
+
+        return $this;
+    }
+
+    public function getLimit(): ?int
+    {
+        return $this->limit;
+    }
+
+    public function setLimit(?int $limit): self
+    {
+        $this->limit = $limit;
+
+        return $this;
+    }
+
+    public function getPrice(): ?float
+    {
+        return $this->price;
+    }
+
+    public function setPrice(?float $price): self
+    {
+        $this->price = $price;
+
+        return $this;
+    }
+
+    public function getBillingCycle(): ?string
+    {
+        return $this->billingCycle;
+    }
+
+    public function setBillingCycle(?string $billingCycle): self
+    {
+        $this->billingCycle = $billingCycle;
+
+        return $this;
+    }
+
+    public function getExpiresAt(): ?\DateTimeInterface
+    {
+        return $this->expiresAt;
+    }
+
+    public function setExpiresAt(?\DateTimeInterface $expiresAt): self
+    {
+        $this->expiresAt = $expiresAt;
+
+        return $this;
+    }
+
+    public function getSale(): ?float
+    {
+        return $this->sale;
+    }
+
+    public function setSale(?float $sale): self
+    {
+        $this->sale = $sale;
+
+        return $this;
+    }
+}

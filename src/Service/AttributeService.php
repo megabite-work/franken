@@ -48,7 +48,11 @@ final class AttributeService
     {
         $attribute = (new Attribute())
             ->setTitle($dto->title)
-            ->setType($dto->type);
+            ->setType($dto->type)
+            ->setOrder($dto->order)
+            ->setHasComment($dto->hasComment)
+            ->setHasOther($dto->hasOther)
+            ->setIsMultipleSelect($dto->isMultipleSelect);
 
         if ($dto->categoryId !== null) {
             $category = $this->em->getReference(Category::class, $dto->categoryId);
@@ -73,7 +77,12 @@ final class AttributeService
     public function update(int $id, AttributeRequestDto $dto): void
     {
         $attribute = $this->attributeRepository->findById($id);
-        $attribute->setTitle($dto->title)->setType($dto->type);
+        $attribute->setTitle($dto->title)
+            ->setType($dto->type)
+            ->setOrder($dto->order)
+            ->setHasComment($dto->hasComment)
+            ->setHasOther($dto->hasOther)
+            ->setIsMultipleSelect($dto->isMultipleSelect);
 
         if ($dto->categoryId !== null) {
             $category = $this->em->getReference(Category::class, $dto->categoryId);

@@ -6,11 +6,17 @@ use App\Repository\AttributeRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
+use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
+use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: AttributeRepository::class)]
-#[ORM\Table(name: 'files')]
+#[Gedmo\SoftDeleteable]
 class Attribute
 {
+    use TimestampableEntity;
+    use SoftDeleteableEntity;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -24,6 +30,18 @@ class Attribute
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $type = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $order = null;
+
+    #[ORM\Column]
+    private bool $hasOther = false;
+
+    #[ORM\Column]
+    private bool $hasComment = false;
+
+    #[ORM\Column]
+    private bool $isMultipleSelect = false;
 
     #[ORM\OneToMany(targetEntity: Value::class, mappedBy: 'attributes')]
     private Collection $values;
@@ -75,6 +93,54 @@ class Attribute
     public function setType(?string $type): self
     {
         $this->type = $type;
+
+        return $this;
+    }
+
+    public function getOrder(): ?int
+    {
+        return $this->order;
+    }
+
+    public function setOrder(?int $order): self
+    {
+        $this->order = $order;
+
+        return $this;
+    }
+
+    public function getHasOther(): bool
+    {
+        return $this->hasOther;
+    }
+
+    public function setHasOther(bool $hasOther): self
+    {
+        $this->hasOther = $hasOther;
+
+        return $this;
+    }
+
+    public function getHasComment(): bool
+    {
+        return $this->hasComment;
+    }
+
+    public function setHasComment(bool $hasComment): self
+    {
+        $this->hasComment = $hasComment;
+
+        return $this;
+    }
+
+    public function getIsMultipleSelect(): bool
+    {
+        return $this->isMultipleSelect;
+    }
+
+    public function setIsMultipleSelect(bool $isMultipleSelect): self
+    {
+        $this->isMultipleSelect = $isMultipleSelect;
 
         return $this;
     }

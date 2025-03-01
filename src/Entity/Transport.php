@@ -4,10 +4,17 @@ namespace App\Entity;
 
 use App\Repository\TransportRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
+use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
+use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: TransportRepository::class)]
+#[Gedmo\SoftDeleteable]
 class Transport
 {
+    use TimestampableEntity;
+    use SoftDeleteableEntity;
+    
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -23,10 +30,13 @@ class Transport
     private ?int $manufacturingYear = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $autoType = null;
+    private ?string $autotype = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $bodyNumber = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $engineNumber = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $shassiNumber = null;
@@ -92,12 +102,12 @@ class Transport
 
     public function getAutoType(): ?string
     {
-        return $this->autoType;
+        return $this->autotype;
     }
 
-    public function setAutoType(?string $autoType): self
+    public function setAutoType(?string $autotype): self
     {
-        $this->autoType = $autoType;
+        $this->autotype = $autotype;
 
         return $this;
     }
@@ -110,6 +120,18 @@ class Transport
     public function setBodyNumber(?string $bodyNumber): self
     {
         $this->bodyNumber = $bodyNumber;
+
+        return $this;
+    }
+
+    public function getEngineNumber(): ?string
+    {
+        return $this->engineNumber;
+    }
+
+    public function setEngineNumber(?string $engineNumber): self
+    {
+        $this->engineNumber = $engineNumber;
 
         return $this;
     }

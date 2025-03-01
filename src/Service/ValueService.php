@@ -25,7 +25,7 @@ final class ValueService
     {
         try {
             $this->em->beginTransaction();
-            $values = array_map(
+            \array_map(
                 fn(ValueRequestDto $dto) => $this->create($dto),
                 $dtos
             );
