@@ -13,6 +13,6 @@ final readonly class UserFavoriteQueryDto
         #[Assert\Type(type: ['string', 'null'])]
         public ?string $title = null,
         #[Assert\Type(type: ['bool'])]
-        public bool $isActive = true,
+        public ?bool $isActive = true,
     ) {}
 }

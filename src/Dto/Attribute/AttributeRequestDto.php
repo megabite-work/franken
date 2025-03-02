@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Dto\Attribute;
 
 use App\Validator\Exists;
+use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -15,26 +16,6 @@ final readonly class AttributeRequestDto
         #[Exists('App\Entity\Category', groups: ['create', 'update'])]
         public ?int $categoryId,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Length(max: 255, groups: ['create', 'update'])]
-        #[Assert\Choice(choices: ['text', 'number', 'date', 'checkbox', 'select'])]
-        public string $type,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
-        #[Assert\PositiveOrZero(groups: ['create', 'update'])]
-        public ?int $order,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Type(type: ['bool'])]
-        public bool $hasOther = false,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Type(type: ['bool'])]
-        public bool $hasComment = false,
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Type(type: ['bool'])]
-        public bool $isMultipleSelect = false,
-        #[Groups(['create', 'update'])]
         #[Assert\Collection(
             fields: [
                 'uz' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
@@ -43,7 +24,17 @@ final readonly class AttributeRequestDto
             ],
             groups: ['create', 'update']
         )]
-        public array $title = ['uz' => 'nomlanishi', 'ru' => 'название', 'en' => 'title'],
+        #[OA\Property(type: 'object', example: ['uz' => 'nomlanishi', 'ru' => 'название', 'en' => 'title'])]
+        public array $title,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Length(max: 255, groups: ['create', 'update'])]
+        #[Assert\Choice(choices: ['text', 'number', 'date', 'checkbox', 'select'])]
+        public string $type,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
+        #[Assert\PositiveOrZero(groups: ['create', 'update'])]
+        public ?int $order,
         #[Groups(['create'])]
         #[Assert\All(
             constraints: [
@@ -58,24 +49,18 @@ final readonly class AttributeRequestDto
             ],
             groups: ['create']
         )]
-        public ?array $values = [['uz' => null, 'ru' => null, 'en' => null]],
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'object', example: ['uz' => 'qiymati', 'ru' => 'значение', 'en' => 'value']))]
+        public ?array $values,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Type(type: ['bool'])]
+        public bool $hasOther = false,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Type(type: ['bool'])]
+        public bool $hasComment = false,
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Type(type: ['bool'])]
+        public bool $isMultipleSelect = false,
     ) {}
-
-    public function getValues(): ?array
-    {
-        if (empty($this->values)) {
-            return null;
-        }
-
-        return array_filter(array_map(
-            function ($value) {
-                if ($value['uz'] === null) {
-                    return null;
-                }
-
-                return ['uz' => $value['uz'], 'ru' => $value['ru'], 'en' => $value['en']];
-            },
-            $this->values
-        ));
-    }
 }

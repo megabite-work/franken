@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Dto\Base;
+namespace App\Dto\Response;
 
-final readonly class ListResponseDto
+final readonly class ListResponse
 {
     public function __construct(
         public ?array $data = [],

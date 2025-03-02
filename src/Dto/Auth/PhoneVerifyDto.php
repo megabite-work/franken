@@ -21,7 +21,7 @@ final readonly class PhoneVerifyDto
         #[Groups(["verify", "check", "forgot"])]
         #[Assert\NotBlank(groups: ["verify", "check", "forgot"])]
         #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14}$/', groups: ["verify", "check", "forgot"])]
-        public string $phone = '+998991234567',
+        public string $phone = '+998901234567',
         #[Groups(["check"])]
         #[Assert\NotBlank(groups: ["check"])]
         #[Assert\Regex(pattern: '/^\d{4}$/', groups: ["check"])]

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Dto\Response\ErrorResponse;
 use App\Service\MinioService;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapUploadedFile;
@@ -57,33 +59,9 @@ class FileController extends AbstractController
             ),
             new OA\Response(
                 response: 400,
-                description: 'File upload failed.',
+                description: 'Bad request.',
                 content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'error',
-                            type: 'array',
-                            items: new OA\Items(
-                                type: 'object',
-                                properties: [
-                                    new OA\Property(
-                                        property: 'path',
-                                        type: 'string',
-                                        example: 'Media Object',
-                                        description: 'The path of the file that caused the error.'
-                                    ),
-                                    new OA\Property(
-                                        property: 'error',
-                                        type: 'string',
-                                        example: 'File too large',
-                                        description: 'The error message.'
-                                    ),
-                                ]
-                            )
-                        )
-                    ]
-
+                    ref: new Model(type: ErrorResponse::class),
                 )
             ),
         ]

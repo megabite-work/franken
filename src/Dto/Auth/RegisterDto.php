@@ -21,7 +21,7 @@ final readonly class RegisterDto
         public string $username = 'username',
         #[Assert\NotBlank]
         #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14}$/')]
-        public string $phone = '+998991234567',
+        public string $phone = '+998901234567',
         #[Assert\NotBlank]
         #[Assert\Length(min: 8, max: 64)]
         #[Assert\Regex(

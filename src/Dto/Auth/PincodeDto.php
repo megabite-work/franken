@@ -14,7 +14,7 @@ final readonly class PincodeDto
         #[Assert\NotBlank]
         #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14}$/')]
         #[Exists(entity: User::class, field: 'phone')]
-        public string $phone = '+998991234567',
+        public string $phone = '+998901234567',
         #[Assert\NotBlank]
         #[Assert\Regex(pattern: '/^\d{4}$/')]
         #[Assert\Length(min: 4, max: 4)]

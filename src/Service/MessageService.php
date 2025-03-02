@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Dto\Base\ListResponseDto;
+use App\Dto\Response\ListResponse;
 use App\Dto\Message\MessageDto;
 use App\Dto\Message\MessageQueryDto;
 use App\Dto\Message\MessageRequestDto;
@@ -40,7 +40,7 @@ final class MessageService
         $this->em->flush();
     }
 
-    public function list(MessageQueryDto $dto): ListResponseDto
+    public function list(MessageQueryDto $dto): ListResponse
     {
         $data = $this->messageRepository->findAllByQuery($dto);
 
@@ -48,7 +48,7 @@ final class MessageService
             $entity = MessageDto::fromEntity($entity);
         });
 
-        return new ListResponseDto($data);
+        return new ListResponse($data);
     }
 
     public function show(int $id): MessageDto

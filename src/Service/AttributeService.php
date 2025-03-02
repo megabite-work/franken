@@ -7,7 +7,7 @@ namespace App\Service;
 use App\Dto\Attribute\AttributeDto;
 use App\Dto\Attribute\AttributeQueryDto;
 use App\Dto\Attribute\AttributeRequestDto;
-use App\Dto\Base\ListResponseDto;
+use App\Dto\Response\ListResponse;
 use App\Entity\Attribute;
 use App\Entity\Category;
 use App\Entity\Value;
@@ -61,8 +61,8 @@ final class AttributeService
 
         $this->em->persist($attribute);
 
-        if ($dto->getValues()) {
-            foreach ($dto->getValues() as $value) {
+        if ($dto->values) {
+            foreach ($dto->values as $value) {
                 $value = (new Value())
                     ->setAttribute($attribute)
                     ->setTitle($value);
@@ -92,7 +92,7 @@ final class AttributeService
         $this->em->flush();
     }
 
-    public function list(AttributeQueryDto $dto): ListResponseDto
+    public function list(AttributeQueryDto $dto): ListResponse
     {
         $data = $this->attributeRepository->findAllByQuery($dto);
 
@@ -108,7 +108,7 @@ final class AttributeService
             }
         });
 
-        return new ListResponseDto($data);
+        return new ListResponse($data);
     }
 
     public function show(int $id): AttributeDto

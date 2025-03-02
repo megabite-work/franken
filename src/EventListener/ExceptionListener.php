@@ -2,6 +2,7 @@
 
 namespace App\EventListener;
 
+use App\Dto\Response\ErrorResponse;
 use App\Exception\ErrorException;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -21,39 +22,74 @@ class ExceptionListener
 
     public function __invoke(ExceptionEvent $event): void
     {
+        $isDebug = $this->kernel->isDebug();
         $exception = $event->getThrowable();
         $response = new JsonResponse();
 
         if ($exception instanceof ValidationFailedException || $exception->getPrevious() instanceof ValidationFailedException) {
-            $validationFailedException = ($exception instanceof ValidationFailedException)
-                ? $exception
-                : $exception->getPrevious();
-
-            $errors = [];
-            foreach ($validationFailedException->getViolations() as $violation) {
-                $errors[] = [
-                    'path' => $violation->getPropertyPath(),
-                    'error' => $violation->getMessage(),
-                ];
-            }
-
-            $response->setData(["error" => $errors]);
+            $response->setData($this->validationException($exception));
             $response->setStatusCode(Response::HTTP_UNPROCESSABLE_ENTITY);
         } else if ($exception instanceof ErrorException || $exception->getPrevious() instanceof ErrorException) {
-            $errorException = ($exception instanceof ErrorException) ? $exception : $exception->getPrevious();
-            $response->setData($errorException->getError());
-            $response->setStatusCode($errorException->getCode());
+            $response->setData($this->errorException($exception, $isDebug));
+            $response->setStatusCode($exception->getCode());
         } else if ($exception instanceof HttpExceptionInterface) {
-            $errorException = ($exception instanceof ErrorException) ? $exception : $exception->getPrevious();
-            $response->setData(["error" => [["path" => "HTTP", "error" => $exception->getMessage()]]]);
+            $response->setData($this->httpException($exception, $isDebug));
             $response->setStatusCode($exception->getStatusCode());
             $response->headers->replace($exception->getHeaders());
         } else {
-            $error = $this->kernel->getEnvironment() === 'prod' ? $exception->getMessage() : ['message' => $exception->getMessage(), 'trace' => $exception->getTrace()];
-            $response->setData(["error" => [["path" => "Server", "error" => $error]]]);
+            $response->setData($this->serverException($exception, $isDebug));
             $response->setStatusCode(Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 
         $event->setResponse($response);
+    }
+
+    private function httpException(\Throwable $exception, bool $isDebug = false): ErrorResponse
+    {
+        $error = ['path' => 'HTTP', 'error' => $exception->getMessage()];
+
+        if ($isDebug) {
+            $error['file'] = $exception->getFile();
+            $error['line'] = $exception->getLine();
+        }
+
+        return new ErrorResponse([$error]);
+    }
+
+    private function validationException(\Throwable $exception): ErrorResponse
+    {
+        $validationException = ($exception instanceof ValidationFailedException)
+            ? $exception
+            : $exception->getPrevious();
+        $error = [];
+
+        foreach ($validationException->getViolations() as $violation) {
+            $error[] = [
+                'path' => $violation->getPropertyPath(),
+                'error' => $violation->getMessage(),
+            ];
+        }
+
+        return new ErrorResponse($error);
+    }
+
+    private function errorException(\Throwable $exception, bool $isDebug = false): ErrorResponse
+    {
+        $errorException = ($exception instanceof ErrorException) ? $exception : $exception->getPrevious();
+        $error = $isDebug ? $errorException->getDebugError() : $errorException->getError();
+
+        return new ErrorResponse($error);
+    }
+
+    private function serverException(\Throwable $exception, bool $isDebug = false): ErrorResponse
+    {
+        $error = ['path' => 'Server', 'error' => $exception->getMessage()];
+
+        if ($isDebug) {
+            $error['file'] = $exception->getFile();
+            $error['line'] = $exception->getLine();
+        }
+
+        return new ErrorResponse([$error]);
     }
 }

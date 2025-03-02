@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Dto\Value;
 
 use App\Validator\Exists;
+use OpenApi\Attributes as OA;
+
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;;
 
@@ -23,6 +25,7 @@ final readonly class ValueRequestDto
             ],
             groups: ['create', 'update']
         )]
-        public array $title = ['uz' => 'nomlanishi', 'ru' => 'название', 'en' => 'title'],
+        #[OA\Property(type: 'object', example: ['uz' => 'nomlanishi', 'ru' => 'название', 'en' => 'title'])]
+        public array $title,
     ) {}
 }

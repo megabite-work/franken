@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Dto\Base\ListResponseDto;
+use App\Dto\Response\ListResponse;
 use App\Dto\UserFavorite\UserFavoriteDto;
 use App\Dto\UserFavorite\UserFavoriteQueryDto;
 use App\Dto\UserFavorite\UserFavoriteRequestDto;
@@ -40,7 +40,7 @@ final class UserFavoriteService
         $this->em->flush();
     }
 
-    public function list(UserFavoriteQueryDto $dto): ListResponseDto
+    public function list(UserFavoriteQueryDto $dto): ListResponse
     {
         $data = $this->userFavoriteRepository->findAllByQuery($dto);
 
@@ -48,7 +48,7 @@ final class UserFavoriteService
             $entity = UserFavoriteDto::fromEntity($entity);
         });
 
-        return new ListResponseDto($data);
+        return new ListResponse($data);
     }
 
     public function show(int $id): UserFavoriteDto

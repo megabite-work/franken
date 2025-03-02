@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Dto\Base\ListResponseDto;
+use App\Dto\Response\ListResponse;
 use App\Dto\Tariff\TariffDto;
 use App\Dto\Tariff\TariffQueryDto;
 use App\Dto\Tariff\TariffRequestDto;
@@ -44,7 +44,7 @@ final class TariffService
         $this->em->flush();
     }
 
-    public function list(TariffQueryDto $dto): ListResponseDto
+    public function list(TariffQueryDto $dto): ListResponse
     {
         $data = $this->tariffRepository->findAllByQuery($dto);
 
@@ -52,7 +52,7 @@ final class TariffService
             $entity = TariffDto::fromEntity($entity);
         });
 
-        return new ListResponseDto($data);
+        return new ListResponse($data);
     }
 
     public function show(int $id): TariffDto

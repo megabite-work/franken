@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Dto\Attribute\AttributeDto;
 use App\Dto\Attribute\AttributeQueryDto;
 use App\Dto\Attribute\AttributeRequestDto;
+use App\Dto\Response\ErrorResponse;
 use App\Service\AttributeService;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
@@ -48,31 +49,7 @@ class AttributeController extends AbstractController
                 response: 400,
                 description: 'Bad request.',
                 content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'error',
-                            type: 'array',
-                            items: new OA\Items(
-                                type: 'object',
-                                properties: [
-                                    new OA\Property(
-                                        property: 'path',
-                                        type: 'string',
-                                        example: 'Error path',
-                                        description: 'The path of the file that caused the error.'
-                                    ),
-                                    new OA\Property(
-                                        property: 'error',
-                                        type: 'string',
-                                        example: 'Error message',
-                                        description: 'The error message.'
-                                    ),
-                                ]
-                            )
-                        )
-                    ]
-
+                    ref: new Model(type: ErrorResponse::class),
                 )
             ),
         ]
@@ -105,31 +82,7 @@ class AttributeController extends AbstractController
                 response: 400,
                 description: 'Bad request.',
                 content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'error',
-                            type: 'array',
-                            items: new OA\Items(
-                                type: 'object',
-                                properties: [
-                                    new OA\Property(
-                                        property: 'path',
-                                        type: 'string',
-                                        example: 'Error path',
-                                        description: 'The path of the file that caused the error.'
-                                    ),
-                                    new OA\Property(
-                                        property: 'error',
-                                        type: 'string',
-                                        example: 'Error message',
-                                        description: 'The error message.'
-                                    ),
-                                ]
-                            )
-                        )
-                    ]
-
+                    ref: new Model(type: ErrorResponse::class),
                 )
             ),
         ]
@@ -164,31 +117,7 @@ class AttributeController extends AbstractController
                 response: 400,
                 description: 'Bad request.',
                 content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'error',
-                            type: 'array',
-                            items: new OA\Items(
-                                type: 'object',
-                                properties: [
-                                    new OA\Property(
-                                        property: 'path',
-                                        type: 'string',
-                                        example: 'Error path',
-                                        description: 'The path of the file that caused the error.'
-                                    ),
-                                    new OA\Property(
-                                        property: 'error',
-                                        type: 'string',
-                                        example: 'Error message',
-                                        description: 'The error message.'
-                                    ),
-                                ]
-                            )
-                        )
-                    ]
-
+                    ref: new Model(type: ErrorResponse::class),
                 )
             ),
         ]
@@ -222,31 +151,7 @@ class AttributeController extends AbstractController
                 response: 400,
                 description: 'Bad request.',
                 content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'error',
-                            type: 'array',
-                            items: new OA\Items(
-                                type: 'object',
-                                properties: [
-                                    new OA\Property(
-                                        property: 'path',
-                                        type: 'string',
-                                        example: 'Error path',
-                                        description: 'The path of the file that caused the error.'
-                                    ),
-                                    new OA\Property(
-                                        property: 'error',
-                                        type: 'string',
-                                        example: 'Error message',
-                                        description: 'The error message.'
-                                    ),
-                                ]
-                            )
-                        )
-                    ]
-
+                    ref: new Model(type: ErrorResponse::class),
                 )
             ),
         ]
@@ -276,31 +181,7 @@ class AttributeController extends AbstractController
                 response: 400,
                 description: 'Bad request.',
                 content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'error',
-                            type: 'array',
-                            items: new OA\Items(
-                                type: 'object',
-                                properties: [
-                                    new OA\Property(
-                                        property: 'path',
-                                        type: 'string',
-                                        example: 'Error path',
-                                        description: 'The path of the file that caused the error.'
-                                    ),
-                                    new OA\Property(
-                                        property: 'error',
-                                        type: 'string',
-                                        example: 'Error message',
-                                        description: 'The error message.'
-                                    ),
-                                ]
-                            )
-                        )
-                    ]
-
+                    ref: new Model(type: ErrorResponse::class),
                 )
             ),
         ]

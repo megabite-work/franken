@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Dto\Base\ListResponseDto;
+use App\Dto\Response\ListResponse;
 use App\Dto\Service\ServiceDto;
 use App\Dto\Service\ServiceQueryDto;
 use App\Dto\Service\ServiceRequestDto;
@@ -55,7 +55,7 @@ final class Service
         $this->em->flush();
     }
 
-    public function list(ServiceQueryDto $dto): ListResponseDto
+    public function list(ServiceQueryDto $dto): ListResponse
     {
         $data = $this->serviceRepository->findAllByQuery($dto);
 
@@ -67,7 +67,7 @@ final class Service
             }
         });
 
-        return new ListResponseDto($data);
+        return new ListResponse($data);
     }
 
     public function show(int $id): ServiceDto

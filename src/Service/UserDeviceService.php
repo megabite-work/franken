@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Dto\UserDevice\CreateUserDeviceDto;
 use App\Dto\UserDevice\UserDeviceDto;
 use App\Dto\UserDevice\UserDeviceQueryDto;
+use App\Dto\UserDevice\UserDeviceRequestDto;
 use App\Entity\User;
 use App\Entity\UserDevice;
 use App\Exception\ErrorException;
@@ -20,7 +20,7 @@ final class UserDeviceService
         private UserDeviceRepository $userDeviceRepository
     ) {}
 
-    public function create(CreateUserDeviceDto $dto, User $user): void
+    public function create(UserDeviceRequestDto $dto, User $user): void
     {
         $device = (new UserDevice())
             ->setUser($user)

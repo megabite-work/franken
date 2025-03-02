@@ -14,11 +14,21 @@ class ErrorException extends \RuntimeException
     public function getError(): array
     {
         return [
-            'error' => [
-                [
-                    'path' => $this->path,
-                    'error' => $this->message,
-                ]
+            [
+                'path' => $this->path,
+                'error' => $this->message,
+            ]
+        ];
+    }
+
+    public function getDebugError(): array
+    {
+        return [
+            [
+                'path' => $this->path,
+                'error' => $this->message,
+                'file' => $this->file,
+                'line' => $this->line,
             ]
         ];
     }

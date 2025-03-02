@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Dto\Base\ListResponseDto;
+use App\Dto\Response\ListResponse;
 use App\Dto\Category\CategoryDto;
 use App\Dto\Category\CategoryQueryDto;
 use App\Dto\Category\CategoryRequestDto;
@@ -45,7 +45,7 @@ final class CategoryService
         $this->em->flush();
     }
 
-    public function list(CategoryQueryDto $dto): ListResponseDto
+    public function list(CategoryQueryDto $dto): ListResponse
     {
         $data = $this->categoryRepository->findAllByQuery($dto);
 
@@ -61,7 +61,7 @@ final class CategoryService
             }
         });
 
-        return new ListResponseDto($data);
+        return new ListResponse($data);
     }
 
     public function show(int $id): CategoryDto

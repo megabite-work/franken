@@ -12,7 +12,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     message: 'This device is already registered',
     entityClass: 'App\Entity\UserDevice'
 )]
-final readonly class CreateUserDeviceDto
+final readonly class UserDeviceRequestDto
 {
     public function __construct(
         #[Assert\NotBlank]

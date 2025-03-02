@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Dto\Base\ListResponseDto;
+use App\Dto\Response\ListResponse;
 use App\Dto\Value\ValueDto;
 use App\Dto\Value\ValueQueryDto;
 use App\Dto\Value\ValueRequestDto;
@@ -59,7 +59,7 @@ final class ValueService
         $this->em->flush();
     }
 
-    public function list(ValueQueryDto $dto): ListResponseDto
+    public function list(ValueQueryDto $dto): ListResponse
     {
         $data = $this->valueRepository->findAllByQuery($dto);
 
@@ -69,7 +69,7 @@ final class ValueService
                 : ValueDto::fromEntity($entity);
         });
 
-        return new ListResponseDto($data);
+        return new ListResponse($data);
     }
 
     public function show(int $id): ValueDto

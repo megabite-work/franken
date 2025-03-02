@@ -2,9 +2,10 @@
 
 namespace App\Controller;
 
-use App\Dto\UserDevice\CreateUserDeviceDto;
+use App\Dto\Response\ErrorResponse;
 use App\Dto\UserDevice\UserDeviceDto;
 use App\Dto\UserDevice\UserDeviceQueryDto;
+use App\Dto\UserDevice\UserDeviceRequestDto;
 use App\Service\UserDeviceService;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -47,31 +48,7 @@ class UserDeviceController extends AbstractController
                 response: 400,
                 description: 'Bad request.',
                 content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'error',
-                            type: 'array',
-                            items: new OA\Items(
-                                type: 'object',
-                                properties: [
-                                    new OA\Property(
-                                        property: 'path',
-                                        type: 'string',
-                                        example: 'Error path',
-                                        description: 'The path of the file that caused the error.'
-                                    ),
-                                    new OA\Property(
-                                        property: 'error',
-                                        type: 'string',
-                                        example: 'Error message',
-                                        description: 'The error message.'
-                                    ),
-                                ]
-                            )
-                        )
-                    ]
-
+                    ref: new Model(type: ErrorResponse::class),
                 )
             ),
         ]
@@ -87,7 +64,7 @@ class UserDeviceController extends AbstractController
     #[OA\Post(
         summary: 'Create User device.',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: CreateUserDeviceDto::class)),
+            content: new OA\JsonContent(ref: new Model(type: UserDeviceRequestDto::class)),
             description: "User device data.",
             required: true
         ),
@@ -100,36 +77,12 @@ class UserDeviceController extends AbstractController
                 response: 400,
                 description: 'Bad request.',
                 content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'error',
-                            type: 'array',
-                            items: new OA\Items(
-                                type: 'object',
-                                properties: [
-                                    new OA\Property(
-                                        property: 'path',
-                                        type: 'string',
-                                        example: 'Error path',
-                                        description: 'The path of the file that caused the error.'
-                                    ),
-                                    new OA\Property(
-                                        property: 'error',
-                                        type: 'string',
-                                        example: 'Error message',
-                                        description: 'The error message.'
-                                    ),
-                                ]
-                            )
-                        )
-                    ]
-
+                    ref: new Model(type: ErrorResponse::class),
                 )
             ),
         ]
     )]
-    public function create(#[MapRequestPayload] CreateUserDeviceDto $dto)
+    public function create(#[MapRequestPayload] UserDeviceRequestDto $dto)
     {
         $this->userDeviceService->create($dto, $this->getUser());
 
@@ -148,31 +101,7 @@ class UserDeviceController extends AbstractController
                 response: 400,
                 description: 'Bad request.',
                 content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'error',
-                            type: 'array',
-                            items: new OA\Items(
-                                type: 'object',
-                                properties: [
-                                    new OA\Property(
-                                        property: 'path',
-                                        type: 'string',
-                                        example: 'Error path',
-                                        description: 'The path of the file that caused the error.'
-                                    ),
-                                    new OA\Property(
-                                        property: 'error',
-                                        type: 'string',
-                                        example: 'Error message',
-                                        description: 'The error message.'
-                                    ),
-                                ]
-                            )
-                        )
-                    ]
-
+                    ref: new Model(type: ErrorResponse::class),
                 )
             ),
         ]
