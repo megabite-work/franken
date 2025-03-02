@@ -12,7 +12,7 @@ final readonly class UserFavoriteDto
         public int $id = 1,
         public ?int $announcementId = null,
         public ?string $title = 'Premium',
-        public ?string $search = '?name=Premium&price=1000',
+        public ?array $filter = ['name' => 'Premium', 'price' => '1000'],
         public bool $isActive = true,
         public \DateTimeInterface|string $createdAt = '2025-01-01 00:00:00',
     ) {}
@@ -24,7 +24,7 @@ final readonly class UserFavoriteDto
                 id: $entity->getId(),
                 announcementId: $entity->getAnnouncementId(),
                 title: $entity->getTitle(),
-                search: $entity->getSearch(),
+                filter: $entity->getFilter(),
                 isActive: $entity->getIsActive(),
                 createdAt: $entity->getCreatedAt(),
             )
@@ -38,7 +38,7 @@ final readonly class UserFavoriteDto
                 id: $entity->getId(),
                 announcementId: $entity->getAnnouncementId(),
                 title: $entity->getTitle(),
-                search: $entity->getSearch(),
+                filter: $entity->getFilter(),
                 isActive: $entity->getIsActive(),
                 createdAt: $entity->getCreatedAt(),
             )

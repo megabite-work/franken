@@ -16,8 +16,7 @@ final readonly class UserFavoriteRequestDto
         public ?string $title,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
-        #[Assert\Length(max: 255, groups: ['create', 'update'])]
-        public ?string $search,
+        public ?array $filter,
         #[Groups(['update'])]
         #[Assert\NotBlank(groups: ['update'])]
         #[Assert\Type(type: ['bool'], groups: ['update'])]

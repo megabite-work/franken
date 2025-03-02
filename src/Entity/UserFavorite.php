@@ -16,8 +16,8 @@ class UserFavorite
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: 'text', nullable: true)]
-    private ?string $search = null;
+    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    private ?array $filter = null;
 
     #[ORM\Column(nullable: true)]
     private ?string $title = null;
@@ -33,14 +33,14 @@ class UserFavorite
         return $this->id;
     }
 
-    public function getSearch(): ?string
+    public function getFilter(): ?array
     {
-        return $this->search;
+        return $this->filter;
     }
 
-    public function setSearch(?string $search): self
+    public function setFilter(?array $filter): self
     {
-        $this->search = $search;
+        $this->filter = $filter;
 
         return $this;
     }

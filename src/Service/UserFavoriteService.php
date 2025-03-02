@@ -24,7 +24,7 @@ final class UserFavoriteService
     {
         $userFavorite = (new UserFavorite())
             ->setTitle($dto->title)
-            ->setSearch($dto->search)
+            ->setFilter($dto->filter)
             ->setIsActive($dto->isActive)
             ->setUser($user);
         $this->em->persist($userFavorite);
@@ -35,7 +35,7 @@ final class UserFavoriteService
     {
         $userFavorite = $this->userFavoriteRepository->find($id);
         $userFavorite->setTitle($dto->title)
-            ->setSearch($dto->search)
+            ->setFilter($dto->filter)
             ->setIsActive($dto->isActive);
         $this->em->flush();
     }
