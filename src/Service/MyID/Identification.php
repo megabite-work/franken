@@ -1,9 +1,11 @@
 <?php
 
-namespace App\Entity;
+// namespace App\Entity;
+namespace App\Service\MyID;
 
 use App\Entity\File;
-use App\Repository\IdentificationRepository;
+use App\Service\MyID\IdentificationRepository;
+// use App\Repository\IdentificationRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
