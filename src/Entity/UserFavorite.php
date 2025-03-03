@@ -20,6 +20,12 @@ class UserFavorite
     private ?array $filter = null;
 
     #[ORM\Column(nullable: true)]
+    private ?int $announcement_id = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $type = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
     private ?string $title = null;
 
     #[ORM\Column]
@@ -83,6 +89,25 @@ class UserFavorite
 
     public function getAnnouncementId(): ?int
     {
-        return null;
+        return $this->announcement_id;
+    }
+
+    public function setAnnouncementId(?int $announcement_id): self
+    {
+        $this->announcement_id = $announcement_id;
+
+        return $this;
+    }
+
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+
+    public function setType(?string $type): self
+    {
+        $this->type = $type;
+
+        return $this;
     }
 }

@@ -17,7 +17,8 @@ final class UserFavoriteService
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private UserFavoriteRepository $userFavoriteRepository
+        private UserFavoriteRepository $userFavoriteRepository,
+
     ) {}
 
     public function create(UserFavoriteRequestDto $dto, User $user): void

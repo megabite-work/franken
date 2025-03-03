@@ -11,6 +11,7 @@ final readonly class UserFavoriteDto
     public function __construct(
         public int $id = 1,
         public ?int $announcementId = null,
+        public ?string $type = 'transport',
         public ?string $title = 'Premium',
         public ?array $filter = ['name' => 'Premium', 'price' => '1000'],
         public bool $isActive = true,
@@ -24,6 +25,7 @@ final readonly class UserFavoriteDto
                 id: $entity->getId(),
                 announcementId: $entity->getAnnouncementId(),
                 title: $entity->getTitle(),
+                type: $entity->getType(),
                 filter: $entity->getFilter(),
                 isActive: $entity->getIsActive(),
                 createdAt: $entity->getCreatedAt(),
@@ -38,6 +40,7 @@ final readonly class UserFavoriteDto
                 id: $entity->getId(),
                 announcementId: $entity->getAnnouncementId(),
                 title: $entity->getTitle(),
+                type: $entity->getType(),
                 filter: $entity->getFilter(),
                 isActive: $entity->getIsActive(),
                 createdAt: $entity->getCreatedAt(),
