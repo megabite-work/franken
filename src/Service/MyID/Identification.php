@@ -16,7 +16,7 @@ use Gedmo\Timestampable\Traits\TimestampableEntity;
 #[Gedmo\SoftDeleteable]
 class Identification
 {
-    use TimestampableEntity;
+    // use TimestampableEntity;
     use SoftDeleteableEntity;
 
     public const DEFAULT_EXPIRATION_TIME = 1200; // 20 minutes

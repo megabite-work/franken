@@ -34,14 +34,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private ?string $username = null;
 
-    #[ORM\Column(length: 255, Fnullable: true)]
+    #[ORM\Column(length: 255, nullable: true)]
     private ?string $pincode = null;
 
     #[ORM\OneToMany(targetEntity: RealEstate::class, mappedBy: 'user')]
     private Collection $realEstates;
 
-    #[ORM\OneToMany(targetEntity: Transport::class, mappedBy: 'user')]
-    private Collection $transports;
+    #[ORM\OneToMany(targetEntity: UserCar::class, mappedBy: 'user')]
+    private Collection $userCars;
 
     #[ORM\OneToMany(targetEntity: UserFavorite::class, mappedBy: 'user')]
     private Collection $favorites;
@@ -53,7 +53,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function __construct()
     {
         $this->realEstates = new ArrayCollection();
-        $this->transports = new ArrayCollection();
+        $this->userCars = new ArrayCollection();
         $this->services = new ArrayCollection();
     }
 
@@ -132,9 +132,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->realEstates;
     }
 
-    public function getTransports(): Collection
+    public function getUserCars(): Collection
     {
-        return $this->transports;
+        return $this->userCars;
     }
 
     public function getServices(): Collection

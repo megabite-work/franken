@@ -56,7 +56,7 @@ class UserCar
     #[ORM\Column(length: 255)]
     private ?string $ownerAddress = null;
 
-    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'transports')]
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'userCars')]
     private ?User $user = null;
 
     public function getId(): ?int
