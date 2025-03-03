@@ -49,8 +49,8 @@ final readonly class AttributeRequestDto
             ],
             groups: ['create']
         )]
-        #[OA\Property(type: 'array', items: new OA\Items(type: 'object', example: ['uz' => 'qiymati', 'ru' => 'значение', 'en' => 'value']))]
-        public ?array $values,
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'object', example: ['uz' => 'qiymati', 'ru' => 'значение', 'en' => 'attribute-value']))]
+        public ?array $attributeValues,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Type(type: ['bool'])]

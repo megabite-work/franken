@@ -2,36 +2,36 @@
 
 namespace App\Repository;
 
-use App\Dto\Value\ValueQueryDto;
+use App\Dto\AttributeValue\AttributeValueQueryDto;
 use App\Entity\Attribute;
-use App\Entity\Value;
+use App\Entity\AttributeValue;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<Value>
+ * @extends ServiceEntityRepository<AttributeValue>
  */
-class ValueRepository extends ServiceEntityRepository
+class AttributeValueRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, Value::class);
+        parent::__construct($registry, AttributeValue::class);
     }
 
-    public function findAllByQuery(ValueQueryDto $dto): array
+    public function findAllByQuery(AttributeValueQueryDto $dto): array
     {
-        $qb = $this->createQueryBuilder('v')
-            ->select('v');
+        $qb = $this->createQueryBuilder('av')
+            ->select('av');
         $qb = $this->filter($qb, $dto);
 
         return $qb->getQuery()->getResult();
     }
 
-    public function findById(int $id): ?Value
+    public function findById(int $id): ?AttributeValue
     {
-        $dql = 'SELECT v, a
-            FROM App\Entity\Value v
+        $dql = 'SELECT av, a
+            FROM App\Entity\AttributeValue av
             JOIN v.attribute a
             WHERE v.id = :id';
 
@@ -41,22 +41,22 @@ class ValueRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
-    private function filter(QueryBuilder $qb, ValueQueryDto $dto): QueryBuilder
+    private function filter(QueryBuilder $qb, AttributeValueQueryDto $dto): QueryBuilder
     {
         if ($dto->withAttribute) {
             $qb->addSelect('a')
-                ->leftJoin('v.attribute', 'a');
+                ->leftJoin('av.attribute', 'a');
         }
         if ($dto->attributeId) {
             $attribute = $this->getEntityManager()->getReference(Attribute::class, $dto->attributeId);
-            $qb->andWhere('v.attribute = :attribute')
+            $qb->andWhere('av.attribute = :attribute')
                 ->setParameter('attribute', $attribute);
         }
         if ($dto->title) {
             $qb->andWhere($qb->expr()->orX(
-                $qb->expr()->like("(v.title->>'uz')", ':title'),
-                $qb->expr()->like("(v.title->>'ru')", ':title'),
-                $qb->expr()->like("(v.title->>'en')", ':title')
+                $qb->expr()->like("(av.title->>'uz')", ':title'),
+                $qb->expr()->like("(av.title->>'ru')", ':title'),
+                $qb->expr()->like("(av.title->>'en')", ':title')
             ))->setParameter('title', '%' . $dto->title . '%');
         }
 

@@ -73,10 +73,6 @@ class Identification
     #[ORM\JoinColumn(name: 'identification_video_file_id', referencedColumnName: 'id')]
     protected ?File $identificationVideoFile = null;
 
-    #[ORM\OneToOne(targetEntity: BankCard::class, cascade: ['persist'])]
-    #[ORM\JoinColumn(name: 'bank_card_id', referencedColumnName: 'id', nullable: true)]
-    protected ?BankCard $bankCard = null;
-
     #[ORM\OneToOne(targetEntity: File::class, cascade: ['persist'])]
     #[ORM\JoinColumn(name: 'terms_agreement_file_id', referencedColumnName: 'id')]
     protected ?File $termsAgreementFile = null;
@@ -424,18 +420,6 @@ class Identification
     public function setIdentificationVideoFile(?File $identificationVideoFile): self
     {
         $this->identificationVideoFile = $identificationVideoFile;
-
-        return $this;
-    }
-
-    public function getBankCard(): ?BankCard
-    {
-        return $this->bankCard;
-    }
-
-    public function setBankCard(?BankCard $bankCard): self
-    {
-        $this->bankCard = $bankCard;
 
         return $this;
     }

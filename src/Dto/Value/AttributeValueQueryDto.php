@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Dto\Value;
+namespace App\Dto\AttributeValue;
 
 use App\Validator\Exists;
 use Symfony\Component\Validator\Constraints as Assert;
 
-final readonly class ValueQueryDto
+final readonly class AttributeValueQueryDto
 {
     public function __construct(
         #[Exists('App\Entity\Attribute')]

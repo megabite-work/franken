@@ -2,15 +2,15 @@
 
 namespace App\Entity;
 
-use App\Repository\TransportRepository;
+use App\Repository\UserCarRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
-#[ORM\Entity(repositoryClass: TransportRepository::class)]
+#[ORM\Entity(repositoryClass: UserCarRepository::class)]
 #[Gedmo\SoftDeleteable]
-class Transport
+class UserCar
 {
     use TimestampableEntity;
     use SoftDeleteableEntity;

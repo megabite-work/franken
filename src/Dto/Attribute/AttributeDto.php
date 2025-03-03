@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Dto\Attribute;
 
+use App\Dto\AttributeValue\AttributeValueDto;
 use App\Dto\Category\CategoryDto;
-use App\Dto\Value\ValueDto;
 use App\Entity\Attribute;
 
 final readonly class AttributeDto
@@ -19,7 +19,7 @@ final readonly class AttributeDto
         public bool $hasOther = false,
         public bool $hasComment = false,
         public bool $isMultipleSelect = false,
-        public ?array $values = [],
+        public ?array $attributeValues = [],
         public ?array $categories = [],
     ) {}
 
@@ -35,13 +35,13 @@ final readonly class AttributeDto
                 hasOther: $entity->getHasOther(),
                 hasComment: $entity->getHasComment(),
                 isMultipleSelect: $entity->getIsMultipleSelect(),
-                values: ValueDto::fromEntities($entity->getValues()->toArray()),
+                attributeValues: AttributeValueDto::fromEntities($entity->getAttributeValues()->toArray()),
                 categories: CategoryDto::fromEntities($entity->getCategories()->toArray()),
             )
             : null;
     }
 
-    public static function fromEntityWithValues(?Attribute $entity): ?static
+    public static function fromEntityWithAttributeValues(?Attribute $entity): ?static
     {
         return $entity
             ? new static(
@@ -53,7 +53,7 @@ final readonly class AttributeDto
                 hasOther: $entity->getHasOther(),
                 hasComment: $entity->getHasComment(),
                 isMultipleSelect: $entity->getIsMultipleSelect(),
-                values: ValueDto::fromEntities($entity->getValues()->toArray()),
+                attributeValues: AttributeValueDto::fromEntities($entity->getAttributeValues()->toArray()),
             )
             : null;
     }

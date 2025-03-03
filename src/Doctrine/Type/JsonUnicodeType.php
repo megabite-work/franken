@@ -17,33 +17,33 @@ class JsonUnicodeType extends Type
         return $platform->getJsonTypeDeclarationSQL($column);
     }
 
-    public function convertToDatabaseValue($value, AbstractPlatform $platform)
+    public function convertToDatabaseValue($attributeValue, AbstractPlatform $platform)
     {
-        if ($value === null) {
+        if ($attributeValue === null) {
             return null;
         }
 
         try {
-            return json_encode($value, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
+            return json_encode($attributeValue, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
         } catch (\JsonException $e) {
-            throw ConversionException::conversionFailedSerialization($value, 'json', $e->getMessage(), $e);
+            throw ConversionException::conversionFailedSerialization($attributeValue, 'json', $e->getMessage(), $e);
         }
     }
 
-    public function convertToPHPValue($value, AbstractPlatform $platform)
+    public function convertToPHPValue($attributeValue, AbstractPlatform $platform)
     {
-        if ($value === null || $value === '') {
+        if ($attributeValue === null || $attributeValue === '') {
             return null;
         }
 
-        if (is_resource($value)) {
-            $value = stream_get_contents($value);
+        if (is_resource($attributeValue)) {
+            $attributeValue = stream_get_contents($attributeValue);
         }
 
         try {
-            return json_decode($value, true, 512, JSON_THROW_ON_ERROR);
+            return json_decode($attributeValue, true, 512, JSON_THROW_ON_ERROR);
         } catch (\JsonException $e) {
-            throw ConversionException::conversionFailed($value, $this->getName(), $e);
+            throw ConversionException::conversionFailed($attributeValue, $this->getName(), $e);
         }
     }
 

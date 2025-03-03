@@ -2,12 +2,12 @@
 
 namespace App\Entity;
 
-use App\Repository\ValueRepository;
+use App\Repository\AttributeValueRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
-#[ORM\Entity(repositoryClass: ValueRepository::class)]
-class Value
+#[ORM\Entity(repositoryClass: AttributeValueRepository::class)]
+class AttributeValue
 {
     use TimestampableEntity;
     
@@ -19,7 +19,7 @@ class Value
     #[ORM\Column(type: 'json_unicode')]
     private ?array $title = null;
 
-    #[ORM\ManyToOne(targetEntity: Attribute::class, inversedBy: 'values')]
+    #[ORM\ManyToOne(targetEntity: Attribute::class, inversedBy: 'attribute-values')]
     private ?Attribute $attribute = null;
 
     public function getId(): ?int

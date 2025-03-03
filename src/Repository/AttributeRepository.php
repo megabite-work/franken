@@ -40,12 +40,12 @@ class AttributeRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
-    public function findByIdWithCategoriesAndValues(int $id): ?Attribute
+    public function findByIdWithCategoriesAndAttributeValues(int $id): ?Attribute
     {
-        $dql = 'SELECT a, c, v
+        $dql = 'SELECT a, c, av
             FROM App\Entity\Attribute a
             LEFT JOIN a.categories c
-            LEFT JOIN a.values v
+            LEFT JOIN a.attributeValues av
             WHERE c.id = :id';
 
         return $this->getEntityManager()
@@ -60,9 +60,9 @@ class AttributeRepository extends ServiceEntityRepository
             $qb->addSelect('c')
                 ->leftJoin('a.categories', 'c');
         }
-        if ($dto->withValues) {
-            $qb->addSelect('v')
-                ->leftJoin('c.values', 'v');
+        if ($dto->withAttributeValues) {
+            $qb->addSelect('av')
+                ->leftJoin('a.attributeValues', 'av');
         }
         if ($dto->type) {
             $qb->andWhere('a.type = :type')

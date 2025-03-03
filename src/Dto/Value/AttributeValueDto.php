@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace App\Dto\Value;
+namespace App\Dto\AttributeValue;
 
 use App\Dto\Attribute\AttributeDto;
-use App\Entity\Value;
+use App\Entity\AttributeValue;
 
-final readonly class ValueDto
+final readonly class AttributeValueDto
 {
     public function __construct(
         public int $id = 1,
-        public array $title = ['uz' => 'qiymat', 'ru' => 'значение', 'en' => 'value'],
+        public array $title = ['uz' => 'qiymat', 'ru' => 'значение', 'en' => 'attribute-value'],
         public ?object $attribute = null,
     ) {}
 
-    public static function fromEntityFull(?Value $entity): ?static
+    public static function fromEntityFull(?AttributeValue $entity): ?static
     {
         return $entity
             ? new static(
@@ -26,7 +26,7 @@ final readonly class ValueDto
             : null;
     }
 
-    public static function fromEntity(?Value $entity): ?static
+    public static function fromEntity(?AttributeValue $entity): ?static
     {
         return $entity
             ? new static(
@@ -39,7 +39,7 @@ final readonly class ValueDto
     public static function fromEntities(array $entities = []): array
     {
         return array_map(
-            fn(Value $entity) => static::fromEntity($entity),
+            fn(AttributeValue $entity) => static::fromEntity($entity),
             $entities
         );
     }

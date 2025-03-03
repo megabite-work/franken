@@ -9,8 +9,8 @@ use App\Dto\Attribute\AttributeQueryDto;
 use App\Dto\Attribute\AttributeRequestDto;
 use App\Dto\Response\ListResponse;
 use App\Entity\Attribute;
+use App\Entity\AttributeValue;
 use App\Entity\Category;
-use App\Entity\Value;
 use App\Exception\ErrorException;
 use App\Repository\AttributeRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -61,13 +61,13 @@ final class AttributeService
 
         $this->em->persist($attribute);
 
-        if ($dto->values) {
-            foreach ($dto->values as $value) {
-                $value = (new Value())
+        if ($dto->attributeValues) {
+            foreach ($dto->attributeValues as $attributeValue) {
+                $attributeValue = (new AttributeValue())
                     ->setAttribute($attribute)
-                    ->setTitle($value);
+                    ->setTitle($attributeValue);
 
-                $this->em->persist($value);
+                $this->em->persist($attributeValue);
             }
         }
 
@@ -97,12 +97,12 @@ final class AttributeService
         $data = $this->attributeRepository->findAllByQuery($dto);
 
         \array_walk_recursive($data, function (&$entity) use ($dto) {
-            if ($dto->withCategories && $dto->withValues) {
+            if ($dto->withCategories && $dto->withAttributeValues) {
                 $entity = AttributeDto::fromEntityFull($entity);
             } else if ($dto->withCategories) {
                 $entity = AttributeDto::fromEntityWithCategories($entity);
-            } else if ($dto->withValues) {
-                $entity = AttributeDto::fromEntityWithValues($entity);
+            } else if ($dto->withAttributeValues) {
+                $entity = AttributeDto::fromEntityWithAttributeValues($entity);
             } else {
                 $entity = AttributeDto::fromEntity($entity);
             }
@@ -114,7 +114,7 @@ final class AttributeService
     public function show(int $id): AttributeDto
     {
         return AttributeDto::fromEntityFull(
-            $this->attributeRepository->findByIdWithCategoriesAndValues($id)
+            $this->attributeRepository->findByIdWithCategoriesAndAttributeValues($id)
         );
     }
 

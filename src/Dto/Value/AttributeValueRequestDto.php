@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Dto\Value;
+namespace App\Dto\AttributeValue;
 
 use App\Validator\Exists;
 use OpenApi\Attributes as OA;
@@ -10,7 +10,7 @@ use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;;
 
-final readonly class ValueRequestDto
+final readonly class AttributeValueRequestDto
 {
     public function __construct(
         #[Groups(['create', 'update'])]

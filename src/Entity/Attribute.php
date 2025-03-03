@@ -43,8 +43,8 @@ class Attribute
     #[ORM\Column]
     private bool $isMultipleSelect = false;
 
-    #[ORM\OneToMany(targetEntity: Value::class, mappedBy: 'attributes')]
-    private Collection $values;
+    #[ORM\OneToMany(targetEntity: AttributeValue::class, mappedBy: 'attributes')]
+    private Collection $attributeValues;
 
     #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'attributes')]
     #[ORM\JoinTable(name: 'attribute_category')]
@@ -52,7 +52,7 @@ class Attribute
 
     public function __construct()
     {
-        $this->values = new ArrayCollection();
+        $this->attributeValues = new ArrayCollection();
         $this->categories = new ArrayCollection();
     }
 
@@ -145,9 +145,9 @@ class Attribute
         return $this;
     }
 
-    public function getValues(): Collection
+    public function getAttributeValues(): Collection
     {
-        return $this->values;
+        return $this->attributeValues;
     }
 
     public function getCategories(): Collection

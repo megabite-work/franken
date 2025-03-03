@@ -18,7 +18,7 @@ final readonly class AttributeQueryDto
         #[Assert\Type(type: ['string', 'null'])]
         public ?string $type = null,
         #[Assert\Type(type: ['bool'])]
-        public bool $withValues = false,
+        public bool $withAttributeValues = false,
         #[Assert\Type(type: ['bool'])]
         public bool $withCategories = false,
     ) {}
