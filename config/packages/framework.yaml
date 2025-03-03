@@ -7,6 +7,10 @@ framework:
                 auth_basic: '%env(PLAYMOBILE_AUTH)%'
                 headers:
                     Content-Type: 'application/json'
+            hamkor.client:
+                base_uri: '%env(resolve:PLAYMOBILE_ENDPOINT)%'
+                headers:
+                    Content-Type: 'application/json'
 
     session: true
 
