@@ -45,6 +45,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\OneToMany(targetEntity: UserFavorite::class, mappedBy: 'user')]
     private Collection $favorites;
+    
+    #[ORM\OneToMany(targetEntity: RealEstateAnnouncement::class, mappedBy: 'user')]
+    private Collection $realEstateAnnouncements;
 
     #[ORM\ManyToMany(targetEntity: Service::class, inversedBy: 'users')]
     #[ORM\JoinTable(name: 'user_service')]
@@ -53,6 +56,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function __construct()
     {
         $this->realEstates = new ArrayCollection();
+        $this->realEstateAnnouncements = new ArrayCollection();
         $this->userCars = new ArrayCollection();
         $this->services = new ArrayCollection();
     }
@@ -161,5 +165,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getFavorites(): Collection
     {
         return $this->favorites;
+    }
+
+    public function getRealEstateAnnouncements(): Collection
+    {
+        return $this->realEstateAnnouncements;
     }
 }

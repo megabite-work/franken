@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Entity\RealEstateAnnouncement;
 use App\Repository\CategoryRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -31,9 +32,13 @@ class Category
     #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'parent')]
     private Collection $childrens;
 
+    #[ORM\OneToMany(targetEntity: RealEstateAnnouncement::class, mappedBy: 'category')]
+    private Collection $realEstateAnnouncements;
+
     public function __construct()
     {
         $this->childrens = new ArrayCollection();
+        $this->realEstateAnnouncements = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -68,5 +73,10 @@ class Category
     public function getChildrens(): Collection
     {
         return $this->childrens;
+    }
+
+    public function getRealEstateAnnouncements(): Collection
+    {
+        return $this->realEstateAnnouncements;
     }
 }
