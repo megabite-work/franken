@@ -8,27 +8,24 @@ use App\Entity\UserFavorite;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
-use Symfony\Component\Security\Http\Attribute\CurrentUser;
 
 /**
  * @extends ServiceEntityRepository<UserFavorite>
  */
 class UserFavoriteRepository extends ServiceEntityRepository
 {
-    public function __construct(
-        ManagerRegistry $registry,
-        #[CurrentUser] private User $user
-    ) {
+    public function __construct(ManagerRegistry $registry)
+    {
         parent::__construct($registry, UserFavorite::class);
     }
 
-    public function findAllByQuery(UserFavoriteQueryDto $dto): array
+    public function findAllByQuery(UserFavoriteQueryDto $dto, User $user): array
     {
         $qb = $this->createQueryBuilder('uf')
             ->select('uf')
             ->where('uf.type = :type')
             ->where('uf.user = :user')
-            ->setParameter('user', $this->user)
+            ->setParameter('user', $user)
             ->setParameter('type', $dto->type);
         $qb = $this->filter($qb, $dto);
 

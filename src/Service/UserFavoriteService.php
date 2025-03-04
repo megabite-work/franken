@@ -41,9 +41,9 @@ final class UserFavoriteService
         $this->em->flush();
     }
 
-    public function list(UserFavoriteQueryDto $dto): ListResponse
+    public function list(UserFavoriteQueryDto $dto, User $user): ListResponse
     {
-        $data = $this->userFavoriteRepository->findAllByQuery($dto);
+        $data = $this->userFavoriteRepository->findAllByQuery($dto, $user);
 
         \array_walk_recursive($data, function (&$entity) {
             $entity = UserFavoriteDto::fromEntity($entity);
