@@ -6,7 +6,7 @@ namespace App\Dto\UserFavorite;
 
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Validator\Constraints as Assert;;
+use Symfony\Component\Validator\Constraints as Assert;
 
 
 final readonly class UserFavoriteRequestDto
