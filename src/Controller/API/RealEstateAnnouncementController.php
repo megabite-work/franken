@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Controller;
+namespace App\Controller\API;
 
+use App\Controller\AbstractController;
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Dto\Category\CategoryDto;
-use App\Dto\Category\CategoryQueryDto;
-use App\Dto\Category\CategoryRequestDto;
-use App\Service\CategoryService;
+use App\Service\RealEstateAnnouncementService;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -17,17 +18,17 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/categories", format: 'json')]
-#[OA\Tag(name: 'Category')]
-class CategoryController extends AbstractController
+#[Route(path: "/api/real-estate-announcement", format: 'json')]
+#[OA\Tag(name: 'Real Estate Announcement')]
+class RealEstateAnnouncementController extends AbstractController
 {
     public function __construct(
-        private CategoryService $categoryService
+        private RealEstateAnnouncementService $realEstateAnnouncementService
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
-        summary: 'List of categories',
+        summary: 'List of real estate announcements',
         responses: [
             new OA\Response(
                 response: 200,
@@ -39,7 +40,7 @@ class CategoryController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: CategoryDto::class),
+                                ref: new Model(type: RealEstateAnnouncementDto::class),
                             )
                         )
                     ]
@@ -55,14 +56,14 @@ class CategoryController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] CategoryQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] RealEstateAnnouncementQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->categoryService->list($dto));
+        return $this->indexResponse($this->realEstateAnnouncementService->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
-        summary: 'Get category',
+        summary: 'Get real estate announcement',
         responses: [
             new OA\Response(
                 response: 200,
@@ -73,7 +74,7 @@ class CategoryController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: CategoryDto::class),
+                            ref: new Model(type: RealEstateAnnouncementDto::class),
                         )
                     ]
                 )
@@ -90,17 +91,19 @@ class CategoryController extends AbstractController
     #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Category');
+        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
 
-        return $this->successResponse($this->categoryService->show($id));
+        return $this->successResponse($this->realEstateAnnouncementService->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
     #[OA\Post(
-        summary: 'Create category',
+        summary: 'Create real estate announcement',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: CategoryRequestDto::class, groups: ['create'])),
-            description: "Category data.",
+            content: new OA\JsonContent(
+                ref: new Model(type: RealEstateAnnouncementRequestDto::class, groups: ['create'])
+            ),
+            description: "Real estate announcement data.",
             required: true
         ),
         responses: [
@@ -120,20 +123,22 @@ class CategoryController extends AbstractController
     public function create(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
-            validationGroups: ['create']
-        )] CategoryRequestDto $dto
+            validationGroups: ['create'],
+        )] RealEstateAnnouncementRequestDto $dto
     ): JsonResponse {
-        $this->categoryService->create($dto);
+        $this->realEstateAnnouncementService->create($dto, $this->getUser());
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
     #[OA\Patch(
-        summary: 'Update category',
+        summary: 'Update real estate announcement',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: CategoryRequestDto::class, groups: ['update'])),
-            description: "Category data.",
+            content: new OA\JsonContent(
+                ref: new Model(type: RealEstateAnnouncementRequestDto::class, groups: ['update'])
+            ),
+            description: "Real estate announcement data.",
             required: true
         ),
         responses: [
@@ -154,18 +159,19 @@ class CategoryController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
-        )] CategoryRequestDto $dto,
+        )]
+        RealEstateAnnouncementRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\Category');
-        $this->categoryService->update($id, $dto);
+        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
+        $this->realEstateAnnouncementService->update($id, $dto);
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
     #[OA\Delete(
-        summary: 'Delete category',
+        summary: 'Delete Real estate announcement',
         responses: [
             new OA\Response(
                 response: 204,
@@ -182,8 +188,8 @@ class CategoryController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Category');
-        $this->categoryService->delete($id);
+        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
+        $this->realEstateAnnouncementService->delete($id);
 
         return $this->emptyResponse();
     }

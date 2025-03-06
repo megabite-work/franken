@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Controller;
+namespace App\Controller\API;
 
-use App\Dto\Response\ErrorResponse;
+use App\Controller\AbstractController;
 use App\Dto\AttributeValue\AttributeValueDto;
 use App\Dto\AttributeValue\AttributeValueQueryDto;
 use App\Dto\AttributeValue\AttributeValueRequestDto;
+use App\Dto\Response\ErrorResponse;
 use App\Service\AttributeValueService;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;

@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Controller;
+namespace App\Controller\API;
 
+use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
-use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
-use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
-use App\Dto\UserCarAnnouncement\UserCarAnnouncementRequestDto;
-use App\Service\UserCarAnnouncementService;
+use App\Dto\Service\ServiceDto;
+use App\Dto\Service\ServiceQueryDto;
+use App\Dto\Service\ServiceRequestDto;
+use App\Service\Service;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -17,17 +18,17 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/user-car-announcement", format: 'json')]
-#[OA\Tag(name: 'User Car Announcement')]
-class UserCarAnnouncementController extends AbstractController
+#[Route(path: "/api/services", format: 'json')]
+#[OA\Tag(name: 'Service')]
+class ServiceController extends AbstractController
 {
     public function __construct(
-        private UserCarAnnouncementService $userCarAnnouncementService
+        private Service $service
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
-        summary: 'List of user car announcements',
+        summary: 'List of services',
         responses: [
             new OA\Response(
                 response: 200,
@@ -39,7 +40,7 @@ class UserCarAnnouncementController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: UserCarAnnouncementDto::class),
+                                ref: new Model(type: ServiceDto::class),
                             )
                         )
                     ]
@@ -55,14 +56,14 @@ class UserCarAnnouncementController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] UserCarAnnouncementQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] ServiceQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->userCarAnnouncementService->list($dto));
+        return $this->indexResponse($this->service->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
-        summary: 'Get user car announcement',
+        summary: 'Get Service',
         responses: [
             new OA\Response(
                 response: 200,
@@ -73,7 +74,7 @@ class UserCarAnnouncementController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: UserCarAnnouncementDto::class),
+                            ref: new Model(type: ServiceDto::class),
                         )
                     ]
                 )
@@ -90,19 +91,19 @@ class UserCarAnnouncementController extends AbstractController
     #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
+        $this->existsValidate($id, 'App\Entity\Service');
 
-        return $this->successResponse($this->userCarAnnouncementService->show($id));
+        return $this->successResponse($this->service->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
     #[OA\Post(
-        summary: 'Create user car announcement',
+        summary: 'Create Service',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: UserCarAnnouncementRequestDto::class, groups: ['create'])
+                ref: new Model(type: ServiceRequestDto::class, groups: ['create'])
             ),
-            description: "User car announcement data.",
+            description: "Service data.",
             required: true
         ),
         responses: [
@@ -123,21 +124,21 @@ class UserCarAnnouncementController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-        )] UserCarAnnouncementRequestDto $dto
+        )] ServiceRequestDto $dto
     ): JsonResponse {
-        $this->userCarAnnouncementService->create($dto, $this->getUser());
+        $this->service->create($dto);
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
     #[OA\Patch(
-        summary: 'Update user car announcement',
+        summary: 'Update Service',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: UserCarAnnouncementRequestDto::class, groups: ['update'])
+                ref: new Model(type: ServiceRequestDto::class, groups: ['update'])
             ),
-            description: "User car announcement data.",
+            description: "Service data.",
             required: true
         ),
         responses: [
@@ -159,18 +160,18 @@ class UserCarAnnouncementController extends AbstractController
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
         )]
-        UserCarAnnouncementRequestDto $dto,
+        ServiceRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
-        $this->userCarAnnouncementService->update($id, $dto);
+        $this->existsValidate($id, 'App\Entity\Service');
+        $this->service->update($id, $dto);
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
     #[OA\Delete(
-        summary: 'Delete User car announcement',
+        summary: 'Delete Service',
         responses: [
             new OA\Response(
                 response: 204,
@@ -187,8 +188,8 @@ class UserCarAnnouncementController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
-        $this->userCarAnnouncementService->delete($id);
+        $this->existsValidate($id, 'App\Entity\Service');
+        $this->service->delete($id);
 
         return $this->emptyResponse();
     }

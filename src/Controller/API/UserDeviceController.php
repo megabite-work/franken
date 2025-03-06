@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\API;
 
+use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\UserDevice\UserDeviceDto;
 use App\Dto\UserDevice\UserDeviceQueryDto;

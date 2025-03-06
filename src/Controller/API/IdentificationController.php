@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Controller;
+namespace App\Controller\API;
 
+use App\Controller\AbstractController;
 use App\Entity\User;
 use App\Service\MyID\Manager\IdentificationManager;
 use Doctrine\ORM\EntityManagerInterface;

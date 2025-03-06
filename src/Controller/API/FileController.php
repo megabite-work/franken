@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Controller;
+namespace App\Controller\API;
 
+use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Service\MinioService;
 use Nelmio\ApiDocBundle\Attribute\Model;

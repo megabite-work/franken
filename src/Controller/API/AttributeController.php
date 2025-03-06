@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Controller;
+namespace App\Controller\API;
 
+use App\Controller\AbstractController;
+use App\Dto\Attribute\AttributeDto;
+use App\Dto\Attribute\AttributeQueryDto;
+use App\Dto\Attribute\AttributeRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Dto\Service\ServiceDto;
-use App\Dto\Service\ServiceQueryDto;
-use App\Dto\Service\ServiceRequestDto;
-use App\Service\Service;
+use App\Service\AttributeService;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -17,17 +18,17 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/services", format: 'json')]
-#[OA\Tag(name: 'Service')]
-class ServiceController extends AbstractController
+#[Route(path: "/api/attributes", format: 'json')]
+#[OA\Tag(name: 'Attribute')]
+class AttributeController extends AbstractController
 {
     public function __construct(
-        private Service $service
+        private AttributeService $attributeService
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
-        summary: 'List of services',
+        summary: 'List of attributes',
         responses: [
             new OA\Response(
                 response: 200,
@@ -39,7 +40,7 @@ class ServiceController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: ServiceDto::class),
+                                ref: new Model(type: AttributeDto::class),
                             )
                         )
                     ]
@@ -55,14 +56,14 @@ class ServiceController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] ServiceQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] AttributeQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->service->list($dto));
+        return $this->indexResponse($this->attributeService->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
-        summary: 'Get Service',
+        summary: 'Get Attribute',
         responses: [
             new OA\Response(
                 response: 200,
@@ -73,7 +74,7 @@ class ServiceController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: ServiceDto::class),
+                            ref: new Model(type: AttributeDto::class),
                         )
                     ]
                 )
@@ -90,19 +91,22 @@ class ServiceController extends AbstractController
     #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Service');
+        $this->existsValidate($id, 'App\Entity\Attribute');
 
-        return $this->successResponse($this->service->show($id));
+        return $this->successResponse($this->attributeService->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
     #[OA\Post(
-        summary: 'Create Service',
+        summary: 'Create Attribute',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: ServiceRequestDto::class, groups: ['create'])
+                type: 'array',
+                items: new OA\Items(
+                    ref: new Model(type: AttributeRequestDto::class, groups: ['create'])
+                )
             ),
-            description: "Service data.",
+            description: "Attribute data.",
             required: true
         ),
         responses: [
@@ -123,21 +127,20 @@ class ServiceController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-        )] ServiceRequestDto $dto
+            type: AttributeRequestDto::class,
+        )] array $dtos
     ): JsonResponse {
-        $this->service->create($dto);
+        $this->attributeService->createAttributes($dtos);
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
     #[OA\Patch(
-        summary: 'Update Service',
+        summary: 'Update Attribute',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(
-                ref: new Model(type: ServiceRequestDto::class, groups: ['update'])
-            ),
-            description: "Service data.",
+            content: new OA\JsonContent(ref: new Model(type: AttributeRequestDto::class, groups: ['update'])),
+            description: "Attribute data.",
             required: true
         ),
         responses: [
@@ -158,19 +161,18 @@ class ServiceController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
-        )]
-        ServiceRequestDto $dto,
+        )] AttributeRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\Service');
-        $this->service->update($id, $dto);
+        $this->existsValidate($id, 'App\Entity\Attribute');
+        $this->attributeService->update($id, $dto);
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
     #[OA\Delete(
-        summary: 'Delete Service',
+        summary: 'Delete Attribute',
         responses: [
             new OA\Response(
                 response: 204,
@@ -187,8 +189,8 @@ class ServiceController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Service');
-        $this->service->delete($id);
+        $this->existsValidate($id, 'App\Entity\Attribute');
+        $this->attributeService->delete($id);
 
         return $this->emptyResponse();
     }

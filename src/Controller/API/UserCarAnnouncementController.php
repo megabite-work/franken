@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Controller;
+namespace App\Controller\API;
 
+use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
-use App\Dto\Tariff\TariffDto;
-use App\Dto\Tariff\TariffQueryDto;
-use App\Dto\Tariff\TariffRequestDto;
-use App\Service\TariffService;
+use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
+use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
+use App\Dto\UserCarAnnouncement\UserCarAnnouncementRequestDto;
+use App\Service\UserCarAnnouncementService;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -17,17 +18,17 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/tariffs", format: 'json')]
-#[OA\Tag(name: 'Tariff')]
-class TariffController extends AbstractController
+#[Route(path: "/api/user-car-announcement", format: 'json')]
+#[OA\Tag(name: 'User Car Announcement')]
+class UserCarAnnouncementController extends AbstractController
 {
     public function __construct(
-        private TariffService $tariffService
+        private UserCarAnnouncementService $userCarAnnouncementService
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
-        summary: 'List of tariffs',
+        summary: 'List of user car announcements',
         responses: [
             new OA\Response(
                 response: 200,
@@ -39,7 +40,7 @@ class TariffController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: TariffDto::class),
+                                ref: new Model(type: UserCarAnnouncementDto::class),
                             )
                         )
                     ]
@@ -55,14 +56,14 @@ class TariffController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] TariffQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] UserCarAnnouncementQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->tariffService->list($dto));
+        return $this->indexResponse($this->userCarAnnouncementService->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
-        summary: 'Get Tariff',
+        summary: 'Get user car announcement',
         responses: [
             new OA\Response(
                 response: 200,
@@ -73,7 +74,7 @@ class TariffController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: TariffDto::class),
+                            ref: new Model(type: UserCarAnnouncementDto::class),
                         )
                     ]
                 )
@@ -90,19 +91,19 @@ class TariffController extends AbstractController
     #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Tariff');
+        $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
 
-        return $this->successResponse($this->tariffService->show($id));
+        return $this->successResponse($this->userCarAnnouncementService->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
     #[OA\Post(
-        summary: 'Create Tariff',
+        summary: 'Create user car announcement',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: TariffRequestDto::class, groups: ['create'])
+                ref: new Model(type: UserCarAnnouncementRequestDto::class, groups: ['create'])
             ),
-            description: "Tariff data.",
+            description: "User car announcement data.",
             required: true
         ),
         responses: [
@@ -123,21 +124,21 @@ class TariffController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-        )] TariffRequestDto $dto
+        )] UserCarAnnouncementRequestDto $dto
     ): JsonResponse {
-        $this->tariffService->create($dto);
+        $this->userCarAnnouncementService->create($dto, $this->getUser());
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
     #[OA\Patch(
-        summary: 'Update Tariff',
+        summary: 'Update user car announcement',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: TariffRequestDto::class, groups: ['update'])
+                ref: new Model(type: UserCarAnnouncementRequestDto::class, groups: ['update'])
             ),
-            description: "Tariff data.",
+            description: "User car announcement data.",
             required: true
         ),
         responses: [
@@ -159,18 +160,18 @@ class TariffController extends AbstractController
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
         )]
-        TariffRequestDto $dto,
+        UserCarAnnouncementRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\Tariff');
-        $this->tariffService->update($id, $dto);
+        $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
+        $this->userCarAnnouncementService->update($id, $dto);
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
     #[OA\Delete(
-        summary: 'Delete Tariff',
+        summary: 'Delete User car announcement',
         responses: [
             new OA\Response(
                 response: 204,
@@ -187,8 +188,8 @@ class TariffController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Tariff');
-        $this->tariffService->delete($id);
+        $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
+        $this->userCarAnnouncementService->delete($id);
 
         return $this->emptyResponse();
     }
