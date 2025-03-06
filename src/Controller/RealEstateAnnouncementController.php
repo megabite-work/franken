@@ -1,0 +1,195 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller;
+
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
+use App\Dto\Response\ErrorResponse;
+use App\Service\RealEstateAnnouncementService;
+use Nelmio\ApiDocBundle\Attribute\Model;
+use Nelmio\ApiDocBundle\Attribute\Security;
+use OpenApi\Attributes as OA;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpKernel\Attribute\MapQueryString;
+use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
+use Symfony\Component\Routing\Attribute\Route;
+
+#[Route(path: "/api/real-estate-announcement", format: 'json')]
+#[OA\Tag(name: 'Real Estate Announcement')]
+class RealEstateAnnouncementController extends AbstractController
+{
+    public function __construct(
+        private RealEstateAnnouncementService $realEstateAnnouncementService
+    ) {}
+
+    #[Route(path: "", methods: ["GET"])]
+    #[OA\Get(
+        summary: 'List of real estate announcements',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'array',
+                            items: new OA\Items(
+                                ref: new Model(type: RealEstateAnnouncementDto::class),
+                            )
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    #[Security(name: null)]
+    public function list(#[MapQueryString] RealEstateAnnouncementQueryDto $dto): JsonResponse
+    {
+        return $this->indexResponse($this->realEstateAnnouncementService->list($dto));
+    }
+
+    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[OA\Get(
+        summary: 'Get real estate announcement',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'object',
+                            ref: new Model(type: RealEstateAnnouncementDto::class),
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    #[Security(name: null)]
+    public function show(int $id): JsonResponse
+    {
+        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
+
+        return $this->successResponse($this->realEstateAnnouncementService->show($id));
+    }
+
+    #[Route(path: "", methods: ["POST"])]
+    #[OA\Post(
+        summary: 'Create real estate announcement',
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(
+                ref: new Model(type: RealEstateAnnouncementRequestDto::class, groups: ['create'])
+            ),
+            description: "Real estate announcement data.",
+            required: true
+        ),
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function create(
+        #[MapRequestPayload(
+            serializationContext: ['groups' => ['create']],
+            validationGroups: ['create'],
+        )] RealEstateAnnouncementRequestDto $dto
+    ): JsonResponse {
+        $this->realEstateAnnouncementService->create($dto, $this->getUser());
+
+        return $this->emptyResponse();
+    }
+
+    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
+    #[OA\Patch(
+        summary: 'Update real estate announcement',
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(
+                ref: new Model(type: RealEstateAnnouncementRequestDto::class, groups: ['update'])
+            ),
+            description: "Real estate announcement data.",
+            required: true
+        ),
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function update(
+        #[MapRequestPayload(
+            serializationContext: ['groups' => ['update']],
+            validationGroups: ['update']
+        )]
+        RealEstateAnnouncementRequestDto $dto,
+        int $id
+    ): JsonResponse {
+        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
+        $this->realEstateAnnouncementService->update($id, $dto);
+
+        return $this->emptyResponse();
+    }
+
+    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[OA\Delete(
+        summary: 'Delete Real estate announcement',
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function delete(int $id): JsonResponse
+    {
+        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
+        $this->realEstateAnnouncementService->delete($id);
+
+        return $this->emptyResponse();
+    }
+}

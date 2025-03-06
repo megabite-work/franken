@@ -43,10 +43,14 @@ class Service
     #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'services')]
     private Collection $categories;
 
+    #[ORM\OneToMany(targetEntity: RealEstateAnnouncement::class, mappedBy: 'category')]
+    private Collection $realEstateAnnouncements;
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
         $this->categories = new ArrayCollection();
+        $this->realEstateAnnouncements = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -138,5 +142,10 @@ class Service
         $this->isMain = $isMain;
 
         return $this;
+    }
+
+    public function getRealEstateAnnouncements(): Collection
+    {
+        return $this->realEstateAnnouncements;
     }
 }

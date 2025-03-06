@@ -1,0 +1,116 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Service;
+
+use App\Dto\Response\ListResponse;
+use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
+use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
+use App\Dto\UserCarAnnouncement\UserCarAnnouncementRequestDto;
+use App\Entity\Category;
+use App\Entity\Service;
+use App\Entity\User;
+use App\Entity\UserCarAnnouncement;
+use App\Repository\UserCarAnnouncementRepository;
+use Doctrine\ORM\EntityManagerInterface;
+
+final class UserCarAnnouncementService
+{
+    public function __construct(
+        private EntityManagerInterface $em,
+        private UserCarAnnouncementRepository $userCarAnnouncementRepository
+    ) {}
+
+    public function create(UserCarAnnouncementRequestDto $dto, User $user): void
+    {
+        $userCarAnnouncement = (new UserCarAnnouncement())
+            ->setPrice($dto->price)
+            ->setAddress($dto->address)
+            ->setDetails($dto->details)
+            ->setPriceOptions($dto->priceOptions)
+            ->setVideos($dto->videos)
+            ->setImages($dto->images)
+            ->setStatus($dto->status)
+            ->setFuelType($dto->fuelType)
+            ->setEngineSize($dto->engineSize)
+            ->setEngineType($dto->engineType)
+            ->setTransmission($dto->transmission)
+            ->setBodyType($dto->bodyType)
+            ->setManufacturingYear($dto->manufacturingYear)
+            ->setColor($dto->color)
+            ->setState($dto->state)
+            ->setDrivenKm($dto->drivenKm)
+            ->setUser($user);
+
+        if ($dto->categoryId !== null) {
+            $category = $this->em->getReference(Category::class, $dto->categoryId);
+            $userCarAnnouncement->setCategory($category);
+        }
+        if ($dto->serviceId !== null) {
+            $service = $this->em->getReference(Service::class, $dto->serviceId);
+            $userCarAnnouncement->setService($service);
+        }
+
+        $this->em->persist($userCarAnnouncement);
+        $this->em->flush();
+    }
+
+    public function update(int $id, UserCarAnnouncementRequestDto $dto): void
+    {
+        $userCarAnnouncement = $this->userCarAnnouncementRepository->findById($id);
+        $userCarAnnouncement
+        ->setPrice($dto->price)
+        ->setAddress($dto->address)
+        ->setDetails($dto->details)
+        ->setPriceOptions($dto->priceOptions)
+        ->setVideos($dto->videos)
+        ->setImages($dto->images)
+        ->setStatus($dto->status)
+        ->setFuelType($dto->fuelType)
+        ->setEngineSize($dto->engineSize)
+        ->setEngineType($dto->engineType)
+        ->setTransmission($dto->transmission)
+        ->setBodyType($dto->bodyType)
+        ->setManufacturingYear($dto->manufacturingYear)
+        ->setColor($dto->color)
+        ->setState($dto->state)
+        ->setDrivenKm($dto->drivenKm);
+
+        if ($dto->categoryId !== null && $dto->categoryId !== $userCarAnnouncement->getCategory()->getId()) {
+            $category = $this->em->getReference(Category::class, $dto->categoryId);
+            $userCarAnnouncement->setCategory($category);
+        }
+        if ($dto->serviceId !== null && $dto->serviceId !== $userCarAnnouncement->getService()->getId()) {
+            $service = $this->em->getReference(Service::class, $dto->serviceId);
+            $userCarAnnouncement->setService($service);
+        }
+
+        $this->em->flush();
+    }
+
+    public function list(UserCarAnnouncementQueryDto $dto): ListResponse
+    {
+        $data = $this->userCarAnnouncementRepository->findAllByQuery($dto);
+
+        \array_walk_recursive($data, function (&$entity) use ($dto) {
+            $entity = UserCarAnnouncementDto::fromEntity($entity);
+        });
+
+        return new ListResponse($data);
+    }
+
+    public function show(int $id): UserCarAnnouncementDto
+    {
+        return UserCarAnnouncementDto::fromEntityFull(
+            $this->userCarAnnouncementRepository->findById($id)
+        );
+    }
+
+    public function delete(int $id): void
+    {
+        $userCarAnnouncement = $this->userCarAnnouncementRepository->find($id);
+        $this->em->remove($userCarAnnouncement);
+        $this->em->flush();
+    }
+}

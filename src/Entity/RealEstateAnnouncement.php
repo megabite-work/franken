@@ -52,7 +52,7 @@ class RealEstateAnnouncement
 
     #[ORM\Column(type: 'json_unicode', nullable: true)]
     private ?array $infrastructures = null;
-    
+
     #[ORM\Column(type: 'json_unicode', nullable: true)]
     private ?array $additionalDetails = null;
 
@@ -72,23 +72,23 @@ class RealEstateAnnouncement
     private ?int $roomCount = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $countGates = null;
+    private ?int $gateCount = null;
 
     #[ORM\Column(nullable: true)]
     private ?float $landArea = null;
 
     #[ORM\Column(nullable: true)]
-    private ?string $type = null;
+    private ?string $bussinessType = null;
 
     #[ORM\Column(type: 'json_unicode', nullable: true)]
     private ?array $buildingMaterials = null;
-    
+
     #[ORM\Column(type: 'json_unicode', nullable: true)]
     private ?array $buildingStyle = null;
 
     #[ORM\Column(type: 'json_unicode', nullable: true)]
     private ?array $homeDetails = null;
-    
+
     #[ORM\Column(type: 'json_unicode', nullable: true)]
     private ?array $homePlan = null;
 
@@ -100,6 +100,9 @@ class RealEstateAnnouncement
 
     #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'realEstateAnnouncements')]
     private Category $category;
+
+    #[ORM\ManyToOne(targetEntity: Service::class, inversedBy: 'realEstateAnnouncements')]
+    private Service $service;
 
     public function getId(): ?int
     {
@@ -310,14 +313,14 @@ class RealEstateAnnouncement
         return $this;
     }
 
-    public function getCountGates(): ?int
+    public function getGateCount(): ?int
     {
-        return $this->countGates;
+        return $this->gateCount;
     }
 
-    public function setCountGates(?int $countGates): self
+    public function setGateCount(?int $gateCount): self
     {
-        $this->countGates = $countGates;
+        $this->gateCount = $gateCount;
 
         return $this;
     }
@@ -334,14 +337,14 @@ class RealEstateAnnouncement
         return $this;
     }
 
-    public function getType(): ?string
+    public function getBussinessType(): ?string
     {
-        return $this->type;
+        return $this->bussinessType;
     }
 
-    public function setType(?string $type): self
+    public function setBussinessType(?string $bussinessType): self
     {
-        $this->type = $type;
+        $this->bussinessType = $bussinessType;
 
         return $this;
     }
@@ -426,6 +429,18 @@ class RealEstateAnnouncement
     public function setCategory(?Category $category): self
     {
         $this->category = $category;
+
+        return $this;
+    }
+
+    public function getService(): ?Service
+    {
+        return $this->service;
+    }
+
+    public function setService(?Service $service): self
+    {
+        $this->service = $service;
 
         return $this;
     }
