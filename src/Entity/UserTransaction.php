@@ -1,0 +1,168 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\UserTransactionRepository;
+use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
+use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
+use Gedmo\Timestampable\Traits\TimestampableEntity;
+
+#[ORM\Entity(repositoryClass: UserTransactionRepository::class)]
+#[Gedmo\SoftDeleteable]
+class UserTransaction
+{
+    use TimestampableEntity;
+    use SoftDeleteableEntity;
+
+    public const INPUT = 'input';
+    public const OUTPUT = 'output';
+    public const WITH_CARD = 'card';
+    public const FOR_TARIFF = 'tariff';
+    public const FOR_PACKAGE = 'package';
+    public const FOR_ANNOUNCEMENT = 'announcement';
+    public const FOR_SERVICE = 'service';
+    public const STATUS_SUCCESS = 'success';
+    public const STATUS_FAILED = 'failed';
+    public const STATUS_PENDING = 'pending';
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\ManyToOne(inversedBy: 'userTransactions')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $user = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $type = null;
+
+    #[ORM\Column]
+    private ?float $amount = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $why = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $source = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $status = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): static
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+
+    public function getTypeName(): ?array
+    {
+        return match ($this->type) {
+            self::INPUT => ['uz' => 'Kirim', 'ru' => 'Пополнение', 'en' => 'Replenishment'],
+            self::OUTPUT => ['uz' => 'Chiqim', 'ru' => 'Вывод', 'en' => 'Withdrawal'],
+        };
+    }
+
+    public function setType(string $type): static
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    public function getAmount(): ?float
+    {
+        return $this->amount;
+    }
+
+    public function setAmount(float $amount): static
+    {
+        $this->amount = $amount;
+
+        return $this;
+    }
+
+    public function getWhy(): ?string
+    {
+        return $this->why;
+    }
+
+    public function getWhyName(): ?array
+    {
+        return match ($this->why) {
+            self::WITH_CARD => ['uz' => 'Karta orqali', 'ru' => 'По карте', 'en' => 'By card'],
+            self::FOR_TARIFF => ['uz' => 'Tarif', 'ru' => 'Тариф', 'en' => 'Tariff'],
+            self::FOR_PACKAGE => ['uz' => 'Paket', 'ru' => 'Пакет', 'en' => 'Package'],
+            self::FOR_ANNOUNCEMENT => ['uz' => 'E\'lon', 'ru' => 'Объявление', 'en' => 'Announcement'],
+            self::FOR_SERVICE => ['uz' => 'Xizmat', 'ru' => 'Услуга', 'en' => 'Service'],
+        };
+    }
+
+    public function setWhy(string $why): static
+    {
+        $this->why = $why;
+
+        return $this;
+    }
+
+    public function getSource(): ?string
+    {
+        return $this->source;
+    }
+
+    public function getSourceUrl(): ?string
+    {
+        return match ($this->type) {
+            self::WITH_CARD => "/api/bank-cards/{$this->source}",
+            self::FOR_TARIFF => "/api/tariffs/{$this->source}",
+            self::FOR_PACKAGE => "/api/packages/{$this->source}",
+            self::FOR_ANNOUNCEMENT => "/api/announcements/{$this->source}",
+            self::FOR_SERVICE => "/api/services/{$this->source}",
+        };
+    }
+
+    public function setSource(string $source): static
+    {
+        $this->source = $source;
+
+        return $this;
+    }
+
+    public function getStatus(): ?string
+    {
+        return $this->status;
+    }
+
+    public function getStatusName(): ?array
+    {
+        return match ($this->status) {
+            self::STATUS_SUCCESS => ['uz' => 'Muvaffaqiyatli', 'ru' => 'Успешно', 'en' => 'Successful'],
+            self::STATUS_FAILED => ['uz' => 'Muvaffaqiyatsiz', 'ru' => 'Неуспешно', 'en' => 'Unsuccessful'],
+            self::STATUS_PENDING => ['uz' => 'Kutilmoqda', 'ru' => 'В обработке', 'en' => 'Pending'],
+        };
+    }
+
+    public function setStatus(string $status): static
+    {
+        $this->status = $status;
+
+        return $this;
+    }
+}

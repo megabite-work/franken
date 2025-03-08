@@ -1,0 +1,126 @@
+<?php
+
+namespace App\Controller\API;
+
+use App\Controller\AbstractController;
+use App\Dto\Response\ErrorResponse;
+use App\Dto\UserTransaction\UserTransactionDto;
+use App\Dto\UserTransaction\UserTransactionQueryDto;
+use App\Dto\UserTransaction\UserTransactionRequestDto;
+use App\Service\UserTransactionService;
+use Nelmio\ApiDocBundle\Attribute\Model;
+use OpenApi\Attributes as OA;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpKernel\Attribute\MapQueryString;
+use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
+use Symfony\Component\Routing\Annotation\Route;
+
+#[Route('/api/user-transactions')]
+#[OA\Tag(name: 'User transactions')]
+class UserTransactionController extends AbstractController
+{
+    public function __construct(
+        private UserTransactionService $userTransactionService
+    ) {}
+
+    #[Route('', methods: ['GET'])]
+    #[OA\Get(
+        summary: 'Get User transactions.',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'array',
+                            items: new OA\Items(
+                                type: 'object',
+                                ref: new Model(type: UserTransactionDto::class)
+                            )
+                        )
+                    ]
+
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function list(#[MapQueryString] UserTransactionQueryDto $dto): JsonResponse
+    {
+        $userTransactions = $this->userTransactionService->list($dto);
+
+        return $this->successResponse($userTransactions);
+    }
+
+    #[Route('', methods: ['POST'])]
+    #[OA\Post(
+        summary: 'Create User transaction.',
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(ref: new Model(type: UserTransactionRequestDto::class)),
+            description: "User transaction data.",
+            required: true
+        ),
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function create(#[MapRequestPayload] UserTransactionRequestDto $dto)
+    {
+        $this->userTransactionService->create($dto, $this->getUser());
+
+        return $this->emptyResponse();
+    }
+
+    #[Route('/{id<\d+>}', methods: ['GET'])]
+    #[OA\Get(
+        summary: 'Get user transaction.',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'object',
+                            ref: new Model(type: UserTransactionDto::class),
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function show(int $id)
+    {
+        $this->existsValidate($id, 'App\Entity\UserTransaction');
+
+        return $this->successResponse($this->userTransactionService->show($id));
+    }
+}

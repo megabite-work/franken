@@ -8,6 +8,7 @@ use App\Dto\UserDevice\UserDeviceQueryDto;
 use App\Entity\User;
 use App\Entity\UserDevice;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 class UserDeviceRepository extends ServiceEntityRepository
@@ -28,18 +29,24 @@ class UserDeviceRepository extends ServiceEntityRepository
 
     public function findByQueryDto(UserDeviceQueryDto $dto)
     {
-        $query = $this->createQueryBuilder('d');
+        $qb = $this->createQueryBuilder('d');
+        $qb = $this->filter($qb, $dto);
 
+        return $qb->getQuery()->getResult();
+    }
+
+    private function filter(QueryBuilder $qb, UserDeviceQueryDto $dto): QueryBuilder
+    {
         if ($dto->deviceType) {
-            $query->andWhere('d.deviceType = :deviceType')
+            $qb->andWhere('d.deviceType = :deviceType')
                 ->setParameter('deviceType', $dto->deviceType);
         }
         if ($dto->userId) {
             $user = $this->getEntityManager()->getReference(User::class, $dto->userId);
-            $query->andWhere('d.user = :user')
+            $qb->andWhere('d.user = :user')
                 ->setParameter('user', $user);
         }
 
-        return $query->getQuery()->getResult();
+        return $qb;
     }
 }

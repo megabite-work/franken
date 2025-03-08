@@ -9,7 +9,6 @@ use App\Dto\UserDevice\UserDeviceQueryDto;
 use App\Dto\UserDevice\UserDeviceRequestDto;
 use App\Entity\User;
 use App\Entity\UserDevice;
-use App\Exception\ErrorException;
 use App\Repository\UserDeviceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 

@@ -37,6 +37,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $pincode = null;
 
+    #[ORM\Column]
+    private ?float $balance = 0;
+
     #[ORM\OneToMany(targetEntity: RealEstate::class, mappedBy: 'user')]
     private Collection $realEstates;
 
@@ -53,12 +56,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\JoinTable(name: 'user_service')]
     private Collection $services;
 
+    #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: 'user')]
+    private Collection $userTransactions;
+
     public function __construct()
     {
         $this->realEstates = new ArrayCollection();
         $this->realEstateAnnouncements = new ArrayCollection();
         $this->userCars = new ArrayCollection();
         $this->services = new ArrayCollection();
+        $this->userTransactions = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -170,5 +177,43 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getRealEstateAnnouncements(): Collection
     {
         return $this->realEstateAnnouncements;
+    }
+
+    public function getUserTransactions(): Collection
+    {
+        return $this->userTransactions;
+    }
+
+    public function addUserTransaction(UserTransaction $userTransaction): static
+    {
+        if (!$this->userTransactions->contains($userTransaction)) {
+            $this->userTransactions->add($userTransaction);
+            $userTransaction->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUserTransaction(UserTransaction $userTransaction): static
+    {
+        if ($this->userTransactions->removeElement($userTransaction)) {
+            if ($userTransaction->getUser() === $this) {
+                $userTransaction->setUser(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getBalance(): ?float
+    {
+        return $this->balance;
+    }
+
+    public function setBalance(?float $balance): self
+    {
+        $this->balance = $balance;
+
+        return $this;
     }
 }

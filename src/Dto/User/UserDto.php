@@ -12,9 +12,11 @@ final readonly class UserDto
         public int $id = 1,
         public ?string $username = 'username',
         public ?string $phone = '+998901234567',
+        public ?float $balance = 10000,
         public ?array $realEstates = [],
         public ?array $transports = [],
         public ?array $services = [],
+        public ?array $userTransactions = [],
     ) {}
 
     public static function fromEntityFull(?User $entity): ?static
@@ -24,9 +26,11 @@ final readonly class UserDto
                 id: $entity->getId(),
                 username: $entity->getUsername(),
                 phone: $entity->getPhone(),
+                balance: $entity->getBalance(),
                 realEstates: [],
                 transports: [],
                 services: [],
+                userTransactions: [],
             )
             : null;
     }
@@ -38,6 +42,7 @@ final readonly class UserDto
                 id: $entity->getId(),
                 username: $entity->getUsername(),
                 phone: $entity->getPhone(),
+                balance: $entity->getBalance(),
             )
             : null;
     }
