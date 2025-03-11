@@ -40,8 +40,6 @@ final class AttributeService
         foreach ($attributes as $attribute) {
             $attribute->setKey('key_' . $attribute->getId());
         }
-
-        $this->em->flush();
     }
 
     public function create(AttributeRequestDto $dto): Attribute
@@ -88,8 +86,12 @@ final class AttributeService
             $category = $this->em->getReference(Category::class, $dto->categoryId);
             $attribute->addCategory($category);
         }
+    }
 
-        $this->em->flush();
+    public function delete(int $id): void
+    {
+        $attribute = $this->attributeRepository->find($id);
+        $this->em->remove($attribute);
     }
 
     public function list(AttributeQueryDto $dto): ListResponse
@@ -116,12 +118,5 @@ final class AttributeService
         return AttributeDto::fromEntityFull(
             $this->attributeRepository->findByIdWithCategoriesAndAttributeValues($id)
         );
-    }
-
-    public function delete(int $id): void
-    {
-        $attribute = $this->attributeRepository->find($id);
-        $this->em->remove($attribute);
-        $this->em->flush();
     }
 }

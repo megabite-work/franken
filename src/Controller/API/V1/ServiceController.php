@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
-use App\Dto\Message\MessageDto;
-use App\Dto\Message\MessageQueryDto;
-use App\Dto\Message\MessageRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\MessageService;
+use App\Dto\Service\ServiceDto;
+use App\Dto\Service\ServiceQueryDto;
+use App\Dto\Service\ServiceRequestDto;
+use App\Service\Service;
+use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -18,17 +19,18 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/messages", format: 'json')]
-#[OA\Tag(name: 'Message')]
-class MessageController extends AbstractController
+#[Route(path: "/services", format: 'json')]
+#[OA\Tag(name: 'Service')]
+class ServiceController extends AbstractController
 {
     public function __construct(
-        private MessageService $messageService
+        private Service $service,
+        private EntityManagerInterface $em
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
-        summary: 'List of messages',
+        summary: 'List of services',
         responses: [
             new OA\Response(
                 response: 200,
@@ -40,7 +42,7 @@ class MessageController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: MessageDto::class),
+                                ref: new Model(type: ServiceDto::class),
                             )
                         )
                     ]
@@ -56,14 +58,14 @@ class MessageController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] MessageQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] ServiceQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->messageService->list($dto));
+        return $this->indexResponse($this->service->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
-        summary: 'Get Message',
+        summary: 'Get Service',
         responses: [
             new OA\Response(
                 response: 200,
@@ -74,7 +76,7 @@ class MessageController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: MessageDto::class),
+                            ref: new Model(type: ServiceDto::class),
                         )
                     ]
                 )
@@ -91,19 +93,19 @@ class MessageController extends AbstractController
     #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Message');
+        $this->existsValidate($id, 'App\Entity\Service');
 
-        return $this->successResponse($this->messageService->show($id));
+        return $this->successResponse($this->service->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
     #[OA\Post(
-        summary: 'Create Message',
+        summary: 'Create Service',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: MessageRequestDto::class, groups: ['create'])
+                ref: new Model(type: ServiceRequestDto::class, groups: ['create'])
             ),
-            description: "Message data.",
+            description: "Service data.",
             required: true
         ),
         responses: [
@@ -124,21 +126,22 @@ class MessageController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-        )] MessageRequestDto $dto
+        )] ServiceRequestDto $dto
     ): JsonResponse {
-        $this->messageService->create($dto);
+        $this->service->create($dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
     #[OA\Patch(
-        summary: 'Update Message',
+        summary: 'Update Service',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: MessageRequestDto::class, groups: ['update'])
+                ref: new Model(type: ServiceRequestDto::class, groups: ['update'])
             ),
-            description: "Message data.",
+            description: "Service data.",
             required: true
         ),
         responses: [
@@ -160,18 +163,19 @@ class MessageController extends AbstractController
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
         )]
-        MessageRequestDto $dto,
+        ServiceRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\Message');
-        $this->messageService->update($id, $dto);
+        $this->existsValidate($id, 'App\Entity\Service');
+        $this->service->update($id, $dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
     #[OA\Delete(
-        summary: 'Delete Message',
+        summary: 'Delete Service',
         responses: [
             new OA\Response(
                 response: 204,
@@ -188,8 +192,9 @@ class MessageController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Message');
-        $this->messageService->delete($id);
+        $this->existsValidate($id, 'App\Entity\Service');
+        $this->service->delete($id);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }

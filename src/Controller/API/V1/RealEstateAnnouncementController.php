@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Dto\UserFavorite\UserFavoriteDto;
-use App\Dto\UserFavorite\UserFavoriteQueryDto;
-use App\Dto\UserFavorite\UserFavoriteRequestDto;
-use App\Service\UserFavoriteService;
+use App\Service\RealEstateAnnouncementService;
+use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -18,17 +19,18 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/user-favorites", format: 'json')]
-#[OA\Tag(name: 'User Favorite')]
-class UserFavoriteController extends AbstractController
+#[Route(path: "/real-estate-announcement", format: 'json')]
+#[OA\Tag(name: 'Real Estate Announcement')]
+class RealEstateAnnouncementController extends AbstractController
 {
     public function __construct(
-        private UserFavoriteService $userFavoriteService
+        private RealEstateAnnouncementService $realEstateAnnouncementService,
+        private EntityManagerInterface $em
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
-        summary: 'List of user favorites',
+        summary: 'List of real estate announcements',
         responses: [
             new OA\Response(
                 response: 200,
@@ -40,7 +42,7 @@ class UserFavoriteController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: UserFavoriteDto::class),
+                                ref: new Model(type: RealEstateAnnouncementDto::class),
                             )
                         )
                     ]
@@ -56,14 +58,14 @@ class UserFavoriteController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] UserFavoriteQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] RealEstateAnnouncementQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->userFavoriteService->list($dto, $this->getUser()));
+        return $this->indexResponse($this->realEstateAnnouncementService->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
-        summary: 'Get user favorite',
+        summary: 'Get real estate announcement',
         responses: [
             new OA\Response(
                 response: 200,
@@ -74,7 +76,7 @@ class UserFavoriteController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: UserFavoriteDto::class),
+                            ref: new Model(type: RealEstateAnnouncementDto::class),
                         )
                     ]
                 )
@@ -91,19 +93,19 @@ class UserFavoriteController extends AbstractController
     #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\UserFavorite');
+        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
 
-        return $this->successResponse($this->userFavoriteService->show($id));
+        return $this->successResponse($this->realEstateAnnouncementService->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
     #[OA\Post(
-        summary: 'Create user favorite',
+        summary: 'Create real estate announcement',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: UserFavoriteRequestDto::class, groups: ['create'])
+                ref: new Model(type: RealEstateAnnouncementRequestDto::class, groups: ['create'])
             ),
-            description: "User favorite data.",
+            description: "Real estate announcement data.",
             required: true
         ),
         responses: [
@@ -124,21 +126,22 @@ class UserFavoriteController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-        )] UserFavoriteRequestDto $dto
+        )] RealEstateAnnouncementRequestDto $dto
     ): JsonResponse {
-        $this->userFavoriteService->create($dto, $this->getUser());
+        $this->realEstateAnnouncementService->create($dto, $this->getUser());
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
     #[OA\Patch(
-        summary: 'Update user favorite',
+        summary: 'Update real estate announcement',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: UserFavoriteRequestDto::class, groups: ['update'])
+                ref: new Model(type: RealEstateAnnouncementRequestDto::class, groups: ['update'])
             ),
-            description: "UserFavorite data.",
+            description: "Real estate announcement data.",
             required: true
         ),
         responses: [
@@ -160,18 +163,19 @@ class UserFavoriteController extends AbstractController
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
         )]
-        UserFavoriteRequestDto $dto,
+        RealEstateAnnouncementRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\UserFavorite');
-        $this->userFavoriteService->update($id, $dto);
+        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
+        $this->realEstateAnnouncementService->update($id, $dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
     #[OA\Delete(
-        summary: 'Delete UserFavorite',
+        summary: 'Delete Real estate announcement',
         responses: [
             new OA\Response(
                 response: 204,
@@ -188,8 +192,9 @@ class UserFavoriteController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\UserFavorite');
-        $this->userFavoriteService->delete($id);
+        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
+        $this->realEstateAnnouncementService->delete($id);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }

@@ -53,7 +53,6 @@ final class UserCarAnnouncementService
         }
 
         $this->em->persist($userCarAnnouncement);
-        $this->em->flush();
     }
 
     public function update(int $id, UserCarAnnouncementRequestDto $dto): void
@@ -85,8 +84,12 @@ final class UserCarAnnouncementService
             $service = $this->em->getReference(Service::class, $dto->serviceId);
             $userCarAnnouncement->setService($service);
         }
-
-        $this->em->flush();
+    }
+    
+    public function delete(int $id): void
+    {
+        $userCarAnnouncement = $this->userCarAnnouncementRepository->find($id);
+        $this->em->remove($userCarAnnouncement);
     }
 
     public function list(UserCarAnnouncementQueryDto $dto): ListResponse
@@ -105,12 +108,5 @@ final class UserCarAnnouncementService
         return UserCarAnnouncementDto::fromEntityFull(
             $this->userCarAnnouncementRepository->findById($id)
         );
-    }
-
-    public function delete(int $id): void
-    {
-        $userCarAnnouncement = $this->userCarAnnouncementRepository->find($id);
-        $this->em->remove($userCarAnnouncement);
-        $this->em->flush();
     }
 }

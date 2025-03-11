@@ -56,7 +56,12 @@ final class AttributeValueService
             ->setAttribute(
                 $this->em->getReference(Attribute::class, $dto->attributeId)
             );
-        $this->em->flush();
+    }
+
+    public function delete(int $id): void
+    {
+        $attributeValue = $this->attributeValueRepository->find($id);
+        $this->em->remove($attributeValue);
     }
 
     public function list(AttributeValueQueryDto $dto): ListResponse
@@ -77,12 +82,5 @@ final class AttributeValueService
         return AttributeValueDto::fromEntityFull(
             $this->attributeValueRepository->findById($id)
         );
-    }
-
-    public function delete(int $id): void
-    {
-        $attributeValue = $this->attributeValueRepository->find($id);
-        $this->em->remove($attributeValue);
-        $this->em->flush();
     }
 }

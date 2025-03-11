@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
 use App\Dto\Attribute\AttributeDto;
@@ -10,6 +10,7 @@ use App\Dto\Attribute\AttributeQueryDto;
 use App\Dto\Attribute\AttributeRequestDto;
 use App\Dto\Response\ErrorResponse;
 use App\Service\AttributeService;
+use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -18,12 +19,13 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/attributes", format: 'json')]
+#[Route(path: "/attributes", format: 'json')]
 #[OA\Tag(name: 'Attribute')]
 class AttributeController extends AbstractController
 {
     public function __construct(
-        private AttributeService $attributeService
+        private AttributeService $attributeService,
+        private EntityManagerInterface $em
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
@@ -131,6 +133,7 @@ class AttributeController extends AbstractController
         )] array $dtos
     ): JsonResponse {
         $this->attributeService->createAttributes($dtos);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
@@ -166,6 +169,7 @@ class AttributeController extends AbstractController
     ): JsonResponse {
         $this->existsValidate($id, 'App\Entity\Attribute');
         $this->attributeService->update($id, $dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
@@ -191,6 +195,7 @@ class AttributeController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\Attribute');
         $this->attributeService->delete($id);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }

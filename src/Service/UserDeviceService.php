@@ -27,7 +27,12 @@ final class UserDeviceService
             ->setDeviceType($dto->deviceType);
 
         $this->em->persist($device);
-        $this->em->flush();
+    }
+    
+    public function delete(int $id): void
+    {
+        $device = $this->userDeviceRepository->find($id);
+        $this->em->remove($device);
     }
 
     public function list(UserDeviceQueryDto $dto): array
@@ -36,12 +41,5 @@ final class UserDeviceService
             fn(UserDevice $userDevice) => UserDeviceDto::fromEntity($userDevice),
             $this->userDeviceRepository->findByQueryDto($dto)
         );
-    }
-
-    public function delete(int $id): void
-    {
-        $device = $this->userDeviceRepository->find($id);
-        $this->em->remove($device);
-        $this->em->flush();
     }
 }

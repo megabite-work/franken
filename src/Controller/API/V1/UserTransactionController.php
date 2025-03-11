@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
@@ -8,6 +8,7 @@ use App\Dto\UserTransaction\UserTransactionDto;
 use App\Dto\UserTransaction\UserTransactionQueryDto;
 use App\Dto\UserTransaction\UserTransactionRequestDto;
 use App\Service\UserTransactionService;
+use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -15,12 +16,13 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Annotation\Route;
 
-#[Route('/api/user-transactions')]
+#[Route('/user-transactions')]
 #[OA\Tag(name: 'User transactions')]
 class UserTransactionController extends AbstractController
 {
     public function __construct(
-        private UserTransactionService $userTransactionService
+        private UserTransactionService $userTransactionService,
+        private EntityManagerInterface $em
     ) {}
 
     #[Route('', methods: ['GET'])]
@@ -86,6 +88,7 @@ class UserTransactionController extends AbstractController
     public function create(#[MapRequestPayload] UserTransactionRequestDto $dto)
     {
         $this->userTransactionService->create($dto, $this->getUser());
+        $this->em->flush();
 
         return $this->emptyResponse();
     }

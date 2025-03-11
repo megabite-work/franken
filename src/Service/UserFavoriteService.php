@@ -29,7 +29,6 @@ final class UserFavoriteService
             ->setIsActive($dto->isActive)
             ->setUser($user);
         $this->em->persist($userFavorite);
-        $this->em->flush();
     }
 
     public function update(int $id, UserFavoriteRequestDto $dto): void
@@ -38,9 +37,14 @@ final class UserFavoriteService
         $userFavorite->setTitle($dto->title)
             ->setFilter($dto->filter)
             ->setIsActive($dto->isActive);
-        $this->em->flush();
     }
-
+    
+    public function delete(int $id): void
+    {
+        $userFavorite = $this->userFavoriteRepository->find($id);
+        $this->em->remove($userFavorite);
+    }
+    
     public function list(UserFavoriteQueryDto $dto, User $user): ListResponse
     {
         $data = $this->userFavoriteRepository->findAllByQuery($dto, $user);
@@ -57,12 +61,5 @@ final class UserFavoriteService
         return UserFavoriteDto::fromEntity(
             $this->userFavoriteRepository->find($id)
         );
-    }
-
-    public function delete(int $id): void
-    {
-        $userFavorite = $this->userFavoriteRepository->find($id);
-        $this->em->remove($userFavorite);
-        $this->em->flush();
     }
 }

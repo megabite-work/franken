@@ -30,7 +30,6 @@ final class UserTransactionService
             ->setStatus(UserTransaction::STATUS_SUCCESS);
 
         $this->em->persist($userTransaction);
-        $this->em->flush();
     }
 
     public function list(UserTransactionQueryDto $dto): array

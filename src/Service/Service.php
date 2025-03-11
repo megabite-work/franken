@@ -35,7 +35,6 @@ final class Service
         }
 
         $this->em->persist($service);
-        $this->em->flush();
     }
 
     public function update(int $id, ServiceRequestDto $dto): void
@@ -51,8 +50,12 @@ final class Service
             $category = $this->em->getReference(Category::class, $dto->categoryId);
             $service->addCategory($category);
         }
-
-        $this->em->flush();
+    }
+    
+    public function delete(int $id): void
+    {
+        $service = $this->serviceRepository->find($id);
+        $this->em->remove($service);
     }
 
     public function list(ServiceQueryDto $dto): ListResponse
@@ -75,12 +78,5 @@ final class Service
         return ServiceDto::fromEntityFull(
             $this->serviceRepository->findById($id)
         );
-    }
-
-    public function delete(int $id): void
-    {
-        $service = $this->serviceRepository->find($id);
-        $this->em->remove($service);
-        $this->em->flush();
     }
 }

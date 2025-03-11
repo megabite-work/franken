@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
@@ -14,7 +14,7 @@ use Symfony\Component\HttpKernel\Attribute\MapUploadedFile;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[Route('/api/files')]
+#[Route('/files')]
 #[OA\Tag(name: 'File')]
 class FileController extends AbstractController
 {

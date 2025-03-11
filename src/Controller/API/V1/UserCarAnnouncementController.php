@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
@@ -10,6 +10,7 @@ use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementRequestDto;
 use App\Service\UserCarAnnouncementService;
+use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -18,12 +19,13 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/user-car-announcement", format: 'json')]
+#[Route(path: "/user-car-announcement", format: 'json')]
 #[OA\Tag(name: 'User Car Announcement')]
 class UserCarAnnouncementController extends AbstractController
 {
     public function __construct(
-        private UserCarAnnouncementService $userCarAnnouncementService
+        private UserCarAnnouncementService $userCarAnnouncementService,
+        private EntityManagerInterface $em
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
@@ -127,6 +129,7 @@ class UserCarAnnouncementController extends AbstractController
         )] UserCarAnnouncementRequestDto $dto
     ): JsonResponse {
         $this->userCarAnnouncementService->create($dto, $this->getUser());
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
@@ -165,6 +168,7 @@ class UserCarAnnouncementController extends AbstractController
     ): JsonResponse {
         $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
         $this->userCarAnnouncementService->update($id, $dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
@@ -190,6 +194,7 @@ class UserCarAnnouncementController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
         $this->userCarAnnouncementService->delete($id);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }

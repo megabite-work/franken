@@ -15,3 +15,13 @@ app_homepage:
     defaults:
         route: app.swagger_ui
         permanent: true
+
+api_admin_routes:
+    resource: ../src/Controller/Admin/
+    type: attribute
+    prefix: /api/dashboard
+
+api_v1_routes:
+    resource: ../src/Controller/API/V1/
+    type: attribute
+    prefix: /api/v1

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
 use App\Dto\Auth\PhoneVerifyDto;
@@ -11,6 +11,7 @@ use App\Dto\Auth\RegisterDto;
 use App\Dto\Auth\ResetPasswordDto;
 use App\Dto\Response\ErrorResponse;
 use App\Service\AuthService;
+use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -19,12 +20,13 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/auth", format: 'json')]
+#[Route(path: "/auth", format: 'json')]
 #[Tag(name: 'Authorization')]
 class AuthController extends AbstractController
 {
     public function __construct(
-        private AuthService $authService
+        private AuthService $authService,
+        private EntityManagerInterface $em
     ) {}
 
     #[Route(path: "/verify-code", methods: ["POST"])]
@@ -57,6 +59,7 @@ class AuthController extends AbstractController
         )] PhoneVerifyDto $dto
     ): JsonResponse {
         $this->authService->sendOtp($dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
@@ -108,6 +111,7 @@ class AuthController extends AbstractController
         )] PhoneVerifyDto $dto
     ): JsonResponse {
         $success = $this->authService->checkOtp($dto);
+        $this->em->flush();
 
         return $this->successResponse(compact('success'));
     }
@@ -138,6 +142,7 @@ class AuthController extends AbstractController
     public function register(#[MapRequestPayload] RegisterDto $dto): JsonResponse
     {
         $this->authService->register($dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
@@ -168,6 +173,7 @@ class AuthController extends AbstractController
     public function pincode(#[MapRequestPayload] PincodeDto $dto): JsonResponse
     {
         $this->authService->setPincode($dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
@@ -202,6 +208,7 @@ class AuthController extends AbstractController
         )] PhoneVerifyDto $dto
     ): JsonResponse {
         $this->authService->sendOtp($dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
@@ -232,6 +239,7 @@ class AuthController extends AbstractController
     public function resetPassword(#[MapRequestPayload] ResetPasswordDto $dto): JsonResponse
     {
         $this->authService->resetPasssword($dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }

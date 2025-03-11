@@ -50,7 +50,6 @@ final class AuthService
                 $this->em->persist($otp);
             }
 
-            $this->em->flush();
             $this->bus->dispatch(new SmsNotification($dto->phone, $code));
         } catch (\Throwable $th) {
             throw new ErrorException('Verify Code', 'Failed to verify code with: ' . $th->getMessage());
@@ -66,7 +65,6 @@ final class AuthService
         }
 
         $this->em->remove($otp);
-        $this->em->flush();
 
         return true;
     }
@@ -76,20 +74,17 @@ final class AuthService
         $user = (new User())->setPhone($dto->phone)->setUsername($dto->username);
         $user->setPassword($this->passwordHasher->hashPassword($user, $dto->password));
         $this->em->persist($user);
-        $this->em->flush();
     }
 
     public function setPincode(PincodeDto $dto): void
     {
         $user = $this->userRepository->findOneBy(['phone' => $dto->phone]);
         $user->setPincode(password_hash($dto->pincode, PASSWORD_DEFAULT));
-        $this->em->flush();
     }
 
     public function resetPasssword(ResetPasswordDto $dto): void
     {
         $user = $this->userRepository->findOneBy(['phone' => $dto->phone]);
         $user->setPassword($this->passwordHasher->hashPassword($user, $dto->password));
-        $this->em->flush();
     }
 }

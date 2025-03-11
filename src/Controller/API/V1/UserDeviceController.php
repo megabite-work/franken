@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
@@ -8,6 +8,7 @@ use App\Dto\UserDevice\UserDeviceDto;
 use App\Dto\UserDevice\UserDeviceQueryDto;
 use App\Dto\UserDevice\UserDeviceRequestDto;
 use App\Service\UserDeviceService;
+use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -15,12 +16,13 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Annotation\Route;
 
-#[Route('/api/devices')]
+#[Route('/devices')]
 #[OA\Tag(name: 'Device')]
 class UserDeviceController extends AbstractController
 {
     public function __construct(
-        private UserDeviceService $userDeviceService
+        private UserDeviceService $userDeviceService,
+        private EntityManagerInterface $em
     ) {}
 
     #[Route('', methods: ['GET'])]
@@ -86,6 +88,7 @@ class UserDeviceController extends AbstractController
     public function create(#[MapRequestPayload] UserDeviceRequestDto $dto)
     {
         $this->userDeviceService->create($dto, $this->getUser());
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
@@ -111,6 +114,7 @@ class UserDeviceController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\UserDevice');
         $this->userDeviceService->delete($id);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }

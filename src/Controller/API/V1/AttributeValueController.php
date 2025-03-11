@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
-use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
-use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
-use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
+use App\Dto\AttributeValue\AttributeValueDto;
+use App\Dto\AttributeValue\AttributeValueQueryDto;
+use App\Dto\AttributeValue\AttributeValueRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\RealEstateAnnouncementService;
+use App\Service\AttributeValueService;
+use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -18,17 +19,18 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/real-estate-announcement", format: 'json')]
-#[OA\Tag(name: 'Real Estate Announcement')]
-class RealEstateAnnouncementController extends AbstractController
+#[Route(path: "/attribute-values", format: 'json')]
+#[OA\Tag(name: 'AttributeValue')]
+class AttributeValueController extends AbstractController
 {
     public function __construct(
-        private RealEstateAnnouncementService $realEstateAnnouncementService
+        private AttributeValueService $attributeValueService,
+        private EntityManagerInterface $em
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
-        summary: 'List of real estate announcements',
+        summary: 'List of attribute-values',
         responses: [
             new OA\Response(
                 response: 200,
@@ -40,7 +42,7 @@ class RealEstateAnnouncementController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: RealEstateAnnouncementDto::class),
+                                ref: new Model(type: AttributeValueDto::class),
                             )
                         )
                     ]
@@ -56,14 +58,14 @@ class RealEstateAnnouncementController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] RealEstateAnnouncementQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] AttributeValueQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->realEstateAnnouncementService->list($dto));
+        return $this->indexResponse($this->attributeValueService->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
-        summary: 'Get real estate announcement',
+        summary: 'Get AttributeValue',
         responses: [
             new OA\Response(
                 response: 200,
@@ -74,7 +76,7 @@ class RealEstateAnnouncementController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: RealEstateAnnouncementDto::class),
+                            ref: new Model(type: AttributeValueDto::class),
                         )
                     ]
                 )
@@ -91,19 +93,22 @@ class RealEstateAnnouncementController extends AbstractController
     #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
+        $this->existsValidate($id, 'App\Entity\AttributeValue');
 
-        return $this->successResponse($this->realEstateAnnouncementService->show($id));
+        return $this->successResponse($this->attributeValueService->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
     #[OA\Post(
-        summary: 'Create real estate announcement',
+        summary: 'Create AttributeValue',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: RealEstateAnnouncementRequestDto::class, groups: ['create'])
+                type: 'array',
+                items: new OA\Items(
+                    ref: new Model(type: AttributeValueRequestDto::class, groups: ['create'])
+                )
             ),
-            description: "Real estate announcement data.",
+            description: "AttributeValue data.",
             required: true
         ),
         responses: [
@@ -124,21 +129,20 @@ class RealEstateAnnouncementController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-        )] RealEstateAnnouncementRequestDto $dto
+            type: AttributeValueRequestDto::class
+        )] array $dtos
     ): JsonResponse {
-        $this->realEstateAnnouncementService->create($dto, $this->getUser());
+        $this->attributeValueService->createAttributeValues($dtos);
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
     #[OA\Patch(
-        summary: 'Update real estate announcement',
+        summary: 'Update AttributeValue',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(
-                ref: new Model(type: RealEstateAnnouncementRequestDto::class, groups: ['update'])
-            ),
-            description: "Real estate announcement data.",
+            content: new OA\JsonContent(ref: new Model(type: AttributeValueRequestDto::class, groups: ['update'])),
+            description: "AttributeValue data.",
             required: true
         ),
         responses: [
@@ -159,19 +163,19 @@ class RealEstateAnnouncementController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
-        )]
-        RealEstateAnnouncementRequestDto $dto,
+        )] AttributeValueRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
-        $this->realEstateAnnouncementService->update($id, $dto);
+        $this->existsValidate($id, 'App\Entity\AttributeValue');
+        $this->attributeValueService->update($id, $dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
     #[OA\Delete(
-        summary: 'Delete Real estate announcement',
+        summary: 'Delete AttributeValue',
         responses: [
             new OA\Response(
                 response: 204,
@@ -188,8 +192,9 @@ class RealEstateAnnouncementController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
-        $this->realEstateAnnouncementService->delete($id);
+        $this->existsValidate($id, 'App\Entity\AttributeValue');
+        $this->attributeValueService->delete($id);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }

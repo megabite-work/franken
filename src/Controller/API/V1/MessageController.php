@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
+use App\Dto\Message\MessageDto;
+use App\Dto\Message\MessageQueryDto;
+use App\Dto\Message\MessageRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Dto\Tariff\TariffDto;
-use App\Dto\Tariff\TariffQueryDto;
-use App\Dto\Tariff\TariffRequestDto;
-use App\Service\TariffService;
+use App\Service\MessageService;
+use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -18,17 +19,18 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/tariffs", format: 'json')]
-#[OA\Tag(name: 'Tariff')]
-class TariffController extends AbstractController
+#[Route(path: "/messages", format: 'json')]
+#[OA\Tag(name: 'Message')]
+class MessageController extends AbstractController
 {
     public function __construct(
-        private TariffService $tariffService
+        private MessageService $messageService,
+        private EntityManagerInterface $em
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
-        summary: 'List of tariffs',
+        summary: 'List of messages',
         responses: [
             new OA\Response(
                 response: 200,
@@ -40,7 +42,7 @@ class TariffController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: TariffDto::class),
+                                ref: new Model(type: MessageDto::class),
                             )
                         )
                     ]
@@ -56,14 +58,14 @@ class TariffController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] TariffQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] MessageQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->tariffService->list($dto));
+        return $this->indexResponse($this->messageService->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
-        summary: 'Get Tariff',
+        summary: 'Get Message',
         responses: [
             new OA\Response(
                 response: 200,
@@ -74,7 +76,7 @@ class TariffController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: TariffDto::class),
+                            ref: new Model(type: MessageDto::class),
                         )
                     ]
                 )
@@ -91,19 +93,19 @@ class TariffController extends AbstractController
     #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Tariff');
+        $this->existsValidate($id, 'App\Entity\Message');
 
-        return $this->successResponse($this->tariffService->show($id));
+        return $this->successResponse($this->messageService->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
     #[OA\Post(
-        summary: 'Create Tariff',
+        summary: 'Create Message',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: TariffRequestDto::class, groups: ['create'])
+                ref: new Model(type: MessageRequestDto::class, groups: ['create'])
             ),
-            description: "Tariff data.",
+            description: "Message data.",
             required: true
         ),
         responses: [
@@ -124,21 +126,22 @@ class TariffController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-        )] TariffRequestDto $dto
+        )] MessageRequestDto $dto
     ): JsonResponse {
-        $this->tariffService->create($dto);
+        $this->messageService->create($dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
     #[OA\Patch(
-        summary: 'Update Tariff',
+        summary: 'Update Message',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: TariffRequestDto::class, groups: ['update'])
+                ref: new Model(type: MessageRequestDto::class, groups: ['update'])
             ),
-            description: "Tariff data.",
+            description: "Message data.",
             required: true
         ),
         responses: [
@@ -160,18 +163,19 @@ class TariffController extends AbstractController
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
         )]
-        TariffRequestDto $dto,
+        MessageRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\Tariff');
-        $this->tariffService->update($id, $dto);
+        $this->existsValidate($id, 'App\Entity\Message');
+        $this->messageService->update($id, $dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
     #[OA\Delete(
-        summary: 'Delete Tariff',
+        summary: 'Delete Message',
         responses: [
             new OA\Response(
                 response: 204,
@@ -188,8 +192,9 @@ class TariffController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Tariff');
-        $this->tariffService->delete($id);
+        $this->existsValidate($id, 'App\Entity\Message');
+        $this->messageService->delete($id);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }

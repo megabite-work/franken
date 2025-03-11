@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
@@ -13,7 +13,7 @@ use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/users", format: 'json')]
+#[Route(path: "/users", format: 'json')]
 #[OA\Tag(name: 'User')]
 class UserController extends AbstractController
 {

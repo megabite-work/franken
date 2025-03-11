@@ -61,7 +61,6 @@ final class RealEstateAnnouncementService
         }
 
         $this->em->persist($realEstateAnnouncement);
-        $this->em->flush();
     }
 
     public function update(int $id, RealEstateAnnouncementRequestDto $dto): void
@@ -102,8 +101,12 @@ final class RealEstateAnnouncementService
             $service = $this->em->getReference(Service::class, $dto->serviceId);
             $realEstateAnnouncement->setService($service);
         }
-
-        $this->em->flush();
+    }
+    
+    public function delete(int $id): void
+    {
+        $realEstateAnnouncement = $this->realEstateAnnouncementRepository->find($id);
+        $this->em->remove($realEstateAnnouncement);
     }
 
     public function list(RealEstateAnnouncementQueryDto $dto): ListResponse
@@ -122,12 +125,5 @@ final class RealEstateAnnouncementService
         return RealEstateAnnouncementDto::fromEntityFull(
             $this->realEstateAnnouncementRepository->findById($id)
         );
-    }
-
-    public function delete(int $id): void
-    {
-        $realEstateAnnouncement = $this->realEstateAnnouncementRepository->find($id);
-        $this->em->remove($realEstateAnnouncement);
-        $this->em->flush();
     }
 }

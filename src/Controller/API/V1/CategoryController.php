@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
+use App\Dto\Category\CategoryDto;
+use App\Dto\Category\CategoryQueryDto;
+use App\Dto\Category\CategoryRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Dto\Service\ServiceDto;
-use App\Dto\Service\ServiceQueryDto;
-use App\Dto\Service\ServiceRequestDto;
-use App\Service\Service;
+use App\Service\CategoryService;
+use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -18,17 +19,18 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/services", format: 'json')]
-#[OA\Tag(name: 'Service')]
-class ServiceController extends AbstractController
+#[Route(path: "/categories", format: 'json')]
+#[OA\Tag(name: 'Category')]
+class CategoryController extends AbstractController
 {
     public function __construct(
-        private Service $service
+        private CategoryService $categoryService,
+        private EntityManagerInterface $em
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
-        summary: 'List of services',
+        summary: 'List of categories',
         responses: [
             new OA\Response(
                 response: 200,
@@ -40,7 +42,7 @@ class ServiceController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: ServiceDto::class),
+                                ref: new Model(type: CategoryDto::class),
                             )
                         )
                     ]
@@ -56,14 +58,14 @@ class ServiceController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] ServiceQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] CategoryQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->service->list($dto));
+        return $this->indexResponse($this->categoryService->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
-        summary: 'Get Service',
+        summary: 'Get category',
         responses: [
             new OA\Response(
                 response: 200,
@@ -74,7 +76,7 @@ class ServiceController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: ServiceDto::class),
+                            ref: new Model(type: CategoryDto::class),
                         )
                     ]
                 )
@@ -91,19 +93,17 @@ class ServiceController extends AbstractController
     #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Service');
+        $this->existsValidate($id, 'App\Entity\Category');
 
-        return $this->successResponse($this->service->show($id));
+        return $this->successResponse($this->categoryService->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
     #[OA\Post(
-        summary: 'Create Service',
+        summary: 'Create category',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(
-                ref: new Model(type: ServiceRequestDto::class, groups: ['create'])
-            ),
-            description: "Service data.",
+            content: new OA\JsonContent(ref: new Model(type: CategoryRequestDto::class, groups: ['create'])),
+            description: "Category data.",
             required: true
         ),
         responses: [
@@ -123,22 +123,21 @@ class ServiceController extends AbstractController
     public function create(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
-            validationGroups: ['create'],
-        )] ServiceRequestDto $dto
+            validationGroups: ['create']
+        )] CategoryRequestDto $dto
     ): JsonResponse {
-        $this->service->create($dto);
+        $this->categoryService->create($dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
     #[OA\Patch(
-        summary: 'Update Service',
+        summary: 'Update category',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(
-                ref: new Model(type: ServiceRequestDto::class, groups: ['update'])
-            ),
-            description: "Service data.",
+            content: new OA\JsonContent(ref: new Model(type: CategoryRequestDto::class, groups: ['update'])),
+            description: "Category data.",
             required: true
         ),
         responses: [
@@ -159,19 +158,19 @@ class ServiceController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
-        )]
-        ServiceRequestDto $dto,
+        )] CategoryRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\Service');
-        $this->service->update($id, $dto);
+        $this->existsValidate($id, 'App\Entity\Category');
+        $this->categoryService->update($id, $dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
     #[OA\Delete(
-        summary: 'Delete Service',
+        summary: 'Delete category',
         responses: [
             new OA\Response(
                 response: 204,
@@ -188,8 +187,9 @@ class ServiceController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Service');
-        $this->service->delete($id);
+        $this->existsValidate($id, 'App\Entity\Category');
+        $this->categoryService->delete($id);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }

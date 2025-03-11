@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Dto\Response\ListResponse;
 use App\Dto\Category\CategoryDto;
 use App\Dto\Category\CategoryQueryDto;
 use App\Dto\Category\CategoryRequestDto;
+use App\Dto\Response\ListResponse;
 use App\Entity\Category;
 use App\Repository\CategoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -29,7 +29,6 @@ final class CategoryService
         }
 
         $this->em->persist($category);
-        $this->em->flush();
     }
 
     public function update(int $id, CategoryRequestDto $dto): void
@@ -41,8 +40,12 @@ final class CategoryService
             $parent = $this->em->getReference(Category::class, $dto->parentId);
             $category->setParent($parent);
         }
-
-        $this->em->flush();
+    }
+    
+    public function delete(int $id): void
+    {
+        $category = $this->categoryRepository->find($id);
+        $this->em->remove($category);
     }
 
     public function list(CategoryQueryDto $dto): ListResponse
@@ -67,12 +70,5 @@ final class CategoryService
     public function show(int $id): CategoryDto
     {
         return CategoryDto::fromEntityFull($this->categoryRepository->findById($id));
-    }
-
-    public function delete(int $id): void
-    {
-        $category = $this->categoryRepository->find($id);
-        $this->em->remove($category);
-        $this->em->flush();
     }
 }

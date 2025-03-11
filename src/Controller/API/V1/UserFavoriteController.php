@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
-use App\Dto\Category\CategoryDto;
-use App\Dto\Category\CategoryQueryDto;
-use App\Dto\Category\CategoryRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\CategoryService;
+use App\Dto\UserFavorite\UserFavoriteDto;
+use App\Dto\UserFavorite\UserFavoriteQueryDto;
+use App\Dto\UserFavorite\UserFavoriteRequestDto;
+use App\Service\UserFavoriteService;
+use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -18,17 +19,18 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/categories", format: 'json')]
-#[OA\Tag(name: 'Category')]
-class CategoryController extends AbstractController
+#[Route(path: "/user-favorites", format: 'json')]
+#[OA\Tag(name: 'User Favorite')]
+class UserFavoriteController extends AbstractController
 {
     public function __construct(
-        private CategoryService $categoryService
+        private UserFavoriteService $userFavoriteService,
+        private EntityManagerInterface $em
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
-        summary: 'List of categories',
+        summary: 'List of user favorites',
         responses: [
             new OA\Response(
                 response: 200,
@@ -40,7 +42,7 @@ class CategoryController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: CategoryDto::class),
+                                ref: new Model(type: UserFavoriteDto::class),
                             )
                         )
                     ]
@@ -56,14 +58,14 @@ class CategoryController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] CategoryQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] UserFavoriteQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->categoryService->list($dto));
+        return $this->indexResponse($this->userFavoriteService->list($dto, $this->getUser()));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
-        summary: 'Get category',
+        summary: 'Get user favorite',
         responses: [
             new OA\Response(
                 response: 200,
@@ -74,7 +76,7 @@ class CategoryController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: CategoryDto::class),
+                            ref: new Model(type: UserFavoriteDto::class),
                         )
                     ]
                 )
@@ -91,17 +93,19 @@ class CategoryController extends AbstractController
     #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Category');
+        $this->existsValidate($id, 'App\Entity\UserFavorite');
 
-        return $this->successResponse($this->categoryService->show($id));
+        return $this->successResponse($this->userFavoriteService->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
     #[OA\Post(
-        summary: 'Create category',
+        summary: 'Create user favorite',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: CategoryRequestDto::class, groups: ['create'])),
-            description: "Category data.",
+            content: new OA\JsonContent(
+                ref: new Model(type: UserFavoriteRequestDto::class, groups: ['create'])
+            ),
+            description: "User favorite data.",
             required: true
         ),
         responses: [
@@ -121,20 +125,23 @@ class CategoryController extends AbstractController
     public function create(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
-            validationGroups: ['create']
-        )] CategoryRequestDto $dto
+            validationGroups: ['create'],
+        )] UserFavoriteRequestDto $dto
     ): JsonResponse {
-        $this->categoryService->create($dto);
+        $this->userFavoriteService->create($dto, $this->getUser());
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
     #[OA\Patch(
-        summary: 'Update category',
+        summary: 'Update user favorite',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: CategoryRequestDto::class, groups: ['update'])),
-            description: "Category data.",
+            content: new OA\JsonContent(
+                ref: new Model(type: UserFavoriteRequestDto::class, groups: ['update'])
+            ),
+            description: "UserFavorite data.",
             required: true
         ),
         responses: [
@@ -155,18 +162,20 @@ class CategoryController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
-        )] CategoryRequestDto $dto,
+        )]
+        UserFavoriteRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\Category');
-        $this->categoryService->update($id, $dto);
+        $this->existsValidate($id, 'App\Entity\UserFavorite');
+        $this->userFavoriteService->update($id, $dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
     #[OA\Delete(
-        summary: 'Delete category',
+        summary: 'Delete UserFavorite',
         responses: [
             new OA\Response(
                 response: 204,
@@ -183,8 +192,9 @@ class CategoryController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Category');
-        $this->categoryService->delete($id);
+        $this->existsValidate($id, 'App\Entity\UserFavorite');
+        $this->userFavoriteService->delete($id);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }

@@ -29,7 +29,6 @@ final class TariffService
             ->setBillingCycle($dto->billingCycle)
             ->setExpiresAt($dto->expiresAt);
         $this->em->persist($tariff);
-        $this->em->flush();
     }
 
     public function update(int $id, TariffRequestDto $dto): void
@@ -41,7 +40,12 @@ final class TariffService
             ->setSale($dto->sale)
             ->setBillingCycle($dto->billingCycle)
             ->setExpiresAt($dto->expiresAt);
-        $this->em->flush();
+    }
+    
+    public function delete(int $id): void
+    {
+        $tariff = $this->tariffRepository->find($id);
+        $this->em->remove($tariff);
     }
 
     public function list(TariffQueryDto $dto): ListResponse
@@ -60,12 +64,5 @@ final class TariffService
         return TariffDto::fromEntity(
             $this->tariffRepository->find($id)
         );
-    }
-
-    public function delete(int $id): void
-    {
-        $tariff = $this->tariffRepository->find($id);
-        $this->em->remove($tariff);
-        $this->em->flush();
     }
 }

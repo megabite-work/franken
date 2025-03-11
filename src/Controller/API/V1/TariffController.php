@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\API;
+namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
-use App\Dto\AttributeValue\AttributeValueDto;
-use App\Dto\AttributeValue\AttributeValueQueryDto;
-use App\Dto\AttributeValue\AttributeValueRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\AttributeValueService;
+use App\Dto\Tariff\TariffDto;
+use App\Dto\Tariff\TariffQueryDto;
+use App\Dto\Tariff\TariffRequestDto;
+use App\Service\TariffService;
+use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -18,17 +19,18 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/attribute-values", format: 'json')]
-#[OA\Tag(name: 'AttributeValue')]
-class AttributeValueController extends AbstractController
+#[Route(path: "/tariffs", format: 'json')]
+#[OA\Tag(name: 'Tariff')]
+class TariffController extends AbstractController
 {
     public function __construct(
-        private AttributeValueService $attributeValueService
+        private TariffService $tariffService,
+        private EntityManagerInterface $em
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
-        summary: 'List of attribute-values',
+        summary: 'List of tariffs',
         responses: [
             new OA\Response(
                 response: 200,
@@ -40,7 +42,7 @@ class AttributeValueController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: AttributeValueDto::class),
+                                ref: new Model(type: TariffDto::class),
                             )
                         )
                     ]
@@ -56,14 +58,14 @@ class AttributeValueController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] AttributeValueQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] TariffQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->attributeValueService->list($dto));
+        return $this->indexResponse($this->tariffService->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
-        summary: 'Get AttributeValue',
+        summary: 'Get Tariff',
         responses: [
             new OA\Response(
                 response: 200,
@@ -74,7 +76,7 @@ class AttributeValueController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: AttributeValueDto::class),
+                            ref: new Model(type: TariffDto::class),
                         )
                     ]
                 )
@@ -91,22 +93,19 @@ class AttributeValueController extends AbstractController
     #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\AttributeValue');
+        $this->existsValidate($id, 'App\Entity\Tariff');
 
-        return $this->successResponse($this->attributeValueService->show($id));
+        return $this->successResponse($this->tariffService->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
     #[OA\Post(
-        summary: 'Create AttributeValue',
+        summary: 'Create Tariff',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                type: 'array',
-                items: new OA\Items(
-                    ref: new Model(type: AttributeValueRequestDto::class, groups: ['create'])
-                )
+                ref: new Model(type: TariffRequestDto::class, groups: ['create'])
             ),
-            description: "AttributeValue data.",
+            description: "Tariff data.",
             required: true
         ),
         responses: [
@@ -127,20 +126,22 @@ class AttributeValueController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-            type: AttributeValueRequestDto::class
-        )] array $dtos
+        )] TariffRequestDto $dto
     ): JsonResponse {
-        $this->attributeValueService->createAttributeValues($dtos);
+        $this->tariffService->create($dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
     #[OA\Patch(
-        summary: 'Update AttributeValue',
+        summary: 'Update Tariff',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: AttributeValueRequestDto::class, groups: ['update'])),
-            description: "AttributeValue data.",
+            content: new OA\JsonContent(
+                ref: new Model(type: TariffRequestDto::class, groups: ['update'])
+            ),
+            description: "Tariff data.",
             required: true
         ),
         responses: [
@@ -161,18 +162,20 @@ class AttributeValueController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
-        )] AttributeValueRequestDto $dto,
+        )]
+        TariffRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\AttributeValue');
-        $this->attributeValueService->update($id, $dto);
+        $this->existsValidate($id, 'App\Entity\Tariff');
+        $this->tariffService->update($id, $dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
     #[OA\Delete(
-        summary: 'Delete AttributeValue',
+        summary: 'Delete Tariff',
         responses: [
             new OA\Response(
                 response: 204,
@@ -189,8 +192,9 @@ class AttributeValueController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\AttributeValue');
-        $this->attributeValueService->delete($id);
+        $this->existsValidate($id, 'App\Entity\Tariff');
+        $this->tariffService->delete($id);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }

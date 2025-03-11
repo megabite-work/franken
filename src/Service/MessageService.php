@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use App\Dto\Response\ListResponse;
 use App\Dto\Message\MessageDto;
 use App\Dto\Message\MessageQueryDto;
 use App\Dto\Message\MessageRequestDto;
+use App\Dto\Response\ListResponse;
 use App\Entity\Message;
 use App\Repository\MessageRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -27,7 +27,6 @@ final class MessageService
             ->setBody($dto->body)
             ->setIsPublished($dto->isPublished);
         $this->em->persist($message);
-        $this->em->flush();
     }
 
     public function update(int $id, MessageRequestDto $dto): void
@@ -37,7 +36,12 @@ final class MessageService
             ->setImage($dto->image)
             ->setBody($dto->body)
             ->setIsPublished($dto->isPublished);
-        $this->em->flush();
+    }
+    
+    public function delete(int $id): void
+    {
+        $message = $this->messageRepository->find($id);
+        $this->em->remove($message);
     }
 
     public function list(MessageQueryDto $dto): ListResponse
@@ -58,10 +62,4 @@ final class MessageService
         );
     }
 
-    public function delete(int $id): void
-    {
-        $message = $this->messageRepository->find($id);
-        $this->em->remove($message);
-        $this->em->flush();
-    }
 }
