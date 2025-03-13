@@ -37,6 +37,9 @@ class Service
     #[ORM\Column]
     protected ?bool $isMain = false;
 
+    #[ORM\Column(length:255, nullable: true)]
+    protected ?string $key = null;
+
     #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'services')]
     private Collection $users;
 
@@ -147,5 +150,17 @@ class Service
     public function getRealEstateAnnouncements(): Collection
     {
         return $this->realEstateAnnouncements;
+    }
+
+    public function getKey(): ?string
+    {
+        return $this->key;
+    }
+
+    public function setKey(?string $key): self
+    {
+        $this->key = $key;
+
+        return $this;
     }
 }

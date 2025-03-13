@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace App\Dto\UserCarAnnouncement;
 
 use App\Validator\Exists;
-use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class UserCarAnnouncementRequestDto
 {

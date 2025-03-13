@@ -46,4 +46,14 @@ final readonly class UserDto
             )
             : null;
     }
+
+    public static function fromOperator(?User $entity): ?static
+    {
+        return $entity
+            ? new static(
+                id: $entity->getId(),
+                username: $entity->getUsername(),
+            )
+            : null;
+    }
 }

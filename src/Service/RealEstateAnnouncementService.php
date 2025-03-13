@@ -24,6 +24,8 @@ final class RealEstateAnnouncementService
 
     public function create(RealEstateAnnouncementRequestDto $dto, User $user): void
     {
+        $category = $this->em->getReference(Category::class, $dto->categoryId);
+        $service = $this->em->getReference(Service::class, $dto->serviceId);
         $realEstateAnnouncement = (new RealEstateAnnouncement())
             ->setPrice($dto->price)
             ->setAdditionalDetails($dto->additionalDetails)
@@ -49,17 +51,10 @@ final class RealEstateAnnouncementService
             ->setHomeDetails($dto->homeDetails)
             ->setHomePlan($dto->homePlan)
             ->setLandArea($dto->landArea)
-            ->setUser($user);
-
-        if ($dto->categoryId !== null) {
-            $category = $this->em->getReference(Category::class, $dto->categoryId);
-            $realEstateAnnouncement->setCategory($category);
-        }
-        if ($dto->serviceId !== null) {
-            $service = $this->em->getReference(Service::class, $dto->serviceId);
-            $realEstateAnnouncement->setService($service);
-        }
-
+            ->setCategory($category)
+            ->setService($service)
+            ->setUser($user)
+            ->setSlug($this->generateSlug($service->getKey()));
         $this->em->persist($realEstateAnnouncement);
     }
 
@@ -102,7 +97,7 @@ final class RealEstateAnnouncementService
             $realEstateAnnouncement->setService($service);
         }
     }
-    
+
     public function delete(int $id): void
     {
         $realEstateAnnouncement = $this->realEstateAnnouncementRepository->find($id);
@@ -125,5 +120,10 @@ final class RealEstateAnnouncementService
         return RealEstateAnnouncementDto::fromEntityFull(
             $this->realEstateAnnouncementRepository->findById($id)
         );
+    }
+
+    private function generateSlug(string $key = 'I'): string
+    {
+        return 'M' . $key . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
     }
 }

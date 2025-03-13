@@ -21,7 +21,11 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
     public function findAllByQuery(UserCarAnnouncementQueryDto $dto): array
     {
         $qb = $this->createQueryBuilder('uca')
-            ->select('uca');
+            ->select('uca', 'c', 's', 'u', 'o')
+            ->join('uca.category', 'c')
+            ->join('uca.service', 's')
+            ->join('uca.user', 'u')
+            ->leftJoin('uca.operator', 'o');
         $qb = $this->filter($qb, $dto);
 
         return $qb->getQuery()->getResult();
@@ -29,11 +33,12 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
 
     public function findById(int $id): ?UserCarAnnouncement
     {
-        $dql = 'SELECT uca, c, s, u
+        $dql = 'SELECT uca, c, s, u, o
             FROM App\Entity\UserCarAnnouncement uca
             JOIN uca.category c
             JOIN uca.service s
             JOIN uca.user u
+            LEFT JOIN uca.operator o
             WHERE uca.id = :id';
 
         return $this->getEntityManager()

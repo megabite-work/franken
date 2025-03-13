@@ -24,6 +24,8 @@ final class UserCarAnnouncementService
 
     public function create(UserCarAnnouncementRequestDto $dto, User $user): void
     {
+        $category = $this->em->getReference(Category::class, $dto->categoryId);
+        $service = $this->em->getReference(Service::class, $dto->serviceId);
         $userCarAnnouncement = (new UserCarAnnouncement())
             ->setPrice($dto->price)
             ->setAddress($dto->address)
@@ -41,17 +43,10 @@ final class UserCarAnnouncementService
             ->setColor($dto->color)
             ->setState($dto->state)
             ->setDrivenKm($dto->drivenKm)
-            ->setUser($user);
-
-        if ($dto->categoryId !== null) {
-            $category = $this->em->getReference(Category::class, $dto->categoryId);
-            $userCarAnnouncement->setCategory($category);
-        }
-        if ($dto->serviceId !== null) {
-            $service = $this->em->getReference(Service::class, $dto->serviceId);
-            $userCarAnnouncement->setService($service);
-        }
-
+            ->setCategory($category)
+            ->setService($service)
+            ->setUser($user)
+            ->setSlug($this->generateSlug($service->getKey()));
         $this->em->persist($userCarAnnouncement);
     }
 
@@ -59,22 +54,22 @@ final class UserCarAnnouncementService
     {
         $userCarAnnouncement = $this->userCarAnnouncementRepository->findById($id);
         $userCarAnnouncement
-        ->setPrice($dto->price)
-        ->setAddress($dto->address)
-        ->setDetails($dto->details)
-        ->setPriceOptions($dto->priceOptions)
-        ->setVideos($dto->videos)
-        ->setImages($dto->images)
-        ->setStatus($dto->status)
-        ->setFuelType($dto->fuelType)
-        ->setEngineSize($dto->engineSize)
-        ->setEngineType($dto->engineType)
-        ->setTransmission($dto->transmission)
-        ->setBodyType($dto->bodyType)
-        ->setManufacturingYear($dto->manufacturingYear)
-        ->setColor($dto->color)
-        ->setState($dto->state)
-        ->setDrivenKm($dto->drivenKm);
+            ->setPrice($dto->price)
+            ->setAddress($dto->address)
+            ->setDetails($dto->details)
+            ->setPriceOptions($dto->priceOptions)
+            ->setVideos($dto->videos)
+            ->setImages($dto->images)
+            ->setStatus($dto->status)
+            ->setFuelType($dto->fuelType)
+            ->setEngineSize($dto->engineSize)
+            ->setEngineType($dto->engineType)
+            ->setTransmission($dto->transmission)
+            ->setBodyType($dto->bodyType)
+            ->setManufacturingYear($dto->manufacturingYear)
+            ->setColor($dto->color)
+            ->setState($dto->state)
+            ->setDrivenKm($dto->drivenKm);
 
         if ($dto->categoryId !== null && $dto->categoryId !== $userCarAnnouncement->getCategory()->getId()) {
             $category = $this->em->getReference(Category::class, $dto->categoryId);
@@ -85,7 +80,7 @@ final class UserCarAnnouncementService
             $userCarAnnouncement->setService($service);
         }
     }
-    
+
     public function delete(int $id): void
     {
         $userCarAnnouncement = $this->userCarAnnouncementRepository->find($id);
@@ -108,5 +103,10 @@ final class UserCarAnnouncementService
         return UserCarAnnouncementDto::fromEntityFull(
             $this->userCarAnnouncementRepository->findById($id)
         );
+    }
+
+    private function generateSlug(string $key = 'I'): string
+    {
+        return 'A' . $key . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
     }
 }

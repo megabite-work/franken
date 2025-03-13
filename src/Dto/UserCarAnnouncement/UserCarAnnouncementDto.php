@@ -20,7 +20,8 @@ final readonly class UserCarAnnouncementDto
         public ?array $videos = [],
         public ?array $address = [],
         public ?int $views = 0,
-        public ?int $status = 0,
+        public ?string $status = null,
+        public ?array $statusName = null,
         public ?array $priceOptions = [],
         public ?array $details = [],
         public ?array $fuelType = [],
@@ -32,9 +33,15 @@ final readonly class UserCarAnnouncementDto
         public ?string $color = null,
         public ?string $state = null,
         public ?int $drivenKm = null,
+        public ?bool $isReposition = null,
         public ?\DateTimeInterface $createdAt = null,
+        public ?\DateTimeInterface $sendModerationAt = null,
+        public ?\DateTimeInterface $expiredAt = null,
+        public ?\DateTimeInterface $stoppedAt = null,
+        public ?\DateTimeInterface $deletedAt = null,
         public ?object $user = null,
         public ?object $category = null,
+        public ?object $operator = null,
     ) {}
 
     public static function fromEntityFull(?UserCarAnnouncement $entity): ?static
@@ -42,8 +49,6 @@ final readonly class UserCarAnnouncementDto
         return $entity
             ? new static(
                 id: $entity->getId(),
-                userId: $entity->getUser()->getId(),
-                categoryId: $entity->getCategory()->getId(),
                 serviceId: $entity->getService()->getId(),
                 price: $entity->getPrice(),
                 images: $entity->getImages(),
@@ -51,6 +56,7 @@ final readonly class UserCarAnnouncementDto
                 address: $entity->getAddress(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),
+                statusName: $entity->getStatusName(),
                 priceOptions: $entity->getPriceOptions(),
                 details: $entity->getDetails(),
                 fuelType: $entity->getFuelType(),
@@ -62,9 +68,15 @@ final readonly class UserCarAnnouncementDto
                 color: $entity->getColor(),
                 state: $entity->getState(),
                 drivenKm: $entity->getDrivenKm(),
+                isReposition: $entity->getIsReposition(),
                 createdAt: $entity->getCreatedAt(),
+                sendModerationAt: $entity->getSendModerationAt(),
+                expiredAt: $entity->getExpiredAt(),
+                stoppedAt: $entity->getStoppedAt(),
+                deletedAt: $entity->getDeletedAt(),
                 user: UserDto::fromEntity($entity->getUser()),
                 category: CategoryDto::fromEntity($entity->getCategory()),
+                operator: UserDto::fromOperator($entity->getOperator()),
             )
             : null;
     }
@@ -75,7 +87,6 @@ final readonly class UserCarAnnouncementDto
             ? new static(
                 id: $entity->getId(),
                 userId: $entity->getUser()->getId(),
-                categoryId: $entity->getCategory()->getId(),
                 serviceId: $entity->getService()->getId(),
                 price: $entity->getPrice(),
                 images: $entity->getImages(),
@@ -83,6 +94,7 @@ final readonly class UserCarAnnouncementDto
                 address: $entity->getAddress(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),
+                statusName: $entity->getStatusName(),
                 priceOptions: $entity->getPriceOptions(),
                 details: $entity->getDetails(),
                 fuelType: $entity->getFuelType(),
@@ -94,7 +106,12 @@ final readonly class UserCarAnnouncementDto
                 color: $entity->getColor(),
                 state: $entity->getState(),
                 drivenKm: $entity->getDrivenKm(),
+                isReposition: $entity->getIsReposition(),
                 createdAt: $entity->getCreatedAt(),
+                sendModerationAt: $entity->getSendModerationAt(),
+                expiredAt: $entity->getExpiredAt(),
+                stoppedAt: $entity->getStoppedAt(),
+                deletedAt: $entity->getDeletedAt(),
                 category: CategoryDto::fromEntity($entity->getCategory()),
             )
             : null;
@@ -114,6 +131,7 @@ final readonly class UserCarAnnouncementDto
                 address: $entity->getAddress(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),
+                statusName: $entity->getStatusName(),
                 priceOptions: $entity->getPriceOptions(),
                 details: $entity->getDetails(),
                 fuelType: $entity->getFuelType(),
@@ -125,7 +143,12 @@ final readonly class UserCarAnnouncementDto
                 color: $entity->getColor(),
                 state: $entity->getState(),
                 drivenKm: $entity->getDrivenKm(),
+                isReposition: $entity->getIsReposition(),
                 createdAt: $entity->getCreatedAt(),
+                sendModerationAt: $entity->getSendModerationAt(),
+                expiredAt: $entity->getExpiredAt(),
+                stoppedAt: $entity->getStoppedAt(),
+                deletedAt: $entity->getDeletedAt(),
             )
             : null;
     }

@@ -21,7 +21,11 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
     public function findAllByQuery(RealEstateAnnouncementQueryDto $dto): array
     {
         $qb = $this->createQueryBuilder('rea')
-            ->select('rea');
+            ->select('rea', 'c', 's', 'u', 'o')
+            ->join('rea.category', 'c')
+            ->join('rea.service', 's')
+            ->join('rea.user', 'u')
+            ->leftJoin('rea.operator', 'o');
         $qb = $this->filter($qb, $dto);
 
         return $qb->getQuery()->getResult();
@@ -29,11 +33,12 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
 
     public function findById(int $id): ?RealEstateAnnouncement
     {
-        $dql = 'SELECT rea, c, s, u
+        $dql = 'SELECT rea, c, s, u, o
             FROM App\Entity\RealEstateAnnouncement rea
             JOIN rea.category c
             JOIN rea.service s
             JOIN rea.user u
+            LEFT JOIN rea.operator o
             WHERE rea.id = :id';
 
         return $this->getEntityManager()

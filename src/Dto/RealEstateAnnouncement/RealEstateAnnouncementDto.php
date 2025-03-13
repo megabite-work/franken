@@ -12,6 +12,7 @@ final readonly class RealEstateAnnouncementDto
 {
     public function __construct(
         public int $id = 1,
+        public string $slug = 'MI-2500001',
         public ?int $userId = null,
         public ?int $categoryId = null,
         public ?int $serviceId = null,
@@ -21,7 +22,8 @@ final readonly class RealEstateAnnouncementDto
         public ?array $address = [],
         public ?float $area = 0,
         public ?int $views = 0,
-        public ?int $status = 0,
+        public ?string $status = null,
+        public ?array $statusName = null,
         public ?array $surroundingObjects = [],
         public ?array $priceOptions = [],
         public ?array $details = [],
@@ -40,9 +42,15 @@ final readonly class RealEstateAnnouncementDto
         public ?array $homeDetails = [],
         public ?array $homePlan = [],
         public ?array $equipment = [],
+        public ?bool $isReposition = null,
         public ?\DateTimeInterface $createdAt = null,
+        public ?\DateTimeInterface $sendModerationAt = null,
+        public ?\DateTimeInterface $expiredAt = null,
+        public ?\DateTimeInterface $stoppedAt = null,
+        public ?\DateTimeInterface $deletedAt = null,
         public ?object $user = null,
         public ?object $category = null,
+        public ?object $operator = null,
     ) {}
 
     public static function fromEntityFull(?RealEstateAnnouncement $entity): ?static
@@ -50,8 +58,6 @@ final readonly class RealEstateAnnouncementDto
         return $entity
             ? new static(
                 id: $entity->getId(),
-                userId: $entity->getUser()->getId(),
-                categoryId: $entity->getCategory()->getId(),
                 serviceId: $entity->getService()->getId(),
                 price: $entity->getPrice(),
                 images: $entity->getImages(),
@@ -60,6 +66,7 @@ final readonly class RealEstateAnnouncementDto
                 area: $entity->getArea(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),
+                statusName: $entity->getStatusName(),
                 surroundingObjects: $entity->getSurroundingObjects(),
                 priceOptions: $entity->getPriceOptions(),
                 details: $entity->getDetails(),
@@ -78,9 +85,15 @@ final readonly class RealEstateAnnouncementDto
                 homeDetails: $entity->getHomeDetails(),
                 homePlan: $entity->getHomePlan(),
                 equipment: $entity->getEquipment(),
+                isReposition: $entity->getIsReposition(),
                 createdAt: $entity->getCreatedAt(),
+                sendModerationAt: $entity->getSendModerationAt(),
+                expiredAt: $entity->getExpiredAt(),
+                stoppedAt: $entity->getStoppedAt(),
+                deletedAt: $entity->getDeletedAt(),
                 user: UserDto::fromEntity($entity->getUser()),
                 category: CategoryDto::fromEntity($entity->getCategory()),
+                operator: UserDto::fromOperator($entity->getOperator()),
             )
             : null;
     }
@@ -99,6 +112,7 @@ final readonly class RealEstateAnnouncementDto
                 area: $entity->getArea(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),
+                statusName: $entity->getStatusName(),
                 surroundingObjects: $entity->getSurroundingObjects(),
                 priceOptions: $entity->getPriceOptions(),
                 details: $entity->getDetails(),
@@ -117,7 +131,12 @@ final readonly class RealEstateAnnouncementDto
                 homeDetails: $entity->getHomeDetails(),
                 homePlan: $entity->getHomePlan(),
                 equipment: $entity->getEquipment(),
+                isReposition: $entity->getIsReposition(),
                 createdAt: $entity->getCreatedAt(),
+                sendModerationAt: $entity->getSendModerationAt(),
+                expiredAt: $entity->getExpiredAt(),
+                stoppedAt: $entity->getStoppedAt(),
+                deletedAt: $entity->getDeletedAt(),
                 category: CategoryDto::fromEntity($entity->getCategory()),
             )
             : null;
@@ -138,6 +157,7 @@ final readonly class RealEstateAnnouncementDto
                 area: $entity->getArea(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),
+                statusName: $entity->getStatusName(),
                 surroundingObjects: $entity->getSurroundingObjects(),
                 priceOptions: $entity->getPriceOptions(),
                 details: $entity->getDetails(),
@@ -156,7 +176,12 @@ final readonly class RealEstateAnnouncementDto
                 homeDetails: $entity->getHomeDetails(),
                 homePlan: $entity->getHomePlan(),
                 equipment: $entity->getEquipment(),
+                isReposition: $entity->getIsReposition(),
                 createdAt: $entity->getCreatedAt(),
+                sendModerationAt: $entity->getSendModerationAt(),
+                expiredAt: $entity->getExpiredAt(),
+                stoppedAt: $entity->getStoppedAt(),
+                deletedAt: $entity->getDeletedAt(),
             )
             : null;
     }

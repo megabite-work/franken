@@ -15,10 +15,30 @@ class UserCarAnnouncement
     use TimestampableEntity;
     use SoftDeleteableEntity;
 
+    public const STATUS_CREATED = 'created';
+    public const STATUS_SENT_TO_MODERATION = 'sent_to_moderation';
+    public const STATUS_ACCEPTED = 'accepted';
+    public const STATUS_REJECTED = 'rejected';
+    public const STATUS_ACTIVE = 'active';
+    public const STATUS_DELETED = 'deleted';
+    public const STATUS_NOT_ACTIVE = 'not_active';
+    public const STATUSES = [
+        self::STATUS_CREATED,
+        self::STATUS_SENT_TO_MODERATION,
+        self::STATUS_ACCEPTED,
+        self::STATUS_REJECTED,
+        self::STATUS_ACTIVE,
+        self::STATUS_DELETED,
+        self::STATUS_NOT_ACTIVE,
+    ];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
+    
+    #[ORM\Column(length: 255)]
+    private ?string $slug = null;
 
     #[ORM\Column]
     private ?float $price = null;
@@ -36,7 +56,7 @@ class UserCarAnnouncement
     private ?int $views = 0;
 
     #[ORM\Column(nullable: true)]
-    private ?int $status = null;
+    private ?string $status = null;
 
     #[ORM\Column(type: 'json_unicode', nullable: true)]
     private ?array $priceOptions = null;
@@ -70,15 +90,33 @@ class UserCarAnnouncement
 
     #[ORM\Column(nullable: true)]
     private ?int $drivenKm = null;
+    
+    #[ORM\Column(type: 'text', nullable: true)]
+    private ?string $message = null;
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'realEstateAnnouncements')]
-    private User $user;
+    private ?User $user = null;
 
     #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'realEstateAnnouncements')]
-    private Category $category;
+    private ?Category $category = null;
 
     #[ORM\ManyToOne(targetEntity: Service::class, inversedBy: 'realEstateAnnouncements')]
-    private Service $service;
+    private ?Service $service = null;
+    
+    #[ORM\ManyToOne(targetEntity: User::class)]
+    private ?User $operator = null;
+
+    #[ORM\Column]
+    private bool $isReposition = false;
+
+    #[ORM\Column(type: "datetime_immutable")]
+    private ?\DateTimeImmutable $sendModerationAt = null;
+
+    #[ORM\Column(type: "datetime_immutable")]
+    private ?\DateTimeImmutable $expiredAt = null;
+
+    #[ORM\Column(type: "datetime_immutable")]
+    private ?\DateTimeImmutable $stoppedAt = null;
 
     public function getId(): ?int
     {
@@ -145,12 +183,25 @@ class UserCarAnnouncement
         return $this;
     }
 
-    public function getStatus(): ?int
+    public function getStatus(): ?string
     {
         return $this->status;
     }
 
-    public function setStatus(?int $status): self
+    public function getStatusName(): ?array
+    {
+        return match ($this->status) {
+            self::STATUS_CREATED => ['uz' => 'Yaratildi', 'ru' => 'Создано', 'en' => 'Created'],
+            self::STATUS_ACCEPTED => ['uz' => 'Qabul qilindi', 'ru' => 'Принято', 'en' => 'Accepted'],
+            self::STATUS_REJECTED => ['uz' => 'Qabul qilinmadi', 'ru' => 'Не принято', 'en' => 'Rejected'],
+            self::STATUS_DELETED => ['uz' => 'O\'chirildi', 'ru' => 'Удалено', 'en' => 'Deleted'],
+            self::STATUS_SENT_TO_MODERATION => ['uz' => 'Moderatsiyaga yuborildi', 'ru' => 'Отправлено на модерацию', 'en' => 'Sent to moderation'],
+            self::STATUS_ACTIVE => ['uz' => 'Aktiv', 'ru' => 'Активно', 'en' => 'Active'],
+            self::STATUS_NOT_ACTIVE => ['uz' => 'Noaktiv', 'ru' => 'Не активно', 'en' => 'Not active'],
+        };
+    }
+
+    public function setStatus(?string $status): self
     {
         $this->status = $status;
 
@@ -321,6 +372,90 @@ class UserCarAnnouncement
     public function setDrivenKm(?int $drivenKm): self
     {
         $this->drivenKm = $drivenKm;
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(?string $slug): self
+    {
+        $this->slug = $slug;
+
+        return $this;
+    }
+
+    public function getOperator(): ?User
+    {
+        return $this->operator;
+    }
+
+    public function setOperator(?User $operator): self
+    {
+        $this->operator = $operator;
+
+        return $this;
+    }
+
+    public function getIsReposition(): bool
+    {
+        return $this->isReposition;
+    }
+
+    public function setIsReposition(bool $isReposition): self
+    {
+        $this->isReposition = $isReposition;
+
+        return $this;
+    }
+
+    public function getSendModerationAt(): \DateTimeImmutable
+    {
+        return $this->sendModerationAt;
+    }
+
+    public function setSendModerationAt(\DateTimeImmutable $sendModerationAt): self
+    {
+        $this->sendModerationAt = $sendModerationAt;
+
+        return $this;
+    }
+
+    public function getExpiredAt(): \DateTimeImmutable
+    {
+        return $this->expiredAt;
+    }
+
+    public function setExpiredAt(\DateTimeImmutable $expiredAt): self
+    {
+        $this->expiredAt = $expiredAt;
+
+        return $this;
+    }
+
+    public function getStoppedAt(): \DateTimeImmutable
+    {
+        return $this->stoppedAt;
+    }
+
+    public function setStoppedAt(\DateTimeImmutable $stoppedAt): self
+    {
+        $this->stoppedAt = $stoppedAt;
+
+        return $this;
+    }
+
+    public function getMessage(): ?string
+    {
+        return $this->message;
+    }
+
+    public function setMessage(?string $message): self
+    {
+        $this->message = $message;
 
         return $this;
     }
