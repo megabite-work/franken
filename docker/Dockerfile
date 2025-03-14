@@ -4,7 +4,7 @@ ARG PUID=1000
 ARG PGID=1000
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
-COPY php/php.ini /usr/local/etc/php/php.ini
+COPY ./docker/php/php.ini /usr/local/etc/php/php.ini
 
 RUN apk add --no-cache \
   nginx \
@@ -36,16 +36,16 @@ RUN apk add --no-cache \
   usermod -o -u ${PUID} -g www-data www-data && \
   rm -rf /tmp/pear
 
-COPY nginx/nginx.conf /etc/nginx/nginx.conf
-COPY nginx/default.conf /etc/nginx/conf.d/
-COPY supervisor/supervisord.conf /etc/supervisord.conf
-COPY cron/root /etc/crontabs/root
+COPY ./docker/nginx/nginx.conf /etc/nginx/nginx.conf
+COPY ./docker/nginx/default.conf /etc/nginx/conf.d/
+COPY ./docker/supervisor/supervisord.conf /etc/supervisord.conf
+COPY ./docker/cron/root /etc/crontabs/root
 
 RUN chown www-data:www-data /var/www/html
 
-COPY --chown=www-data:www-data ./../ /var/www/html
-
 WORKDIR /var/www/html
+
+COPY --chown=www-data:www-data ./ ./
 
 RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader
 
@@ -53,13 +53,13 @@ ENTRYPOINT ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]
 
 FROM base AS dev
 
-COPY php/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
+COPY ./docker/php/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
 
 RUN pecl install xdebug && docker-php-ext-enable xdebug
 
 
 FROM base AS prod
 
-COPY php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
+COPY ./docker/php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
 
 RUN docker-php-ext-install opcache
