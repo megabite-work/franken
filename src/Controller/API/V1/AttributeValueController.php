@@ -7,16 +7,13 @@ namespace App\Controller\API\V1;
 use App\Controller\AbstractController;
 use App\Dto\AttributeValue\AttributeValueDto;
 use App\Dto\AttributeValue\AttributeValueQueryDto;
-use App\Dto\AttributeValue\AttributeValueRequestDto;
 use App\Dto\Response\ErrorResponse;
 use App\Service\AttributeValueService;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
-use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
-use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route(path: "/attribute-values", format: 'json')]
@@ -57,7 +54,6 @@ class AttributeValueController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function list(#[MapQueryString] AttributeValueQueryDto $dto): JsonResponse
     {
         return $this->indexResponse($this->attributeValueService->list($dto));
@@ -90,112 +86,10 @@ class AttributeValueController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
         $this->existsValidate($id, 'App\Entity\AttributeValue');
 
         return $this->successResponse($this->attributeValueService->show($id));
-    }
-
-    #[Route(path: "", methods: ["POST"])]
-    #[OA\Post(
-        summary: 'Create AttributeValue',
-        requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(
-                type: 'array',
-                items: new OA\Items(
-                    ref: new Model(type: AttributeValueRequestDto::class, groups: ['create'])
-                )
-            ),
-            description: "AttributeValue data.",
-            required: true
-        ),
-        responses: [
-            new OA\Response(
-                response: 204,
-                description: 'Successfully.',
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function create(
-        #[MapRequestPayload(
-            serializationContext: ['groups' => ['create']],
-            validationGroups: ['create'],
-            type: AttributeValueRequestDto::class
-        )] array $dtos
-    ): JsonResponse {
-        $this->attributeValueService->createAttributeValues($dtos);
-
-        return $this->emptyResponse();
-    }
-
-    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
-    #[OA\Patch(
-        summary: 'Update AttributeValue',
-        requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: AttributeValueRequestDto::class, groups: ['update'])),
-            description: "AttributeValue data.",
-            required: true
-        ),
-        responses: [
-            new OA\Response(
-                response: 204,
-                description: 'Successfully.',
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function update(
-        #[MapRequestPayload(
-            serializationContext: ['groups' => ['update']],
-            validationGroups: ['update']
-        )] AttributeValueRequestDto $dto,
-        int $id
-    ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\AttributeValue');
-        $this->attributeValueService->update($id, $dto);
-        $this->em->flush();
-
-        return $this->emptyResponse();
-    }
-
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
-    #[OA\Delete(
-        summary: 'Delete AttributeValue',
-        responses: [
-            new OA\Response(
-                response: 204,
-                description: 'Successfully.',
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function delete(int $id): JsonResponse
-    {
-        $this->existsValidate($id, 'App\Entity\AttributeValue');
-        $this->attributeValueService->delete($id);
-        $this->em->flush();
-
-        return $this->emptyResponse();
     }
 }

@@ -22,6 +22,7 @@ class UserCarAnnouncement
     public const STATUS_ACTIVE = 'active';
     public const STATUS_DELETED = 'deleted';
     public const STATUS_NOT_ACTIVE = 'not_active';
+    public const STATUS_EXPIRED = 'expired';
     public const STATUSES = [
         self::STATUS_CREATED,
         self::STATUS_SENT_TO_MODERATION,
@@ -30,6 +31,7 @@ class UserCarAnnouncement
         self::STATUS_ACTIVE,
         self::STATUS_DELETED,
         self::STATUS_NOT_ACTIVE,
+        self::STATUS_EXPIRED,
     ];
 
     #[ORM\Id]
@@ -194,10 +196,11 @@ class UserCarAnnouncement
             self::STATUS_CREATED => ['uz' => 'Yaratildi', 'ru' => 'Создано', 'en' => 'Created'],
             self::STATUS_ACCEPTED => ['uz' => 'Qabul qilindi', 'ru' => 'Принято', 'en' => 'Accepted'],
             self::STATUS_REJECTED => ['uz' => 'Qabul qilinmadi', 'ru' => 'Не принято', 'en' => 'Rejected'],
-            self::STATUS_DELETED => ['uz' => 'O\'chirildi', 'ru' => 'Удалено', 'en' => 'Deleted'],
+            self::STATUS_DELETED => ['uz' => 'O\'chirilgan', 'ru' => 'Удалено', 'en' => 'Deleted'],
             self::STATUS_SENT_TO_MODERATION => ['uz' => 'Moderatsiyaga yuborildi', 'ru' => 'Отправлено на модерацию', 'en' => 'Sent to moderation'],
-            self::STATUS_ACTIVE => ['uz' => 'Aktiv', 'ru' => 'Активно', 'en' => 'Active'],
-            self::STATUS_NOT_ACTIVE => ['uz' => 'Noaktiv', 'ru' => 'Не активно', 'en' => 'Not active'],
+            self::STATUS_ACTIVE => ['uz' => 'Faol', 'ru' => 'Активно', 'en' => 'Active'],
+            self::STATUS_NOT_ACTIVE => ['uz' => 'Nofaol', 'ru' => 'Не активно', 'en' => 'Not active'],
+            self::STATUS_EXPIRED => ['uz' => 'Muddati tugagan', 'ru' => 'Срок действия истек', 'en' => 'Expired'],
         };
     }
 
