@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
 use App\Entity\RealEstateAnnouncement;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -58,6 +59,31 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
             $service = $this->getEntityManager()->getReference('App\Entity\Service', $dto->serviceId);
             $qb->andWhere('rea.service = :service')
                 ->setParameter('service', $service);
+        }
+        if ($dto->order) {
+            $qb->orderBy('rea.id', $dto->order);
+        }
+        if ($dto->priceOrder) {
+            $qb->orderBy('rea.price', $dto->priceOrder);
+        }
+        if ($dto->from) {
+            $qb->andWhere('rea.createdAt >= :from')->setParameter('from', $dto->from);
+        }
+        if ($dto->to) {
+            $qb->andWhere('rea.createdAt <= :to')->setParameter('to', $dto->to);
+        }
+        if ($dto->status) {
+            $qb->andWhere('rea.status = :status')->setParameter('status', $dto->status);
+        }
+        if ($dto->region) {
+            $qb->andWhere(
+                $qb->expr()->like("(rea.address->>'region')", ':region')
+            )->setParameter('region', '%' . $dto->region . '%');
+        }
+        if ($dto->district) {
+            $qb->andWhere(
+                $qb->expr()->like("(rea.address->>'district')", ':district')
+            )->setParameter('district', '%' . $dto->district . '%');
         }
 
         return $qb;

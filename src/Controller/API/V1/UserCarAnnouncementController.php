@@ -19,7 +19,7 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/user-car-announcement", format: 'json')]
+#[Route(path: "/user-car-announcements", format: 'json')]
 #[OA\Tag(name: 'User Car Announcement')]
 class UserCarAnnouncementController extends AbstractController
 {
@@ -42,7 +42,7 @@ class UserCarAnnouncementController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: UserCarAnnouncementDto::class),
+                                ref: new Model(type: UserCarAnnouncementDto::class, groups: ['admin']),
                             )
                         )
                     ]
@@ -58,8 +58,9 @@ class UserCarAnnouncementController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] UserCarAnnouncementQueryDto $dto): JsonResponse
-    {
+    public function list(
+        #[MapQueryString(serializationContext: ['groups' => ['client']], validationGroups: ['client'])] UserCarAnnouncementQueryDto $dto
+    ): JsonResponse {
         return $this->indexResponse($this->userCarAnnouncementService->list($dto));
     }
 
@@ -76,7 +77,7 @@ class UserCarAnnouncementController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: UserCarAnnouncementDto::class),
+                            ref: new Model(type: UserCarAnnouncementDto::class, groups: ['client']),
                         )
                     ]
                 )

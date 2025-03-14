@@ -5,30 +5,31 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Controller\AbstractController;
-use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
-use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
-use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
+use App\Dto\Message\MessageDto;
+use App\Dto\Message\MessageQueryDto;
+use App\Dto\Message\MessageRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\RealEstateAnnouncementService;
+use App\Service\MessageService;
+use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
-use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/real-estate-announcement", format: 'json')]
-#[OA\Tag(name: 'Dashboard Real Estate Announcement')]
-class RealEstateAnnouncementDashboardController extends AbstractController
+#[Route(path: "/messages", format: 'json')]
+#[OA\Tag(name: 'Dashboard Message')]
+class MessageController extends AbstractController
 {
     public function __construct(
-        private RealEstateAnnouncementService $realEstateAnnouncementService
+        private MessageService $messageService,
+        private EntityManagerInterface $em
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
-        summary: 'List of real estate announcements',
+        summary: 'List of messages',
         responses: [
             new OA\Response(
                 response: 200,
@@ -40,7 +41,7 @@ class RealEstateAnnouncementDashboardController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: RealEstateAnnouncementDto::class),
+                                ref: new Model(type: MessageDto::class),
                             )
                         )
                     ]
@@ -55,14 +56,14 @@ class RealEstateAnnouncementDashboardController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] RealEstateAnnouncementQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] MessageQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->realEstateAnnouncementService->list($dto));
+        return $this->indexResponse($this->messageService->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
-        summary: 'Get real estate announcement',
+        summary: 'Get Message',
         responses: [
             new OA\Response(
                 response: 200,
@@ -73,7 +74,7 @@ class RealEstateAnnouncementDashboardController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: RealEstateAnnouncementDto::class),
+                            ref: new Model(type: MessageDto::class),
                         )
                     ]
                 )
@@ -87,22 +88,21 @@ class RealEstateAnnouncementDashboardController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
+        $this->existsValidate($id, 'App\Entity\Message');
 
-        return $this->successResponse($this->realEstateAnnouncementService->show($id));
+        return $this->successResponse($this->messageService->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
     #[OA\Post(
-        summary: 'Create real estate announcement',
+        summary: 'Create Message',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: RealEstateAnnouncementRequestDto::class, groups: ['create'])
+                ref: new Model(type: MessageRequestDto::class, groups: ['create'])
             ),
-            description: "Real estate announcement data.",
+            description: "Message data.",
             required: true
         ),
         responses: [
@@ -123,21 +123,22 @@ class RealEstateAnnouncementDashboardController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-        )] RealEstateAnnouncementRequestDto $dto
+        )] MessageRequestDto $dto
     ): JsonResponse {
-        $this->realEstateAnnouncementService->create($dto, $this->getUser());
+        $this->messageService->create($dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
     #[OA\Patch(
-        summary: 'Update real estate announcement',
+        summary: 'Update Message',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: RealEstateAnnouncementRequestDto::class, groups: ['update'])
+                ref: new Model(type: MessageRequestDto::class, groups: ['update'])
             ),
-            description: "Real estate announcement data.",
+            description: "Message data.",
             required: true
         ),
         responses: [
@@ -159,18 +160,19 @@ class RealEstateAnnouncementDashboardController extends AbstractController
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
         )]
-        RealEstateAnnouncementRequestDto $dto,
+        MessageRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
-        $this->realEstateAnnouncementService->update($id, $dto);
+        $this->existsValidate($id, 'App\Entity\Message');
+        $this->messageService->update($id, $dto);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
     #[OA\Delete(
-        summary: 'Delete Real estate announcement',
+        summary: 'Delete Message',
         responses: [
             new OA\Response(
                 response: 204,
@@ -187,8 +189,9 @@ class RealEstateAnnouncementDashboardController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
-        $this->realEstateAnnouncementService->delete($id);
+        $this->existsValidate($id, 'App\Entity\Message');
+        $this->messageService->delete($id);
+        $this->em->flush();
 
         return $this->emptyResponse();
     }

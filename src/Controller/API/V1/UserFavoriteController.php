@@ -57,7 +57,6 @@ class UserFavoriteController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function list(#[MapQueryString] UserFavoriteQueryDto $dto): JsonResponse
     {
         return $this->indexResponse($this->userFavoriteService->list($dto, $this->getUser()));
@@ -90,7 +89,6 @@ class UserFavoriteController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
         $this->existsValidate($id, 'App\Entity\UserFavorite');

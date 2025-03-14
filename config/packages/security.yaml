@@ -37,12 +37,13 @@ security:
 
   access_control:
     - { path: ^/api/auth/.+, roles: PUBLIC_ACCESS }
-    - {
-        path: ^/api/categories($|/\d+$),
-        roles: PUBLIC_ACCESS,
-        methods: ["GET"],
-      }
-    - { path: ^/api/(doc$|doc.json$), roles: ROLE_ADMIN }
+    - { path: ^/api/categories($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - { path: ^/api/real-estate-announcements($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - { path: ^/api/user-car-announcements($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - { path: ^/api/services($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - { path: ^/api/tariffs($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - { path: ^/api/(doc$|doc.json$|dashboard$), roles: ROLE_ADMIN }
+    - { path: ^/api/dashboard($|/.+), roles: ROLE_ADMIN }
     - { path: ^/api/.+, roles: IS_AUTHENTICATED_FULLY }
 
 when@test:

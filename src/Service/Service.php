@@ -22,13 +22,15 @@ final class Service
 
     public function create(ServiceRequestDto $dto): void
     {
+        $key = $dto->isMain ? substr($dto->title['uz'], 0, 1) : null;
         $service = (new ServiceEntity())
             ->setTitle($dto->title)
             ->setImage($dto->image)
             ->setDescription($dto->description)
             ->setPrice($dto->price)
-            ->setIsMain($dto->isMain);
-
+            ->setIsMain($dto->isMain)
+            ->setKey($key);
+            
         if ($dto->categoryId !== null) {
             $category = $this->em->getReference(Category::class, $dto->categoryId);
             $service->addCategory($category);
@@ -51,7 +53,7 @@ final class Service
             $service->addCategory($category);
         }
     }
-    
+
     public function delete(int $id): void
     {
         $service = $this->serviceRepository->find($id);

@@ -19,7 +19,7 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/real-estate-announcement", format: 'json')]
+#[Route(path: "/real-estate-announcements", format: 'json')]
 #[OA\Tag(name: 'Real Estate Announcement')]
 class RealEstateAnnouncementController extends AbstractController
 {
@@ -42,7 +42,7 @@ class RealEstateAnnouncementController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: RealEstateAnnouncementDto::class),
+                                ref: new Model(type: RealEstateAnnouncementDto::class, groups: ['client']),
                             )
                         )
                     ]
@@ -58,8 +58,9 @@ class RealEstateAnnouncementController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] RealEstateAnnouncementQueryDto $dto): JsonResponse
-    {
+    public function list(
+        #[MapQueryString(serializationContext: ['groups' => ['client']], validationGroups: ['client'])] RealEstateAnnouncementQueryDto $dto
+    ): JsonResponse {
         return $this->indexResponse($this->realEstateAnnouncementService->list($dto));
     }
 
@@ -76,7 +77,7 @@ class RealEstateAnnouncementController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: RealEstateAnnouncementDto::class),
+                            ref: new Model(type: RealEstateAnnouncementDto::class, groups: ['client']),
                         )
                     ]
                 )

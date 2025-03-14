@@ -59,6 +59,31 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
             $qb->andWhere('uca.service = :service')
                 ->setParameter('service', $service);
         }
+        if ($dto->order) {
+            $qb->orderBy('uca.id', $dto->order);
+        }
+        if ($dto->priceOrder) {
+            $qb->orderBy('uca.price', $dto->priceOrder);
+        }
+        if ($dto->from) {
+            $qb->andWhere('uca.createdAt >= :from')->setParameter('from', $dto->from);
+        }
+        if ($dto->to) {
+            $qb->andWhere('uca.createdAt <= :to')->setParameter('to', $dto->to);
+        }
+        if ($dto->status) {
+            $qb->andWhere('uca.status = :status')->setParameter('status', $dto->status);
+        }
+        if ($dto->region) {
+            $qb->andWhere(
+                $qb->expr()->like("(uca.address->>'region')", ':region')
+            )->setParameter('region', '%' . $dto->region . '%');
+        }
+        if ($dto->district) {
+            $qb->andWhere(
+                $qb->expr()->like("(uca.address->>'district')", ':district')
+            )->setParameter('district', '%' . $dto->district . '%');
+        }
 
         return $qb;
     }

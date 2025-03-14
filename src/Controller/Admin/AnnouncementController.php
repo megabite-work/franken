@@ -1,0 +1,166 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller\Admin;
+
+use App\Controller\AbstractController;
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
+use App\Dto\Response\ErrorResponse;
+use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
+use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
+use App\Service\RealEstateAnnouncementService;
+use App\Service\UserCarAnnouncementService;
+use Nelmio\ApiDocBundle\Attribute\Model;
+use OpenApi\Attributes as OA;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpKernel\Attribute\MapQueryString;
+use Symfony\Component\Routing\Attribute\Route;
+
+#[Route(path: "/announcements", format: 'json')]
+#[OA\Tag(name: 'Dashboard Announcements')]
+class AnnouncementController extends AbstractController
+{
+    public function __construct(
+        private RealEstateAnnouncementService $realEstateAnnouncementService,
+        private UserCarAnnouncementService $userCarAnnouncementService,
+    ) {}
+
+    #[Route(path: "/real-estates", methods: ["GET"])]
+    #[OA\Get(
+        summary: 'List of real estate announcements',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'array',
+                            items: new OA\Items(
+                                ref: new Model(type: RealEstateAnnouncementDto::class, groups: ['admin']),
+                            )
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function listRealEstates(
+        #[MapQueryString(serializationContext: ['groups' => ['admin']], validationGroups: ['admin'])] RealEstateAnnouncementQueryDto $dto
+    ): JsonResponse {
+        return $this->indexResponse($this->realEstateAnnouncementService->list($dto));
+    }
+    #[Route(path: "/user-cars", methods: ["GET"])]
+    #[OA\Get(
+        summary: 'List of user car announcements',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'array',
+                            items: new OA\Items(
+                                ref: new Model(type: UserCarAnnouncementDto::class, groups: ['admin']),
+                            )
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function listUserCars(
+        #[MapQueryString(serializationContext: ['groups' => ['admin']], validationGroups: ['admin'])] UserCarAnnouncementQueryDto $dto
+    ): JsonResponse {
+        return $this->indexResponse($this->userCarAnnouncementService->list($dto));
+    }
+
+    #[Route(path: "/{id<\d+>}/real-estates", methods: ["GET"])]
+    #[OA\Get(
+        summary: 'Get real estate announcement',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'object',
+                            ref: new Model(type: RealEstateAnnouncementDto::class, groups: ['admin']),
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function showRealEstate(int $id): JsonResponse
+    {
+        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
+
+        return $this->successResponse($this->realEstateAnnouncementService->show($id));
+    }
+
+    #[Route(path: "/{id<\d+>}/user-cars", methods: ["GET"])]
+    #[OA\Get(
+        summary: 'Get user car announcement',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'object',
+                            ref: new Model(type: UserCarAnnouncementDto::class, groups: ['admin']),
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function showUserCar(int $id): JsonResponse
+    {
+        $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
+
+        return $this->successResponse($this->userCarAnnouncementService->show($id));
+    }
+}
