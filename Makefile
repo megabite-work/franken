@@ -11,8 +11,8 @@ include $(ENV_FILE)
 DC = docker compose --env-file $(ENV_FILE)
 APP = $(DC) exec -u www-data app
 DB = $(DC) exec -it db
-CI = composer install --prefer-dist --no-progress --no-scripts --no-interaction --ignore-platform-req=ext-gd
-CIP = composer install --no-progress --no-scripts --no-interaction --no-dev --optimize-autoloader --ignore-platform-req=ext-gd
+CI = composer install --prefer-dist --no-progress --no-scripts --no-interaction
+CIP = composer install --no-progress --no-scripts --no-interaction --no-dev --optimize-autoloader
 
 ##################
 # Docker compose
@@ -38,8 +38,6 @@ dc_logs:
 
 dc_down:
 	@$(DC) down --rmi=local --remove-orphans
-
-
 
 ##################
 # App

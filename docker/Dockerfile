@@ -41,6 +41,14 @@ COPY nginx/default.conf /etc/nginx/conf.d/
 COPY supervisor/supervisord.conf /etc/supervisord.conf
 COPY cron/root /etc/crontabs/root
 
+RUN chown www-data:www-data /var/www/html
+
+COPY --chown=www-data:www-data ./../ /var/www/html
+
+WORKDIR /var/www/html
+
+RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader
+
 ENTRYPOINT ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]
 
 FROM base AS dev
