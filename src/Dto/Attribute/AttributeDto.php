@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Dto\Attribute;
 
 use App\Dto\AttributeValue\AttributeValueDto;
-use App\Dto\Category\CategoryDto;
 use App\Entity\Attribute;
 
 final readonly class AttributeDto
@@ -20,7 +19,6 @@ final readonly class AttributeDto
         public bool $hasComment = false,
         public bool $isMultipleSelect = false,
         public ?array $attributeValues = [],
-        public ?array $categories = [],
     ) {}
 
     public static function fromEntityFull(?Attribute $entity): ?static
@@ -36,41 +34,6 @@ final readonly class AttributeDto
                 hasComment: $entity->getHasComment(),
                 isMultipleSelect: $entity->getIsMultipleSelect(),
                 attributeValues: AttributeValueDto::fromEntities($entity->getAttributeValues()->toArray()),
-                categories: CategoryDto::fromEntities($entity->getCategories()->toArray()),
-            )
-            : null;
-    }
-
-    public static function fromEntityWithAttributeValues(?Attribute $entity): ?static
-    {
-        return $entity
-            ? new static(
-                id: $entity->getId(),
-                title: $entity->getTitle(),
-                key: $entity->getKey(),
-                type: $entity->getType(),
-                order: $entity->getOrder(),
-                hasOther: $entity->getHasOther(),
-                hasComment: $entity->getHasComment(),
-                isMultipleSelect: $entity->getIsMultipleSelect(),
-                attributeValues: AttributeValueDto::fromEntities($entity->getAttributeValues()->toArray()),
-            )
-            : null;
-    }
-
-    public static function fromEntityWithCategories(?Attribute $entity): ?static
-    {
-        return $entity
-            ? new static(
-                id: $entity->getId(),
-                title: $entity->getTitle(),
-                key: $entity->getKey(),
-                type: $entity->getType(),
-                order: $entity->getOrder(),
-                hasOther: $entity->getHasOther(),
-                hasComment: $entity->getHasComment(),
-                isMultipleSelect: $entity->getIsMultipleSelect(),
-                categories: CategoryDto::fromEntities($entity->getCategories()->toArray()),
             )
             : null;
     }

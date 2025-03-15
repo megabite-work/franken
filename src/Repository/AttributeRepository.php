@@ -29,9 +29,9 @@ class AttributeRepository extends ServiceEntityRepository
 
     public function findById(int $id): ?Attribute
     {
-        $dql = 'SELECT a, c
+        $dql = 'SELECT a, av
             FROM App\Entity\Attribute a
-            LEFT JOIN a.categories c
+            LEFT JOIN a.attributeValues av
             WHERE a.id = :id';
 
         return $this->getEntityManager()
@@ -40,12 +40,13 @@ class AttributeRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
-    public function findByIdWithCategoriesAndAttributeValues(int $id): ?Attribute
+    public function findByIdWithAttributeCategoryServices(int $id): ?Attribute
     {
-        $dql = 'SELECT a, c, av
+        $dql = 'SELECT a, acs, c, s
             FROM App\Entity\Attribute a
-            LEFT JOIN a.categories c
-            LEFT JOIN a.attributeValues av
+            LEFT JOIN a.attibuteCategoryServices acs
+            LEFT JOIN acs.category c
+            LEFT JOIN acs.service s
             WHERE c.id = :id';
 
         return $this->getEntityManager()
@@ -56,10 +57,6 @@ class AttributeRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, AttributeQueryDto $dto): QueryBuilder
     {
-        if ($dto->withCategories) {
-            $qb->addSelect('c')
-                ->leftJoin('a.categories', 'c');
-        }
         if ($dto->withAttributeValues) {
             $qb->addSelect('av')
                 ->leftJoin('a.attributeValues', 'av');
@@ -70,8 +67,15 @@ class AttributeRepository extends ServiceEntityRepository
         }
         if ($dto->categoryId) {
             $category = $this->getEntityManager()->getReference('App\Entity\Category', $dto->categoryId);
-            $qb->andWhere('a.categories = :category')
+            $qb->join('a.attributeCategoryServices', 'acs')
+                ->andWhere('acs.category = :category')
                 ->setParameter('category', $category);
+        }
+        if ($dto->serviceId) {
+            $service = $this->getEntityManager()->getReference('App\Entity\Service', $dto->serviceId);
+            $qb->join('a.attributeCategoryServices', 'acs')
+                ->andWhere('acs.service = :service')
+                ->setParameter('service', $service);
         }
         if ($dto->title) {
             $qb->andWhere($qb->expr()->orX(

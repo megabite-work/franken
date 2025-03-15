@@ -78,7 +78,7 @@ final class AttributeService
 
     public function update(int $id, AttributeRequestDto $dto): void
     {
-        $attribute = $this->attributeRepository->findById($id);
+        $attribute = $this->attributeRepository->findByIdWithAttributeCategoryServices($id);
         $attribute->setTitle($dto->title)
             ->setType($dto->type)
             ->setOrder($dto->order)
@@ -117,15 +117,9 @@ final class AttributeService
         $data = $this->attributeRepository->findAllByQuery($dto);
 
         \array_walk_recursive($data, function (&$entity) use ($dto) {
-            if ($dto->withCategories && $dto->withAttributeValues) {
-                $entity = AttributeDto::fromEntityFull($entity);
-            } else if ($dto->withCategories) {
-                $entity = AttributeDto::fromEntityWithCategories($entity);
-            } else if ($dto->withAttributeValues) {
-                $entity = AttributeDto::fromEntityWithAttributeValues($entity);
-            } else {
-                $entity = AttributeDto::fromEntity($entity);
-            }
+            $entity = $dto->withAttributeValues
+                ? AttributeDto::fromEntityFull($entity)
+                : AttributeDto::fromEntity($entity);
         });
 
         return new ListResponse($data);
@@ -134,7 +128,7 @@ final class AttributeService
     public function show(int $id): AttributeDto
     {
         return AttributeDto::fromEntityFull(
-            $this->attributeRepository->findByIdWithCategoriesAndAttributeValues($id)
+            $this->attributeRepository->findById($id)
         );
     }
 }
