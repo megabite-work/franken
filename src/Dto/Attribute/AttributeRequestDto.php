@@ -13,8 +13,21 @@ final readonly class AttributeRequestDto
 {
     public function __construct(
         #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create'])]
         #[Exists('App\Entity\Category', groups: ['create', 'update'])]
         public ?int $categoryId,
+        #[Groups(['update'])]
+        #[Assert\NotBlank(allowNull: true, groups: ['update'])]
+        #[Exists('App\Entity\Category', groups: ['update'])]
+        public ?int $newCategoryId,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create'])]
+        #[Exists('App\Entity\Service', groups: ['create', 'update'])]
+        public ?int $serviceId,
+        #[Groups(['update'])]
+        #[Assert\NotBlank(allowNull: true, groups: ['update'])]
+        #[Exists('App\Entity\Service', groups: ['update'])]
+        public ?int $newServiceId,
         #[Groups(['create', 'update'])]
         #[Assert\Collection(
             fields: [

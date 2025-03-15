@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Entity\UserCarAnnouncement;
 use App\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -52,6 +53,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: RealEstateAnnouncement::class, mappedBy: 'user')]
     private Collection $realEstateAnnouncements;
 
+    #[ORM\OneToMany(targetEntity: UserCarAnnouncement::class, mappedBy: 'user')]
+    private Collection $userCarAnnouncements;
+
     #[ORM\ManyToMany(targetEntity: Service::class, inversedBy: 'users')]
     #[ORM\JoinTable(name: 'user_service')]
     private Collection $services;
@@ -61,11 +65,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function __construct()
     {
-        $this->realEstates = new ArrayCollection();
-        $this->realEstateAnnouncements = new ArrayCollection();
-        $this->userCars = new ArrayCollection();
         $this->services = new ArrayCollection();
+        $this->userCars = new ArrayCollection();
+        $this->realEstates = new ArrayCollection();
         $this->userTransactions = new ArrayCollection();
+        $this->userCarAnnouncements = new ArrayCollection();
+        $this->realEstateAnnouncements = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -215,5 +220,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->balance = $balance;
 
         return $this;
+    }
+
+    public function getUserCarAnnouncements(): Collection
+    {
+        return $this->userCarAnnouncements;
     }
 }

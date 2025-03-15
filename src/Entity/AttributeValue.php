@@ -19,7 +19,7 @@ class AttributeValue
     #[ORM\Column(type: 'json_unicode')]
     private ?array $title = null;
 
-    #[ORM\ManyToOne(targetEntity: Attribute::class, inversedBy: 'attribute-values')]
+    #[ORM\ManyToOne(targetEntity: Attribute::class, inversedBy: 'attributeValues')]
     private ?Attribute $attribute = null;
 
     public function getId(): ?int

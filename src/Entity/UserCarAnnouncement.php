@@ -2,6 +2,9 @@
 
 namespace App\Entity;
 
+use App\Entity\Category;
+use App\Entity\Service;
+use App\Entity\User;
 use App\Repository\UserCarAnnouncementRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
@@ -96,13 +99,13 @@ class UserCarAnnouncement
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $message = null;
 
-    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'realEstateAnnouncements')]
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'userCarAnnouncements')]
     private ?User $user = null;
 
-    #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'realEstateAnnouncements')]
+    #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'userCarAnnouncements')]
     private ?Category $category = null;
 
-    #[ORM\ManyToOne(targetEntity: Service::class, inversedBy: 'realEstateAnnouncements')]
+    #[ORM\ManyToOne(targetEntity: Service::class, inversedBy: 'userCarAnnouncements')]
     private ?Service $service = null;
     
     #[ORM\ManyToOne(targetEntity: User::class)]

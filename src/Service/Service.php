@@ -8,6 +8,7 @@ use App\Dto\Response\ListResponse;
 use App\Dto\Service\ServiceDto;
 use App\Dto\Service\ServiceQueryDto;
 use App\Dto\Service\ServiceRequestDto;
+use App\Entity\AttributeCategoryService;
 use App\Entity\Category;
 use App\Entity\Service as ServiceEntity;
 use App\Repository\ServiceRepository;
@@ -22,6 +23,7 @@ final class Service
 
     public function create(ServiceRequestDto $dto): void
     {
+        $category = $this->em->getReference(Category::class, $dto->categoryId);
         $key = $dto->isMain ? substr($dto->title['uz'], 0, 1) : null;
         $service = (new ServiceEntity())
             ->setTitle($dto->title)
@@ -30,13 +32,11 @@ final class Service
             ->setPrice($dto->price)
             ->setIsMain($dto->isMain)
             ->setKey($key);
-            
-        if ($dto->categoryId !== null) {
-            $category = $this->em->getReference(Category::class, $dto->categoryId);
-            $service->addCategory($category);
-        }
-
         $this->em->persist($service);
+        $attributeCategoryService = (new AttributeCategoryService())
+            ->setCategory($category)
+            ->setService($service);
+        $this->em->persist($attributeCategoryService);
     }
 
     public function update(int $id, ServiceRequestDto $dto): void
@@ -48,9 +48,11 @@ final class Service
             ->setPrice($dto->price)
             ->setIsMain($dto->isMain);
 
-        if ($dto->categoryId !== null) {
+        if ($dto->newCategoryId !== null) {
             $category = $this->em->getReference(Category::class, $dto->categoryId);
-            $service->addCategory($category);
+            $newCategory = $this->em->getReference(Category::class, $dto->newCategoryId);
+            $attributeCategoryService = $this->em->getRepository(AttributeCategoryService::class)->findOneBy(['category' => $category, 'service' => $service]);
+            $attributeCategoryService->setCategory($newCategory);
         }
     }
 
@@ -65,11 +67,7 @@ final class Service
         $data = $this->serviceRepository->findAllByQuery($dto);
 
         \array_walk_recursive($data, function (&$entity) use ($dto) {
-            if ($dto->withCategories) {
-                $entity = ServiceDto::fromEntityWithCategories($entity);
-            } else {
-                $entity = ServiceDto::fromEntity($entity);
-            }
+            $entity = ServiceDto::fromEntity($entity);
         });
 
         return new ListResponse($data);
@@ -77,7 +75,7 @@ final class Service
 
     public function show(int $id): ServiceDto
     {
-        return ServiceDto::fromEntityFull(
+        return ServiceDto::fromEntity(
             $this->serviceRepository->findById($id)
         );
     }

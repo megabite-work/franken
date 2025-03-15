@@ -29,9 +29,10 @@ class ServiceRepository extends ServiceEntityRepository
 
     public function findById(int $id): ?Service
     {
-        $dql = 'SELECT s, c
+        $dql = 'SELECT s, acs, c
             FROM App\Entity\Service s
-            LEFT JOIN s.categories c
+            JOIN s.attributeCategoryServices acs
+            JOIN acs.category c
             WHERE a.id = :id';
 
         return $this->getEntityManager()
@@ -42,17 +43,14 @@ class ServiceRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, ServiceQueryDto $dto): QueryBuilder
     {
-        if ($dto->withCategories) {
-            $qb->addSelect('c')
-                ->leftJoin('s.categories', 'c');
-        }
         if ($dto->isMain) {
             $qb->andWhere('s.isMain = :isMain')
                 ->setParameter('isMain', $dto->isMain);
         }
         if ($dto->categoryId) {
             $category = $this->getEntityManager()->getReference('App\Entity\Category', $dto->categoryId);
-            $qb->andWhere('s.categories = :category')
+            $qb->join('s.attributeCategoryServices', 'acs')
+                ->andWhere('acs.category = :category')
                 ->setParameter('category', $category);
         }
         if ($dto->title) {

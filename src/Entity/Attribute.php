@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Entity\AttributeCategoryService;
 use App\Repository\AttributeRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -43,17 +44,16 @@ class Attribute
     #[ORM\Column]
     private bool $isMultipleSelect = false;
 
-    #[ORM\OneToMany(targetEntity: AttributeValue::class, mappedBy: 'attributes')]
+    #[ORM\OneToMany(targetEntity: AttributeValue::class, mappedBy: 'attribute')]
     private Collection $attributeValues;
 
-    #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'attributes')]
-    #[ORM\JoinTable(name: 'attribute_category')]
-    private Collection $categories;
+    #[ORM\OneToMany(targetEntity: AttributeCategoryService::class, mappedBy: "attribute")]
+    private Collection $attributeCategoryServices;
 
     public function __construct()
     {
         $this->attributeValues = new ArrayCollection();
-        $this->categories = new ArrayCollection();
+        $this->attributeCategoryServices = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -150,23 +150,8 @@ class Attribute
         return $this->attributeValues;
     }
 
-    public function getCategories(): Collection
+    public function getAttributeCategoryServices(): Collection
     {
-        return $this->categories;
-    }
-    public function addCategory(Category $category): self
-    {
-        if (! $this->categories->contains($category)) {
-            $this->categories->add($category);
-        }
-
-        return $this;
-    }
-
-    public function removeCategory(Category $category): void
-    {
-        if ($this->categories->contains($category)) {
-            $this->categories->removeElement($category);
-        }
+        return $this->attributeCategoryServices;
     }
 }

@@ -2,7 +2,9 @@
 
 namespace App\Entity;
 
+use App\Entity\AttributeCategoryService;
 use App\Entity\RealEstateAnnouncement;
+use App\Entity\UserCarAnnouncement;
 use App\Repository\CategoryRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -35,10 +37,18 @@ class Category
     #[ORM\OneToMany(targetEntity: RealEstateAnnouncement::class, mappedBy: 'category')]
     private Collection $realEstateAnnouncements;
 
+    #[ORM\OneToMany(targetEntity: UserCarAnnouncement::class, mappedBy: 'category')]
+    private Collection $userCarAnnouncements;
+
+    #[ORM\OneToMany(targetEntity: AttributeCategoryService::class, mappedBy: "category")]
+    private Collection $attributeCategoryServices;
+
     public function __construct()
     {
         $this->childrens = new ArrayCollection();
+        $this->userCarAnnouncements = new ArrayCollection();
         $this->realEstateAnnouncements = new ArrayCollection();
+        $this->attributeCategoryServices = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -78,5 +88,15 @@ class Category
     public function getRealEstateAnnouncements(): Collection
     {
         return $this->realEstateAnnouncements;
+    }
+
+    public function getAttributeCategoryServices(): Collection
+    {
+        return $this->attributeCategoryServices;
+    }
+
+    public function getUserCarAnnouncements(): Collection
+    {
+        return $this->userCarAnnouncements;
     }
 }

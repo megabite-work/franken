@@ -16,6 +16,10 @@ final readonly class ServiceRequestDto
         #[Assert\NotBlank(groups: ['create'])]
         #[Exists('App\Entity\Category', groups: ['create', 'update'])]
         public ?int $categoryId,
+        #[Groups(['update'])]
+        #[Assert\NotBlank(allowNull: true, groups: ['update'])]
+        #[Exists('App\Entity\Category', groups: ['update'])]
+        public ?int $newCategoryId,
         #[Groups(['create', 'update'])]
         #[Assert\Collection(
             fields: [

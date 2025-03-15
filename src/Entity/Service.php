@@ -2,6 +2,8 @@
 
 namespace App\Entity;
 
+use App\Entity\AttributeCategoryService;
+use App\Entity\UserCarAnnouncement;
 use App\Repository\ServiceRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -37,23 +39,27 @@ class Service
     #[ORM\Column]
     protected ?bool $isMain = false;
 
-    #[ORM\Column(length:255, nullable: true)]
+    #[ORM\Column(length: 255, nullable: true)]
     protected ?string $key = null;
 
     #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'services')]
     private Collection $users;
 
-    #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'services')]
-    private Collection $categories;
-
-    #[ORM\OneToMany(targetEntity: RealEstateAnnouncement::class, mappedBy: 'category')]
+    #[ORM\OneToMany(targetEntity: RealEstateAnnouncement::class, mappedBy: 'service')]
     private Collection $realEstateAnnouncements;
+
+    #[ORM\OneToMany(targetEntity: UserCarAnnouncement::class, mappedBy: 'service')]
+    private Collection $userCarAnnouncements;
+
+    #[ORM\OneToMany(targetEntity: AttributeCategoryService::class, mappedBy: "service")]
+    private Collection $attributeCategoryServices;
 
     public function __construct()
     {
         $this->users = new ArrayCollection();
-        $this->categories = new ArrayCollection();
+        $this->userCarAnnouncements = new ArrayCollection();
         $this->realEstateAnnouncements = new ArrayCollection();
+        $this->attributeCategoryServices = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -114,25 +120,9 @@ class Service
         return $this->users;
     }
 
-    public function getCategories(): Collection
+    public function getAttributeCategoryServices(): Collection
     {
-        return $this->categories;
-    }
-
-    public function addCategory(Category $category): self
-    {
-        if (! $this->categories->contains($category)) {
-            $this->categories->add($category);
-        }
-
-        return $this;
-    }
-
-    public function removeCategory(Category $category): void
-    {
-        if ($this->categories->contains($category)) {
-            $this->categories->removeElement($category);
-        }
+        return $this->attributeCategoryServices;
     }
 
     public function getIsMain(): ?bool
@@ -150,6 +140,11 @@ class Service
     public function getRealEstateAnnouncements(): Collection
     {
         return $this->realEstateAnnouncements;
+    }
+
+    public function getUserCarAnnouncements(): Collection
+    {
+        return $this->userCarAnnouncements;
     }
 
     public function getKey(): ?string

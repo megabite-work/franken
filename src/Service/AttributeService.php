@@ -9,8 +9,10 @@ use App\Dto\Attribute\AttributeQueryDto;
 use App\Dto\Attribute\AttributeRequestDto;
 use App\Dto\Response\ListResponse;
 use App\Entity\Attribute;
+use App\Entity\AttributeCategoryService;
 use App\Entity\AttributeValue;
 use App\Entity\Category;
+use App\Entity\Service;
 use App\Exception\ErrorException;
 use App\Repository\AttributeRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -51,13 +53,15 @@ final class AttributeService
             ->setHasComment($dto->hasComment)
             ->setHasOther($dto->hasOther)
             ->setIsMultipleSelect($dto->isMultipleSelect);
-
-        if ($dto->categoryId !== null) {
-            $category = $this->em->getReference(Category::class, $dto->categoryId);
-            $attribute->addCategory($category);
-        }
-
         $this->em->persist($attribute);
+
+        $category = $this->em->getReference(Category::class, $dto->categoryId);
+        $service = $this->em->getReference(Service::class, $dto->serviceId);
+        $attributeCategoryService = (new AttributeCategoryService())
+            ->setCategory($category)
+            ->setService($service)
+            ->setAttribute($attribute);
+        $this->em->persist($attributeCategoryService);
 
         if ($dto->attributeValues) {
             foreach ($dto->attributeValues as $attributeValue) {
@@ -82,9 +86,23 @@ final class AttributeService
             ->setHasOther($dto->hasOther)
             ->setIsMultipleSelect($dto->isMultipleSelect);
 
-        if ($dto->categoryId !== null) {
+        if ($dto->newCategoryId !== null || $dto->newServiceId !== null) {
             $category = $this->em->getReference(Category::class, $dto->categoryId);
-            $attribute->addCategory($category);
+            $service = $this->em->getReference(Service::class, $dto->serviceId);
+            $newCategory = $this->em->getReference(Category::class, $dto->newCategoryId ?? $dto->categoryId);
+            $newService = $this->em->getReference(Service::class, $dto->newServiceId ?? $dto->serviceId);
+            $newAttributeCategoryService = $this->em
+                ->getRepository(AttributeCategoryService::class)
+                ->findOneBy(['category' => $newCategory, 'service' => $newService, 'attribute' => $attribute]);
+
+            if ($newAttributeCategoryService === null) {
+                $attributeCategoryService = $this->em
+                    ->getRepository(AttributeCategoryService::class)
+                    ->findOneBy(['category' => $category, 'service' => $service, 'attribute' => $attribute]);
+                $attributeCategoryService->setCategory($newCategory)
+                    ->setService($newService)
+                    ->setAttribute($attribute);
+            }
         }
     }
 

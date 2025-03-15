@@ -16,7 +16,5 @@ final readonly class ServiceQueryDto
         public ?string $title = null,
         #[Assert\Type(type: ['bool'])]
         public ?bool $isMain = false,
-        #[Assert\Type(type: ['bool'])]
-        public ?bool $withCategories = false,
     ) {}
 }

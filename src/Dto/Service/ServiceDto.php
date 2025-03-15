@@ -16,38 +16,7 @@ final readonly class ServiceDto
         public ?array $description = ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'en' => 'Lorem ipsum dolor sit amet.'],
         public ?float $price = 10000,
         public bool $isMain = false,
-        public ?array $categories = [],
     ) {}
-
-    public static function fromEntityFull(?Service $entity): ?static
-    {
-        return $entity
-            ? new static(
-                id: $entity->getId(),
-                title: $entity->getTitle(),
-                image: $entity->getImage(),
-                description: $entity->getDescription(),
-                price: $entity->getPrice(),
-                isMain: $entity->getIsMain(),
-                categories: CategoryDto::fromEntities($entity->getCategories()->toArray()),
-            )
-            : null;
-    }
-
-    public static function fromEntityWithCategories(?Service $entity): ?static
-    {
-        return $entity
-            ? new static(
-                id: $entity->getId(),
-                title: $entity->getTitle(),
-                image: $entity->getImage(),
-                description: $entity->getDescription(),
-                price: $entity->getPrice(),
-                isMain: $entity->getIsMain(),
-                categories: CategoryDto::fromEntities($entity->getCategories()->toArray()),
-            )
-            : null;
-    }
 
     public static function fromEntity(?Service $entity): ?static
     {
@@ -59,7 +28,6 @@ final readonly class ServiceDto
                 description: $entity->getDescription(),
                 price: $entity->getPrice(),
                 isMain: $entity->getIsMain(),
-                categories: null,
             )
             : null;
     }
