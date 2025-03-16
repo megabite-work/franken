@@ -51,8 +51,11 @@ final class Service
         if ($dto->newCategoryId !== null) {
             $category = $this->em->getReference(Category::class, $dto->categoryId);
             $newCategory = $this->em->getReference(Category::class, $dto->newCategoryId);
-            $attributeCategoryService = $this->em->getRepository(AttributeCategoryService::class)->findOneBy(['category' => $category, 'service' => $service]);
-            $attributeCategoryService->setCategory($newCategory);
+            $attributeCategoryServices = $this->em->getRepository(AttributeCategoryService::class)->findBy(['category' => $category, 'service' => $service]);
+            
+            foreach ($attributeCategoryServices as $attributeCategoryService) {
+                $attributeCategoryService->setCategory($newCategory);
+            }
         }
     }
 
@@ -66,7 +69,7 @@ final class Service
     {
         $data = $this->serviceRepository->findAllByQuery($dto);
 
-        \array_walk_recursive($data, function (&$entity) use ($dto) {
+        \array_walk_recursive($data, function (&$entity) {
             $entity = ServiceDto::fromEntity($entity);
         });
 

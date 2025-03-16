@@ -94,14 +94,15 @@ final class AttributeService
             $newAttributeCategoryService = $this->em
                 ->getRepository(AttributeCategoryService::class)
                 ->findOneBy(['category' => $newCategory, 'service' => $newService, 'attribute' => $attribute]);
+            $attributeCategoryService = $this->em
+                ->getRepository(AttributeCategoryService::class)
+                ->findOneBy(['category' => $category, 'service' => $service, 'attribute' => $attribute]);
 
             if ($newAttributeCategoryService === null) {
-                $attributeCategoryService = $this->em
-                    ->getRepository(AttributeCategoryService::class)
-                    ->findOneBy(['category' => $category, 'service' => $service, 'attribute' => $attribute]);
                 $attributeCategoryService->setCategory($newCategory)
-                    ->setService($newService)
-                    ->setAttribute($attribute);
+                    ->setService($newService);
+            } else {
+                $this->em->remove($attributeCategoryService);
             }
         }
     }
