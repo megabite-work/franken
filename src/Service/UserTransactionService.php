@@ -19,7 +19,7 @@ final class UserTransactionService
         private UserTransactionRepository $userTransactionRepository
     ) {}
 
-    public function create(UserTransactionRequestDto $dto, User $user): void
+    public function create(UserTransactionRequestDto $dto, User $user): UserTransaction
     {
         $userTransaction = (new UserTransaction())
             ->setUser($user)
@@ -27,9 +27,17 @@ final class UserTransactionService
             ->setAmount($dto->amount)
             ->setSource($dto->source)
             ->setWhy($dto->why)
-            ->setStatus(UserTransaction::STATUS_SUCCESS);
-
+            ->setStatus(UserTransaction::STATUS_PENDING);
         $this->em->persist($userTransaction);
+        $this->em->flush();
+
+        return $userTransaction;
+    }
+
+    public function update(int $id, string $status): void
+    {
+        $userTransaction = $this->userTransactionRepository->find($id);
+        $userTransaction->setStatus($status);
     }
 
     public function list(UserTransactionQueryDto $dto): array

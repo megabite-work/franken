@@ -1,14 +1,24 @@
 parameters:
   minio:
-    public_endpoint: "%env(resolve:MINIO_PUBLIC_ENDPOINT)%"
+    publicEndpoint: "%env(resolve:MINIO_PUBLIC_ENDPOINT)%"
     endpoint: "%env(resolve:MINIO_ENDPOINT)%"
-    access_key: "%env(MINIO_USER)%"
-    secret_key: "%env(MINIO_PASSWORD)%"
+    accessKey: "%env(MINIO_USER)%"
+    secretKey: "%env(MINIO_PASSWORD)%"
     bucket: "%env(MINIO_BUCKET)%"
     region: "%env(MINIO_REGION)%"
     secure: "%env(bool:MINIO_SECURE)%"
     version: "latest"
-    use_path_style_endpoint: true
+    usePathStyleEndpoint: true
+  click:
+    merchantId: "%env(CLICK_MERCHANT_ID)%"
+    serviceId: "%env(CLICK_SERVICE_ID)%"
+    secretKey: "%env(CLICK_SECRET_KEY)%"
+    merchantUserId: "%env(CLICK_MERCHANT_USER_ID)%"
+  payme:
+    merchantId: "%env(PAYME_MERCHANT_ID)%"
+    login: "%env(PAYME_LOGIN)%"
+    password: "%env(PAYME_PASSWORD)%"
+    allowedIps: "%env(json:PAYME_PASSWORD)%"
 
 services:
   _defaults:
@@ -30,10 +40,6 @@ services:
       - { name: doctrine.event_listener, event: "loadClassMetadata" }
     calls:
       - [setAnnotationReader, ["@gedmo.mapping.driver.attribute"]]
-
-  App\Service\MinioService:
-    arguments:
-      $config: "%minio%"
 
   app.custom_authenticator:
     class: App\Security\CustomAuthenticator

@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Controller\API\V1;
+
+use App\Controller\AbstractController;
+use App\Dto\Payment\ClickRequstDto;
+use App\Service\Payment\Click\ClickPayment;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
+use Symfony\Component\Routing\Annotation\Route;
+
+#[Route('/payments')]
+class PaymentController extends AbstractController
+{
+    #[Route('/click/prepare', methods: ['POST'])]
+    public function prepare(#[MapRequestPayload] ClickRequstDto $dto, ClickPayment $clickPayment): JsonResponse
+    {
+        return $this->successResponse($clickPayment->prepare($dto));
+    }
+
+    #[Route('/click/complete', methods: ['POST'])]
+    public function complete(#[MapRequestPayload] ClickRequstDto $dto, ClickPayment $clickPayment): JsonResponse
+    {
+        return $this->successResponse($clickPayment->complete($dto));
+    }
+}

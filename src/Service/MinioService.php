@@ -7,6 +7,7 @@ namespace App\Service;
 use App\Exception\ErrorException;
 use Aws\Exception\AwsException;
 use Aws\S3\S3Client;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 class MinioService
@@ -15,24 +16,24 @@ class MinioService
     private string $bucketName;
     private string $endpoint;
 
-    public function __construct(array $config)
+    public function __construct(#[Autowire(param: 'minio')] array $minio)
     {
         $this->s3Client = new S3Client([
-            'version' => $config['version'],
-            'region'  => $config['region'],
-            'endpoint' => $config['endpoint'],
-            'use_path_style_endpoint' => $config['use_path_style_endpoint'],
+            'version' => $minio['version'],
+            'region'  => $minio['region'],
+            'endpoint' => $minio['endpoint'],
+            'use_path_style_endpoint' => $minio['usePathStyleEndpoint'],
             'credentials' => [
-                'key'    => $config['access_key'],
-                'secret' => $config['secret_key'],
+                'key'    => $minio['accessKey'],
+                'secret' => $minio['secretKey'],
             ],
             'http' => [
-                'verify' => $config['secure']
+                'verify' => $minio['secure']
             ]
         ]);
 
-        $this->bucketName = $config['bucket'];
-        $this->endpoint = $config['public_endpoint'];
+        $this->bucketName = $minio['bucket'];
+        $this->endpoint = $minio['publicEndpoint'];
 
         if (!$this->s3Client->doesBucketExist($this->bucketName)) {
             $this->s3Client->createBucket(['Bucket' => $this->bucketName]);

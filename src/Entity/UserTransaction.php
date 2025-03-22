@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserTransactionRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -25,6 +27,7 @@ class UserTransaction
     public const STATUS_SUCCESS = 'success';
     public const STATUS_FAILED = 'failed';
     public const STATUS_PENDING = 'pending';
+    public const STATUS_CENCELLED = 'cenceled';
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -49,6 +52,14 @@ class UserTransaction
 
     #[ORM\Column(length: 255)]
     private ?string $status = null;
+
+    #[ORM\OneToMany(targetEntity: ClickTransaction::class, mappedBy: "userTransaction")]
+    private Collection $clickTransactions;
+
+    public function __construct()
+    {
+        $this->clickTransactions = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -156,6 +167,7 @@ class UserTransaction
             self::STATUS_SUCCESS => ['uz' => 'Muvaffaqiyatli', 'ru' => 'Успешно', 'en' => 'Successful'],
             self::STATUS_FAILED => ['uz' => 'Muvaffaqiyatsiz', 'ru' => 'Неуспешно', 'en' => 'Unsuccessful'],
             self::STATUS_PENDING => ['uz' => 'Kutilmoqda', 'ru' => 'В обработке', 'en' => 'Pending'],
+            self::STATUS_CENCELLED => ['uz' => 'Bekor qilindi', 'ru' => 'Отменено', 'en' => 'Cancelled'],
         };
     }
 
@@ -164,5 +176,10 @@ class UserTransaction
         $this->status = $status;
 
         return $this;
+    }
+
+    public function getClickTransactions(): Collection
+    {
+        return $this->clickTransactions;
     }
 }

@@ -7,6 +7,7 @@ use App\Dto\Response\ErrorResponse;
 use App\Dto\UserTransaction\UserTransactionDto;
 use App\Dto\UserTransaction\UserTransactionQueryDto;
 use App\Dto\UserTransaction\UserTransactionRequestDto;
+use App\Service\Payment\PaymentFactory;
 use App\Service\UserTransactionService;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -85,12 +86,18 @@ class UserTransactionController extends AbstractController
             ),
         ]
     )]
-    public function create(#[MapRequestPayload] UserTransactionRequestDto $dto)
+    public function create(#[MapRequestPayload] UserTransactionRequestDto $dto, PaymentFactory $paymentFactory): JsonResponse
     {
-        $this->userTransactionService->create($dto, $this->getUser());
-        $this->em->flush();
+        $userTransaction = $this->userTransactionService->create($dto, $this->getUser());
 
-        return $this->emptyResponse();
+        if ($dto->provider === null) {
+            return $this->emptyResponse();
+        }
+        
+        $paymentProvider = $paymentFactory->getPaymentProvider($dto->provider);
+        $paymentLink = $paymentProvider->getPaymentLink($userTransaction->getId(), $userTransaction->getAmount());
+
+        return $this->successResponse(compact('paymentLink'));
     }
 
     #[Route('/{id<\d+>}', methods: ['GET'])]
