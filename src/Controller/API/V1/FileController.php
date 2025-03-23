@@ -14,7 +14,7 @@ use Symfony\Component\HttpKernel\Attribute\MapUploadedFile;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[Route('/files')]
+#[Route('/files', format: 'json')]
 #[OA\Tag(name: 'File')]
 class FileController extends AbstractController
 {

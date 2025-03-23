@@ -15,9 +15,9 @@ use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/user-transactions')]
+#[Route('/user-transactions', format: 'json')]
 #[OA\Tag(name: 'User transactions')]
 class UserTransactionController extends AbstractController
 {

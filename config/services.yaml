@@ -40,7 +40,3 @@ services:
       - { name: doctrine.event_listener, event: "loadClassMetadata" }
     calls:
       - [setAnnotationReader, ["@gedmo.mapping.driver.attribute"]]
-
-  app.custom_authenticator:
-    class: App\Security\CustomAuthenticator
-    parent: lexik_jwt_authentication.security.jwt_authenticator

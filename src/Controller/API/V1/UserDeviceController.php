@@ -16,7 +16,7 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Annotation\Route;
 
-#[Route('/devices')]
+#[Route('/devices', format: 'json')]
 #[OA\Tag(name: 'Device')]
 class UserDeviceController extends AbstractController
 {

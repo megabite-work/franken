@@ -19,7 +19,6 @@ class ExceptionListener
         private KernelInterface $kernel
     ) {}
 
-
     public function __invoke(ExceptionEvent $event): void
     {
         $isDebug = $this->kernel->isDebug();
@@ -49,6 +48,7 @@ class ExceptionListener
         $error = ['path' => 'HTTP', 'error' => $exception->getMessage()];
 
         if ($isDebug) {
+            $error['trace'] = $exception->getTrace();
             $error['file'] = $exception->getFile();
             $error['line'] = $exception->getLine();
         }

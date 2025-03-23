@@ -20,7 +20,7 @@ final readonly class PhoneVerifyDto
     public function __construct(
         #[Groups(["verify", "check", "forgot"])]
         #[Assert\NotBlank(groups: ["verify", "check", "forgot"])]
-        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14}$/', groups: ["verify", "check", "forgot"])]
+        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14})$/', groups: ["verify", "check", "forgot"])]
         public string $phone = '+998901234567',
         #[Groups(["check"])]
         #[Assert\NotBlank(groups: ["check"])]

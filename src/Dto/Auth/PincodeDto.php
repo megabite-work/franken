@@ -12,7 +12,7 @@ final readonly class PincodeDto
 {
     public function __construct(
         #[Assert\NotBlank]
-        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14}$/')]
+        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14})$/')]
         #[Exists(entity: User::class, field: 'phone')]
         public string $phone = '+998901234567',
         #[Assert\NotBlank]

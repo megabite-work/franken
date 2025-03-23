@@ -1,106 +1,97 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Security;
 
-use App\Entity\User;
-use Lexik\Bundle\JWTAuthenticationBundle\Exception\ExpiredTokenException;
-use Lexik\Bundle\JWTAuthenticationBundle\Exception\InvalidPayloadException;
-use Lexik\Bundle\JWTAuthenticationBundle\Exception\InvalidTokenException;
-use Lexik\Bundle\JWTAuthenticationBundle\Exception\JWTDecodeFailureException;
-use Lexik\Bundle\JWTAuthenticationBundle\Security\Authenticator\JWTAuthenticator;
-use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
-use Lexik\Bundle\JWTAuthenticationBundle\TokenExtractor\TokenExtractorInterface;
+use App\Security\UserProvider;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Security\Core\Exception\AuthenticationException;
-use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+use Symfony\Component\PropertyAccess\Exception\AccessException;
+use Symfony\Component\PropertyAccess\PropertyAccess;
+use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
-use Symfony\Component\Security\Core\User\UserProviderInterface;
+use Symfony\Component\Security\Http\Authentication\AuthenticationFailureHandlerInterface;
+use Symfony\Component\Security\Http\Authentication\AuthenticationSuccessHandlerInterface;
+use Symfony\Component\Security\Http\Authenticator\JsonLoginAuthenticator;
+use Symfony\Component\Security\Http\Authenticator\Passport\Badge\RememberMeBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Credentials\CustomCredentials;
+use Symfony\Component\Security\Http\Authenticator\Passport\Credentials\PasswordCredentials;
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
-use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
-use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\Security\Http\HttpUtils;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class CustomAuthenticator extends JWTAuthenticator
+class CustomAuthenticator extends JsonLoginAuthenticator
 {
+    private array $options;
+    private PropertyAccessorInterface $propertyAccessor;
+    private ?TranslatorInterface $translator = null;
 
     public function __construct(
-        private JWTTokenManagerInterface $jwtManager,
-        private EventDispatcherInterface $eventDispatcher,
-        private TokenExtractorInterface $tokenExtractor,
-        private UserProviderInterface $userProvider,
-        private ?TranslatorInterface $translator = null,
+        private HttpUtils $httpUtils,
+        private UserProvider $userProvider,
+        private ?AuthenticationSuccessHandlerInterface $successHandler = null,
+        private ?AuthenticationFailureHandlerInterface $failureHandler = null,
+        array $options = [],
+        ?PropertyAccessorInterface $propertyAccessor = null,
     ) {
-        parent::__construct(
-            $jwtManager,
-            $eventDispatcher,
-            $tokenExtractor,
-            $userProvider,
-            $translator
-        );
+        $this->options = array_merge(['username_path' => 'phone', 'password_path' => 'password', 'check_path' => 'api_login_check'], $options);
+        $this->propertyAccessor = $propertyAccessor ?: PropertyAccess::createPropertyAccessor();
+        parent::__construct($httpUtils, $userProvider, $successHandler, $failureHandler, $this->options, $this->propertyAccessor);
     }
 
     public function authenticate(Request $request): Passport
     {
-        $token = $this->getTokenExtractor()->extract($request);
-        if ($token === false) {
-            throw new \LogicException('Unable to extract a JWT token from the request. Also, make sure to call `supports()` before `authenticate()` to get a proper client error.');
-        }
-
         try {
-            if (!$payload = $this->jwtManager->parse($token)) {
-                throw new InvalidTokenException('Invalid JWT Token');
-            }
-        } catch (JWTDecodeFailureException $e) {
-            if (JWTDecodeFailureException::EXPIRED_TOKEN === $e->getReason()) {
-                throw new ExpiredTokenException();
+            $data = json_decode($request->getContent());
+            if (!$data instanceof \stdClass) {
+                throw new BadRequestHttpException('Invalid JSON.');
             }
 
-            throw new InvalidTokenException('Invalid JWT Token', 0, $e);
+            $credential = $this->getCredentials($data);
+        } catch (BadRequestHttpException $e) {
+            $request->setRequestFormat('json');
+
+            throw $e;
         }
 
-        $idClaim = $this->jwtManager->getUserIdClaim();
-        if (!isset($payload[$idClaim])) {
-            throw new InvalidPayloadException($idClaim);
-        }
-
-        $data = $request->toArray();
-        $credentials = !empty($data['password']) ? $data['password'] : null;
-
-        if (empty($credentials)) {
-            throw new AuthenticationException('Please provide password or pincode.');
-        }
-
-        $passport = $this->passportByPincodeOrPassword($credentials, $payload, $idClaim);
-        $passport->setAttribute('payload', $payload);
-        $passport->setAttribute('token', $token);
+        $credentials = strlen($credential['password']) !== 4
+            ? new PasswordCredentials($credential['password'])
+            : new CustomCredentials(
+                function ($pincode, UserInterface $user) {
+                    return password_verify($pincode, $user->getPincode());
+                },
+                $credential['password']
+            );
+        $userBadge = new UserBadge($credential['username'], $this->userProvider->loadUserByIdentifier(...));
+        $passport = new Passport($userBadge, $credentials, [new RememberMeBadge((array) $data)]);
 
         return $passport;
     }
 
-    private function passportByPincodeOrPassword($credentials, $payload, $idClaim): Passport
+    private function getCredentials(\stdClass $data): array
     {
-        return strlen($credentials) === 4
-            ? new Passport(
-                new UserBadge(
-                    (string) $payload[$idClaim],
-                    fn($userIdentifier) => $this->loadUser($payload, $userIdentifier)
-                ),
-                new CustomCredentials(
-                    function ($credentials, UserInterface|User|PasswordAuthenticatedUserInterface $user) {
-                        return password_verify($credentials, $user->getPincode());
-                    },
-                    $credentials
-                )
-            )
-            : new SelfValidatingPassport(
-                new UserBadge(
-                    (string) $payload[$idClaim],
-                    fn($userIdentifier) => $this->loadUser($payload, $userIdentifier)
-                )
-            );
+        $credentials = [];
+        try {
+            $credentials['username'] = $this->propertyAccessor->getValue($data, $this->options['username_path']);
+
+            if (!\is_string($credentials['username']) || '' === $credentials['username']) {
+                throw new BadRequestHttpException(\sprintf('The key "%s" must be a non-empty string.', $this->options['username_path']));
+            }
+        } catch (AccessException $e) {
+            throw new BadRequestHttpException(\sprintf('The key "%s" must be provided.', $this->options['username_path']), $e);
+        }
+
+        try {
+            $credentials['password'] = $this->propertyAccessor->getValue($data, $this->options['password_path']);
+            $this->propertyAccessor->setValue($data, $this->options['password_path'], null);
+
+            if (!\is_string($credentials['password']) || '' === $credentials['password']) {
+                throw new BadRequestHttpException(\sprintf('The key "%s" must be a non-empty string.', $this->options['password_path']));
+            }
+        } catch (AccessException $e) {
+            throw new BadRequestHttpException(\sprintf('The key "%s" must be provided.', $this->options['password_path']), $e);
+        }
+
+        return $credentials;
     }
 }

@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Annotation\Route;
 
-#[Route('/payments')]
+#[Route('/payments', format: 'json')]
 class PaymentController extends AbstractController
 {
     #[Route('/click/prepare', methods: ['POST'])]

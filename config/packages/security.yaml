@@ -24,25 +24,25 @@ security:
       stateless: true
       provider: app_user_provider
       entry_point: jwt
+      custom_authenticators:
+        - App\Security\CustomAuthenticator
       json_login:
         check_path: api_login_check
         username_path: phone
         password_path: password
         success_handler: lexik_jwt_authentication.handler.authentication_success
         failure_handler: lexik_jwt_authentication.handler.authentication_failure
-      jwt:
-        authenticator: app.custom_authenticator
+      jwt: ~
       refresh_jwt:
         check_path: api_refresh_token
-
   access_control:
-    - { path: ^/api/auth/.+, roles: PUBLIC_ACCESS }
-    - { path: ^/api/categories($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
-    - { path: ^/api/real-estate-announcements($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
-    - { path: ^/api/user-car-announcements($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
-    - { path: ^/api/services($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
-    - { path: ^/api/tariffs($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
-    - { path: ^/api/(doc$|doc.json$|dashboard$), roles: ROLE_ADMIN }
+    - { path: ^/api/v1/auth/.+, roles: PUBLIC_ACCESS }
+    - { path: ^/api/v1/categories($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - { path: ^/api/v1/real-estate-announcements($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - { path: ^/api/v1/user-car-announcements($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - { path: ^/api/v1/services($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - { path: ^/api/v1/tariffs($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - { path: ^/api/v1/(doc$|doc.json$|dashboard$), roles: ROLE_ADMIN }
     - { path: ^/api/dashboard($|/.+), roles: ROLE_ADMIN }
     - { path: ^/api/.+, roles: IS_AUTHENTICATED_FULLY }
 
