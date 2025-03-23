@@ -18,7 +18,7 @@ parameters:
     merchantId: "%env(PAYME_MERCHANT_ID)%"
     login: "%env(PAYME_LOGIN)%"
     password: "%env(PAYME_PASSWORD)%"
-    allowedIps: "%env(json:PAYME_PASSWORD)%"
+    allowedIps: "%env(resolve:PAYME_ALLOWED_IPS)%"
 
 services:
   _defaults:

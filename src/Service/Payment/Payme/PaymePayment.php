@@ -6,29 +6,30 @@ namespace App\Service\Payment\Payme;
 
 use App\Exception\ErrorException;
 use App\Service\Payment\PaymentInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 class PaymePayment implements PaymentInterface
 {
-    private int $merchantId;
+    private string $merchantId;
     private string $login;
     private string $password;
-    private array $allowedIps;
+    private string $allowedIps;
 
-    public function __construct(array $config)
+    public function __construct(#[Autowire(param: 'payme')] array $payme,)
     {
         if (
-            empty($config['merchantId']) ||
-            empty($config['login']) ||
-            empty($config['password']) ||
-            empty($config['allowedIps'])
+            empty($payme['merchantId']) ||
+            empty($payme['login']) ||
+            empty($payme['password']) ||
+            empty($payme['allowedIps'])
         ) {
             throw new ErrorException('Payment', 'Invalid Payme configuration');
         }
 
-        $this->merchantId = $config['merchantId'];
-        $this->login = $config['login'];
-        $this->password = $config['password'];
-        $this->allowedIps = $config['allowedIps'];
+        $this->merchantId = $payme['merchantId'];
+        $this->login = $payme['login'];
+        $this->password = $payme['password'];
+        $this->allowedIps = $payme['allowedIps'];
     }
 
     public function getPaymentLink(int $id, float $amount): string

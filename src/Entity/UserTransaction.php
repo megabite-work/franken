@@ -47,7 +47,7 @@ class UserTransaction
     #[ORM\Column(length: 255)]
     private ?string $why = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, nullable: true)]
     private ?string $source = null;
 
     #[ORM\Column(length: 255)]
@@ -141,15 +141,15 @@ class UserTransaction
     public function getSourceUrl(): ?string
     {
         return match ($this->type) {
-            self::WITH_CARD => "/api/bank-cards/{$this->source}",
             self::FOR_TARIFF => "/api/tariffs/{$this->source}",
             self::FOR_PACKAGE => "/api/packages/{$this->source}",
             self::FOR_ANNOUNCEMENT => "/api/announcements/{$this->source}",
             self::FOR_SERVICE => "/api/services/{$this->source}",
+            default => 'Karta orqali',
         };
     }
 
-    public function setSource(string $source): static
+    public function setSource(?string $source): static
     {
         $this->source = $source;
 

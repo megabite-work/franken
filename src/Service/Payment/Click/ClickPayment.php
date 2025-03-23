@@ -38,10 +38,10 @@ class ClickPayment implements PaymentInterface
     public const TRANSACTION_FAILED = -5017;
     public const TRANSACTION_CANCELLED_MESSAGE = 'Transaction cancelled';
 
-    private int $merchantId;
-    private int $serviceId;
+    private string $merchantId;
+    private string $serviceId;
     private string $secretKey;
-    private int $merchantUserId;
+    private string $merchantUserId;
 
     public function __construct(
         #[Autowire(param: 'click')] array $click,

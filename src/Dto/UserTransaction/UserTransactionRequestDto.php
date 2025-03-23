@@ -16,9 +16,10 @@ final readonly class UserTransactionRequestDto
         #[Assert\Choice(choices: ["card", "tariff", "package", "announcement", "service"])]
         public string $why,
         #[Assert\NotBlank]
-        public string $source,
-        #[Assert\NotBlank]
+        #[Assert\Positive]
         public float $amount,
+        #[Assert\NotBlank(allowNull: true)]
+        public ?string $source,
         #[Assert\NotBlank(allowNull: true)]
         #[Assert\Choice(choices: ["click", "payme"])]
         public ?string $provider = null,
