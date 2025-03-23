@@ -24,8 +24,6 @@ security:
       stateless: true
       provider: app_user_provider
       entry_point: jwt
-      custom_authenticators:
-        - App\Security\CustomAuthenticator
       json_login:
         check_path: api_login_check
         username_path: phone
@@ -35,6 +33,8 @@ security:
       jwt: ~
       refresh_jwt:
         check_path: api_refresh_token
+      custom_authenticators:
+        - App\Security\CustomAuthenticator
   access_control:
     - { path: ^/api/v1/auth/.+, roles: PUBLIC_ACCESS }
     - { path: ^/api/v1/categories($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
