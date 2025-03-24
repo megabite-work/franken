@@ -56,9 +56,13 @@ class UserTransaction
     #[ORM\OneToMany(targetEntity: ClickTransaction::class, mappedBy: "userTransaction")]
     private Collection $clickTransactions;
 
+    #[ORM\OneToMany(targetEntity: PaymeTransaction::class, mappedBy: "userTransaction")]
+    private Collection $paymeTransactions;
+
     public function __construct()
     {
         $this->clickTransactions = new ArrayCollection();
+        $this->paymeTransactions = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -181,5 +185,10 @@ class UserTransaction
     public function getClickTransactions(): Collection
     {
         return $this->clickTransactions;
+    }
+
+    public function getPaymeTransactions(): Collection
+    {
+        return $this->paymeTransactions;
     }
 }

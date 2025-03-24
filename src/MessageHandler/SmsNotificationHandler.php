@@ -17,6 +17,6 @@ final class SmsNotificationHandler
 
     public function __invoke(SmsNotification $message): void
     {
-        $this->smsNotificationService->send($message->getPhone(), $message->getText());
+        $this->smsNotificationService->send($message->getPhone(), $message->getData());
     }
 }

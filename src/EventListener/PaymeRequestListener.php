@@ -1,0 +1,73 @@
+<?php
+
+namespace App\EventListener;
+
+use App\Service\Payment\Payme\PaymeErrors;
+use App\Service\Payment\Payme\PaymePayment;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpKernel\Event\RequestEvent;
+use Symfony\Component\HttpKernel\KernelEvents;
+
+final class PaymeRequestListener
+{
+    public function __construct(
+        #[Autowire(param: 'payme')] private array $payme
+    ) {}
+
+    #[AsEventListener(event: KernelEvents::REQUEST)]
+    public function onKernelRequest(RequestEvent $event): void
+    {
+        $request = $event->getRequest();
+
+        if ($request->getPathInfo() !== '/api/v1/payments/payme/webhook') {
+            return;
+        }
+
+        if ($request->getMethod() !== 'POST') {
+            $this->setResponse($event, PaymeErrors::INVALID_HTTP_METHOD);
+        }
+
+        $authorization = $request->headers->get('Authorization');
+
+        if (
+            !$authorization ||
+            !preg_match('/^\s*Basic\s+(\S+)\s*$/i', $authorization, $matches) ||
+            base64_decode($matches[1]) !== $this->payme['login'] . ":" . $this->payme['key']
+        ) {
+            $this->setResponse($event, PaymeErrors::AUTH_ERROR);
+        }
+
+        $ip = $request->getClientIp();
+
+        if (!in_array($ip, $this->payme['allowedIps'])) {
+            $this->setResponse($event, PaymeErrors::AUTH_ERROR);
+        }
+
+        try {
+            $data = $request->toArray();
+        } catch (\Throwable $th) {
+            $this->setResponse($event, PaymeErrors::JSON_RPC_ERROR);
+        }
+
+        if (!isset($data['method']) || !isset($data['params'])) {
+            $this->setResponse($event, PaymeErrors::JSON_PARSING_ERROR);
+        }
+
+        if (!in_array($data['method'], PaymePayment::METHODS)) {
+            $this->setResponse($event, PaymeErrors::METHOD_NOT_FOUND);
+        }
+    }
+
+    private function setResponse(RequestEvent $event, int $code): void
+    {
+        $event->setResponse(
+            new JsonResponse(
+                PaymeErrors::sendError($code)
+            )
+        );
+        
+        return;
+    }
+}
