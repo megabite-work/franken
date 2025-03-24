@@ -1,7 +1,7 @@
 parameters:
   minio:
-    publicEndpoint: "%env(resolve:MINIO_PUBLIC_ENDPOINT)%"
-    endpoint: "%env(resolve:MINIO_ENDPOINT)%"
+    publicEndpoint: "%env(MINIO_PUBLIC_ENDPOINT)%"
+    endpoint: "%env(MINIO_ENDPOINT)%"
     accessKey: "%env(MINIO_USER)%"
     secretKey: "%env(MINIO_PASSWORD)%"
     bucket: "%env(MINIO_BUCKET)%"
@@ -18,7 +18,7 @@ parameters:
     merchantId: "%env(PAYME_MERCHANT_ID)%"
     login: "%env(PAYME_LOGIN)%"
     password: "%env(PAYME_PASSWORD)%"
-    allowedIps: "%env(resolve:PAYME_ALLOWED_IPS)%"
+    allowedIps: "%env(json:PAYME_ALLOWED_IPS)%"
 
 services:
   _defaults:

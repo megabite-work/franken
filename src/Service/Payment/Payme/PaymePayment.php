@@ -13,7 +13,7 @@ class PaymePayment implements PaymentInterface
     private string $merchantId;
     private string $login;
     private string $password;
-    private string $allowedIps;
+    private array $allowedIps;
 
     public function __construct(#[Autowire(param: 'payme')] array $payme,)
     {
