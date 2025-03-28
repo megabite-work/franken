@@ -48,13 +48,13 @@ class UserCarAnnouncement
     #[ORM\Column]
     private ?float $price = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $images = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $videos = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $address = null;
 
     #[ORM\Column(nullable: true)]
@@ -63,13 +63,13 @@ class UserCarAnnouncement
     #[ORM\Column(nullable: true)]
     private ?string $status = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $priceOptions = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $details = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $fuelType = null;
 
     #[ORM\Column(nullable: true)]

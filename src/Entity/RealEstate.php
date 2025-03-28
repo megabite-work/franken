@@ -26,7 +26,7 @@ class RealEstate
     #[ORM\Column(length: 255)]
     private ?string $title = null;
 
-    #[ORM\Column(type: 'json_unicode')]
+    #[ORM\Column(type: 'json_unicode', options: ['jsonb' => true])]
     private ?array $address = null;
 
     #[ORM\Column(nullable: true)]

@@ -23,7 +23,7 @@ class Attribute
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: 'json_unicode')]
+    #[ORM\Column(type: 'json_unicode', options: ['jsonb' => true])]
     private ?array $title = null;
 
     #[ORM\Column(length: 255)]

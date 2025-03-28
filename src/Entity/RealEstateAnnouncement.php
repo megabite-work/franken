@@ -45,13 +45,13 @@ class RealEstateAnnouncement
     #[ORM\Column]
     private ?float $price = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $images = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $videos = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $address = null;
 
     #[ORM\Column(nullable: true)]
@@ -63,22 +63,22 @@ class RealEstateAnnouncement
     #[ORM\Column(nullable: true)]
     private ?string $status = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $surroundingObjects = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $priceOptions = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $details = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $infrastructures = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $additionalDetails = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $additionalFacility = null;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -102,19 +102,19 @@ class RealEstateAnnouncement
     #[ORM\Column(nullable: true)]
     private ?string $bussinessType = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $buildingMaterials = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $buildingStyle = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $homeDetails = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $homePlan = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $equipment = null;
 
     #[ORM\Column(type: 'text', nullable: true)]

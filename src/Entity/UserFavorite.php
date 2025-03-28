@@ -16,7 +16,7 @@ class UserFavorite
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $filter = null;
 
     #[ORM\Column(nullable: true)]

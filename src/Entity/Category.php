@@ -25,7 +25,7 @@ class Category
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: 'json_unicode')]
+    #[ORM\Column(type: 'json_unicode', options: ['jsonb' => true])]
     protected ?array $title = null;
 
     #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'childrens')]

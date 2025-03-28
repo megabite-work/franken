@@ -24,7 +24,7 @@ class Service
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: 'json_unicode')]
+    #[ORM\Column(type: 'json_unicode', options: ['jsonb' => true])]
     protected ?array $title = null;
 
     #[ORM\Column]
@@ -33,7 +33,7 @@ class Service
     #[ORM\Column(nullable: true)]
     protected ?string $image = null;
 
-    #[ORM\Column(type: 'json_unicode', nullable: true)]
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     protected ?array $description = null;
 
     #[ORM\Column]

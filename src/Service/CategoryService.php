@@ -48,13 +48,12 @@ final class CategoryService
     public function delete(int $id, bool $force = false): void
     {
         $category = $this->categoryRepository->findById($id);
-
-        if (! $category->getChildrens()->isEmpty()) {
+        
+        if ($category->getChildrens()->isEmpty() === false) {
             if ($force === true) {
-                $category->getChildrens()
-                    ->map(
-                        fn(Category $child) => $this->em->remove($child)
-                    );
+                foreach ($category->getChildrens() as $child) {
+                    $this->em->remove($child);
+                }
             } else {
                 throw new ErrorException('Category', 'Category has childrens');
             }
