@@ -9,6 +9,7 @@ use App\Dto\Category\CategoryQueryDto;
 use App\Dto\Category\CategoryRequestDto;
 use App\Dto\Response\ListResponse;
 use App\Entity\Category;
+use App\Exception\ErrorException;
 use App\Repository\CategoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -35,16 +36,30 @@ final class CategoryService
     {
         $category = $this->categoryRepository->findById($id);
         $category->setTitle($dto->title);
-        
+
         if ($dto->parentId !== null && $category->getParent()?->getId() !== $dto->parentId) {
             $parent = $this->em->getReference(Category::class, $dto->parentId);
             $category->setParent($parent);
+        } elseif ($dto->parentId === null) {
+            $category->setParent(null);
         }
     }
-    
-    public function delete(int $id): void
+
+    public function delete(int $id, bool $force = false): void
     {
-        $category = $this->categoryRepository->find($id);
+        $category = $this->categoryRepository->findById($id);
+
+        if (! $category->getChildrens()->isEmpty()) {
+            if ($force === true) {
+                $category->getChildrens()
+                    ->map(
+                        fn(Category $child) => $this->em->remove($child)
+                    );
+            } else {
+                throw new ErrorException('Category', 'Category has childrens');
+            }
+        }
+
         $this->em->remove($category);
     }
 

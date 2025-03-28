@@ -15,6 +15,7 @@ use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
@@ -27,8 +28,10 @@ class CategoryController extends AbstractController
     public function __construct(
         private CategoryService $categoryService,
         private EntityManagerInterface $em,
-        protected ValidatorInterface $validator
-    ) {}
+        ValidatorInterface $validator
+    ) {
+        $this->validator = $validator;
+    }
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
@@ -187,10 +190,10 @@ class CategoryController extends AbstractController
             ),
         ]
     )]
-    public function delete(int $id): JsonResponse
+    public function delete(int $id, #[MapQueryParameter] bool $force = false): JsonResponse
     {
         $this->existsValidate($id, 'App\Entity\Category');
-        $this->categoryService->delete($id);
+        $this->categoryService->delete($id, $force);
         $this->em->flush();
 
         return $this->emptyResponse();
