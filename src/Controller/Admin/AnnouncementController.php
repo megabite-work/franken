@@ -13,7 +13,6 @@ use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
 use App\Service\RealEstateAnnouncementService;
 use App\Service\UserCarAnnouncementService;
 use Nelmio\ApiDocBundle\Attribute\Model;
-use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;

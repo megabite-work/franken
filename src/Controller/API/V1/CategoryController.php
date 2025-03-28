@@ -18,6 +18,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/categories", format: 'json')]
 #[OA\Tag(name: 'Category')]
@@ -25,7 +26,8 @@ class CategoryController extends AbstractController
 {
     public function __construct(
         private CategoryService $categoryService,
-        private EntityManagerInterface $em
+        private EntityManagerInterface $em,
+        protected ValidatorInterface $validator
     ) {}
 
     #[Route(path: "", methods: ["GET"])]

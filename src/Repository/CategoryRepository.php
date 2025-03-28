@@ -71,10 +71,10 @@ class CategoryRepository extends ServiceEntityRepository
         }
         if ($dto->title) {
             $qb->andWhere($qb->expr()->orX(
-                $qb->expr()->like("(c.title->>'uz')", ':title'),
-                $qb->expr()->like("(c.title->>'ru')", ':title'),
-                $qb->expr()->like("(c.title->>'en')", ':title')
-            ))->setParameter('title', '%' . $dto->title . '%');
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uz', :title)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'ru', :title)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'en', :title)", 'TRUE')
+            ))->setParameter('title', "%{$dto->title}%");
         }
 
         return $qb;

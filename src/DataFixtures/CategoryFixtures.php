@@ -1,0 +1,42 @@
+<?php
+
+namespace App\DataFixtures;
+
+use App\Entity\Category;
+use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Persistence\ObjectManager;
+
+class CategoryFixtures extends Fixture
+{
+    public const REAL_ESTATE_REFERENCE = 'real-estate';
+    public const TRANSPORT_REFERENCE = 'transport';
+    
+    public function load(ObjectManager $manager): void
+    {
+        foreach ($this->getCategories() as $category) {
+            $categoryEntity = (new Category())
+                ->setTitle($category['title'])
+                ->setParent($category['parent'] ? $this->getReference($category['parent'], Category::class) : null);
+            $manager->persist($categoryEntity);
+            
+            if ($category['parent'] === null) {
+                $this->addReference($category['reference'], $categoryEntity);
+            }
+        }
+        
+        $manager->flush();
+    }
+
+    public function getCategories(): array
+    {
+        return [
+            ['title' => ['uz' => "Ko'chmas mulk", 'ru' => "Недвижимость", 'en' => "Real estate"], 'parent' => null, 'reference' => self::REAL_ESTATE_REFERENCE],
+            ['title' => ['uz' => "Ko'p qavatli uy", 'ru' => "Многоэтажный дом", 'en' => "Multi-storey building"], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['title' => ['uz' => "Individual turar joy", 'ru' => "Индивидуальное размещение", 'en' => "Individual accommodation"], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['title' => ['uz' => "Noturar uy-joy", 'ru' => "Необжитое место", 'en' => "Unsettled place"], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['title' => ['uz' => "Bo'sh yer", 'ru' => "Пустое место", 'en' => "Empty space"], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['title' => ['uz' => "Boshqa", 'ru' => "Другое", 'en' => "Other"], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['title' => ['uz' => "Transport", 'ru' => "Транспорт", 'en' => "Transport"], 'parent' => null, 'reference' => self::TRANSPORT_REFERENCE],
+        ];
+    }
+}
