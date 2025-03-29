@@ -23,6 +23,10 @@ doctrine:
                 alias: App
         controller_resolver:
             auto_mapping: false
+        filters:
+            softdeleteable:
+                class: Gedmo\SoftDeleteable\Filter\SoftDeleteableFilter
+                enabled: true
         dql:
             string_functions:
                 JSONB_ILIKE: App\Doctrine\Query\JsonbIlike
