@@ -12,11 +12,10 @@ final readonly class CategoryQueryDto
     public function __construct(
         #[Exists('App\Entity\Category')]
         public ?int $parentId = null,
-        #[Assert\Type(type: ['string', 'null'])]
+        #[Assert\Length(max: 255)]
         public ?string $title = null,
-        #[Assert\Type(type: ['bool'])]
-        public bool $withParent = false,
-        #[Assert\Type(type: ['bool'])]
-        public bool $withChildrens = false,
+        public ?bool $withParent = null,
+        public ?bool $withChildrens = null,
+        public ?bool $withTrashed = null,
     ) {}
 }

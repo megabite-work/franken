@@ -45,10 +45,10 @@ final class CategoryService
         }
     }
 
-    public function delete(int $id, bool $force = false): void
+    public function delete(int $id, ?bool $force): void
     {
         $category = $this->categoryRepository->findById($id);
-        
+
         if ($category->getChildrens()->isEmpty() === false) {
             if ($force === true) {
                 foreach ($category->getChildrens() as $child) {
@@ -62,6 +62,19 @@ final class CategoryService
         $this->em->remove($category);
     }
 
+    public function restore(int $id, ?bool $withChildren): void
+    {
+        $category = $this->categoryRepository->findById($id);
+
+        if ($category->getChildrens()->isEmpty() === false && $withChildren === true) {
+            foreach ($category->getChildrens() as $child) {
+                $child->setDeletedAt(null);
+            }
+        }
+
+        $category->setDeletedAt(null);
+    }
+
     public function list(CategoryQueryDto $dto): ListResponse
     {
         $data = $this->categoryRepository->findAllByQuery($dto);
@@ -69,9 +82,9 @@ final class CategoryService
         \array_walk_recursive($data, function (&$entity) use ($dto) {
             if ($dto->withParent && $dto->withChildrens) {
                 $entity = CategoryDto::fromEntityFull($entity);
-            } else if ($dto->withParent) {
+            } elseif ($dto->withParent) {
                 $entity = CategoryDto::fromEntityWithParent($entity);
-            } else if ($dto->withChildrens) {
+            } elseif ($dto->withChildrens) {
                 $entity = CategoryDto::fromEntityWithChildrens($entity);
             } else {
                 $entity = CategoryDto::fromEntity($entity);

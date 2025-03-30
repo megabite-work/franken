@@ -7,7 +7,6 @@ namespace App\Controller\API\V1;
 use App\Controller\AbstractController;
 use App\Dto\Category\CategoryDto;
 use App\Dto\Category\CategoryQueryDto;
-use App\Dto\Category\CategoryRequestDto;
 use App\Dto\Response\ErrorResponse;
 use App\Service\CategoryService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -15,9 +14,7 @@ use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
-use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
@@ -101,101 +98,5 @@ class CategoryController extends AbstractController
         $this->existsValidate($id, 'App\Entity\Category');
 
         return $this->successResponse($this->categoryService->show($id));
-    }
-
-    #[Route(path: "", methods: ["POST"])]
-    #[OA\Post(
-        summary: 'Create category',
-        requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: CategoryRequestDto::class, groups: ['create'])),
-            description: "Category data.",
-            required: true
-        ),
-        responses: [
-            new OA\Response(
-                response: 204,
-                description: 'Successfully.',
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function create(
-        #[MapRequestPayload(
-            serializationContext: ['groups' => ['create']],
-            validationGroups: ['create']
-        )] CategoryRequestDto $dto
-    ): JsonResponse {
-        $this->categoryService->create($dto);
-        $this->em->flush();
-
-        return $this->emptyResponse();
-    }
-
-    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
-    #[OA\Patch(
-        summary: 'Update category',
-        requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: CategoryRequestDto::class, groups: ['update'])),
-            description: "Category data.",
-            required: true
-        ),
-        responses: [
-            new OA\Response(
-                response: 204,
-                description: 'Successfully.',
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function update(
-        #[MapRequestPayload(
-            serializationContext: ['groups' => ['update']],
-            validationGroups: ['update']
-        )] CategoryRequestDto $dto,
-        int $id
-    ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\Category');
-        $this->categoryService->update($id, $dto);
-        $this->em->flush();
-
-        return $this->emptyResponse();
-    }
-
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
-    #[OA\Delete(
-        summary: 'Delete category',
-        responses: [
-            new OA\Response(
-                response: 204,
-                description: 'Successfully.',
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function delete(int $id, #[MapQueryParameter] bool $force = false): JsonResponse
-    {
-        $this->existsValidate($id, 'App\Entity\Category');
-        $this->categoryService->delete($id, $force);
-        $this->em->flush();
-
-        return $this->emptyResponse();
     }
 }

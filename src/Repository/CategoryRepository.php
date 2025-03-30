@@ -56,6 +56,9 @@ class CategoryRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, CategoryQueryDto $dto): QueryBuilder
     {
+        if ($dto->withTrashed) {
+            $this->getEntityManager()->getFilters()->disable('softdeleteable');
+        }
         if ($dto->withParent) {
             $qb->addSelect('p')
                 ->leftJoin('c.parent', 'p');
