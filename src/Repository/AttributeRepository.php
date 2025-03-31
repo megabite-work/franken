@@ -21,7 +21,8 @@ class AttributeRepository extends ServiceEntityRepository
     public function findAllByQuery(AttributeQueryDto $dto): array
     {
         $qb = $this->createQueryBuilder('a')
-            ->select('a');
+            ->select('a')
+            ->leftJoin('a.attributeCategoryServices', 'acs');
         $qb = $this->filter($qb, $dto);
 
         return $qb->getQuery()->getResult();
@@ -44,10 +45,10 @@ class AttributeRepository extends ServiceEntityRepository
     {
         $dql = 'SELECT a, acs, c, s
             FROM App\Entity\Attribute a
-            LEFT JOIN a.attibuteCategoryServices acs
+            LEFT JOIN a.attributeCategoryServices acs
             LEFT JOIN acs.category c
             LEFT JOIN acs.service s
-            WHERE c.id = :id';
+            WHERE a.id = :id';
 
         return $this->getEntityManager()
             ->createQuery($dql)
@@ -67,22 +68,20 @@ class AttributeRepository extends ServiceEntityRepository
         }
         if ($dto->categoryId) {
             $category = $this->getEntityManager()->getReference('App\Entity\Category', $dto->categoryId);
-            $qb->join('a.attributeCategoryServices', 'acs')
-                ->andWhere('acs.category = :category')
+            $qb->andWhere('acs.category = :category')
                 ->setParameter('category', $category);
         }
         if ($dto->serviceId) {
             $service = $this->getEntityManager()->getReference('App\Entity\Service', $dto->serviceId);
-            $qb->join('a.attributeCategoryServices', 'acs')
-                ->andWhere('acs.service = :service')
+            $qb->andWhere('acs.service = :service')
                 ->setParameter('service', $service);
         }
         if ($dto->title) {
             $qb->andWhere($qb->expr()->orX(
-                $qb->expr()->like("(a.title->>'uz')", ':title'),
-                $qb->expr()->like("(a.title->>'ru')", ':title'),
-                $qb->expr()->like("(a.title->>'en')", ':title')
-            ))->setParameter('title', '%' . $dto->title . '%');
+                $qb->expr()->eq("JSONB_ILIKE(a.title, 'uz', :title)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(a.title, 'ru', :title)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(a.title, 'en', :title)", 'TRUE')
+            ))->setParameter('title', "%{$dto->title}%");
         }
 
         return $qb;

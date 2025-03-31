@@ -65,15 +65,10 @@ final readonly class AttributeRequestDto
         #[OA\Property(type: 'array', items: new OA\Items(type: 'object', example: ['uz' => 'qiymati', 'ru' => 'значение', 'en' => 'attribute-value']))]
         public ?array $attributeValues,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Type(type: ['bool'])]
-        public bool $hasOther = false,
+        public ?bool $hasOther = false,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Type(type: ['bool'])]
-        public bool $hasComment = false,
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Type(type: ['bool'])]
-        public bool $isMultipleSelect = false,
+        public ?bool $hasComment = false,
+        #[Groups(['create', 'update'])]
+        public ?bool $isMultipleSelect = false,
     ) {}
 }

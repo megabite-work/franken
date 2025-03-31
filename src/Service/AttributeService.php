@@ -89,8 +89,8 @@ final class AttributeService
         if ($dto->newCategoryId !== null || $dto->newServiceId !== null) {
             $category = $this->em->getReference(Category::class, $dto->categoryId);
             $service = $this->em->getReference(Service::class, $dto->serviceId);
-            $newCategory = $this->em->getReference(Category::class, $dto->newCategoryId ?? $dto->categoryId);
-            $newService = $this->em->getReference(Service::class, $dto->newServiceId ?? $dto->serviceId);
+            $newCategory = $dto->newCategoryId ? $this->em->getReference(Category::class, $dto->newCategoryId) : $category;
+            $newService = $dto->newServiceId ? $this->em->getReference(Service::class, $dto->newServiceId) : $service;
             $newAttributeCategoryService = $this->em
                 ->getRepository(AttributeCategoryService::class)
                 ->findOneBy(['category' => $newCategory, 'service' => $newService, 'attribute' => $attribute]);
@@ -111,6 +111,12 @@ final class AttributeService
     {
         $attribute = $this->attributeRepository->find($id);
         $this->em->remove($attribute);
+    }
+
+    public function restore(int $id): void
+    {
+        $attribute = $this->attributeRepository->find($id);
+        $attribute->setDeletedAt(null);
     }
 
     public function list(AttributeQueryDto $dto): ListResponse

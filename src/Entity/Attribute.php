@@ -26,13 +26,13 @@ class Attribute
     #[ORM\Column(type: 'json_unicode', options: ['jsonb' => true])]
     private ?array $title = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, nullable: true)]
     private ?string $key = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $type = null;
 
-    #[ORM\Column(nullable: true)]
+    #[ORM\Column(name: 'position', nullable: true)]
     private ?int $order = null;
 
     #[ORM\Column]

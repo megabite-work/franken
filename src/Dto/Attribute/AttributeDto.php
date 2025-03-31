@@ -18,7 +18,7 @@ final readonly class AttributeDto
         public bool $hasOther = false,
         public bool $hasComment = false,
         public bool $isMultipleSelect = false,
-        public ?array $attributeValues = [],
+        public ?array $attributeValues = null,
     ) {}
 
     public static function fromEntityFull(?Attribute $entity): ?static

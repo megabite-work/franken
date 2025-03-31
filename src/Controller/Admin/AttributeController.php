@@ -200,4 +200,31 @@ class AttributeController extends AbstractController
 
         return $this->emptyResponse();
     }
+
+    #[Route(path: "/{id<\d+>}/restore", methods: ["PATCH"])]
+    #[OA\Patch(
+        summary: 'Restore soft deleted attribute',
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function restore(int $id): JsonResponse
+    {
+        $this->em->getFilters()->disable('softdeleteable');
+        $this->existsValidate($id, 'App\Entity\Attribute');
+        $this->attributeService->restore($id);
+        $this->em->flush();
+
+        return $this->emptyResponse();
+    }
 }
