@@ -30,8 +30,8 @@ class TariffRepository extends ServiceEntityRepository
     private function filter(QueryBuilder $qb, TariffQueryDto $dto): QueryBuilder
     {
         if ($dto->title) {
-            $qb->andWhere('t.title LIKE :title')
-                ->setParameter('title', '%' . $dto->title . '%');
+            $qb->andWhere('LOWER(t.title) LIKE LOWER(:title)')
+                ->setParameter('title', "%{$dto->title}%");
         }
         if ($dto->billingCycle) {
             $qb->andWhere('t.billingCycle = :billingCycle')

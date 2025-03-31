@@ -23,7 +23,7 @@ class Tariff
     #[ORM\Column(length: 255)]
     private ?string $title = null;
 
-    #[ORM\Column]
+    #[ORM\Column(name: '`limit`')]
     private ?int $limit = 0;
 
     #[ORM\Column]
@@ -36,7 +36,7 @@ class Tariff
     private ?string $billingCycle = 'monthly';
 
     #[ORM\Column]
-    private ?\DateTimeInterface $expiresAt = null;
+    private ?\DateTime $expiresAt = null;
 
     public function getId(): ?int
     {
@@ -91,12 +91,12 @@ class Tariff
         return $this;
     }
 
-    public function getExpiresAt(): ?\DateTimeInterface
+    public function getExpiresAt(): ?\DateTime
     {
         return $this->expiresAt;
     }
 
-    public function setExpiresAt(?\DateTimeInterface $expiresAt): self
+    public function setExpiresAt(?\DateTime $expiresAt): self
     {
         $this->expiresAt = $expiresAt;
 

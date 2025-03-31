@@ -27,7 +27,7 @@ final class TariffService
             ->setPrice($dto->price)
             ->setSale($dto->sale)
             ->setBillingCycle($dto->billingCycle)
-            ->setExpiresAt($dto->expiresAt);
+            ->setExpiresAt(new \DateTime($dto->expiresAt));
         $this->em->persist($tariff);
     }
 
@@ -39,13 +39,19 @@ final class TariffService
             ->setPrice($dto->price)
             ->setSale($dto->sale)
             ->setBillingCycle($dto->billingCycle)
-            ->setExpiresAt($dto->expiresAt);
+            ->setExpiresAt(new \DateTime($dto->expiresAt));
     }
     
     public function delete(int $id): void
     {
         $tariff = $this->tariffRepository->find($id);
         $this->em->remove($tariff);
+    }
+
+    public function restore(int $id): void
+    {
+        $tariff = $this->tariffRepository->find($id);
+        $tariff->setDeletedAt(null);
     }
 
     public function list(TariffQueryDto $dto): ListResponse

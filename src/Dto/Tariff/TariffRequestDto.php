@@ -34,7 +34,7 @@ final readonly class TariffRequestDto
         public string $billingCycle = 'monthly',
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\DateTime(format: 'Y-m-d H:i:s', groups: ['create', 'update'])]
-        public \DateTimeInterface|string $expiresAt = '2025-01-01 00:00:00',
+        #[Assert\DateTime(format: 'Y-m-d', groups: ['create', 'update'])]
+        public string $expiresAt = '2025-01-01 00:00:00',
     ) {}
 }
