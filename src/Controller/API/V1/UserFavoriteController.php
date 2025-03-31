@@ -17,6 +17,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/user-favorites", format: 'json')]
 #[OA\Tag(name: 'User Favorite')]
@@ -24,8 +25,11 @@ class UserFavoriteController extends AbstractController
 {
     public function __construct(
         private UserFavoriteService $userFavoriteService,
-        private EntityManagerInterface $em
-    ) {}
+        private EntityManagerInterface $em,
+        ValidatorInterface $validator
+    ) {
+        $this->validator = $validator;
+    }
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(

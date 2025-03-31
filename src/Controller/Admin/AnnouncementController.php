@@ -17,6 +17,7 @@ use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/announcements", format: 'json')]
 #[OA\Tag(name: 'Dashboard Announcements')]
@@ -25,7 +26,10 @@ class AnnouncementController extends AbstractController
     public function __construct(
         private RealEstateAnnouncementService $realEstateAnnouncementService,
         private UserCarAnnouncementService $userCarAnnouncementService,
-    ) {}
+        ValidatorInterface $validator
+    ) {
+        $this->validator = $validator;
+    }
 
     #[Route(path: "/real-estates", methods: ["GET"])]
     #[OA\Get(

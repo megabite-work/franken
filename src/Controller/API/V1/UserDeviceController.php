@@ -15,6 +15,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route('/devices', format: 'json')]
 #[OA\Tag(name: 'Device')]
@@ -22,8 +23,11 @@ class UserDeviceController extends AbstractController
 {
     public function __construct(
         private UserDeviceService $userDeviceService,
-        private EntityManagerInterface $em
-    ) {}
+        private EntityManagerInterface $em,
+        ValidatorInterface $validator
+    ) {
+        $this->validator = $validator;
+    }
 
     #[Route('', methods: ['GET'])]
     #[OA\Get(

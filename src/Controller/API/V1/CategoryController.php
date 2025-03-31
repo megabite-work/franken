@@ -9,7 +9,6 @@ use App\Dto\Category\CategoryDto;
 use App\Dto\Category\CategoryQueryDto;
 use App\Dto\Response\ErrorResponse;
 use App\Service\CategoryService;
-use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -24,7 +23,6 @@ class CategoryController extends AbstractController
 {
     public function __construct(
         private CategoryService $categoryService,
-        private EntityManagerInterface $em,
         ValidatorInterface $validator
     ) {
         $this->validator = $validator;

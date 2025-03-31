@@ -16,6 +16,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route('/user-transactions', format: 'json')]
 #[OA\Tag(name: 'User transactions')]
@@ -23,8 +24,11 @@ class UserTransactionController extends AbstractController
 {
     public function __construct(
         private UserTransactionService $userTransactionService,
-        private EntityManagerInterface $em
-    ) {}
+        private EntityManagerInterface $em,
+        ValidatorInterface $validator
+    ) {
+        $this->validator = $validator;
+    }
 
     #[Route('', methods: ['GET'])]
     #[OA\Get(

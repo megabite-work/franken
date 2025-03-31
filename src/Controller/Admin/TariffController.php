@@ -17,6 +17,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/tariffs", format: 'json')]
 #[OA\Tag(name: 'Dashboard Tariff')]
@@ -24,8 +25,11 @@ class TariffController extends AbstractController
 {
     public function __construct(
         private TariffService $tariffService,
-        private EntityManagerInterface $em
-    ) {}
+        private EntityManagerInterface $em,
+        ValidatorInterface $validator
+    ) {
+        $this->validator = $validator;
+    }
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(

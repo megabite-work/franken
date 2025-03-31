@@ -96,6 +96,8 @@ final class CategoryService
 
     public function show(int $id): CategoryDto
     {
-        return CategoryDto::fromEntityFull($this->categoryRepository->findById($id));
+        return CategoryDto::fromEntityFull(
+            $this->categoryRepository->findById($id)
+        );
     }
 }

@@ -9,13 +9,13 @@ use App\Dto\Response\ErrorResponse;
 use App\Dto\Tariff\TariffDto;
 use App\Dto\Tariff\TariffQueryDto;
 use App\Service\TariffService;
-use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/tariffs", format: 'json')]
 #[OA\Tag(name: 'Tariff')]
@@ -23,8 +23,10 @@ class TariffController extends AbstractController
 {
     public function __construct(
         private TariffService $tariffService,
-        private EntityManagerInterface $em
-    ) {}
+        ValidatorInterface $validator
+    ) {
+        $this->validator = $validator;
+    }
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(

@@ -12,9 +12,9 @@ final readonly class ServiceQueryDto
     public function __construct(
         #[Exists('App\Entity\Category')]
         public ?int $categoryId = null,
-        #[Assert\Type(type: ['string', 'null'])]
+        #[Assert\Length(max: 255)]
         public ?string $title = null,
-        #[Assert\Type(type: ['bool'])]
-        public ?bool $isMain = false,
+        public ?bool $isMain = null,
+        public ?bool $withTrashed = null,
     ) {}
 }

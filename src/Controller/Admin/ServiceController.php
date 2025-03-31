@@ -17,6 +17,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/services", format: 'json')]
 #[OA\Tag(name: 'Dashboard Service')]
@@ -24,8 +25,11 @@ class ServiceController extends AbstractController
 {
     public function __construct(
         private Service $service,
-        private EntityManagerInterface $em
-    ) {}
+        private EntityManagerInterface $em,
+        ValidatorInterface $validator
+    ) {
+        $this->validator = $validator;
+    }
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
@@ -191,6 +195,65 @@ class ServiceController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\Service');
         $this->service->delete($id);
+        $this->em->flush();
+
+        return $this->emptyResponse();
+    }
+
+    #[Route(path: "/{id<\d+>}/restore", methods: ["PATCH"])]
+    #[OA\Patch(
+        summary: 'Restore soft deleted service',
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function restore(int $id): JsonResponse
+    {
+        $this->em->getFilters()->disable('softdeleteable');
+        $this->existsValidate($id, 'App\Entity\Service');
+        $this->service->restore($id);
+        $this->em->flush();
+
+        return $this->emptyResponse();
+    }
+
+    #[Route(path: "/{id<\d+>}/sync", methods: ["PATCH"])]
+    #[OA\Patch(
+        summary: 'Sync categories with service',
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function sync(
+        #[MapRequestPayload(
+            serializationContext: ['groups' => ['sync']],
+            validationGroups: ['sync']
+        )]
+        ServiceRequestDto $dto,
+        int $id
+    ): JsonResponse {
+        $this->existsValidate($id, 'App\Entity\Service');
+        $this->service->sync($id, $dto);
         $this->em->flush();
 
         return $this->emptyResponse();

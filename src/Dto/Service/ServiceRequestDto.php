@@ -12,14 +12,16 @@ use Symfony\Component\Validator\Constraints as Assert;
 final readonly class ServiceRequestDto
 {
     public function __construct(
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create'])]
-        #[Exists('App\Entity\Category', groups: ['create', 'update'])]
-        public ?int $categoryId,
-        #[Groups(['update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['update'])]
-        #[Exists('App\Entity\Category', groups: ['update'])]
-        public ?int $newCategoryId,
+        #[Groups(['sync'])]
+        #[Assert\Count(min: 1, groups: ['sync'])]
+        #[Assert\All(
+            constraints: [
+                new Exists('App\Entity\Category', groups: ['sync'])
+            ],
+            groups: ['sync']
+        )]
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'integer'), example: [1, 2, 3])]
+        public ?array $categoryIds,
         #[Groups(['create', 'update'])]
         #[Assert\Collection(
             fields: [
@@ -30,7 +32,7 @@ final readonly class ServiceRequestDto
             groups: ['create', 'update']
         )]
         #[OA\Property(type: 'object', example: ['uz' => 'xizmat', 'ru' => 'сервис', 'en' => 'service'])]
-        public array $title,
+        public ?array $title,
         #[Groups(['create', 'update'])]
         #[Assert\Collection(
             fields: [
@@ -41,7 +43,7 @@ final readonly class ServiceRequestDto
             groups: ['create', 'update']
         )]
         #[OA\Property(type: 'object', example: ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'en' => 'Lorem ipsum dolor sit amet.'])]
-        public array $description,
+        public ?array $description,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(max: 255, groups: ['create', 'update'])]
@@ -50,8 +52,8 @@ final readonly class ServiceRequestDto
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\PositiveOrZero(groups: ['create', 'update'])]
         public ?float $price = 10000,
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Type(type: ['bool'])]
-        public bool $isMain = false,
+        #[Groups(['create', 'update'])]
+        #[OA\Property(type: 'boolean', example: false)]
+        public ?bool $isMain = false,
     ) {}
 }

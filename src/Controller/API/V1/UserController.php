@@ -12,14 +12,18 @@ use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/users", format: 'json')]
 #[OA\Tag(name: 'User')]
 class UserController extends AbstractController
 {
     public function __construct(
-        private UserService $userService
-    ) {}
+        private UserService $userService,
+        ValidatorInterface $validator
+    ) {
+        $this->validator = $validator;
+    }
 
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(

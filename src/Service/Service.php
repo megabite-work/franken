@@ -12,6 +12,7 @@ use App\Entity\AttributeCategoryService;
 use App\Entity\Category;
 use App\Entity\Service as ServiceEntity;
 use App\Repository\ServiceRepository;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class Service
@@ -23,7 +24,6 @@ final class Service
 
     public function create(ServiceRequestDto $dto): void
     {
-        $category = $this->em->getReference(Category::class, $dto->categoryId);
         $key = $dto->isMain ? substr($dto->title['uz'], 0, 1) : null;
         $service = (new ServiceEntity())
             ->setTitle($dto->title)
@@ -33,28 +33,34 @@ final class Service
             ->setIsMain($dto->isMain)
             ->setKey($key);
         $this->em->persist($service);
-        $attributeCategoryService = (new AttributeCategoryService())
-            ->setCategory($category)
-            ->setService($service);
-        $this->em->persist($attributeCategoryService);
     }
 
     public function update(int $id, ServiceRequestDto $dto): void
     {
-        $service = $this->serviceRepository->findById($id);
-        $service->setTitle($dto->title)
+        $this->serviceRepository->findById($id)
+            ->setTitle($dto->title)
             ->setImage($dto->image)
             ->setDescription($dto->description)
             ->setPrice($dto->price)
             ->setIsMain($dto->isMain);
+    }
 
-        if ($dto->newCategoryId !== null) {
-            $category = $this->em->getReference(Category::class, $dto->categoryId);
-            $newCategory = $this->em->getReference(Category::class, $dto->newCategoryId);
-            $attributeCategoryServices = $this->em->getRepository(AttributeCategoryService::class)->findBy(['category' => $category, 'service' => $service]);
-            
-            foreach ($attributeCategoryServices as $attributeCategoryService) {
-                $attributeCategoryService->setCategory($newCategory);
+    public function sync(int $id, ServiceRequestDto $dto): void
+    {
+        if (empty($dto->categoryIds)) {
+            return;
+        }
+        
+        $existingCategoryIds = $this->serviceRepository->sync($id, $dto->categoryIds);
+        $service = $this->em->getReference('App\Entity\Service', $id);
+        $categories = $this->em->getRepository(Category::class)->findBy(['id' => $dto->categoryIds]);
+
+        foreach ($categories as $category) {
+            if (! \in_array($category->getId(), $existingCategoryIds, true)) {
+                $attributeCategoryService = (new AttributeCategoryService())
+                    ->setCategory($category)
+                    ->setService($service);
+                $this->em->persist($attributeCategoryService);
             }
         }
     }
@@ -63,6 +69,12 @@ final class Service
     {
         $service = $this->serviceRepository->find($id);
         $this->em->remove($service);
+    }
+
+    public function restore(int $id): void
+    {
+        $service = $this->serviceRepository->findById($id);
+        $service->setDeletedAt(null);
     }
 
     public function list(ServiceQueryDto $dto): ListResponse

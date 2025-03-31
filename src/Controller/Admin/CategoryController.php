@@ -200,7 +200,7 @@ class CategoryController extends AbstractController
     }
 
     #[Route(path: "/{id<\d+>}/restore", methods: ["PATCH"])]
-    #[OA\Delete(
+    #[OA\Patch(
         summary: 'Restore soft deleted category',
         responses: [
             new OA\Response(
