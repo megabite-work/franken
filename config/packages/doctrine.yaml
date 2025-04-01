@@ -29,7 +29,8 @@ doctrine:
                 enabled: true
         dql:
             string_functions:
-                JSONB_ILIKE: App\Doctrine\Query\JsonbIlike
+                JSONB_ILIKE: App\Doctrine\Functions\JsonbIlike
+                JSONB_CONTAINS: App\Doctrine\Functions\JsonbContains
 
 when@test:
     doctrine:

@@ -32,8 +32,8 @@ class AttributeValueRepository extends ServiceEntityRepository
     {
         $dql = 'SELECT av, a
             FROM App\Entity\AttributeValue av
-            JOIN v.attribute a
-            WHERE v.id = :id';
+            JOIN av.attribute a
+            WHERE av.id = :id';
 
         return $this->getEntityManager()
             ->createQuery($dql)
@@ -54,10 +54,10 @@ class AttributeValueRepository extends ServiceEntityRepository
         }
         if ($dto->title) {
             $qb->andWhere($qb->expr()->orX(
-                $qb->expr()->like("(av.title->>'uz')", ':title'),
-                $qb->expr()->like("(av.title->>'ru')", ':title'),
-                $qb->expr()->like("(av.title->>'en')", ':title')
-            ))->setParameter('title', '%' . $dto->title . '%');
+                $qb->expr()->eq("JSONB_ILIKE(av.title, 'uz', :title)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(av.title, 'ru', :title)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(av.title, 'en', :title)", 'TRUE')
+            ))->setParameter('title', "%{$dto->title}%");
         }
 
         return $qb;
