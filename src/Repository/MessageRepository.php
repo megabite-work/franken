@@ -30,8 +30,8 @@ class MessageRepository extends ServiceEntityRepository
     private function filter(QueryBuilder $qb, MessageQueryDto $dto): QueryBuilder
     {
         if ($dto->title) {
-            $qb->andWhere('m.title LIKE :title')
-                ->setParameter('title', '%' . $dto->title . '%');
+            $qb->andWhere('LOWER(m.title) LIKE LOWER(:title)')
+                ->setParameter('title', "%{$dto->title}%");
         }
 
         return $qb;

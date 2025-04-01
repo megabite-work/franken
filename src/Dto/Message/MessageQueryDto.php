@@ -10,7 +10,7 @@ final readonly class MessageQueryDto
 {
     public function __construct(
         #[Assert\NotBlank(allowNull: true)]
-        #[Assert\Type(type: ['string', 'null'])]
+        #[Assert\Length(max: 255)]
         public ?string $title = null,
     ) {}
 }

@@ -22,8 +22,6 @@ final readonly class MessageRequestDto
         #[Assert\NotBlank(groups: ['create', 'update'])]
         public string $body = 'Lorem ipsum dolor sit amet.',
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Type(type: ['bool'], groups: ['create', 'update'])]
-        public bool $isPublished = false,
+        public ?bool $isPublished = false,
     ) {}
 }
