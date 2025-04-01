@@ -41,5 +41,8 @@ final readonly class RealEstateAnnouncementQueryDto
         #[Groups(['admin'])]
         #[Assert\Length(min: 3, max: 255, groups: ['admin'])]
         public ?string $district = null,
+        #[Groups(['admin'])]
+        #[Assert\Length(min: 3, max: 255, groups: ['admin'])]
+        public ?string $infrastructures = null,
     ) {}
 }

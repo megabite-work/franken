@@ -76,14 +76,16 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
             $qb->andWhere('rea.status = :status')->setParameter('status', $dto->status);
         }
         if ($dto->region) {
-            $qb->andWhere(
-                $qb->expr()->like("(rea.address->>'region')", ':region')
-            )->setParameter('region', '%' . $dto->region . '%');
+            $qb->andWhere("JSONB_ILIKE(rea.address, 'region', :region) = true")
+                ->setParameter('region', "%{$dto->region}%");
         }
         if ($dto->district) {
-            $qb->andWhere(
-                $qb->expr()->like("(rea.address->>'district')", ':district')
-            )->setParameter('district', '%' . $dto->district . '%');
+            $qb->andWhere("JSONB_ILIKE(rea.address, 'district', :district) = true")
+                ->setParameter('district', "%{$dto->district}%");
+        }
+        if ($dto->infrastructures) {
+            $qb->andWhere("JSONB_OR(rea.infrastructures, :infrastructures) = true")
+                ->setParameter('title', json_encode($dto->infrastructures, JSON_UNESCAPED_UNICODE));
         }
 
         return $qb;

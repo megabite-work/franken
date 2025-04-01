@@ -31,6 +31,7 @@ doctrine:
             string_functions:
                 JSONB_ILIKE: App\Doctrine\Functions\JsonbIlike
                 JSONB_CONTAINS: App\Doctrine\Functions\JsonbContains
+                JSONB_OR: App\Doctrine\Functions\JsonbOr
 
 when@test:
     doctrine:
