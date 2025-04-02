@@ -47,8 +47,6 @@ final readonly class RealEstateAnnouncementDto
         #[Groups(['client', 'admin'])]
         public ?array $infrastructures = [],
         #[Groups(['client', 'admin'])]
-        public ?array $additionalDetails = [],
-        #[Groups(['client', 'admin'])]
         public ?array $additionalFacility = [],
         #[Groups(['client', 'admin'])]
         public ?string $planningImage = null,
@@ -113,7 +111,6 @@ final readonly class RealEstateAnnouncementDto
                 priceOptions: $entity->getPriceOptions(),
                 details: $entity->getDetails(),
                 infrastructures: $entity->getInfrastructures(),
-                additionalDetails: $entity->getAdditionalDetails(),
                 additionalFacility: $entity->getAdditionalFacility(),
                 planningImage: $entity->getPlanningImage(),
                 floorCount: $entity->getFloorCount(),
@@ -154,7 +151,6 @@ final readonly class RealEstateAnnouncementDto
                 priceOptions: $entity->getPriceOptions(),
                 details: $entity->getDetails(),
                 infrastructures: $entity->getInfrastructures(),
-                additionalDetails: $entity->getAdditionalDetails(),
                 additionalFacility: $entity->getAdditionalFacility(),
                 planningImage: $entity->getPlanningImage(),
                 floorCount: $entity->getFloorCount(),
@@ -195,7 +191,6 @@ final readonly class RealEstateAnnouncementDto
                 priceOptions: $entity->getPriceOptions(),
                 details: $entity->getDetails(),
                 infrastructures: $entity->getInfrastructures(),
-                additionalDetails: $entity->getAdditionalDetails(),
                 additionalFacility: $entity->getAdditionalFacility(),
                 planningImage: $entity->getPlanningImage(),
                 floorCount: $entity->getFloorCount(),
@@ -233,7 +228,6 @@ final readonly class RealEstateAnnouncementDto
                 priceOptions: $entity->getPriceOptions(),
                 details: $entity->getDetails(),
                 infrastructures: $entity->getInfrastructures(),
-                additionalDetails: $entity->getAdditionalDetails(),
                 additionalFacility: $entity->getAdditionalFacility(),
                 planningImage: $entity->getPlanningImage(),
                 floorCount: $entity->getFloorCount(),

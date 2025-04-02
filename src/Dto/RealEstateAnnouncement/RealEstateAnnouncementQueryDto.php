@@ -36,13 +36,20 @@ final readonly class RealEstateAnnouncementQueryDto
         #[Assert\Choice(choices: RealEstateAnnouncement::STATUSES, groups: ['admin'])]
         public ?string $status = null,
         #[Groups(['admin'])]
-        #[Assert\Length(min: 3, max: 255, groups: ['admin'])]
+        #[Assert\Length(max: 255, groups: ['admin'])]
         public ?string $region = null,
         #[Groups(['admin'])]
-        #[Assert\Length(min: 3, max: 255, groups: ['admin'])]
+        #[Assert\Length(max: 255, groups: ['admin'])]
         public ?string $district = null,
         #[Groups(['admin'])]
-        #[Assert\Length(min: 3, max: 255, groups: ['admin'])]
-        public ?string $infrastructures = null,
+        #[Assert\All(
+            constraints: [
+                new Assert\NotBlank(groups: ['admin']),
+                new Assert\Length(max: 255, groups: ['admin']),
+                new Assert\Type('string', groups: ['admin'])
+            ],
+            groups: ['admin']
+        )]
+        public ?array $infrastructures = null,
     ) {}
 }

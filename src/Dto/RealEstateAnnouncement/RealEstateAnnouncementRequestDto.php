@@ -41,8 +41,6 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Groups(['create', 'update'])]
         public ?array $infrastructures,
         #[Groups(['create', 'update'])]
-        public ?array $additionalDetails,
-        #[Groups(['create', 'update'])]
         public ?array $additionalFacility,
         #[Groups(['create', 'update'])]
         public ?string $planningImage,

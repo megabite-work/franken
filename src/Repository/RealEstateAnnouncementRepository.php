@@ -51,20 +51,12 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
     private function filter(QueryBuilder $qb, RealEstateAnnouncementQueryDto $dto): QueryBuilder
     {
         if ($dto->categoryId) {
-            $category = $this->getEntityManager()->getReference('App\Entity\Category', $dto->categoryId);
-            $qb->andWhere('rea.category = :category')
-                ->setParameter('category', $category);
+            $qb->andWhere('c.id = :categoryId')
+                ->setParameter('categoryId', $dto->categoryId);
         }
         if ($dto->serviceId) {
-            $service = $this->getEntityManager()->getReference('App\Entity\Service', $dto->serviceId);
-            $qb->andWhere('rea.service = :service')
-                ->setParameter('service', $service);
-        }
-        if ($dto->order) {
-            $qb->orderBy('rea.id', $dto->order);
-        }
-        if ($dto->priceOrder) {
-            $qb->orderBy('rea.price', $dto->priceOrder);
+            $qb->andWhere('s.id = :serviceId')
+                ->setParameter('serviceId', $dto->serviceId);
         }
         if ($dto->from) {
             $qb->andWhere('rea.createdAt >= :from')->setParameter('from', $dto->from);
@@ -77,15 +69,21 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
         }
         if ($dto->region) {
             $qb->andWhere("JSONB_ILIKE(rea.address, 'region', :region) = true")
-                ->setParameter('region', "%{$dto->region}%");
+            ->setParameter('region', "%{$dto->region}%");
         }
         if ($dto->district) {
             $qb->andWhere("JSONB_ILIKE(rea.address, 'district', :district) = true")
-                ->setParameter('district', "%{$dto->district}%");
+            ->setParameter('district', "%{$dto->district}%");
         }
         if ($dto->infrastructures) {
             $qb->andWhere("JSONB_OR(rea.infrastructures, :infrastructures) = true")
-                ->setParameter('title', json_encode($dto->infrastructures, JSON_UNESCAPED_UNICODE));
+            ->setParameter('infrastructures', json_encode($dto->infrastructures, JSON_UNESCAPED_UNICODE));
+        }
+        if ($dto->order) {
+            $qb->orderBy('rea.id', $dto->order);
+        }
+        if ($dto->priceOrder) {
+            $qb->orderBy('rea.price', $dto->priceOrder);
         }
 
         return $qb;

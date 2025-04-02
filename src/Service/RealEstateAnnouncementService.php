@@ -28,7 +28,6 @@ final class RealEstateAnnouncementService
         $service = $this->em->getReference(Service::class, $dto->serviceId);
         $realEstateAnnouncement = (new RealEstateAnnouncement())
             ->setPrice($dto->price)
-            ->setAdditionalDetails($dto->additionalDetails)
             ->setAdditionalFacility($dto->additionalFacility)
             ->setAddress($dto->address)
             ->setArea($dto->area)
@@ -63,7 +62,6 @@ final class RealEstateAnnouncementService
         $realEstateAnnouncement = $this->realEstateAnnouncementRepository->findById($id);
         $realEstateAnnouncement
             ->setPrice($dto->price)
-            ->setAdditionalDetails($dto->additionalDetails)
             ->setAdditionalFacility($dto->additionalFacility)
             ->setAddress($dto->address)
             ->setArea($dto->area)

@@ -61,7 +61,7 @@ class RealEstateAnnouncement
     private ?int $views = 0;
 
     #[ORM\Column(nullable: true)]
-    private ?string $status = null;
+    private ?string $status = self::STATUS_CREATED;
 
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $surroundingObjects = null;
@@ -74,9 +74,6 @@ class RealEstateAnnouncement
 
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $infrastructures = null;
-
-    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
-    private ?array $additionalDetails = null;
 
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $additionalFacility = null;
@@ -138,10 +135,10 @@ class RealEstateAnnouncement
     #[ORM\Column(type: "datetime_immutable")]
     private ?\DateTimeImmutable $sendModerationAt = null;
 
-    #[ORM\Column(type: "datetime_immutable")]
+    #[ORM\Column(type: "datetime_immutable", nullable: true)]
     private ?\DateTimeImmutable $expiredAt = null;
 
-    #[ORM\Column(type: "datetime_immutable")]
+    #[ORM\Column(type: "datetime_immutable", nullable: true)]
     private ?\DateTimeImmutable $stoppedAt = null;
 
     public function getId(): ?int
@@ -291,18 +288,6 @@ class RealEstateAnnouncement
     public function setInfrastructures(?array $infrastructures): self
     {
         $this->infrastructures = $infrastructures;
-
-        return $this;
-    }
-
-    public function getAdditionalDetails(): ?array
-    {
-        return $this->additionalDetails;
-    }
-
-    public function setAdditionalDetails(?array $additionalDetails): self
-    {
-        $this->additionalDetails = $additionalDetails;
 
         return $this;
     }
