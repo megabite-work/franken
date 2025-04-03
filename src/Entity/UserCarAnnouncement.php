@@ -61,7 +61,7 @@ class UserCarAnnouncement
     private ?int $views = 0;
 
     #[ORM\Column(nullable: true)]
-    private ?string $status = null;
+    private ?string $status = self::STATUS_CREATED;
 
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $priceOptions = null;
@@ -117,10 +117,10 @@ class UserCarAnnouncement
     #[ORM\Column(type: "datetime_immutable")]
     private ?\DateTimeImmutable $sendModerationAt = null;
 
-    #[ORM\Column(type: "datetime_immutable")]
+    #[ORM\Column(type: "datetime_immutable", nullable: true)]
     private ?\DateTimeImmutable $expiredAt = null;
 
-    #[ORM\Column(type: "datetime_immutable")]
+    #[ORM\Column(type: "datetime_immutable", nullable: true)]
     private ?\DateTimeImmutable $stoppedAt = null;
 
     public function getId(): ?int
