@@ -37,11 +37,15 @@ class ClickPayment implements PaymentInterface
     public const TRANSACTION_CANCELLED = -9;
     public const TRANSACTION_FAILED = -5017;
     public const TRANSACTION_CANCELLED_MESSAGE = 'Transaction cancelled';
+    private const PREPARE_ACTION = 0;
+    private const COMPLETE_ACTION = 1;
 
     private string $merchantId;
     private string $serviceId;
     private string $secretKey;
     private string $merchantUserId;
+    private ?int $clickTransId = null;
+    private ?string $merchantTransId = null;
 
     public function __construct(
         #[Autowire(param: 'click')] array $click,
@@ -61,6 +65,21 @@ class ClickPayment implements PaymentInterface
         $this->serviceId = $click['serviceId'];
         $this->secretKey = $click['secretKey'];
         $this->merchantUserId = $click['merchantUserId'];
+    }
+
+    public function __invoke(ClickRequstDto $dto): ClickResponseDto
+    {
+        $this->clickTransId = $dto->clickTransId;
+        $this->merchantTransId = $dto->merchantTransId;
+
+        return match ($dto->action) {
+            self::PREPARE_ACTION => $this->prepare($dto),
+            self::COMPLETE_ACTION => $this->complete($dto),
+            default => $this->sendResponse(
+                static::ACTION_NOT_FOUND,
+                static::ACTION_NOT_FOUND_MESSAGE
+            ),
+        };
     }
 
     public function getPaymentLink(int $id, float $amount): string
@@ -109,28 +128,18 @@ class ClickPayment implements PaymentInterface
             ->setErrorNote($dto->errorNote)
             ->setResError($response->error)
             ->setResErrorNote($response->errorNote);
-
         $userTransaction = $this->em->find(UserTransaction::class, $dto->merchantPrepareId);
-        
+
         if ($dto->error === static::SUCCESS && $response->error === static::SUCCESS) {
             $userTransaction->setStatus(UserTransaction::STATUS_SUCCESS);
         }
+
         $this->em->flush();
-            
+
         return $response;
     }
 
     public function validate(ClickRequstDto $dto): ClickResponseDto
-    {
-        $response = new ClickResponseDto(
-            clickTransId: $dto->clickTransId,
-            merchantTransId: $dto->merchantTransId,
-        );
-
-        return $this->payloadValidate($dto, $response);
-    }
-
-    private function payloadValidate(ClickRequstDto $dto, ClickResponseDto $response): ClickResponseDto
     {
         if (!(
             isset($dto->clickTransId) &&
@@ -144,23 +153,23 @@ class ClickPayment implements PaymentInterface
             isset($dto->signString) &&
             isset($dto->clickPaydocId)
         ) || $dto->action == 1 && ! isset($dto->merchantPrepareId)) {
-            $response->error = static::REQUEST_ERROR;
-            $response->errorNote = static::REQUEST_ERROR_MESSAGE;
-
-            return $response;
+            return $this->sendResponse(
+                static::REQUEST_ERROR,
+                static::REQUEST_ERROR_MESSAGE
+            );
         }
 
         if ($dto->error !== 0) {
-            $response->error =  static::TRANSACTION_CANCELLED;
-            $response->errorNote =  static::TRANSACTION_CANCELLED_MESSAGE;
-
-            return $response;
+            return $this->sendResponse(
+                static::TRANSACTION_CANCELLED,
+                static::TRANSACTION_CANCELLED_MESSAGE
+            );
         }
 
-        return $this->signStringValidate($dto, $response);
+        return $this->signStringValidate($dto);
     }
 
-    private function signStringValidate(ClickRequstDto $dto, ClickResponseDto $response): ClickResponseDto
+    private function signStringValidate(ClickRequstDto $dto): ClickResponseDto
     {
         $signString = md5(
             $dto->clickTransId .
@@ -174,47 +183,39 @@ class ClickPayment implements PaymentInterface
         );
 
         if ($signString != $dto->signString) {
-            $response->error = static::SIGN_CHECK_FAILED;
-            $response->errorNote = static::SIGN_CHECK_FAILED_MESSAGE;
-
-            return $response;
+            return $this->sendResponse(
+                static::SIGN_CHECK_FAILED,
+                static::SIGN_CHECK_FAILED_MESSAGE
+            );
         }
 
-        return $this->actionValidate($dto, $response);
+        return $this->paymentValidate($dto);
     }
 
-    private function actionValidate(ClickRequstDto $dto, ClickResponseDto $response): ClickResponseDto
-    {
-        if (!($dto->action == 0 || $dto->action == 1)) {
-            $response->error = static::ACTION_NOT_FOUND;
-            $response->errorNote = static::ACTION_NOT_FOUND_MESSAGE;
-
-            return $response;
-        }
-
-        return $this->paymentValidate($dto, $response);
-    }
-
-    private function paymentValidate(ClickRequstDto $dto, ClickResponseDto $response): ClickResponseDto
+    private function paymentValidate(ClickRequstDto $dto): ClickResponseDto
     {
         $userTransaction = $this->em->find(UserTransaction::class, (int) $dto->merchantTransId);
-        $response->merchantPrepareId = $userTransaction->getId();
+        $response = new ClickResponseDto(
+            clickTransId: $dto->clickTransId,
+            merchantTransId: $dto->merchantTransId,
+            merchantPrepareId: $userTransaction->getId(),
+        );
 
         if ($userTransaction === null) {
-            $response->error = static::USER_NOT_FOUND;
-            $response->errorNote = static::USER_NOT_FOUND_MESSAGE;
-
-            return $response;
+            return $this->sendResponse(
+                static::USER_NOT_FOUND,
+                static::USER_NOT_FOUND_MESSAGE
+            );
         }
 
         if ($dto->action === 1) {
             $userTransaction = $this->em->find(UserTransaction::class, $dto->merchantPrepareId);
 
             if ($userTransaction === null) {
-                $response->error =  static::TRANSACTION_NOT_FOUND;
-                $response->errorNote =  static::TRANSACTION_NOT_FOUND_MESSAGE;
-
-                return $response;
+                return $this->sendResponse(
+                    static::TRANSACTION_NOT_FOUND,
+                    static::TRANSACTION_NOT_FOUND_MESSAGE
+                );
             }
 
             $response->merchantConfirmId = $userTransaction->getId();
@@ -227,44 +228,53 @@ class ClickPayment implements PaymentInterface
             $clickTransaction = $this->em->getRepository(ClickTransaction::class)->findOneBy($criteria);
 
             if ($clickTransaction !== null && $clickTransaction->getError() === static::ALREADY_PAID) {
-                $response->error =  static::ALREADY_PAID;
-                $response->errorNote =  static::ALREADY_PAID_MESSAGE;
-
-                return $response;
+                return $this->sendResponse(
+                    static::ALREADY_PAID,
+                    static::ALREADY_PAID_MESSAGE
+                );
             }
 
             if ($clickTransaction !== null && ($clickTransaction->getError() === static::TRANSACTION_CANCELLED || $dto->error === static::TRANSACTION_FAILED)) {
                 $userTransaction->setStatus(UserTransaction::STATUS_CENCELLED);
-                $response->error =  static::TRANSACTION_CANCELLED;
-                $response->errorNote =  static::TRANSACTION_CANCELLED_MESSAGE;
-
-                return $response;
+                return $this->sendResponse(
+                    static::TRANSACTION_CANCELLED,
+                    static::TRANSACTION_CANCELLED_MESSAGE
+                );
             }
         }
 
         if ($userTransaction->getStatus() === UserTransaction::STATUS_SUCCESS) {
-            $response->error =  static::ALREADY_PAID;
-            $response->errorNote =  static::ALREADY_PAID_MESSAGE;
-
-            return $response;
+            return $this->sendResponse(
+                static::ALREADY_PAID,
+                static::ALREADY_PAID_MESSAGE
+            );
         }
 
         if (abs($userTransaction->getAmount() - $dto->amount) > 0.01) {
-            $response->error =  static::INCORRECT_AMOUNT;
-            $response->errorNote =  static::INCORRECT_AMOUNT_MESSAGE;
-
-            return $response;
+            return $this->sendResponse(
+                static::INCORRECT_AMOUNT,
+                static::INCORRECT_AMOUNT_MESSAGE
+            );
         }
 
         if ($userTransaction->getStatus() === UserTransaction::STATUS_CENCELLED) {
-            $response->error =  static::TRANSACTION_CANCELLED;
-            $response->errorNote =  static::TRANSACTION_CANCELLED_MESSAGE;
-
-            return $response;
+            return $this->sendResponse(
+                static::TRANSACTION_CANCELLED,
+                static::TRANSACTION_CANCELLED_MESSAGE
+            );
         }
 
-        $response->error =  static::SUCCESS;
-        $response->errorNote =  static::SUCCESS_MESSAGE;
+        return $response;
+    }
+
+    private function sendResponse(int $error, string $errorNote): ClickResponseDto
+    {
+        $response = new ClickResponseDto(
+            clickTransId: $this->clickTransId,
+            merchantTransId: $this->merchantTransId,
+            error: $error,
+            errorNote: $errorNote
+        );
 
         return $response;
     }

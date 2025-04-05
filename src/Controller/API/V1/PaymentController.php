@@ -14,20 +14,14 @@ use Symfony\Component\Routing\Annotation\Route;
 #[Route('/payments', format: 'json')]
 class PaymentController extends AbstractController
 {
-    #[Route('/click/prepare', methods: ['POST'])]
-    public function prepare(#[MapRequestPayload] ClickRequstDto $dto, ClickPayment $clickPayment): JsonResponse
+    #[Route('/click', methods: ['POST'])]
+    public function click(#[MapRequestPayload] ClickRequstDto $dto, ClickPayment $clickPayment): JsonResponse
     {
-        return $this->json($clickPayment->prepare($dto));
+        return $this->json($clickPayment($dto));
     }
 
-    #[Route('/click/complete', methods: ['POST'])]
-    public function complete(#[MapRequestPayload] ClickRequstDto $dto, ClickPayment $clickPayment): JsonResponse
-    {
-        return $this->json($clickPayment->complete($dto));
-    }
-
-    #[Route('/payme/webhook', methods: ['POST'])]
-    public function paymeWebhook(#[MapRequestPayload] PaymeRequestDto $dto, PaymePayment $paymePayment): JsonResponse
+    #[Route('/payme', methods: ['POST'])]
+    public function payme(#[MapRequestPayload] PaymeRequestDto $dto, PaymePayment $paymePayment): JsonResponse
     {
         return $this->json($paymePayment($dto));
     }

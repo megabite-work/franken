@@ -4,21 +4,19 @@ security:
   providers:
     app_user_provider:
       id: App\Security\UserProvider
-    in_memory:
+    api_doc_basic_auth:
       memory:
         users:
-          swagger:
-            password: '$2y$13$mMkjrvnxag7xtK5won0z4OCRzrNywGYSLA08qzp/dJXNZAJc5guJG' # ochilaqol
-            roles: [ROLE_ADMIN]
+          '%env(resolve:API_DOC_USERNAME)%':  { password: '%env(API_DOC_PASSWORD)%', roles: [ ROLE_API_DOC ] }
 
   firewalls:
     dev:
       pattern: ^/(_(profiler|wdt)|css|images|js)/
       security: false
     api_doc:
-      pattern: ^/api/doc($|\.json$)
+      pattern: ^/api/doc
       http_basic: ~
-      provider: in_memory
+      provider: api_doc_basic_auth
     api:
       pattern: ^/api
       stateless: true
@@ -31,13 +29,12 @@ security:
         check_path: api_refresh_token
   access_control:
     - { path: ^/api/v1/auth/.+, roles: PUBLIC_ACCESS }
-    - { path: ^/api/v1/payments/click/.+, roles: PUBLIC_ACCESS }
+    - { path: ^/api/v1/payments/(click$|payme$), roles: PUBLIC_ACCESS, methods: ["POST"] }
     - { path: ^/api/v1/categories($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
     - { path: ^/api/v1/real-estate-announcements($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
     - { path: ^/api/v1/user-car-announcements($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
     - { path: ^/api/v1/services($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
     - { path: ^/api/v1/tariffs($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
-    - { path: ^/api/v1/(doc$|doc.json$|dashboard$), roles: ROLE_ADMIN }
     - { path: ^/api/dashboard($|/.+), roles: ROLE_ADMIN }
     - { path: ^/api/.+, roles: IS_AUTHENTICATED_FULLY }
 
