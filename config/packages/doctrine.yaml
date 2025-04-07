@@ -32,6 +32,10 @@ doctrine:
                 JSONB_ILIKE: App\Doctrine\Functions\JsonbIlike
                 JSONB_CONTAINS: App\Doctrine\Functions\JsonbContains
                 JSONB_OR: App\Doctrine\Functions\JsonbOr
+                JSONB_TEXT: App\Doctrine\Functions\JsonbText
+                JSONB_INT: App\Doctrine\Functions\JsonbInt
+                JSONB_FLOAT: App\Doctrine\Functions\JsonbFloat
+                JSONB_NUMERIC: App\Doctrine\Functions\JsonbNumeric
 
 when@test:
     doctrine:

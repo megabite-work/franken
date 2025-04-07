@@ -23,7 +23,9 @@ final readonly class UserCarAnnouncementDto
         #[Groups(['client', 'admin'])]
         public ?int $serviceId = null,
         #[Groups(['client', 'admin'])]
-        public float $price = 0,
+        public ?array $price = null,
+        #[Groups(['client', 'admin'])]
+        public ?string $currency = 'uzs',
         #[Groups(['client', 'admin'])]
         public ?array $images = [],
         #[Groups(['client', 'admin'])]
@@ -86,6 +88,7 @@ final readonly class UserCarAnnouncementDto
                 slug: $entity->getSlug(),
                 serviceId: $entity->getService()->getId(),
                 price: $entity->getPrice(),
+                currency: $entity->getCurrency(),
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
@@ -119,6 +122,7 @@ final readonly class UserCarAnnouncementDto
                 userId: $entity->getUser()->getId(),
                 serviceId: $entity->getService()->getId(),
                 price: $entity->getPrice(),
+                currency: $entity->getCurrency(),
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
@@ -152,6 +156,7 @@ final readonly class UserCarAnnouncementDto
                 categoryId: $entity->getCategory()->getId(),
                 serviceId: $entity->getService()->getId(),
                 price: $entity->getPrice(),
+                currency: $entity->getCurrency(),
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
@@ -182,6 +187,7 @@ final readonly class UserCarAnnouncementDto
                 slug: $entity->getSlug(),
                 serviceId: $entity->getService()->getId(),
                 price: $entity->getPrice(),
+                currency: $entity->getCurrency(),
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),

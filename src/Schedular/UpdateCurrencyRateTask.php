@@ -30,7 +30,7 @@ final class UpdateCurrencyRateTask
             ) {
                 $entity = $repo->findOneBy(['code' => $item['Ccy']]) ?? new CurrencyRate();
                 $entity->setRate(floatval($item['Rate']))
-                    ->setCode($item['Ccy'])
+                    ->setCode(strtolower($item['Ccy']))
                     ->setDate($item['Date'])
                     ->setTitle(
                         [

@@ -19,7 +19,8 @@ final class RealEstateAnnouncementService
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private RealEstateAnnouncementRepository $realEstateAnnouncementRepository
+        private RealEstateAnnouncementRepository $realEstateAnnouncementRepository,
+        private CurrencyRateService $currencyRateService
     ) {}
 
     public function create(RealEstateAnnouncementRequestDto $dto, User $user): void
@@ -27,7 +28,8 @@ final class RealEstateAnnouncementService
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
         $realEstateAnnouncement = (new RealEstateAnnouncement())
-            ->setPrice($dto->price)
+            ->setPrice($this->currencyRateService->convertAnnouncementPrice($dto->price, $dto->currency))
+            ->setCurrency($dto->currency)
             ->setAdditionalFacility($dto->additionalFacility)
             ->setAddress($dto->address)
             ->setArea($dto->area)
@@ -61,7 +63,8 @@ final class RealEstateAnnouncementService
     {
         $realEstateAnnouncement = $this->realEstateAnnouncementRepository->findById($id);
         $realEstateAnnouncement
-            ->setPrice($dto->price)
+            ->setPrice($this->currencyRateService->convertAnnouncementPrice($dto->price, $dto->currency))
+            ->setCurrency($dto->currency)
             ->setAdditionalFacility($dto->additionalFacility)
             ->setAddress($dto->address)
             ->setArea($dto->area)

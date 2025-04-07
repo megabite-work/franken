@@ -64,20 +64,30 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
         if ($dto->to) {
             $qb->andWhere('rea.createdAt <= :to')->setParameter('to', $dto->to);
         }
+        if ($dto->priceFrom) {
+            $qb->andWhere('JSONB_NUMERIC(rea.price, :key) >= :priceFrom')
+                ->setParameter('key', $dto->currency)
+                ->setParameter('priceFrom', $dto->priceFrom);
+        }
+        if ($dto->priceTo) {
+            $qb->andWhere('JSONB_NUMERIC(rea.price, :key) <= :priceTo')
+                ->setParameter('key', $dto->currency)
+                ->setParameter('priceTo', $dto->priceTo);
+        }
         if ($dto->status) {
             $qb->andWhere('rea.status = :status')->setParameter('status', $dto->status);
         }
         if ($dto->region) {
             $qb->andWhere("JSONB_ILIKE(rea.address, 'region', :region) = true")
-            ->setParameter('region', "%{$dto->region}%");
+                ->setParameter('region', "%{$dto->region}%");
         }
         if ($dto->district) {
             $qb->andWhere("JSONB_ILIKE(rea.address, 'district', :district) = true")
-            ->setParameter('district', "%{$dto->district}%");
+                ->setParameter('district', "%{$dto->district}%");
         }
         if ($dto->infrastructures) {
             $qb->andWhere("JSONB_OR(rea.infrastructures, :infrastructures) = true")
-            ->setParameter('infrastructures', json_encode($dto->infrastructures, JSON_UNESCAPED_UNICODE));
+                ->setParameter('infrastructures', json_encode($dto->infrastructures, JSON_UNESCAPED_UNICODE));
         }
         if ($dto->order) {
             $qb->orderBy('rea.id', $dto->order);

@@ -6,6 +6,7 @@ namespace App\Dto\UserCarAnnouncement;
 
 use App\Validator\Exists;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class UserCarAnnouncementRequestDto
 {
@@ -17,7 +18,12 @@ final readonly class UserCarAnnouncementRequestDto
         #[Exists('App\Entity\Service', groups: ['create', 'update'])]
         public ?int $serviceId,
         #[Groups(['create', 'update'])]
-        public float $price = 0,
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Collection(fields: [
+            'uzs' => [new Assert\PositiveOrZero(groups: ['create', 'update'])],
+            'usd' => [new Assert\PositiveOrZero(groups: ['create', 'update'])]
+        ], groups: ['create', 'update'])]
+        public array $price,
         #[Groups(['create', 'update'])]
         public ?array $images = [],
         #[Groups(['create', 'update'])]
@@ -50,5 +56,8 @@ final readonly class UserCarAnnouncementRequestDto
         public ?string $state = null,
         #[Groups(['create', 'update'])]
         public ?int $drivenKm = null,
+        #[Groups(['create', 'update'])]
+        #[Assert\Choice(choices: ['uzs', 'usd'], groups: ['create', 'update'])]
+        public ?string $currency = 'uzs',
     ) {}
 }

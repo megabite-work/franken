@@ -19,7 +19,12 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Exists('App\Entity\Service', groups: ['create', 'update'])]
         public ?int $serviceId,
         #[Groups(['create', 'update'])]
-        public ?float $price,
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Collection(fields: [
+            'uzs' => [new Assert\PositiveOrZero(groups: ['create', 'update'])],
+            'usd' => [new Assert\PositiveOrZero(groups: ['create', 'update'])]
+        ], groups: ['create', 'update'])]
+        public array $price,
         #[Groups(['create', 'update'])]
         public ?array $images,
         #[Groups(['create', 'update'])]
@@ -66,5 +71,8 @@ final readonly class RealEstateAnnouncementRequestDto
         public ?array $homePlan,
         #[Groups(['create', 'update'])]
         public ?array $equipment,
+        #[Groups(['create', 'update'])]
+        #[Assert\Choice(choices: ['uzs', 'usd'], groups: ['create', 'update'])]
+        public ?string $currency = 'uzs',
     ) {}
 }

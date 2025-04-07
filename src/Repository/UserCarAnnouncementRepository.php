@@ -50,14 +50,12 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
     private function filter(QueryBuilder $qb, UserCarAnnouncementQueryDto $dto): QueryBuilder
     {
         if ($dto->categoryId) {
-            $category = $this->getEntityManager()->getReference('App\Entity\Category', $dto->categoryId);
-            $qb->andWhere('uca.category = :category')
-                ->setParameter('category', $category);
+            $qb->andWhere('c.id = :categoryId')
+                ->setParameter('categoryId', $dto->categoryId);
         }
         if ($dto->serviceId) {
-            $service = $this->getEntityManager()->getReference('App\Entity\Service', $dto->serviceId);
-            $qb->andWhere('uca.service = :service')
-                ->setParameter('service', $service);
+            $qb->andWhere('s.id = :serviceId')
+                ->setParameter('serviceId', $dto->serviceId);
         }
         if ($dto->order) {
             $qb->orderBy('uca.id', $dto->order);
@@ -71,18 +69,26 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
         if ($dto->to) {
             $qb->andWhere('uca.createdAt <= :to')->setParameter('to', $dto->to);
         }
+        if ($dto->priceFrom) {
+            $qb->andWhere('JSONB_NUMERIC(uca.price, :key) >= :priceFrom')
+                ->setParameter('key', $dto->currency)
+                ->setParameter('priceFrom', $dto->priceFrom);
+        }
+        if ($dto->priceTo) {
+            $qb->andWhere('JSONB_NUMERIC(uca.price, :key) <= :priceTo')
+                ->setParameter('key', $dto->currency)
+                ->setParameter('priceTo', $dto->priceTo);
+        }
         if ($dto->status) {
             $qb->andWhere('uca.status = :status')->setParameter('status', $dto->status);
         }
         if ($dto->region) {
-            $qb->andWhere(
-                $qb->expr()->like("(uca.address->>'region')", ':region')
-            )->setParameter('region', '%' . $dto->region . '%');
+            $qb->andWhere("JSONB_ILIKE(uca.address, 'region', :region) = true")
+                ->setParameter('region', "%{$dto->region}%");
         }
         if ($dto->district) {
-            $qb->andWhere(
-                $qb->expr()->like("(uca.address->>'district')", ':district')
-            )->setParameter('district', '%' . $dto->district . '%');
+            $qb->andWhere("JSONB_ILIKE(uca.address, 'district', :district) = true")
+                ->setParameter('district', "%{$dto->district}%");
         }
 
         return $qb;

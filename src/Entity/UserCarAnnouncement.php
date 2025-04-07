@@ -45,8 +45,11 @@ class UserCarAnnouncement
     #[ORM\Column(length: 255)]
     private ?string $slug = null;
 
-    #[ORM\Column]
-    private ?float $price = null;
+    #[ORM\Column(type: 'json_unicode', options: ['jsonb' => true])]
+    private ?array $price = null;
+    
+    #[ORM\Column(length: 10)]
+    private ?string $currency = null;
 
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $images = null;
@@ -128,12 +131,12 @@ class UserCarAnnouncement
         return $this->id;
     }
 
-    public function getPrice(): ?float
+    public function getPrice(): ?array
     {
         return $this->price;
     }
 
-    public function setPrice(?float $price): self
+    public function setPrice(?array $price): self
     {
         $this->price = $price;
 
@@ -462,6 +465,18 @@ class UserCarAnnouncement
     public function setMessage(?string $message): self
     {
         $this->message = $message;
+
+        return $this;
+    }
+
+    public function getCurrency(): ?string
+    {
+        return $this->currency;
+    }
+
+    public function setCurrency(?string $currency): self
+    {
+        $this->currency = $currency;
 
         return $this;
     }

@@ -22,6 +22,7 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
             $entity = (new RealEstateAnnouncement())
                 ->setImages($item['images'])
                 ->setPrice($item['price'])
+                ->setCurrency($item['currency'])
                 ->setVideos($item['videos'])
                 ->setAddress($item['address'])
                 ->setArea($item['area'])
@@ -78,7 +79,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                         ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
                     ],
                 ],
-                'price' => 340_000_000,
+                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
+                'currency' => 'uzs',
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona'],
@@ -132,7 +134,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                         ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
                     ],
                 ],
-                'price' => 770_000_000,
+                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
+                'currency' => 'usd',
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona'],
@@ -186,7 +189,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                         ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
                     ],
                 ],
-                'price' => 770_000_000,
+                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
+                'currency' => 'uzs',
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona'],
@@ -235,7 +239,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                         ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
                     ],
                 ],
-                'price' => 340_000_000,
+                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
+                'currency' => 'usd',
                 'videos' => null,
                 'address' => [
                     'region' => 'Toshkent shahri',
@@ -280,7 +285,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                         ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
                     ],
                 ],
-                'price' => 340_000_000,
+                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
+                'currency' => 'uzs',
                 'videos' => null,
                 'address' => [
                     'region' => 'Toshkent shahri',

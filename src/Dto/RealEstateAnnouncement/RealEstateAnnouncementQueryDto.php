@@ -51,5 +51,12 @@ final readonly class RealEstateAnnouncementQueryDto
             groups: ['admin']
         )]
         public ?array $infrastructures = null,
+        #[Groups(['admin', 'client'])]
+        public ?float $priceFrom = null,
+        #[Groups(['admin', 'client'])]
+        public ?float $priceTo = null,
+        #[Groups(['client', 'admin'])]
+        #[Assert\Choice(choices: ['uzs', 'usd'], groups: ['client', 'admin'])]
+        public ?string $currency = 'uzs',
     ) {}
 }

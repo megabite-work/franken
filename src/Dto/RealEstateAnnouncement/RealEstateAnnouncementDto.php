@@ -23,7 +23,9 @@ final readonly class RealEstateAnnouncementDto
         #[Groups(['client', 'admin'])]
         public ?int $serviceId = null,
         #[Groups(['client', 'admin'])]
-        public float $price = 0,
+        public ?array $price = null,
+        #[Groups(['client', 'admin'])]
+        public ?string $currency = 'uzs',
         #[Groups(['client', 'admin'])]
         public ?array $images = [],
         #[Groups(['client', 'admin'])]
@@ -100,6 +102,7 @@ final readonly class RealEstateAnnouncementDto
                 slug: $entity->getSlug(),
                 serviceId: $entity->getService()->getId(),
                 price: $entity->getPrice(),
+                currency: $entity->getCurrency(),
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
@@ -140,6 +143,7 @@ final readonly class RealEstateAnnouncementDto
                 userId: $entity->getUser()->getId(),
                 serviceId: $entity->getService()->getId(),
                 price: $entity->getPrice(),
+                currency: $entity->getCurrency(),
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
@@ -180,6 +184,7 @@ final readonly class RealEstateAnnouncementDto
                 categoryId: $entity->getCategory()->getId(),
                 serviceId: $entity->getService()->getId(),
                 price: $entity->getPrice(),
+                currency: $entity->getCurrency(),
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
@@ -217,6 +222,7 @@ final readonly class RealEstateAnnouncementDto
                 slug: $entity->getSlug(),
                 serviceId: $entity->getService()->getId(),
                 price: $entity->getPrice(),
+                currency: $entity->getCurrency(),
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),

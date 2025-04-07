@@ -22,6 +22,7 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
             $entity = (new UserCarAnnouncement())
                 ->setImages($item['images'])
                 ->setPrice($item['price'])
+                ->setCurrency($item['currency'])
                 ->setVideos($item['videos'])
                 ->setAddress($item['address'])
                 ->setUser($this->em->getReference(User::class, $item['user']))
@@ -61,7 +62,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                         ['url' => 'https://via.placeholder.com/150', 'title' => ''],
                     ],
                 ],
-                'price' => 340_000_000,
+                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
+                'currency' => 'uzs',
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                 ],
@@ -97,7 +99,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                         ['url' => 'https://via.placeholder.com/150', 'title' => ''],
                     ],
                 ],
-                'price' => 340_000_000,
+                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
+                'currency' => 'usd',
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                 ],
@@ -133,7 +136,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                         ['url' => 'https://via.placeholder.com/150', 'title' => ''],
                     ],
                 ],
-                'price' => 340_000_000,
+                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
+                'currency' => 'usd',
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                 ],
@@ -169,7 +173,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                         ['url' => 'https://via.placeholder.com/150', 'title' => ''],
                     ],
                 ],
-                'price' => 340_000_000,
+                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
+                'currency' => 'uzs',
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                 ],
@@ -205,7 +210,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                         ['url' => 'https://via.placeholder.com/150', 'title' => ''],
                     ],
                 ],
-                'price' => 340_000_000,
+                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
+                'currency' => 'usd',
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                 ],

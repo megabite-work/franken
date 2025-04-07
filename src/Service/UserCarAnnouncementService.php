@@ -19,7 +19,8 @@ final class UserCarAnnouncementService
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private UserCarAnnouncementRepository $userCarAnnouncementRepository
+        private UserCarAnnouncementRepository $userCarAnnouncementRepository,
+        private CurrencyRateService $currencyRateService
     ) {}
 
     public function create(UserCarAnnouncementRequestDto $dto, User $user): void
@@ -27,7 +28,8 @@ final class UserCarAnnouncementService
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
         $userCarAnnouncement = (new UserCarAnnouncement())
-            ->setPrice($dto->price)
+            ->setPrice($this->currencyRateService->convertAnnouncementPrice($dto->price, $dto->currency))
+            ->setCurrency($dto->currency)
             ->setAddress($dto->address)
             ->setDetails($dto->details)
             ->setPriceOptions($dto->priceOptions)
@@ -54,7 +56,8 @@ final class UserCarAnnouncementService
     {
         $userCarAnnouncement = $this->userCarAnnouncementRepository->findById($id);
         $userCarAnnouncement
-            ->setPrice($dto->price)
+            ->setPrice($this->currencyRateService->convertAnnouncementPrice($dto->price, $dto->currency))
+            ->setCurrency($dto->currency)
             ->setAddress($dto->address)
             ->setDetails($dto->details)
             ->setPriceOptions($dto->priceOptions)

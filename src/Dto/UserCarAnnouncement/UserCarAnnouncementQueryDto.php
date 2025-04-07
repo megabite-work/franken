@@ -41,5 +41,12 @@ final readonly class UserCarAnnouncementQueryDto
         #[Groups(['admin'])]
         #[Assert\Length(min: 3, max: 255, groups: ['admin'])]
         public ?string $district = null,
+        #[Groups(['admin', 'client'])]
+        public ?float $priceFrom = null,
+        #[Groups(['admin', 'client'])]
+        public ?float $priceTo = null,
+        #[Groups(['client', 'admin'])]
+        #[Assert\Choice(choices: ['uzs', 'usd'], groups: ['client', 'admin'])]
+        public ?string $currency = 'uzs',
     ) {}
 }
