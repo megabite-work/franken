@@ -9,7 +9,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Scheduler\Attribute\AsCronTask;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-#[AsCronTask(expression: '0 1 * * *')]
+#[AsCronTask(expression: '* * * * *', timezone: 'Asia/Tashkent')]
 final class UpdateCurrencyRateTask
 {
     public function __construct(
@@ -29,7 +29,7 @@ final class UpdateCurrencyRateTask
                 && !empty($item['Date'])
             ) {
                 $entity = $repo->findOneBy(['code' => $item['Ccy']]) ?? new CurrencyRate();
-                $entity->setRate($item['Rate'])
+                $entity->setRate(floatval($item['Rate']))
                     ->setCode($item['Ccy'])
                     ->setDate($item['Date'])
                     ->setTitle(
