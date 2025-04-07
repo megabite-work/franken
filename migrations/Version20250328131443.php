@@ -30,6 +30,7 @@ final class Version20250328131443 extends AbstractMigration
         $this->addSql('CREATE INDEX IDX_FE4FBB82B6E62EFA ON attribute_value (attribute_id)');
         $this->addSql('CREATE TABLE category (id SERIAL NOT NULL, parent_id INT DEFAULT NULL, title JSONB NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_64C19C1727ACA70 ON category (parent_id)');
+        $this->addSql('CREATE TABLE currency_rate (id SERIAL NOT NULL, title JSONB NOT NULL, code VARCHAR(255) NOT NULL, rate DOUBLE PRECISION NOT NULL, date VARCHAR(255) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE click_transaction (id SERIAL NOT NULL, user_transaction_id INT NOT NULL, click_trans_id INT NOT NULL, service_id INT NOT NULL, click_paydoc_id INT NOT NULL, merchant_trans_id VARCHAR(255) NOT NULL, merchant_prepare_id INT NOT NULL, amount DOUBLE PRECISION NOT NULL, action INT NOT NULL, error INT NOT NULL, error_note VARCHAR(255) NOT NULL, sign_time VARCHAR(255) NOT NULL, sign_string VARCHAR(255) NOT NULL, res_error INT NOT NULL, res_error_note VARCHAR(255) NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_D664FBB44451456 ON click_transaction (user_transaction_id)');
         $this->addSql('CREATE TABLE file (id SERIAL NOT NULL, file_name VARCHAR(255) NOT NULL, path VARCHAR(255) NOT NULL, description VARCHAR(255) DEFAULT NULL, PRIMARY KEY(id))');
@@ -129,6 +130,7 @@ final class Version20250328131443 extends AbstractMigration
         $this->addSql('DROP TABLE attribute_value');
         $this->addSql('DROP TABLE category');
         $this->addSql('DROP TABLE click_transaction');
+        $this->addSql('DROP TABLE currency_rate');
         $this->addSql('DROP TABLE file');
         $this->addSql('DROP TABLE message');
         $this->addSql('DROP TABLE otp');
