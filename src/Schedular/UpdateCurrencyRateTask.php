@@ -9,7 +9,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Scheduler\Attribute\AsCronTask;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-#[AsCronTask(expression: '* * * * *', timezone: 'Asia/Tashkent')]
+#[AsCronTask(expression: '0 1 * * *', timezone: 'Asia/Tashkent')]
 final class UpdateCurrencyRateTask
 {
     public function __construct(
