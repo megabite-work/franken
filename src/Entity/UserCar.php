@@ -207,4 +207,16 @@ class UserCar
 
         return $this;
     }
+
+    public function getDivision(): ?string
+    {
+        return $this->division;
+    }
+
+    public function setDivision(?string $division): self
+    {
+        $this->division = $division;
+
+        return $this;
+    }
 }

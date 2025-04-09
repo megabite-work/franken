@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Dto\Service;
 
-use App\Dto\Category\CategoryDto;
 use App\Entity\Service;
 
 final readonly class ServiceDto
@@ -28,6 +27,16 @@ final readonly class ServiceDto
                 description: $entity->getDescription(),
                 price: $entity->getPrice(),
                 isMain: $entity->getIsMain(),
+            )
+            : null;
+    }
+
+    public static function fromEntities(?array $entities): ?array
+    {
+        return $entities
+            ? \array_map(
+                fn(Service $entity) => self::fromEntity($entity),
+                $entities
             )
             : null;
     }

@@ -63,6 +63,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: 'user')]
     private Collection $userTransactions;
 
+    #[ORM\OneToOne(targetEntity: Identification::class, inversedBy: 'user', cascade: ['persist', 'remove'])]
+    private ?Identification $identification = null;
+
     public function __construct()
     {
         $this->services = new ArrayCollection();
@@ -226,5 +229,22 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getUserCarAnnouncements(): Collection
     {
         return $this->userCarAnnouncements;
+    }
+
+    public function getIdentification(): ?Identification
+    {
+        return $this->identification;
+    }
+
+    public function setIdentification(?Identification $identification): self
+    {
+        $this->identification = $identification;
+
+        return $this;
+    }
+
+    public function isIdentified(): bool
+    {
+        return $this->identification !== null;
     }
 }

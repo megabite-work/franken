@@ -63,4 +63,14 @@ final readonly class UserTransactionDto
             )
             : null;
     }
+
+    public static function fromEntities(?array $entities): ?array
+    {
+        return $entities
+            ? \array_map(
+                fn(UserTransaction $entity) => self::fromEntity($entity),
+                $entities
+            )
+            : null;
+    }
 }

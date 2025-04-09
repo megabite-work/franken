@@ -2,40 +2,32 @@
 
 namespace App\Service\MyID;
 
-use App\Service\MyID\Exception\ClientException;
+use App\Exception\ErrorException;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mime\Part\Multipart\FormDataPart;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-final class ApiClient implements ApiClientInterface
+final class ApiClient
 {
-    private HttpClientInterface $client;
-
     public function __construct(
-        HttpClientInterface $client,
-        array $requestOptions,
-        private readonly string $clientID,
-        private readonly string $clientSecret,
-        private readonly LoggerInterface $logger
-    ) {
-        $this->client = $client->withOptions($requestOptions);
-    }
+        private readonly HttpClientInterface $MyIdClient,
+        private readonly LoggerInterface $logger,
+        #[Autowire(param: 'myId')] private readonly array $myId,
+    ) {}
 
-    /**
-     * @throws ClientException
-     */
     public function getAccessToken(string $code): ?string
     {
         $formData = new FormDataPart([
             'grant_type' => 'authorization_code',
-            'client_id' => $this->clientID,
-            'client_secret' => $this->clientSecret,
+            'client_id' => $this->myId['clientId'],
+            'client_secret' => $this->myId['clientSecret'],
             'code' => $code,
         ]);
 
         try {
-            $response = $this->client->request(
+            $response = $this->MyIdClient->request(
                 'POST',
                 '/api/v1/oauth2/access-token',
                 [
@@ -49,7 +41,7 @@ final class ApiClient implements ApiClientInterface
                 if (!$data || !isset($data['access_token'])) {
                     $this->logger->error('Invalid response from MyID', ['response' => $response->getContent()]);
 
-                    throw new ClientException('Cannot get access token from MyID, due to error');
+                    throw new ErrorException('MyId', 'Cannot get access token from MyID, due to error');
                 }
 
                 return $data['access_token'];
@@ -60,16 +52,16 @@ final class ApiClient implements ApiClientInterface
             $this->logger->error('Cannot get access token from MyID', ['exception' => $e->getMessage()]);
         }
 
-        throw new ClientException('Cannot get access token from MyID, due to error');
+        throw new ErrorException('MyId', 'Cannot get access token from MyID, due to error');
     }
 
     public function getUserInfo(string $accessToken): array
     {
         try {
-            $response = $this->client->request('GET', '/api/v1/users/me', [
+            $response = $this->MyIdClient->request('GET', '/api/v1/users/me', [
                 'headers' => [
                     'Content-Type' => 'application/json',
-                    'Authorization' => 'Bearer '.$accessToken,
+                    'Authorization' => "Bearer {$accessToken}",
                 ],
             ]);
 
@@ -79,7 +71,7 @@ final class ApiClient implements ApiClientInterface
                 if (!$data || !isset($data['profile'])) {
                     $this->logger->error('Invalid response from MyID', ['response' => $response->getContent()]);
 
-                    throw new ClientException('Cannot get user data from MyID, due to error');
+                    throw new ErrorException('MyId', 'Cannot get user data from MyID, due to error');
                 }
 
                 return $data['profile'];
@@ -88,7 +80,7 @@ final class ApiClient implements ApiClientInterface
             $this->logger->error('Cannot get user data from MyID', ['exception' => $e->getMessage()]);
         }
 
-        throw new ClientException('Cannot get user data from MyID, due to error');
+        throw new ErrorException('MyId', 'Cannot get user data from MyID, due to error');
     }
 
     private function transformProfileData(string $input): string

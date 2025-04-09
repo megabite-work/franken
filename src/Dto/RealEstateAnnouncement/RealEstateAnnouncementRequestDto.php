@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Dto\RealEstateAnnouncement;
 
 use App\Validator\Exists;
-use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 

@@ -20,6 +20,14 @@ parameters:
     key: "%env(PAYME_KEY)%"
     identity: "%env(PAYME_IDENTITY)%"
     allowedIps: "%env(json:PAYME_ALLOWED_IPS)%"
+  myId:
+    clientId: "%env(MYID_CLIENT_ID)%"
+    clientSecret: "%env(MYID_CLIENT_SECRET)%"
+  clientSdk:
+    clientId: "%env(MYID_CLIENT_ID)%"
+    hashId: "%env(MYID_CLIENT_SDK_HASH_ID)%"
+    hash: "%env(MYID_CLIENT_SDK_HASH)%"
+    
 
 services:
   _defaults:

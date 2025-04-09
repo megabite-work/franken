@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 namespace App\Dto\User;
 
+use App\Dto\Identification\IdentificationDto;
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
+use App\Dto\RealEstate\RealEstateDto;
+use App\Dto\Service\ServiceDto;
+use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
+use App\Dto\UserCar\UserCarDto;
+use App\Dto\UserTransaction\UserTransactionDto;
 use App\Entity\User;
 
 final readonly class UserDto
@@ -13,10 +20,14 @@ final readonly class UserDto
         public ?string $username = 'username',
         public ?string $phone = '+998901234567',
         public ?float $balance = 10000,
-        public ?array $realEstates = [],
-        public ?array $transports = [],
-        public ?array $services = [],
-        public ?array $userTransactions = [],
+        public ?array $realEstates = null,
+        public ?array $realEstateAnnouncements = null,
+        public ?array $userCars = null,
+        public ?array $userCarAnnouncements = null,
+        public ?array $services = null,
+        public ?array $userTransactions = null,
+        public ?object $identification = null,
+        public ?bool $isIdentified = null,
     ) {}
 
     public static function fromEntityFull(?User $entity): ?static
@@ -27,10 +38,33 @@ final readonly class UserDto
                 username: $entity->getUsername(),
                 phone: $entity->getPhone(),
                 balance: $entity->getBalance(),
-                realEstates: [],
-                transports: [],
-                services: [],
-                userTransactions: [],
+                realEstates: RealEstateDto::fromEntities($entity->getRealEstates()->toArray()),
+                realEstateAnnouncements: RealEstateAnnouncementDto::fromEntities($entity->getRealEstateAnnouncements()->toArray()),
+                userCars: UserCarDto::fromEntities($entity->getUserCars()->toArray()),
+                userCarAnnouncements: UserCarAnnouncementDto::fromEntities($entity->getUserCarAnnouncements()->toArray()),
+                services: ServiceDto::fromEntities($entity->getServices()->toArray()),
+                userTransactions: UserTransactionDto::fromEntities($entity->getUserTransactions()->toArray()),
+                identification: IdentificationDto::fromEntity($entity->getIdentification()),
+            )
+            : null;
+    }
+
+    public static function forMe(?User $entity): ?static
+    {
+        return $entity
+            ? new static(
+                id: $entity->getId(),
+                username: $entity->getUsername(),
+                phone: $entity->getPhone(),
+                balance: $entity->getBalance(),
+                realEstates: RealEstateDto::fromEntities($entity->getRealEstates()->toArray()),
+                realEstateAnnouncements: RealEstateAnnouncementDto::fromEntities($entity->getRealEstateAnnouncements()->toArray()),
+                userCars: UserCarDto::fromEntities($entity->getUserCars()->toArray()),
+                userCarAnnouncements: UserCarAnnouncementDto::fromEntities($entity->getUserCarAnnouncements()->toArray()),
+                services: ServiceDto::fromEntities($entity->getServices()->toArray()),
+                userTransactions: UserTransactionDto::fromEntities($entity->getUserTransactions()->toArray()),
+                identification: IdentificationDto::fromEntity($entity->getIdentification()),
+                isIdentified: $entity->isIdentified(),
             )
             : null;
     }

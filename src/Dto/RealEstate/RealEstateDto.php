@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Dto\RealEstate;
+
+use App\Entity\RealEstate;
+
+final readonly class RealEstateDto
+{
+    public function __construct(
+        public int $id = 1,
+        public ?string $cadastreCode = null,
+        public ?string $title = null,
+        public ?array $address = null,
+        public ?int $invCost = null,
+        public ?float $totalArea = null,
+        public ?float $landArea = null,
+        public ?float $percentage = null,
+        
+    ) {}
+
+    public static function fromEntity(?RealEstate $entity): ?static
+    {
+        return $entity
+            ? new static(
+                id: $entity->getId(),
+                cadastreCode: $entity->getCadastreCode(),
+                title: $entity->getTitle(),
+                address: $entity->getAddress(),
+                invCost: $entity->getInvCost(),
+                totalArea: $entity->getTotalArea(),
+                landArea: $entity->getLandArea(),
+                percentage: $entity->getPercentage(),
+            )
+            : null;
+    }
+
+    public static function fromEntities(?array $entities): ?array
+    {
+        return $entities
+            ? \array_map(
+                fn (RealEstate $entity) => self::fromEntity($entity),
+                $entities,
+            )
+            : null;
+    }
+}

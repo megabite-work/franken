@@ -31,4 +31,11 @@ final class UserService
             $this->userRepository->find($id)
         );
     }
+
+    public function me(int $id): UserDto
+    {
+        return UserDto::forMe(
+            $this->userRepository->findMe($id)
+        );
+    }
 }

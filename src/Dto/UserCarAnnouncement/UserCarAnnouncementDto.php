@@ -217,4 +217,14 @@ final readonly class UserCarAnnouncementDto
             )
             : null;
     }
+
+    public static function fromEntities(?array $entities): ?array
+    {
+        return $entities
+            ? \array_map(
+                fn(UserCarAnnouncement $entity) => self::fromEntity($entity),
+                $entities
+            )
+            : null;
+    }
 }

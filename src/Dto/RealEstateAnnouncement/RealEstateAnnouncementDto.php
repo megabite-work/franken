@@ -259,4 +259,14 @@ final readonly class RealEstateAnnouncementDto
             )
             : null;
     }
+
+    public static function fromEntities(?array $entities): ?array
+    {
+        return $entities
+            ? \array_map(
+                fn (RealEstateAnnouncement $entity) => self::fromEntity($entity),
+                $entities,
+            )
+            : null;
+    }
 }
