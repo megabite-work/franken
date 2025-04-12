@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller\API\V1;
+namespace App\Controller\Webhook;
 
 use App\Controller\AbstractController;
 use App\Dto\Payment\ClickRequstDto;
@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Annotation\Route;
 
-#[Route('/payments', format: 'json')]
+#[Route('/api/webhooks', format: 'json')]
 class PaymentController extends AbstractController
 {
     #[Route('/click', methods: ['POST'])]

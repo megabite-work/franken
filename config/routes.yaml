@@ -5,9 +5,9 @@ controllers:
     type: attribute
 
 api_login_check:
-    path: /api/auth/login
+    path: /api/v1/auth/login
 api_refresh_token:
-    path: /api/auth/refresh-token
+    path: /api/v1/auth/refresh-token
 
 app_homepage:
     path: /
@@ -16,10 +16,10 @@ app_homepage:
         route: app.swagger_ui
         permanent: true
 
-api_admin_routes:
+admin_routes:
     resource: ../src/Controller/Admin/
     type: attribute
-    prefix: /api/dashboard
+    prefix: /admin
 
 api_v1_routes:
     resource: ../src/Controller/API/V1/
