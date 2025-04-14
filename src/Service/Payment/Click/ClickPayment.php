@@ -132,6 +132,7 @@ class ClickPayment implements PaymentInterface
 
         if ($dto->error === static::SUCCESS && $response->error === static::SUCCESS) {
             $userTransaction->setStatus(UserTransaction::STATUS_SUCCESS);
+            $this->updateUserBalance($userTransaction);
         }
 
         $this->em->flush();
@@ -277,5 +278,13 @@ class ClickPayment implements PaymentInterface
         );
 
         return $response;
+    }
+
+    public function updateUserBalance(UserTransaction $userTransaction): void
+    {
+        if ($userTransaction->getType() === UserTransaction::INPUT) {
+            $user = $userTransaction->getUser();
+            $user->setBalance($user->getBalance() + $userTransaction->getAmount());
+        }
     }
 }

@@ -21,43 +21,40 @@ class IdentificationService
         #[Autowire(param: 'clientSdk')] private array $clientSdk,
     ) {}
 
-    public function create(User $user, string $ip): IdentificationDto
+    public function create(string $ip): IdentificationDto
     {
         $identification = new Identification();
-        $identification->setRequestId(Uuid::v4()->toRfc4122());
-        $identification->setIp($ip);
-        $identification->setExpiredAt(\time() + Identification::DEFAULT_EXPIRATION_TIME);
-        $this->em->persist($identification);
-        $user->setIdentification($identification);
+        $identification->setRequestId(Uuid::v4()->toRfc4122())
+            ->setIp($ip)
+            ->setExpiredAt(\time() + Identification::DEFAULT_EXPIRATION_TIME);
         $client = \base64_encode(\json_encode($this->clientSdk));
+        $this->em->persist($identification);
         $this->em->flush();
 
         return IdentificationDto::forInitialize($identification, $client);
     }
 
-    public function identification(IdentificationRequestDto $dto, string $ip): void
+    public function identification(IdentificationRequestDto $dto, string $ip, User $user): void
     {
         $identification = $this->em
             ->getRepository(Identification::class)
             ->findOneNotExpiredByRequestId($dto->requestId);
-        
+
         if (!$identification || $identification->getIp() !== $ip) {
             throw new ErrorException('MyId', 'Invalid request');
         }
 
-        $this->validateCode($identification, $dto->code);
+        $data = $this->validateCode($dto->code);
+        $identification->setAuthorizationCode($dto->code)
+            ->setUserData($data);
+        $user->setIdentification($identification);
+        $this->em->flush();
     }
 
-    private function validateCode(Identification $identification, string $code): void
+    private function validateCode(string $code): array
     {
         try {
-            $token = $this->apiClient->getAccessToken($code);
-            $data = $this->apiClient->getUserInfo($token);
-            $identification->setAuthorizationCode($code);
-            $identification->setIdentifier($data['profile']['pinfl']);
-            $identification->setIdentifierCode($data['profile']['sdkHash']);
-            $identification->setUserData($data);
-            $this->em->flush();
+            return $this->apiClient->getUserInfo($this->apiClient->getAccessToken($code));
         } catch (\Throwable $th) {
             throw new ErrorException('MyId', 'Invalid request');
         }

@@ -14,7 +14,7 @@ class RealEstate
 {
     use TimestampableEntity;
     use SoftDeleteableEntity;
-    
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -37,6 +37,9 @@ class RealEstate
 
     #[ORM\Column(nullable: true)]
     private ?float $landArea = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?float $extraLandArea = null;
 
     #[ORM\Column(nullable: true)]
     private ?float $percentage = null;
@@ -141,6 +144,18 @@ class RealEstate
     public function setUser(?User $user): self
     {
         $this->user = $user;
+
+        return $this;
+    }
+
+    public function getExtraLandArea(): ?float
+    {
+        return $this->extraLandArea;
+    }
+
+    public function setExtraLandArea(?float $extraLandArea): self
+    {
+        $this->extraLandArea = $extraLandArea;
 
         return $this;
     }

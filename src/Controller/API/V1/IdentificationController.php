@@ -14,6 +14,7 @@ use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Annotation\Route;
 
@@ -49,7 +50,7 @@ class IdentificationController extends AbstractController
     )]
     public function create(Request $request): JsonResponse
     {
-        $data = $this->identificationService->create($this->getUser(), $request->getClientIp());
+        $data = $this->identificationService->create($request->getClientIp());
         $this->em->flush();
 
         return $this->successResponse($data);
@@ -68,7 +69,7 @@ class IdentificationController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 200,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -84,8 +85,8 @@ class IdentificationController extends AbstractController
         #[MapRequestPayload(serializationContext: ['groups' => ['identification']], validationGroups: ['identification'])] IdentificationRequestDto $dto,
         Request $request
     ): JsonResponse {
-        $this->identificationService->identification($dto, $request->getClientIp());
+        $this->identificationService->identification($dto, $request->getClientIp(), $this->getUser());
 
-        return $this->emptyResponse();
+        return $this->emptyResponse(Response::HTTP_OK);
     }
 }

@@ -146,11 +146,11 @@ class PaymePayment implements PaymentInterface
 
     private function createTransaction(): PaymeResponseDto
     {
-        if (!$this->hasParam(['id', 'time', 'amount', 'account'])) {
+        if (!$this->hasParam([$this->identity, 'time', 'amount', 'account'])) {
             return PaymeErrors::sendError(id: $this->requestId, code: PaymeErrors::JSON_RPC_ERROR);
         }
 
-        $transactionId = $this->params['id'];
+        $transactionId = $this->params[$this->identity];
         $time = $this->params['time'];
         $amount = $this->params['amount'];
         $account = $this->params['account'];
@@ -215,11 +215,11 @@ class PaymePayment implements PaymentInterface
 
     private function performTransaction(): PaymeResponseDto
     {
-        if (!$this->hasParam(['id'])) {
+        if (!$this->hasParam([$this->identity])) {
             return PaymeErrors::sendError(id: $this->requestId, code: PaymeErrors::JSON_RPC_ERROR);
         }
 
-        $transactionId = $this->params['id'];
+        $transactionId = $this->params[$this->identity];
         $paymeTransaction = $this->em->getRepository(PaymeTransaction::class)->findByTransactionIdWithUserTransaction($transactionId);
 
         if (!$paymeTransaction) {
@@ -250,6 +250,7 @@ class PaymePayment implements PaymentInterface
         $paymeTransaction->setPerformTime($this->microtime());
         $userTransaction = $paymeTransaction->getUserTransaction();
         $userTransaction->setStatus(UserTransaction::STATUS_SUCCESS);
+        $this->updateUserBalance($userTransaction);
         $this->em->flush();
 
         return $this->successPerformTransaction(
@@ -261,11 +262,11 @@ class PaymePayment implements PaymentInterface
 
     private function cancelTransaction(): PaymeResponseDto
     {
-        if (!$this->hasParam(['id', 'reason'])) {
+        if (!$this->hasParam([$this->identity, 'reason'])) {
             return PaymeErrors::sendError(id: $this->requestId, code: PaymeErrors::JSON_RPC_ERROR);
         }
 
-        $transactionId = $this->params['id'];
+        $transactionId = $this->params[$this->identity];
         $reason = $this->params['reason'];
         $paymeTransaction = $this->em
             ->getRepository(PaymeTransaction::class)
@@ -302,11 +303,11 @@ class PaymePayment implements PaymentInterface
 
     private function checkTransaction(): PaymeResponseDto
     {
-        if (!$this->hasParam('id')) {
+        if (!$this->hasParam($this->identity)) {
             return PaymeErrors::sendError(id: $this->requestId, code: PaymeErrors::JSON_RPC_ERROR);
         }
 
-        $transactionId = $this->params['id'];
+        $transactionId = $this->params[$this->identity];
         $paymeTransaction = $this->em->getRepository(PaymeTransaction::class)->findOneBy(['transactionId' => $transactionId]);
 
         if ($paymeTransaction) {
@@ -343,7 +344,7 @@ class PaymePayment implements PaymentInterface
                 'time' => $paymeTransaction->getCreateTime(),
                 'amount' => $paymeTransaction->getAmount(),
                 'account' => [
-                    'id' => $paymeTransaction->getUserTransaction()->getId(),
+                    $this->identity => $paymeTransaction->getUserTransaction()->getId(),
                 ],
                 'create_time' => $paymeTransaction->getCreateTime(),
                 'perform_time' => $paymeTransaction->getPerformTime() ?? 0,
@@ -361,5 +362,13 @@ class PaymePayment implements PaymentInterface
     private function setFiscalData(): PaymeResponseDto
     {
         return $this->successSetFiscalData();
+    }
+
+    public function updateUserBalance(UserTransaction $userTransaction): void
+    {
+        if ($userTransaction->getType() === UserTransaction::INPUT) {
+            $user = $userTransaction->getUser();
+            $user->setBalance($user->getBalance() + $userTransaction->getAmount());
+        }
     }
 }

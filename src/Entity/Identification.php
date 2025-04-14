@@ -117,6 +117,8 @@ class Identification
     public function setUserData(array $userData): self
     {
         $this->userData = $userData;
+        $this->identifier = $userData['profile']['pinfl'];
+        $this->identifierCode = $userData['profile']['sdkHash'];
 
         return $this;
     }

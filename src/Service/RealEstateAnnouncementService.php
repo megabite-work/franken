@@ -109,7 +109,7 @@ final class RealEstateAnnouncementService
     {
         $data = $this->realEstateAnnouncementRepository->findAllByQuery($dto);
 
-        \array_walk_recursive($data, function (&$entity) use ($dto) {
+        \array_walk_recursive($data, function (&$entity) {
             $entity = RealEstateAnnouncementDto::fromEntity($entity);
         });
 

@@ -33,19 +33,23 @@ class HamkorService
 
     private function request(string $url, array $body): array
     {
-        $response = $this->hamkorClient->request(
-            'POST',
-            $url,
-            [
-                'json' => $body
-            ]
-        );
+        try {
+            $response = $this->hamkorClient->request(
+                'POST',
+                $url,
+                [
+                    'json' => $body
+                ]
+            );
 
-        if ($response->getStatusCode() !== 200) {
-            throw new ErrorException('SMS', 'Failed to send SMS');
+            if ($response->getStatusCode() !== 200) {
+                throw new ErrorException('Hamkor Service', 'Failed fetch data');
+            }
+
+            return $response->toArray();
+        } catch (\Throwable $th) {
+            throw new ErrorException('Hamkor Service', $th->getMessage());
         }
-
-        return $response->toArray();
     }
 
     private function prepare(array $response): HamkorResponse

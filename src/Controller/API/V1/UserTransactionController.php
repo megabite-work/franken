@@ -13,6 +13,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
@@ -78,7 +79,28 @@ class UserTransactionController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'object',
+                            properties: [
+                                new OA\Property(
+                                    property: 'payment_link',
+                                    type: 'string',
+                                    example: 'https://example.com/payment-link',
+                                    description: 'Payment link for the transaction.',
+                                )
+                            ]
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 201,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -95,7 +117,7 @@ class UserTransactionController extends AbstractController
         $userTransaction = $this->userTransactionService->create($dto, $this->getUser());
 
         if ($dto->provider === null) {
-            return $this->emptyResponse();
+            return $this->emptyResponse(Response::HTTP_CREATED);
         }
         
         $paymentProvider = $paymentFactory->getPaymentProvider($dto->provider);

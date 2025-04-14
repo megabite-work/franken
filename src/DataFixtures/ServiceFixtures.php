@@ -3,6 +3,7 @@
 namespace App\DataFixtures;
 
 use App\Entity\AttributeCategoryService;
+use App\Entity\Category;
 use App\Entity\Service;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -23,7 +24,7 @@ class ServiceFixtures extends Fixture
             
             foreach ($service['category_ids'] as $categoryId) {
                 $attributeCategoryService = (new AttributeCategoryService())
-                    ->setCategory($manager->getReference('App\Entity\Category', (int) $categoryId))
+                    ->setCategory($manager->getReference(Category::class, (int) $categoryId))
                     ->setService($serviceEntity);
                 $manager->persist($attributeCategoryService);
             }
@@ -108,22 +109,13 @@ class ServiceFixtures extends Fixture
                 'category_ids' => [1, 7],
             ],
             [
-                'title' => ['uz' => "Ta'mirlash1", 'ru' => "Ремонт", 'en' => "Repair"],
-                'price' => 10000,
-                'image' => 'https://via.placeholder.com/158',
-                'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'en' => 'Lorem ipsum dolor sit amet.'],
-                'isMain' => false,
-                'key' => null,
-                'category_ids' => [1, 7],
-            ],
-            [
-                'title' => ['uz' => "Ta'mirlash2", 'ru' => "Ремонт", 'en' => "Repair"],
-                'price' => 10000,
+                'title' => ['uz' => "Mulklarni olish/yangilash", 'ru' => "Получение/обновление недвижимости", 'en' => "Real estate acquisition/update"],
+                'price' => 20_000,
                 'image' => 'https://via.placeholder.com/159',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'en' => 'Lorem ipsum dolor sit amet.'],
                 'isMain' => false,
                 'key' => null,
-                'category_ids' => [1, 7],
+                'category_ids' => [1],
             ],
         ];
     }

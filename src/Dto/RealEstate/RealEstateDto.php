@@ -16,6 +16,7 @@ final readonly class RealEstateDto
         public ?int $invCost = null,
         public ?float $totalArea = null,
         public ?float $landArea = null,
+        public ?float $extraLandArea = null,
         public ?float $percentage = null,
         
     ) {}
@@ -31,6 +32,7 @@ final readonly class RealEstateDto
                 invCost: $entity->getInvCost(),
                 totalArea: $entity->getTotalArea(),
                 landArea: $entity->getLandArea(),
+                extraLandArea: $entity->getExtraLandArea(),
                 percentage: $entity->getPercentage(),
             )
             : null;
