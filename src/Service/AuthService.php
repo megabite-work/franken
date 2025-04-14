@@ -71,7 +71,10 @@ final class AuthService
 
     public function register(RegisterDto $dto): void
     {
-        $user = (new User())->setPhone($dto->phone)->setUsername($dto->username);
+        $user = (new User())
+            ->setPhone($dto->phone)
+            ->setUsername($dto->username)
+            ->setLang($dto->lang);
         $user->setPassword($this->passwordHasher->hashPassword($user, $dto->password));
         $this->em->persist($user);
     }

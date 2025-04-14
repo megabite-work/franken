@@ -41,6 +41,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?float $balance = 0;
 
+    #[ORM\Column(length: 30, nullable: true)]
+    private ?string $lang = null;
+
     #[ORM\OneToMany(targetEntity: RealEstate::class, mappedBy: 'user')]
     private Collection $realEstates;
 
@@ -246,5 +249,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function isIdentified(): bool
     {
         return $this->identification !== null;
+    }
+
+    public function getLang(): ?string
+    {
+        return $this->lang;
+    }
+
+    public function setLang(?string $lang): self
+    {
+        $this->lang = $lang;
+
+        return $this;
     }
 }

@@ -31,5 +31,8 @@ final readonly class RegisterDto
         #[Assert\NotBlank]
         #[Assert\EqualTo(propertyPath: 'password', message: 'Parollar bir xil emas')]
         public string $passwordConfirmation = 'P@assword25',
+        #[Assert\NotBlank(allowNull: true)]
+        #[Assert\Choice(choices: ['uz', 'ru', 'en'], message: 'Tilni tanlang')]
+        public ?string $lang = 'uz',
     ) {}
 }
