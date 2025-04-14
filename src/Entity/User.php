@@ -42,7 +42,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?float $balance = 0;
 
     #[ORM\Column(length: 30, nullable: true)]
-    private ?string $lang = null;
+    private ?string $lang = 'uz';
 
     #[ORM\OneToMany(targetEntity: RealEstate::class, mappedBy: 'user')]
     private Collection $realEstates;

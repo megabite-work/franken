@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250409064514 extends AbstractMigration
+final class Version20250414050043 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -36,7 +36,7 @@ final class Version20250409064514 extends AbstractMigration
         $this->addSql('CREATE TABLE file (id SERIAL NOT NULL, file_name VARCHAR(255) NOT NULL, path VARCHAR(255) NOT NULL, description VARCHAR(255) DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE identification (id SERIAL NOT NULL, request_id VARCHAR(64) NOT NULL, ip VARCHAR(32) NOT NULL, authorization_code VARCHAR(64) DEFAULT NULL, identifier_code VARCHAR(64) DEFAULT NULL, identifier VARCHAR(32) DEFAULT NULL, user_data JSONB DEFAULT NULL, expired_at INT DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE message (id SERIAL NOT NULL, title VARCHAR(255) NOT NULL, body TEXT DEFAULT NULL, image VARCHAR(255) NOT NULL, is_published BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
-        $this->addSql('CREATE TABLE otp (id SERIAL NOT NULL, phone VARCHAR(255) NOT NULL, code INT NOT NULL, expires_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE otp (id SERIAL NOT NULL, phone VARCHAR(255) NOT NULL, code VARCHAR(255) NOT NULL, expires_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('COMMENT ON COLUMN otp.expires_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('CREATE TABLE payme_transaction (id SERIAL NOT NULL, user_transaction_id INT NOT NULL, transaction_id VARCHAR(255) NOT NULL, state INT DEFAULT NULL, amount INT DEFAULT NULL, reason INT DEFAULT NULL, payme_time INT DEFAULT NULL, cancel_time INT DEFAULT NULL, create_time INT DEFAULT NULL, perform_time INT DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_35F8096444451456 ON payme_transaction (user_transaction_id)');

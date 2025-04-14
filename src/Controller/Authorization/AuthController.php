@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\API\V1;
+namespace App\Controller\Authorization;
 
 use App\Controller\AbstractController;
 use App\Dto\Auth\PhoneVerifyDto;
@@ -17,11 +17,13 @@ use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use OpenApi\Attributes\Tag;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/auth", format: 'json')]
+#[Route(path: "/api/auth", format: 'json')]
 #[Tag(name: 'Authorization')]
+#[Security(name: null)]
 class AuthController extends AbstractController
 {
     public function __construct(
@@ -39,7 +41,7 @@ class AuthController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 200,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -51,7 +53,6 @@ class AuthController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function verifyCode(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['verify']],
@@ -61,7 +62,7 @@ class AuthController extends AbstractController
         $this->authService->sendOtp($dto);
         $this->em->flush();
 
-        return $this->emptyResponse();
+        return $this->emptyResponse(Response::HTTP_OK);
     }
 
     #[Route(path: "/verify-check", methods: ["POST"])]
@@ -103,7 +104,6 @@ class AuthController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function checkVerifyCode(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['check']],
@@ -126,7 +126,7 @@ class AuthController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 201,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -138,13 +138,12 @@ class AuthController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function register(#[MapRequestPayload] RegisterDto $dto): JsonResponse
     {
         $this->authService->register($dto);
         $this->em->flush();
 
-        return $this->emptyResponse();
+        return $this->emptyResponse(Response::HTTP_CREATED);
     }
 
     #[Route(path: "/pincode", methods: ["POST"])]
@@ -157,7 +156,7 @@ class AuthController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 200,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -169,13 +168,12 @@ class AuthController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function pincode(#[MapRequestPayload] PincodeDto $dto): JsonResponse
     {
         $this->authService->setPincode($dto);
         $this->em->flush();
 
-        return $this->emptyResponse();
+        return $this->emptyResponse(Response::HTTP_OK);
     }
 
     #[Route(path: "/forgot", methods: ["POST"])]
@@ -188,7 +186,7 @@ class AuthController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 200,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -200,7 +198,6 @@ class AuthController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function forgot(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['forgot']],
@@ -210,11 +207,11 @@ class AuthController extends AbstractController
         $this->authService->sendOtp($dto);
         $this->em->flush();
 
-        return $this->emptyResponse();
+        return $this->emptyResponse(Response::HTTP_OK);
     }
 
     #[Route(path: "/reset-password", methods: ["PATCH"])]
-    #[OA\Post(
+    #[OA\Patch(
         summary: 'Reset password',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: ResetPasswordDto::class)),
@@ -223,7 +220,7 @@ class AuthController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 200,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -235,12 +232,11 @@ class AuthController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function resetPassword(#[MapRequestPayload] ResetPasswordDto $dto): JsonResponse
     {
         $this->authService->resetPasssword($dto);
         $this->em->flush();
 
-        return $this->emptyResponse();
+        return $this->emptyResponse(Response::HTTP_OK);
     }
 }

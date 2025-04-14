@@ -20,7 +20,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/announcements", format: 'json')]
-#[OA\Tag(name: 'Dashboard Announcements')]
+#[OA\Tag(name: 'Admin Announcements')]
 class AnnouncementController extends AbstractController
 {
     public function __construct(

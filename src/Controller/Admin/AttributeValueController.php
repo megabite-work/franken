@@ -20,7 +20,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/attribute-values", format: 'json')]
-#[OA\Tag(name: 'Dashboard AttributeValue')]
+#[OA\Tag(name: 'Admin AttributeValue')]
 class AttributeValueController extends AbstractController
 {
     public function __construct(

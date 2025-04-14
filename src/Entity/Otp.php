@@ -16,8 +16,8 @@ class Otp
     #[ORM\Column(length: 255)]
     private ?string $phone = null;
 
-    #[ORM\Column]
-    private ?int $code = null;
+    #[ORM\Column(length: 255)]
+    private ?string $code = null;
 
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $expiresAt = null;
@@ -39,12 +39,12 @@ class Otp
         return $this;
     }
 
-    public function getCode(): ?int
+    public function getCode(): ?string
     {
         return $this->code;
     }
 
-    public function setCode(?int $code): self
+    public function setCode(?string $code): self
     {
         $this->code = $code;
 

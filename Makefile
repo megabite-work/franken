@@ -27,6 +27,9 @@ dc_start:
 dc_stop:
 	@$(DC) stop
 
+dc_restart:
+	@$(DC) restart
+
 dc_up:
 	@$(DC) up -d --remove-orphans
 

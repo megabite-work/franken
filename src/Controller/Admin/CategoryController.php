@@ -22,7 +22,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/categories", format: 'json')]
-#[OA\Tag(name: 'Dashboard Category')]
+#[OA\Tag(name: 'Admin Category')]
 class CategoryController extends AbstractController
 {
     public function __construct(

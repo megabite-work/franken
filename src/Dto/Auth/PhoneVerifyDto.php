@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Dto\Auth;
 
+use App\Entity\User;
+use App\Validator\Exists;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -12,7 +14,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     fields: ['phone'],
     message: 'Bunday foydalanuvchi mavjud',
     errorPath: 'phone',
-    entityClass: 'App\Entity\User',
+    entityClass: User::class,
     groups: ['verify']
 )]
 final readonly class PhoneVerifyDto
@@ -21,6 +23,7 @@ final readonly class PhoneVerifyDto
         #[Groups(["verify", "check", "forgot"])]
         #[Assert\NotBlank(groups: ["verify", "check", "forgot"])]
         #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14})$/', groups: ["verify", "check", "forgot"])]
+        #[Exists(entity: User::class, field: 'phone', groups: ['forgot'])]
         public string $phone = '+998901234567',
         #[Groups(["check"])]
         #[Assert\NotBlank(groups: ["check"])]

@@ -20,7 +20,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/messages", format: 'json')]
-#[OA\Tag(name: 'Dashboard Message')]
+#[OA\Tag(name: 'Admin Message')]
 class MessageController extends AbstractController
 {
     public function __construct(

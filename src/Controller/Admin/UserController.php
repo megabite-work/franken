@@ -15,7 +15,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/users", format: 'json')]
-#[OA\Tag(name: 'Dashboard User')]
+#[OA\Tag(name: 'Admin User')]
 class UserController extends AbstractController
 {
     public function __construct(

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Exception\ErrorException;
+use App\Message\SmsNotification;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class SmsNotificationService
@@ -13,46 +14,51 @@ class SmsNotificationService
         private HttpClientInterface $playmobileClient
     ) {}
 
-    public function send(string $phone, string $text): void
+    public function send(SmsNotification $sms): void
     {
-        $body["messages"] = $this->prepareBody($phone, $text);
+        $body["messages"] = $this->prepareBody($sms);
 
         $this->sendSms($body);
     }
 
     public function sendMas(array $smsMessages): void
     {
-        $body["messages"] = array_map(function ($sms) {
-            return $this->prepareBody($sms['phone'], $sms['text']);
-        }, $smsMessages);
+        $body["messages"] = array_map(
+            fn(SmsNotification $sms) => $this->prepareBody($sms),
+            $smsMessages
+        );
 
         $this->sendSms($body);
     }
 
     private function sendSms(array $body): void
     {
-        $response = $this->playmobileClient->request(
-            'POST',
-            '',
-            [
-                'json' => $body
-            ]
-        );
+        try {
+            $response = $this->playmobileClient->request(
+                'POST',
+                '',
+                [
+                    'json' => $body
+                ]
+            );
 
-        if ($response->getStatusCode() !== 200) {
+            if ($response->getStatusCode() !== 200) {
+                throw new ErrorException('SMS', 'Failed to send SMS');
+            }
+        } catch (\Throwable $th) {
             throw new ErrorException('SMS', 'Failed to send SMS');
         }
     }
 
-    private function prepareBody(string $phone, string $text): array
+    private function prepareBody(SmsNotification $sms): array
     {
         return [
-            "recipient" => $phone,
+            "recipient" => $sms->getPhone(),
             "message-id" => uniqid('mulkim'),
             "sms" => [
-                "originator" => "3700",
+                "originator" => $sms->getOriginator() ?? "3700",
                 "content" => [
-                    "text" => $text
+                    "text" => $sms->getText()
                 ]
             ]
         ];

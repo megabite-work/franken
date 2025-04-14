@@ -7,7 +7,8 @@ namespace App\Dto\Auth;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[UniqueEntity(fields: ['username', 'phone'], message: 'Bunday foydalanuvchi mavjud', entityClass: 'App\Entity\User')]
+#[UniqueEntity(fields: ['username'], message: 'Bunday foydalanuvchi mavjud', entityClass: 'App\Entity\User')]
+#[UniqueEntity(fields: ['phone'], message: 'Bunday foydalanuvchi mavjud', entityClass: 'App\Entity\User')]
 final readonly class RegisterDto
 {
     public function __construct(

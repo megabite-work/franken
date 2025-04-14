@@ -32,7 +32,7 @@ final class AuthService
     {
         try {
             $otp = $this->otpRepository->findOneBy(["phone" => $dto->phone]);
-            $code = random_int(1000, 9999);
+            $code = (string) random_int(1000, 9999);
 
             if ($otp !== null) {
                 if (! $otp->isTokenExpired()) {
@@ -58,7 +58,7 @@ final class AuthService
 
     public function checkOtp(PhoneVerifyDto $dto): bool
     {
-        $otp = $this->otpRepository->findOneBy(['phone' => $dto->phone, 'code' => $dto->code]);
+        $otp = $this->otpRepository->findOneBy(['phone' => $dto->phone, 'code' => (string) $dto->code]);
 
         if ($otp === null || $otp->isExpired()) {
             return false;

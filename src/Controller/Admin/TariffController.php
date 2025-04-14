@@ -20,7 +20,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/tariffs", format: 'json')]
-#[OA\Tag(name: 'Dashboard Tariff')]
+#[OA\Tag(name: 'Admin Tariff')]
 class TariffController extends AbstractController
 {
     public function __construct(

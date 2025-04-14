@@ -20,7 +20,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/services", format: 'json')]
-#[OA\Tag(name: 'Dashboard Service')]
+#[OA\Tag(name: 'Admin Service')]
 class ServiceController extends AbstractController
 {
     public function __construct(

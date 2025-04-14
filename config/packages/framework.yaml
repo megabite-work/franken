@@ -5,6 +5,7 @@ framework:
             playmobile.client:
                 base_uri: "%env(resolve:PLAYMOBILE_ENDPOINT)%"
                 auth_basic: "%env(PLAYMOBILE_AUTH)%"
+                timeout: 10
                 headers:
                     Content-Type: "application/json"
             hamkor.client:

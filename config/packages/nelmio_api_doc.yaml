@@ -18,7 +18,7 @@ nelmio_api_doc:
         security:
             - Bearer: []
         paths:
-            /api/v1/auth/login:
+            /api/auth/login:
                 post:
                     tags:
                         - Authorization
@@ -51,7 +51,7 @@ nelmio_api_doc:
                             description: Invalid JSON.
                     security: []
 
-            /api/v1/auth/refresh-token:
+            /api/auth/refresh-token:
                 post:
                     tags:
                         - Authorization
@@ -82,6 +82,10 @@ nelmio_api_doc:
 
     areas:
         default:
-            path_patterns: [ ^/api/v1 ]
+            path_patterns:
+                - ^/api/v1/
+                - ^/api/auth/
         admin:
-            path_patterns: [ ^/admin ]
+            path_patterns:
+                - ^/api/admin/
+                - ^/api/auth/
