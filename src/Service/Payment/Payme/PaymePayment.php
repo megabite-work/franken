@@ -296,6 +296,7 @@ class PaymePayment implements PaymentInterface
         $paymeTransaction->setReason($reason);
         $userTransaction = $paymeTransaction->getUserTransaction();
         $userTransaction->setStatus(UserTransaction::STATUS_CENCELLED);
+        $this->updateUserBalance($userTransaction);
         $this->em->flush();
 
         return $this->successCancelTransaction($paymeTransaction->getState(), $cancelTime, $paymeTransaction->getId());
@@ -312,12 +313,12 @@ class PaymePayment implements PaymentInterface
 
         if ($paymeTransaction) {
             return $this->successCheckTransaction(
-                $paymeTransaction->getCreateTime(),
-                $paymeTransaction->getPerformTime(),
-                $paymeTransaction->getCancelTime(),
-                $paymeTransaction->getId(),
-                $paymeTransaction->getState(),
-                $paymeTransaction->getReason()
+                createTime: $paymeTransaction->getCreateTime(),
+                performTime: $paymeTransaction->getPerformTime(),
+                cancelTime: $paymeTransaction->getCancelTime(),
+                transaction: $paymeTransaction->getId(),
+                state: $paymeTransaction->getState(),
+                reason: $paymeTransaction->getReason()
             );
         } else {
             return PaymeErrors::sendError(id: $this->requestId, code: PaymeErrors::TRANS_NOT_FOUND);
@@ -366,9 +367,12 @@ class PaymePayment implements PaymentInterface
 
     public function updateUserBalance(UserTransaction $userTransaction): void
     {
-        if ($userTransaction->getType() === UserTransaction::INPUT) {
+        if ($userTransaction->getType() === UserTransaction::INPUT && $userTransaction->getStatus() === UserTransaction::STATUS_SUCCESS) {
             $user = $userTransaction->getUser();
             $user->setBalance($user->getBalance() + $userTransaction->getAmount());
+        } elseIf ($userTransaction->getType() === UserTransaction::INPUT && $userTransaction->getStatus() === UserTransaction::STATUS_CENCELLED) {
+            $user = $userTransaction->getUser();
+            $user->setBalance($user->getBalance() - $userTransaction->getAmount());
         }
     }
 }

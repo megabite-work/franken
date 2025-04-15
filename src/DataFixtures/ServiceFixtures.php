@@ -114,7 +114,7 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/159',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'en' => 'Lorem ipsum dolor sit amet.'],
                 'isMain' => false,
-                'key' => null,
+                'key' => 'RE_A/U',
                 'category_ids' => [1],
             ],
         ];

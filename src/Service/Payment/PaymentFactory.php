@@ -18,9 +18,12 @@ readonly class PaymentFactory
     public function getPaymentProvider(string $provider): PaymentInterface
     {
         return match ($provider) {
-            'click' => $this->clickPayment,
-            'payme' => $this->paymePayment,
-            default => throw new ErrorException('Payment', 'Invalid payment type, available types: click, payme'),
+            PaymentInterface::CLICK => $this->clickPayment,
+            PaymentInterface::PAYME => $this->paymePayment,
+            default => throw new ErrorException(
+                'Payment',
+                'Invalid payment type, available types: ' . implode(', ', PaymentInterface::PROVIDERS)
+            ),
         };
     }
 }

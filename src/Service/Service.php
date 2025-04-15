@@ -12,7 +12,6 @@ use App\Entity\AttributeCategoryService;
 use App\Entity\Category;
 use App\Entity\Service as ServiceEntity;
 use App\Repository\ServiceRepository;
-use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class Service

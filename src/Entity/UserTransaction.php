@@ -22,12 +22,21 @@ class UserTransaction
     public const WITH_CARD = 'card';
     public const FOR_TARIFF = 'tariff';
     public const FOR_PACKAGE = 'package';
-    public const FOR_ANNOUNCEMENT = 'announcement';
+    public const FOR_REAL_ESTATE_ANNOUNCEMENT = 'realestate';
+    public const FOR_USER_CAR_ANNOUNCEMENT = 'usercar';
     public const FOR_SERVICE = 'service';
     public const STATUS_SUCCESS = 'success';
     public const STATUS_FAILED = 'failed';
     public const STATUS_PENDING = 'pending';
     public const STATUS_CENCELLED = 'cenceled';
+    public const FORS = [
+        self::FOR_TARIFF,
+        self::FOR_PACKAGE,
+        self::FOR_REAL_ESTATE_ANNOUNCEMENT,
+        self::FOR_USER_CAR_ANNOUNCEMENT,
+        self::FOR_SERVICE,
+        self::WITH_CARD
+    ];
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -125,7 +134,7 @@ class UserTransaction
             self::WITH_CARD => ['uz' => 'Karta orqali', 'ru' => 'По карте', 'en' => 'By card'],
             self::FOR_TARIFF => ['uz' => 'Tarif', 'ru' => 'Тариф', 'en' => 'Tariff'],
             self::FOR_PACKAGE => ['uz' => 'Paket', 'ru' => 'Пакет', 'en' => 'Package'],
-            self::FOR_ANNOUNCEMENT => ['uz' => 'E\'lon', 'ru' => 'Объявление', 'en' => 'Announcement'],
+            self::FOR_USER_CAR_ANNOUNCEMENT, self::FOR_REAL_ESTATE_ANNOUNCEMENT => ['uz' => 'E\'lon', 'ru' => 'Объявление', 'en' => 'Announcement'],
             self::FOR_SERVICE => ['uz' => 'Xizmat', 'ru' => 'Услуга', 'en' => 'Service'],
         };
     }
@@ -145,11 +154,12 @@ class UserTransaction
     public function getSourceUrl(): ?string
     {
         return match ($this->type) {
-            self::FOR_TARIFF => "/api/tariffs/{$this->source}",
-            self::FOR_PACKAGE => "/api/packages/{$this->source}",
-            self::FOR_ANNOUNCEMENT => "/api/announcements/{$this->source}",
-            self::FOR_SERVICE => "/api/services/{$this->source}",
-            default => 'Karta orqali',
+            self::FOR_TARIFF => "/api/v1/tariffs/{$this->source}",
+            self::FOR_PACKAGE => "/api/v1/packages/{$this->source}",
+            self::FOR_USER_CAR_ANNOUNCEMENT => "/api/v1/user-car-announcements/{$this->source}",
+            self::FOR_REAL_ESTATE_ANNOUNCEMENT => "/api/v1/real-estate-announcements/{$this->source}",
+            self::FOR_SERVICE => "/api/v1/services/{$this->source}",
+            default => '#',
         };
     }
 

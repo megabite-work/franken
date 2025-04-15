@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Dto\UserTransaction\UserTransactionQueryDto;
+use App\Entity\User;
 use App\Entity\UserTransaction;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
@@ -20,7 +21,7 @@ class UserTransactionRepository extends ServiceEntityRepository
 
     public function findByQueryDto(UserTransactionQueryDto $dto)
     {
-        $user = $this->getEntityManager()->getReference('App\Entity\User', $dto->userId);
+        $user = $this->getEntityManager()->getReference(User::class, $dto->userId);
         $qb = $this->createQueryBuilder('ut');
         $qb->where('ut.user = :user')
             ->setParameter('user', $user);

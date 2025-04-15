@@ -9,6 +9,8 @@ use App\Dto\Tariff\TariffDto;
 use App\Dto\Tariff\TariffQueryDto;
 use App\Dto\Tariff\TariffRequestDto;
 use App\Entity\Tariff;
+use App\Entity\User;
+use App\Exception\ErrorException;
 use App\Repository\TariffRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -41,7 +43,7 @@ final class TariffService
             ->setBillingCycle($dto->billingCycle)
             ->setExpiresAt(new \DateTime($dto->expiresAt));
     }
-    
+
     public function delete(int $id): void
     {
         $tariff = $this->tariffRepository->find($id);
@@ -70,5 +72,20 @@ final class TariffService
         return TariffDto::fromEntity(
             $this->tariffRepository->find($id)
         );
+    }
+
+    public function buy(int $id, User $user): void
+    {
+        $price = $this->em
+            ->getRepository(Tariff::class)
+            ->find($id)
+            ->getPrice();
+        $identifier = $user->getIdentification()?->getIdentifier();
+
+        if (! $identifier || $user->getBalance() < $price) {
+            throw new ErrorException('Tariff', 'Not enough balance');
+        }
+
+        $user->setBalance($user->getBalance() - $price);
     }
 }

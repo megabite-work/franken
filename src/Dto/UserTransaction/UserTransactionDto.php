@@ -18,7 +18,7 @@ final readonly class UserTransactionDto
         public ?array $whyName = ['uz' => 'Karta orqali', 'ru' => 'По карте', 'en' => 'By card'],
         public ?float $amount = 10000,
         public ?int $source = 1,
-        public ?string $sourceUrl = "/api/bank-cards/1",
+        public ?string $sourceUrl = "/api/v1/services/1",
         public ?string $status = 'success',
         public ?array $statusName = ['uz' => 'Muvaffaqiyatli', 'ru' => 'Успешно', 'en' => 'Successful'],
         public ?object $user = null,

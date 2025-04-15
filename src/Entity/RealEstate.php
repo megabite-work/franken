@@ -15,6 +15,8 @@ class RealEstate
     use TimestampableEntity;
     use SoftDeleteableEntity;
 
+    public const FETCH_SERVICE_KEY = 'RE_A/U';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
