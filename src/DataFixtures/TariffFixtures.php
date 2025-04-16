@@ -17,7 +17,7 @@ class TariffFixtures extends Fixture
                 ->setPrice($tariff['price'])
                 ->setSale($tariff['sale'])
                 ->setBillingCycle($tariff['billingCycle'])
-                ->setExpiresAt(new \DateTime('+1 month'));
+                ->setIsActive(true);
             $manager->persist($tariffEntity);
         }
 
@@ -32,21 +32,21 @@ class TariffFixtures extends Fixture
                 'limit' => 600,
                 'price' => 50_000,
                 'sale' => 0,
-                'billingCycle' => 'monthly',
+                'billingCycle' => Tariff::MONTHLY,
             ],
             [
                 'title' => 'Profesional',
                 'limit' => 2_000,
                 'price' => 100_000,
                 'sale' => 0,
-                'billingCycle' => 'monthly',
+                'billingCycle' => Tariff::MONTHLY,
             ],
             [
                 'title' => 'Premium',
                 'limit' => 10_000,
                 'price' => 300_000,
                 'sale' => 0,
-                'billingCycle' => 'monthly',
+                'billingCycle' => Tariff::MONTHLY,
             ],
         ];
     }

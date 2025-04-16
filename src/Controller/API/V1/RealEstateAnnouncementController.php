@@ -9,12 +9,15 @@ use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\RealEstateAnnouncementService;
+use App\Entity\RealEstateAnnouncement;
+use App\Manager\RealEstateAnnouncementManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
@@ -25,7 +28,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class RealEstateAnnouncementController extends AbstractController
 {
     public function __construct(
-        private RealEstateAnnouncementService $realEstateAnnouncementService,
+        private RealEstateAnnouncementManager $realEstateAnnouncementManager,
         private EntityManagerInterface $em,
         ValidatorInterface $validator
     ) {
@@ -65,7 +68,7 @@ class RealEstateAnnouncementController extends AbstractController
     public function list(
         #[MapQueryString(serializationContext: ['groups' => ['client']], validationGroups: ['client'])] RealEstateAnnouncementQueryDto $dto
     ): JsonResponse {
-        return $this->indexResponse($this->realEstateAnnouncementService->list($dto));
+        return $this->indexResponse($this->realEstateAnnouncementManager->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -98,9 +101,9 @@ class RealEstateAnnouncementController extends AbstractController
     #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
+        $this->existsValidate($id, RealEstateAnnouncement::class);
 
-        return $this->successResponse($this->realEstateAnnouncementService->show($id));
+        return $this->successResponse($this->realEstateAnnouncementManager->show($id, $this->getUser()));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -115,7 +118,7 @@ class RealEstateAnnouncementController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 201,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -133,10 +136,10 @@ class RealEstateAnnouncementController extends AbstractController
             validationGroups: ['create'],
         )] RealEstateAnnouncementRequestDto $dto
     ): JsonResponse {
-        $this->realEstateAnnouncementService->create($dto, $this->getUser());
+        $this->realEstateAnnouncementManager->create($dto, $this->getUser());
         $this->em->flush();
 
-        return $this->emptyResponse();
+        return $this->emptyResponse(Response::HTTP_CREATED);
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
@@ -171,8 +174,8 @@ class RealEstateAnnouncementController extends AbstractController
         RealEstateAnnouncementRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
-        $this->realEstateAnnouncementService->update($id, $dto);
+        $this->existsValidate($id, RealEstateAnnouncement::class);
+        $this->realEstateAnnouncementManager->update($id, $dto);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -197,8 +200,34 @@ class RealEstateAnnouncementController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
-        $this->realEstateAnnouncementService->delete($id);
+        $this->existsValidate($id, RealEstateAnnouncement::class);
+        $this->realEstateAnnouncementManager->delete($id);
+        $this->em->flush();
+
+        return $this->emptyResponse();
+    }
+
+    #[Route(path: "/{id<\d+>}/contact", methods: ["POST"])]
+    #[OA\Post(
+        summary: 'View contact real estate announcement',
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function contact(int $id, #[MapQueryParameter] ?bool $fromBalance = false): JsonResponse
+    {
+        $this->existsValidate($id, RealEstateAnnouncement::class);
+        $this->realEstateAnnouncementManager->contact($id, $this->getUser(), $fromBalance);
         $this->em->flush();
 
         return $this->emptyResponse();

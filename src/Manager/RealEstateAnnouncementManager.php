@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Manager;
 
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
@@ -12,15 +12,18 @@ use App\Entity\Category;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
 use App\Entity\User;
-use App\Repository\RealEstateAnnouncementRepository;
+use App\Entity\UserAnnouncementAccess;
+use App\Exception\ErrorException;
+use App\Service\CurrencyRateService;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class RealEstateAnnouncementService
+final class RealEstateAnnouncementManager
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private RealEstateAnnouncementRepository $realEstateAnnouncementRepository,
-        private CurrencyRateService $currencyRateService
+        private CurrencyRateService $currencyRateService,
+        private UserTariffManager $userTariffManager,
+        private UserAnnouncementAccessManager $userAnnouncementAccessManager
     ) {}
 
     public function create(RealEstateAnnouncementRequestDto $dto, User $user): void
@@ -61,7 +64,10 @@ final class RealEstateAnnouncementService
 
     public function update(int $id, RealEstateAnnouncementRequestDto $dto): void
     {
-        $realEstateAnnouncement = $this->realEstateAnnouncementRepository->findById($id);
+        /** 
+         * @var RealEstateAnnouncement $realEstateAnnouncement
+         */
+        $realEstateAnnouncement = $this->em->getRepository(RealEstateAnnouncement::class)->findById($id);
         $realEstateAnnouncement
             ->setPrice($this->currencyRateService->convertAnnouncementPrice($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
@@ -101,13 +107,13 @@ final class RealEstateAnnouncementService
 
     public function delete(int $id): void
     {
-        $realEstateAnnouncement = $this->realEstateAnnouncementRepository->find($id);
+        $realEstateAnnouncement = $this->em->getRepository(RealEstateAnnouncement::class)->find($id);
         $this->em->remove($realEstateAnnouncement);
     }
 
     public function list(RealEstateAnnouncementQueryDto $dto): ListResponse
     {
-        $data = $this->realEstateAnnouncementRepository->findAllByQuery($dto);
+        $data = $this->em->getRepository(RealEstateAnnouncement::class)->findAllByQuery($dto);
 
         \array_walk_recursive($data, function (&$entity) {
             $entity = RealEstateAnnouncementDto::fromEntity($entity);
@@ -116,15 +122,52 @@ final class RealEstateAnnouncementService
         return new ListResponse($data);
     }
 
-    public function show(int $id): RealEstateAnnouncementDto
+    public function show(int $id, User $user): RealEstateAnnouncementDto
     {
-        return RealEstateAnnouncementDto::fromEntityFull(
-            $this->realEstateAnnouncementRepository->findById($id)
-        );
+        /**
+         * @var RealEstateAnnouncement $realEstateAnnouncement
+         */
+        $realEstateAnnouncement = $this->em->getRepository(RealEstateAnnouncement::class)->findById($id);
+        $this->incrementView($realEstateAnnouncement, $user);
+        $hasUserAnnouncementAccess = $this->userAnnouncementAccessManager->hasUserAnnouncementAccess($realEstateAnnouncement, $user);
+        $this->em->flush();
+        return RealEstateAnnouncementDto::fromEntityFull($realEstateAnnouncement, $hasUserAnnouncementAccess);
+    }
+
+    public function contact(int $id, User $user, ?bool $fromBalance = false): void
+    {
+        if (!empty($user->getBonus() && !empty($user->getBonus()['view']))) {
+            $limit = (int) $user->getBonus()['view'] - 1;
+            $bonus = $limit > 0 ? ['view' => $limit] : null;
+            $user->setBonus($bonus);
+        } elseif ($fromBalance) {
+            $service = $this->em
+                ->getRepository(Service::class)
+                ->findOneBy(['key' => RealEstateAnnouncement::VIEW_CONTACT_SERVICE_KEY]);
+
+            if ($user->getBalance() < $service->getPrice()) {
+                throw new ErrorException('Announcement', 'Not enough balance');
+            }
+
+            $user->setBalance($user->getBalance() - $service->getPrice());
+        } else {
+            $this->userTariffManager->checkUserTariffUsedAndDecrement($user);
+        }
+
+        $this->userAnnouncementAccessManager->create($user, $id, UserAnnouncementAccess::TYPE_REAL_ESTATE);
     }
 
     private function generateSlug(string $key = 'I'): string
     {
         return 'M' . $key . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
+    }
+
+    private function incrementView(RealEstateAnnouncement $announcement, User $user): void
+    {
+        if ($user->getId() === $announcement->getUser()->getId() || \in_array("ROLE_ADMIN", $user->getRoles(), true)) {
+            return;
+        }
+
+        $announcement->setViews($announcement->getViews() + 1);
     }
 }

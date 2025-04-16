@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Manager;
 
 use App\Dto\RealEstate\RealEstateDto;
 use App\Dto\Response\ListResponse;
@@ -10,15 +10,13 @@ use App\Entity\RealEstate;
 use App\Entity\Service;
 use App\Entity\User;
 use App\Exception\ErrorException;
-use App\Repository\RealEstateRepository;
 use App\Service\Hamkor\HamkorService;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class RealEstateService
+final class RealEstateManager
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private RealEstateRepository $realEstateRepository,
         private HamkorService $hamkorService,
     ) {}
 
@@ -31,13 +29,17 @@ final class RealEstateService
         $identifier = $user->getIdentification()?->getIdentifier();
 
         if (! $identifier || $user->getBalance() < $price) {
-            throw new ErrorException('RealEstate', 'Not enough balance');
+            throw new ErrorException('Tariff', 'User not identified or not enough balance');
         }
 
         $hamkorResponse = $this->hamkorService->getRealEstateAndTransport(
             $user->getIdentification()->getIdentifier()
         );
-        $user->setBalance($user->getBalance() - $price);
+        $user->setBalance($user->getBalance() - $price)
+            ->setBonus([
+                'view' => 3,
+                'announcement' => 1,
+            ]);
 
         $result = array_map(
             fn($item) => $this->create($item, $user),
@@ -50,7 +52,7 @@ final class RealEstateService
 
     public function list(User $user): ListResponse
     {
-        $data = $this->realEstateRepository->findBy(['user' => $user]);
+        $data = $this->em->getRepository(RealEstate::class)->findBy(['user' => $user]);
 
         \array_walk_recursive($data, function (&$entity) {
             $entity = RealEstateDto::fromEntity($entity);
@@ -62,7 +64,7 @@ final class RealEstateService
     public function show(int $id, User $user): RealEstateDto
     {
         return RealEstateDto::fromEntity(
-            $this->realEstateRepository
+            $this->em->getRepository(RealEstate::class)
                 ->findOneBy(criteria: compact('id', 'user'))
         );
     }

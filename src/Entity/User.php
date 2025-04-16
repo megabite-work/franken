@@ -44,6 +44,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 30, nullable: true)]
     private ?string $lang = 'uz';
 
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
+    private ?array $bonus = null;
+
     #[ORM\OneToMany(targetEntity: RealEstate::class, mappedBy: 'user')]
     private Collection $realEstates;
 
@@ -259,6 +262,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setLang(?string $lang): self
     {
         $this->lang = $lang;
+
+        return $this;
+    }
+
+    public function getBonus(): ?array
+    {
+        return $this->bonus;
+    }
+
+    public function setBonus(?array $bonus): self
+    {
+        $this->bonus = $bonus;
 
         return $this;
     }

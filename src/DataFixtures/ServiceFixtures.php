@@ -4,6 +4,8 @@ namespace App\DataFixtures;
 
 use App\Entity\AttributeCategoryService;
 use App\Entity\Category;
+use App\Entity\RealEstate;
+use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -114,7 +116,16 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/159',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'en' => 'Lorem ipsum dolor sit amet.'],
                 'isMain' => false,
-                'key' => 'RE_A/U',
+                'key' => RealEstate::FETCH_SERVICE_KEY,
+                'category_ids' => [1],
+            ],
+            [
+                'title' => ['uz' => "E'lon kontaktini ko'rish", 'ru' => "Просмотреть контакты объявления", 'en' => "View announcement contact"],
+                'price' => 10_000,
+                'image' => 'https://via.placeholder.com/159',
+                'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'en' => 'Lorem ipsum dolor sit amet.'],
+                'isMain' => false,
+                'key' => RealEstateAnnouncement::VIEW_CONTACT_SERVICE_KEY,
                 'category_ids' => [1],
             ],
         ];

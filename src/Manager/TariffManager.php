@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Manager;
 
 use App\Dto\Response\ListResponse;
 use App\Dto\Tariff\TariffDto;
@@ -14,11 +14,12 @@ use App\Exception\ErrorException;
 use App\Repository\TariffRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class TariffService
+final class TariffManager
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private TariffRepository $tariffRepository
+        private TariffRepository $tariffRepository,
+        private UserTariffManager $userTariffManager
     ) {}
 
     public function create(TariffRequestDto $dto): void
@@ -29,7 +30,7 @@ final class TariffService
             ->setPrice($dto->price)
             ->setSale($dto->sale)
             ->setBillingCycle($dto->billingCycle)
-            ->setExpiresAt(new \DateTime($dto->expiresAt));
+            ->setIsActive($dto->isActive);
         $this->em->persist($tariff);
     }
 
@@ -41,7 +42,7 @@ final class TariffService
             ->setPrice($dto->price)
             ->setSale($dto->sale)
             ->setBillingCycle($dto->billingCycle)
-            ->setExpiresAt(new \DateTime($dto->expiresAt));
+            ->setIsActive($dto->isActive);
     }
 
     public function delete(int $id): void
@@ -76,16 +77,16 @@ final class TariffService
 
     public function buy(int $id, User $user): void
     {
-        $price = $this->em
+        $tariff = $this->em
             ->getRepository(Tariff::class)
-            ->find($id)
-            ->getPrice();
-        $identifier = $user->getIdentification()?->getIdentifier();
+            ->find($id);
+        $price = round($tariff->getPrice() * (1 - $tariff->getSale() / 100), 2);
 
-        if (! $identifier || $user->getBalance() < $price) {
+        if ($user->getBalance() < $price) {
             throw new ErrorException('Tariff', 'Not enough balance');
         }
 
+        $this->userTariffManager->create($user, $tariff);
         $user->setBalance($user->getBalance() - $price);
     }
 }

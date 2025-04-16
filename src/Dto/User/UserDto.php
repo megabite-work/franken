@@ -29,6 +29,7 @@ final readonly class UserDto
         public ?array $userTransactions = null,
         public ?object $identification = null,
         public ?bool $isIdentified = null,
+        public ?array $bonus = null,
     ) {}
 
     public static function fromEntityFull(?User $entity): ?static
@@ -47,6 +48,8 @@ final readonly class UserDto
                 services: ServiceDto::fromEntities($entity->getServices()->toArray()),
                 userTransactions: UserTransactionDto::fromEntities($entity->getUserTransactions()->toArray()),
                 identification: IdentificationDto::fromEntity($entity->getIdentification()),
+                isIdentified: $entity->isIdentified(),
+                bonus: $entity->getBonus(),
             )
             : null;
     }
@@ -68,6 +71,7 @@ final readonly class UserDto
                 userTransactions: UserTransactionDto::fromEntities($entity->getUserTransactions()->toArray()),
                 identification: IdentificationDto::fromEntity($entity->getIdentification()),
                 isIdentified: $entity->isIdentified(),
+                bonus: $entity->getBonus(),
             )
             : null;
     }

@@ -15,6 +15,10 @@ class Tariff
     use TimestampableEntity;
     use SoftDeleteableEntity;
 
+    public const MONTHLY = 'month';
+    public const YEARLY = 'year';
+    public const BILLING_CYCLES = [self::MONTHLY, self::YEARLY];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -36,7 +40,7 @@ class Tariff
     private ?string $billingCycle = 'monthly';
 
     #[ORM\Column]
-    private ?\DateTime $expiresAt = null;
+    private ?bool $isActive = true;
 
     public function getId(): ?int
     {
@@ -91,18 +95,6 @@ class Tariff
         return $this;
     }
 
-    public function getExpiresAt(): ?\DateTime
-    {
-        return $this->expiresAt;
-    }
-
-    public function setExpiresAt(?\DateTime $expiresAt): self
-    {
-        $this->expiresAt = $expiresAt;
-
-        return $this;
-    }
-
     public function getSale(): ?float
     {
         return $this->sale;
@@ -111,6 +103,18 @@ class Tariff
     public function setSale(?float $sale): self
     {
         $this->sale = $sale;
+
+        return $this;
+    }
+
+    public function getIsActive(): ?bool
+    {
+        return $this->isActive;
+    }
+
+    public function setIsActive(?bool $isActive): self
+    {
+        $this->isActive = $isActive;
 
         return $this;
     }

@@ -8,7 +8,7 @@ use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\Service\ServiceDto;
 use App\Dto\Service\ServiceQueryDto;
-use App\Service\Service;
+use App\Manager\ServiceManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -22,7 +22,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class ServiceController extends AbstractController
 {
     public function __construct(
-        private Service $service,
+        private ServiceManager $serviceManager,
         ValidatorInterface $validator
     ) {
         $this->validator = $validator;
@@ -60,7 +60,7 @@ class ServiceController extends AbstractController
     #[Security(name: null)]
     public function list(#[MapQueryString] ServiceQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->service->list($dto));
+        return $this->indexResponse($this->serviceManager->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -95,6 +95,6 @@ class ServiceController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\Service');
 
-        return $this->successResponse($this->service->show($id));
+        return $this->successResponse($this->serviceManager->show($id));
     }
 }

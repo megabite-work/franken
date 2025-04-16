@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Dto\Tariff;
 
+use App\Entity\Tariff;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;;
 
-#[UniqueEntity(['title'], entityClass: 'App\Entity\Tariff', groups: ['create'])]
+#[UniqueEntity(['title'], entityClass: Tariff::class, groups: ['create'])]
 final readonly class TariffRequestDto
 {
     public function __construct(
@@ -30,11 +31,10 @@ final readonly class TariffRequestDto
         public int $sale = 15,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Choice(choices: ['monthly', 'yearly'], groups: ['create', 'update'])]
-        public string $billingCycle = 'monthly',
+        #[Assert\Choice(choices: Tariff::BILLING_CYCLES, groups: ['create', 'update'])]
+        public string $billingCycle = 'month',
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\DateTime(format: 'Y-m-d', groups: ['create', 'update'])]
-        public string $expiresAt = '2025-01-01 00:00:00',
+        #[Assert\NotNull(groups: ['create', 'update'])]
+        public ?bool $isActive = true,
     ) {}
 }

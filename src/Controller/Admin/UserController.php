@@ -7,7 +7,7 @@ namespace App\Controller\Admin;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\User\UserDto;
-use App\Service\UserService;
+use App\Manager\UserManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -19,7 +19,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class UserController extends AbstractController
 {
     public function __construct(
-        private UserService $userService,
+        private UserManager $userManager,
         ValidatorInterface $validator
     ) {
         $this->validator = $validator;
@@ -56,7 +56,7 @@ class UserController extends AbstractController
     )]
     public function list(): JsonResponse
     {
-        return $this->indexResponse($this->userService->list());
+        return $this->indexResponse($this->userManager->list());
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -90,6 +90,6 @@ class UserController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\User');
 
-        return $this->successResponse($this->userService->show($id));
+        return $this->successResponse($this->userManager->show($id));
     }
 }

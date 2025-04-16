@@ -9,11 +9,13 @@ use App\Dto\Response\ErrorResponse;
 use App\Dto\Tariff\TariffDto;
 use App\Dto\Tariff\TariffQueryDto;
 use App\Dto\Tariff\TariffRequestDto;
-use App\Service\TariffService;
+use App\Entity\Tariff;
+use App\Manager\TariffManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
@@ -24,7 +26,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class TariffController extends AbstractController
 {
     public function __construct(
-        private TariffService $tariffService,
+        private TariffManager $tariffManager,
         private EntityManagerInterface $em,
         ValidatorInterface $validator
     ) {
@@ -62,7 +64,7 @@ class TariffController extends AbstractController
     )]
     public function list(#[MapQueryString] TariffQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->tariffService->list($dto));
+        return $this->indexResponse($this->tariffManager->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -94,9 +96,9 @@ class TariffController extends AbstractController
     )]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Tariff');
+        $this->existsValidate($id, Tariff::class);
 
-        return $this->successResponse($this->tariffService->show($id));
+        return $this->successResponse($this->tariffManager->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -111,7 +113,7 @@ class TariffController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 201,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -129,10 +131,10 @@ class TariffController extends AbstractController
             validationGroups: ['create'],
         )] TariffRequestDto $dto
     ): JsonResponse {
-        $this->tariffService->create($dto);
+        $this->tariffManager->create($dto);
         $this->em->flush();
 
-        return $this->emptyResponse();
+        return $this->emptyResponse(Response::HTTP_CREATED);
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
@@ -167,8 +169,8 @@ class TariffController extends AbstractController
         TariffRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\Tariff');
-        $this->tariffService->update($id, $dto);
+        $this->existsValidate($id, Tariff::class);
+        $this->tariffManager->update($id, $dto);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -193,8 +195,8 @@ class TariffController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Tariff');
-        $this->tariffService->delete($id);
+        $this->existsValidate($id, Tariff::class);
+        $this->tariffManager->delete($id);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -220,8 +222,8 @@ class TariffController extends AbstractController
     public function restore(int $id): JsonResponse
     {
         $this->em->getFilters()->disable('softdeleteable');
-        $this->existsValidate($id, 'App\Entity\Tariff');
-        $this->tariffService->restore($id);
+        $this->existsValidate($id, Tariff::class);
+        $this->tariffManager->restore($id);
         $this->em->flush();
 
         return $this->emptyResponse();

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Manager;
 
 use App\Dto\Response\ListResponse;
 use App\Dto\User\UserDto;
 use App\Repository\UserRepository;
 
-final class UserService
+final class UserManager
 {
     public function __construct(
         private UserRepository $userRepository

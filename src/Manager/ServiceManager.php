@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Manager;
 
 use App\Dto\Response\ListResponse;
 use App\Dto\Service\ServiceDto;
@@ -11,14 +11,12 @@ use App\Dto\Service\ServiceRequestDto;
 use App\Entity\AttributeCategoryService;
 use App\Entity\Category;
 use App\Entity\Service as ServiceEntity;
-use App\Repository\ServiceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class Service
+final class ServiceManager
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private ServiceRepository $serviceRepository
     ) {}
 
     public function create(ServiceRequestDto $dto): void
@@ -36,7 +34,7 @@ final class Service
 
     public function update(int $id, ServiceRequestDto $dto): void
     {
-        $this->serviceRepository->findById($id)
+        $this->em->getRepository(ServiceEntity::class)->findById($id)
             ->setTitle($dto->title)
             ->setImage($dto->image)
             ->setDescription($dto->description)
@@ -49,8 +47,8 @@ final class Service
         if (empty($dto->categoryIds)) {
             return;
         }
-        
-        $existingCategoryIds = $this->serviceRepository->sync($id, $dto->categoryIds);
+
+        $existingCategoryIds = $this->em->getRepository(ServiceEntity::class)->sync($id, $dto->categoryIds);
         $service = $this->em->getReference('App\Entity\Service', $id);
         $categories = $this->em->getRepository(Category::class)->findBy(['id' => $dto->categoryIds]);
 
@@ -66,19 +64,19 @@ final class Service
 
     public function delete(int $id): void
     {
-        $service = $this->serviceRepository->find($id);
+        $service = $this->em->getRepository(ServiceEntity::class)->find($id);
         $this->em->remove($service);
     }
 
     public function restore(int $id): void
     {
-        $service = $this->serviceRepository->findById($id);
+        $service = $this->em->getRepository(ServiceEntity::class)->findById($id);
         $service->setDeletedAt(null);
     }
 
     public function list(ServiceQueryDto $dto): ListResponse
     {
-        $data = $this->serviceRepository->findAllByQuery($dto);
+        $data = $this->em->getRepository(ServiceEntity::class)->findAllByQuery($dto);
 
         \array_walk_recursive($data, function (&$entity) {
             $entity = ServiceDto::fromEntity($entity);
@@ -90,7 +88,7 @@ final class Service
     public function show(int $id): ServiceDto
     {
         return ServiceDto::fromEntity(
-            $this->serviceRepository->findById($id)
+            $this->em->getRepository(ServiceEntity::class)->findById($id)
         );
     }
 }

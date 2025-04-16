@@ -7,7 +7,7 @@ namespace App\Controller\API\V1;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\User\UserDto;
-use App\Service\UserService;
+use App\Manager\UserManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -18,7 +18,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class UserController extends AbstractController
 {
     public function __construct(
-        private UserService $userService,
+        private UserManager $userManager,
     ) {}
 
     #[Route(path: "/me", methods: ["GET"])]
@@ -50,6 +50,6 @@ class UserController extends AbstractController
     )]
     public function me(): JsonResponse
     {
-        return $this->successResponse($this->userService->me($this->getUser()->getId()));
+        return $this->successResponse($this->userManager->me($this->getUser()->getId()));
     }
 }

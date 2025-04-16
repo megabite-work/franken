@@ -14,8 +14,8 @@ final readonly class TariffDto
         public ?int $limit = 1000,
         public ?float $price = 1000,
         public ?float $sale = 0,
-        public ?string $billingCycle = 'monthly',
-        public \DateTimeInterface|string $expiresAt = '2025-01-01 00:00:00',
+        public ?string $billingCycle = Tariff::MONTHLY,
+        public ?bool $isActive = true,
     ) {}
 
     public static function fromEntityFull(?Tariff $entity): ?static
@@ -28,7 +28,7 @@ final readonly class TariffDto
                 price: $entity->getPrice(),
                 sale: $entity->getSale(),
                 billingCycle: $entity->getBillingCycle(),
-                expiresAt: $entity->getExpiresAt(),
+                isActive: $entity->getIsActive(),
             )
             : null;
     }
@@ -43,7 +43,7 @@ final readonly class TariffDto
                 price: $entity->getPrice(),
                 sale: $entity->getSale(),
                 billingCycle: $entity->getBillingCycle(),
-                expiresAt: $entity->getExpiresAt(),
+                isActive: $entity->getIsActive(),
             )
             : null;
     }

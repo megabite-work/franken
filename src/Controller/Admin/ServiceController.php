@@ -9,7 +9,7 @@ use App\Dto\Response\ErrorResponse;
 use App\Dto\Service\ServiceDto;
 use App\Dto\Service\ServiceQueryDto;
 use App\Dto\Service\ServiceRequestDto;
-use App\Service\Service;
+use App\Manager\ServiceManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -24,7 +24,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class ServiceController extends AbstractController
 {
     public function __construct(
-        private Service $service,
+        private ServiceManager $serviceManager,
         private EntityManagerInterface $em,
         ValidatorInterface $validator
     ) {
@@ -62,7 +62,7 @@ class ServiceController extends AbstractController
     )]
     public function list(#[MapQueryString] ServiceQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->service->list($dto));
+        return $this->indexResponse($this->serviceManager->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -96,7 +96,7 @@ class ServiceController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\Service');
 
-        return $this->successResponse($this->service->show($id));
+        return $this->successResponse($this->serviceManager->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -129,7 +129,7 @@ class ServiceController extends AbstractController
             validationGroups: ['create'],
         )] ServiceRequestDto $dto
     ): JsonResponse {
-        $this->service->create($dto);
+        $this->serviceManager->create($dto);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -168,7 +168,7 @@ class ServiceController extends AbstractController
         int $id
     ): JsonResponse {
         $this->existsValidate($id, 'App\Entity\Service');
-        $this->service->update($id, $dto);
+        $this->serviceManager->update($id, $dto);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -194,7 +194,7 @@ class ServiceController extends AbstractController
     public function delete(int $id): JsonResponse
     {
         $this->existsValidate($id, 'App\Entity\Service');
-        $this->service->delete($id);
+        $this->serviceManager->delete($id);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -221,7 +221,7 @@ class ServiceController extends AbstractController
     {
         $this->em->getFilters()->disable('softdeleteable');
         $this->existsValidate($id, 'App\Entity\Service');
-        $this->service->restore($id);
+        $this->serviceManager->restore($id);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -253,7 +253,7 @@ class ServiceController extends AbstractController
         int $id
     ): JsonResponse {
         $this->existsValidate($id, 'App\Entity\Service');
-        $this->service->sync($id, $dto);
+        $this->serviceManager->sync($id, $dto);
         $this->em->flush();
 
         return $this->emptyResponse();

@@ -8,7 +8,7 @@ use App\Controller\AbstractController;
 use App\Dto\RealEstate\RealEstateDto;
 use App\Dto\Response\ErrorResponse;
 use App\Entity\RealEstate;
-use App\Service\RealEstateService;
+use App\Manager\RealEstateManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -21,7 +21,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class RealEstateController extends AbstractController
 {
     public function __construct(
-        private RealEstateService $realEstateService,
+        private RealEstateManager $realEstateManager,
         ValidatorInterface $validator
     ) {
         $this->validator = $validator;
@@ -58,7 +58,7 @@ class RealEstateController extends AbstractController
     )]
     #[Security(name: null)]
     public function list(): JsonResponse {
-        return $this->indexResponse($this->realEstateService->list($this->getUser()));
+        return $this->indexResponse($this->realEstateManager->list($this->getUser()));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -93,7 +93,7 @@ class RealEstateController extends AbstractController
     {
         $this->existsValidate($id, RealEstate::class);
 
-        return $this->successResponse($this->realEstateService->show($id, $this->getUser()));
+        return $this->successResponse($this->realEstateManager->show($id, $this->getUser()));
     }
 
     #[Route(path: "/fetch", methods: ["POST"])]
@@ -127,6 +127,6 @@ class RealEstateController extends AbstractController
     )]
     public function fetch(): JsonResponse
     {
-        return $this->successResponse($this->realEstateService->fetch($this->getUser()));
+        return $this->successResponse($this->realEstateManager->fetch($this->getUser()));
     }
 }

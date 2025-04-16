@@ -33,6 +33,7 @@ class RealEstateAnnouncement
         self::STATUS_NOT_ACTIVE,
         self::STATUS_EXPIRED,
     ];
+    public const VIEW_CONTACT_SERVICE_KEY = 'ACV';
 
     #[ORM\Id]
     #[ORM\GeneratedValue]

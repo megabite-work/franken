@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\Tariff;
 
+use App\Entity\Tariff;
 use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class TariffQueryDto
@@ -12,7 +13,7 @@ final readonly class TariffQueryDto
         #[Assert\NotBlank(allowNull: true)]
         #[Assert\Type(type: ['string', 'null'])]
         public ?string $title = null,
-        #[Assert\Choice(choices: ['monthly', 'yearly'])]
+        #[Assert\Choice(choices: Tariff::BILLING_CYCLES)]
         public ?string $billingCycle = null,
     ) {}
 }

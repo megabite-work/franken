@@ -10,7 +10,9 @@ use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
-use App\Service\RealEstateAnnouncementService;
+use App\Entity\RealEstateAnnouncement;
+use App\Entity\UserCarAnnouncement;
+use App\Manager\RealEstateAnnouncementManager;
 use App\Service\UserCarAnnouncementService;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -24,7 +26,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class AnnouncementController extends AbstractController
 {
     public function __construct(
-        private RealEstateAnnouncementService $realEstateAnnouncementService,
+        private RealEstateAnnouncementManager $realEstateAnnouncementManager,
         private UserCarAnnouncementService $userCarAnnouncementService,
         ValidatorInterface $validator
     ) {
@@ -63,7 +65,7 @@ class AnnouncementController extends AbstractController
     public function listRealEstates(
         #[MapQueryString(serializationContext: ['groups' => ['admin']], validationGroups: ['admin'])] RealEstateAnnouncementQueryDto $dto
     ): JsonResponse {
-        return $this->indexResponse($this->realEstateAnnouncementService->list($dto));
+        return $this->indexResponse($this->realEstateAnnouncementManager->list($dto));
     }
     #[Route(path: "/user-cars", methods: ["GET"])]
     #[OA\Get(
@@ -129,9 +131,9 @@ class AnnouncementController extends AbstractController
     )]
     public function showRealEstate(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\RealEstateAnnouncement');
+        $this->existsValidate($id, RealEstateAnnouncement::class);
 
-        return $this->successResponse($this->realEstateAnnouncementService->show($id));
+        return $this->successResponse($this->realEstateAnnouncementManager->show($id, $this->getUser()));
     }
 
     #[Route(path: "/{id<\d+>}/user-cars", methods: ["GET"])]
@@ -163,7 +165,7 @@ class AnnouncementController extends AbstractController
     )]
     public function showUserCar(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
+        $this->existsValidate($id, UserCarAnnouncement::class);
 
         return $this->successResponse($this->userCarAnnouncementService->show($id));
     }
