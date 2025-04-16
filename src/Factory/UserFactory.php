@@ -24,6 +24,7 @@ final class UserFactory extends PersistentProxyObjectFactory
             'pincode' => '1234',
             'createdAt' => self::faker()->dateTime(),
             'updatedAt' => self::faker()->dateTime(),
+            'bonus' => ['view' => 3, 'announcement' => 1]
         ];
     }
 

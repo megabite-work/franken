@@ -69,7 +69,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: 'user')]
     private Collection $userTransactions;
 
-    #[ORM\OneToOne(targetEntity: Identification::class, inversedBy: 'user', cascade: ['persist', 'remove'])]
+    #[ORM\OneToOne(targetEntity: Identification::class)]
     private ?Identification $identification = null;
 
     public function __construct()

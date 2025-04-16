@@ -22,16 +22,14 @@ final class UserAnnouncementAccessManager
             ->getRepository(UserAnnouncementAccess::class)
             ->findOneBy(['user' => $user, 'type' => $type, 'announcementId' => $announcementId]);
 
-        if ($userAnnouncementAccess) {
-            return;
+        if ($userAnnouncementAccess === null) {
+            $userAnnouncementAccess = (new UserAnnouncementAccess())
+                ->setUser($user)
+                ->setType($type)
+                ->setAnnouncementId($announcementId)
+                ->setExpiresAt(new \DateTimeImmutable("+15 days"));
+            $this->em->persist($userAnnouncementAccess);
         }
-
-        $userAnnouncementAccess = (new UserAnnouncementAccess())
-            ->setUser($user)
-            ->setType($type)
-            ->setAnnouncementId($announcementId)
-            ->setExpiresAt(new \DateTimeImmutable("+15 days"));
-        $this->em->persist($userAnnouncementAccess);
     }
 
     public function cleanExpiredUserAnnouncementAccess()
