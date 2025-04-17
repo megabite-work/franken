@@ -7,7 +7,7 @@ use App\Dto\Response\ErrorResponse;
 use App\Dto\UserDevice\UserDeviceDto;
 use App\Dto\UserDevice\UserDeviceQueryDto;
 use App\Dto\UserDevice\UserDeviceRequestDto;
-use App\Service\UserDeviceService;
+use App\Manager\UserDeviceManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -22,7 +22,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class UserDeviceController extends AbstractController
 {
     public function __construct(
-        private UserDeviceService $userDeviceService,
+        private UserDeviceManager $userDeviceManager,
         private EntityManagerInterface $em,
         ValidatorInterface $validator
     ) {
@@ -62,7 +62,7 @@ class UserDeviceController extends AbstractController
     )]
     public function list(#[MapQueryString] UserDeviceQueryDto $dto): JsonResponse
     {
-        $userDevices = $this->userDeviceService->list($dto);
+        $userDevices = $this->userDeviceManager->list($dto);
 
         return $this->successResponse($userDevices);
     }
@@ -91,7 +91,7 @@ class UserDeviceController extends AbstractController
     )]
     public function create(#[MapRequestPayload] UserDeviceRequestDto $dto)
     {
-        $this->userDeviceService->create($dto, $this->getUser());
+        $this->userDeviceManager->create($dto, $this->getUser());
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -117,7 +117,7 @@ class UserDeviceController extends AbstractController
     public function delete(int $id)
     {
         $this->existsValidate($id, 'App\Entity\UserDevice');
-        $this->userDeviceService->delete($id);
+        $this->userDeviceManager->delete($id);
         $this->em->flush();
 
         return $this->emptyResponse();

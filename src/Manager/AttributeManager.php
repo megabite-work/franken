@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Manager;
 
 use App\Dto\Attribute\AttributeDto;
 use App\Dto\Attribute\AttributeQueryDto;
@@ -14,14 +14,12 @@ use App\Entity\AttributeValue;
 use App\Entity\Category;
 use App\Entity\Service;
 use App\Exception\ErrorException;
-use App\Repository\AttributeRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class AttributeService
+final class AttributeManager
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private AttributeRepository $attributeRepository
     ) {}
 
     public function createAttributes(array $dtos): void
@@ -78,7 +76,7 @@ final class AttributeService
 
     public function update(int $id, AttributeRequestDto $dto): void
     {
-        $attribute = $this->attributeRepository->findByIdWithAttributeCategoryServices($id);
+        $attribute = $this->em->getRepository(Attribute::class)->findByIdWithAttributeCategoryServices($id);
         $attribute->setTitle($dto->title)
             ->setType($dto->type)
             ->setOrder($dto->order)
@@ -109,19 +107,19 @@ final class AttributeService
 
     public function delete(int $id): void
     {
-        $attribute = $this->attributeRepository->find($id);
+        $attribute = $this->em->getRepository(Attribute::class)->find($id);
         $this->em->remove($attribute);
     }
 
     public function restore(int $id): void
     {
-        $attribute = $this->attributeRepository->find($id);
+        $attribute = $this->em->getRepository(Attribute::class)->find($id);
         $attribute->setDeletedAt(null);
     }
 
     public function list(AttributeQueryDto $dto): ListResponse
     {
-        $data = $this->attributeRepository->findAllByQuery($dto);
+        $data = $this->em->getRepository(Attribute::class)->findAllByQuery($dto);
 
         \array_walk_recursive($data, function (&$entity) use ($dto) {
             $entity = $dto->withAttributeValues
@@ -135,7 +133,7 @@ final class AttributeService
     public function show(int $id): AttributeDto
     {
         return AttributeDto::fromEntityFull(
-            $this->attributeRepository->findById($id)
+            $this->em->getRepository(Attribute::class)->findById($id)
         );
     }
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Manager;
 
 use App\Dto\UserTransaction\UserTransactionDto;
 use App\Dto\UserTransaction\UserTransactionQueryDto;
@@ -12,7 +12,7 @@ use App\Entity\UserTransaction;
 use App\Repository\UserTransactionRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class UserTransactionService
+final class UserTransactionManager
 {
     public function __construct(
         private EntityManagerInterface $em,

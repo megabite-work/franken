@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Manager;
 
 use App\Dto\Response\ListResponse;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
@@ -13,9 +13,10 @@ use App\Entity\Service;
 use App\Entity\User;
 use App\Entity\UserCarAnnouncement;
 use App\Repository\UserCarAnnouncementRepository;
+use App\Service\CurrencyRateService;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class UserCarAnnouncementService
+final class UserCarAnnouncementManager
 {
     public function __construct(
         private EntityManagerInterface $em,

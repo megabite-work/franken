@@ -8,7 +8,7 @@ use App\Controller\AbstractController;
 use App\Dto\Category\CategoryDto;
 use App\Dto\Category\CategoryQueryDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\CategoryService;
+use App\Manager\CategoryManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -22,7 +22,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class CategoryController extends AbstractController
 {
     public function __construct(
-        private CategoryService $categoryService,
+        private CategoryManager $categoryManager,
         ValidatorInterface $validator
     ) {
         $this->validator = $validator;
@@ -60,7 +60,7 @@ class CategoryController extends AbstractController
     #[Security(name: null)]
     public function list(#[MapQueryString] CategoryQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->categoryService->list($dto));
+        return $this->indexResponse($this->categoryManager->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -95,6 +95,6 @@ class CategoryController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\Category');
 
-        return $this->successResponse($this->categoryService->show($id));
+        return $this->successResponse($this->categoryManager->show($id));
     }
 }

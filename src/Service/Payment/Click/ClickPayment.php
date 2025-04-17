@@ -10,7 +10,6 @@ use App\Entity\ClickTransaction;
 use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
 use App\Service\Payment\PaymentInterface;
-use App\Service\UserTransactionService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
@@ -49,7 +48,6 @@ class ClickPayment implements PaymentInterface
 
     public function __construct(
         #[Autowire(param: 'click')] array $click,
-        private UserTransactionService $userTransactionService,
         private EntityManagerInterface $em
     ) {
         if (

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Manager;
 
 use App\Dto\Auth\PhoneVerifyDto;
 use App\Dto\Auth\PincodeDto;
@@ -12,30 +12,26 @@ use App\Entity\Otp;
 use App\Entity\User;
 use App\Exception\ErrorException;
 use App\Message\SmsNotification;
-use App\Repository\OtpRepository;
-use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-final class AuthService
+final class AuthorizationManager
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private OtpRepository $otpRepository,
         private MessageBusInterface $bus,
         private UserPasswordHasherInterface $passwordHasher,
-        private UserRepository $userRepository
     ) {}
 
     public function sendOtp(PhoneVerifyDto $dto): void
     {
         try {
-            $otp = $this->otpRepository->findOneBy(["phone" => $dto->phone]);
+            $otp = $this->em->getRepository(Otp::class)->findOneBy(["phone" => $dto->phone]);
             $code = (string) random_int(1000, 9999);
 
             if ($otp !== null) {
-                if (! $otp->isTokenExpired()) {
+                if (! $otp->isExpired()) {
                     return;
                 }
 
@@ -58,7 +54,7 @@ final class AuthService
 
     public function checkOtp(PhoneVerifyDto $dto): bool
     {
-        $otp = $this->otpRepository->findOneBy(['phone' => $dto->phone, 'code' => (string) $dto->code]);
+        $otp = $this->em->getRepository(Otp::class)->findOneBy(['phone' => $dto->phone, 'code' => (string) $dto->code]);
 
         if ($otp === null || $otp->isExpired()) {
             return false;
@@ -81,13 +77,13 @@ final class AuthService
 
     public function setPincode(PincodeDto $dto): void
     {
-        $user = $this->userRepository->findOneBy(['phone' => $dto->phone]);
+        $user = $this->em->getRepository(User::class)->findOneBy(['phone' => $dto->phone]);
         $user->setPincode(password_hash($dto->pincode, PASSWORD_DEFAULT));
     }
 
     public function resetPasssword(ResetPasswordDto $dto): void
     {
-        $user = $this->userRepository->findOneBy(['phone' => $dto->phone]);
+        $user = $this->em->getRepository(User::class)->findOneBy(['phone' => $dto->phone]);
         $user->setPassword($this->passwordHasher->hashPassword($user, $dto->password));
     }
 }

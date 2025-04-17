@@ -9,7 +9,7 @@ use App\Dto\Category\CategoryDto;
 use App\Dto\Category\CategoryQueryDto;
 use App\Dto\Category\CategoryRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\CategoryService;
+use App\Manager\CategoryManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
@@ -26,7 +26,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class CategoryController extends AbstractController
 {
     public function __construct(
-        private CategoryService $categoryService,
+        private CategoryManager $categoryManager,
         private EntityManagerInterface $em,
         ValidatorInterface $validator
     ) {
@@ -65,7 +65,7 @@ class CategoryController extends AbstractController
     #[Security(name: null)]
     public function list(#[MapQueryString] CategoryQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->categoryService->list($dto));
+        return $this->indexResponse($this->categoryManager->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -100,7 +100,7 @@ class CategoryController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\Category');
 
-        return $this->successResponse($this->categoryService->show($id));
+        return $this->successResponse($this->categoryManager->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -131,7 +131,7 @@ class CategoryController extends AbstractController
             validationGroups: ['create']
         )] CategoryRequestDto $dto
     ): JsonResponse {
-        $this->categoryService->create($dto);
+        $this->categoryManager->create($dto);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -167,7 +167,7 @@ class CategoryController extends AbstractController
         int $id
     ): JsonResponse {
         $this->existsValidate($id, 'App\Entity\Category');
-        $this->categoryService->update($id, $dto);
+        $this->categoryManager->update($id, $dto);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -193,7 +193,7 @@ class CategoryController extends AbstractController
     public function delete(int $id, #[MapQueryParameter] ?bool $force): JsonResponse
     {
         $this->existsValidate($id, 'App\Entity\Category');
-        $this->categoryService->delete($id, $force);
+        $this->categoryManager->delete($id, $force);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -220,7 +220,7 @@ class CategoryController extends AbstractController
     {
         $this->em->getFilters()->disable('softdeleteable');
         $this->existsValidate($id, 'App\Entity\Category');
-        $this->categoryService->restore($id, $withChildren);
+        $this->categoryManager->restore($id, $withChildren);
         $this->em->flush();
 
         return $this->emptyResponse();

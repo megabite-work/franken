@@ -9,7 +9,7 @@ use App\Dto\Message\MessageDto;
 use App\Dto\Message\MessageQueryDto;
 use App\Dto\Message\MessageRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\MessageService;
+use App\Manager\MessageManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -24,7 +24,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class MessageController extends AbstractController
 {
     public function __construct(
-        private MessageService $messageService,
+        private MessageManager $messageManager,
         private EntityManagerInterface $em,
         ValidatorInterface $validator
     ) {
@@ -62,7 +62,7 @@ class MessageController extends AbstractController
     )]
     public function list(#[MapQueryString] MessageQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->messageService->list($dto));
+        return $this->indexResponse($this->messageManager->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -96,7 +96,7 @@ class MessageController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\Message');
 
-        return $this->successResponse($this->messageService->show($id));
+        return $this->successResponse($this->messageManager->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -129,7 +129,7 @@ class MessageController extends AbstractController
             validationGroups: ['create'],
         )] MessageRequestDto $dto
     ): JsonResponse {
-        $this->messageService->create($dto);
+        $this->messageManager->create($dto);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -168,7 +168,7 @@ class MessageController extends AbstractController
         int $id
     ): JsonResponse {
         $this->existsValidate($id, 'App\Entity\Message');
-        $this->messageService->update($id, $dto);
+        $this->messageManager->update($id, $dto);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -194,7 +194,7 @@ class MessageController extends AbstractController
     public function delete(int $id): JsonResponse
     {
         $this->existsValidate($id, 'App\Entity\Message');
-        $this->messageService->delete($id);
+        $this->messageManager->delete($id);
         $this->em->flush();
 
         return $this->emptyResponse();

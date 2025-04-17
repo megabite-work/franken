@@ -8,7 +8,7 @@ use App\Controller\AbstractController;
 use App\Dto\Message\MessageDto;
 use App\Dto\Message\MessageQueryDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\MessageService;
+use App\Manager\MessageManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -22,7 +22,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class MessageController extends AbstractController
 {
     public function __construct(
-        private MessageService $messageService,
+        private MessageManager $messageManager,
         ValidatorInterface $validator
     ) {
         $this->validator = $validator;
@@ -60,7 +60,7 @@ class MessageController extends AbstractController
     #[Security(name: null)]
     public function list(#[MapQueryString] MessageQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->messageService->list($dto));
+        return $this->indexResponse($this->messageManager->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -95,6 +95,6 @@ class MessageController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\Message');
 
-        return $this->successResponse($this->messageService->show($id));
+        return $this->successResponse($this->messageManager->show($id));
     }
 }

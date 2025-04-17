@@ -8,7 +8,7 @@ use App\Controller\AbstractController;
 use App\Dto\AttributeValue\AttributeValueDto;
 use App\Dto\AttributeValue\AttributeValueQueryDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\AttributeValueService;
+use App\Manager\AttributeValueManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -21,7 +21,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class AttributeValueController extends AbstractController
 {
     public function __construct(
-        private AttributeValueService $attributeValueService,
+        private AttributeValueManager $attributeValueManager,
         ValidatorInterface $validator
     ) {
         $this->validator = $validator;
@@ -58,7 +58,7 @@ class AttributeValueController extends AbstractController
     )]
     public function list(#[MapQueryString] AttributeValueQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->attributeValueService->list($dto));
+        return $this->indexResponse($this->attributeValueManager->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -92,6 +92,6 @@ class AttributeValueController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\AttributeValue');
 
-        return $this->successResponse($this->attributeValueService->show($id));
+        return $this->successResponse($this->attributeValueManager->show($id));
     }
 }

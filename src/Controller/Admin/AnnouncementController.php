@@ -13,7 +13,7 @@ use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserCarAnnouncement;
 use App\Manager\RealEstateAnnouncementManager;
-use App\Service\UserCarAnnouncementService;
+use App\Manager\UserCarAnnouncementManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -27,7 +27,7 @@ class AnnouncementController extends AbstractController
 {
     public function __construct(
         private RealEstateAnnouncementManager $realEstateAnnouncementManager,
-        private UserCarAnnouncementService $userCarAnnouncementService,
+        private UserCarAnnouncementManager $userCarAnnouncementManager,
         ValidatorInterface $validator
     ) {
         $this->validator = $validator;
@@ -99,7 +99,7 @@ class AnnouncementController extends AbstractController
     public function listUserCars(
         #[MapQueryString(serializationContext: ['groups' => ['admin']], validationGroups: ['admin'])] UserCarAnnouncementQueryDto $dto
     ): JsonResponse {
-        return $this->indexResponse($this->userCarAnnouncementService->list($dto));
+        return $this->indexResponse($this->userCarAnnouncementManager->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}/real-estates", methods: ["GET"])]
@@ -167,6 +167,6 @@ class AnnouncementController extends AbstractController
     {
         $this->existsValidate($id, UserCarAnnouncement::class);
 
-        return $this->successResponse($this->userCarAnnouncementService->show($id));
+        return $this->successResponse($this->userCarAnnouncementManager->show($id));
     }
 }

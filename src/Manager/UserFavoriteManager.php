@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Manager;
 
 use App\Dto\Response\ListResponse;
 use App\Dto\UserFavorite\UserFavoriteDto;
@@ -13,7 +13,7 @@ use App\Entity\UserFavorite;
 use App\Repository\UserFavoriteRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class UserFavoriteService
+final class UserFavoriteManager
 {
     public function __construct(
         private EntityManagerInterface $em,

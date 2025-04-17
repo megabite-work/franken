@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Manager;
 
 use App\Dto\UserDevice\UserDeviceDto;
 use App\Dto\UserDevice\UserDeviceQueryDto;
@@ -12,7 +12,7 @@ use App\Entity\UserDevice;
 use App\Repository\UserDeviceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class UserDeviceService
+final class UserDeviceManager
 {
     public function __construct(
         private EntityManagerInterface $em,

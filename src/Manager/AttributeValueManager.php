@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Manager;
 
 use App\Dto\AttributeValue\AttributeValueDto;
 use App\Dto\AttributeValue\AttributeValueQueryDto;
@@ -14,7 +14,7 @@ use App\Exception\ErrorException;
 use App\Repository\AttributeValueRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class AttributeValueService
+final class AttributeValueManager
 {
     public function __construct(
         private EntityManagerInterface $em,

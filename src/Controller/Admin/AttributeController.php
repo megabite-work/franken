@@ -9,7 +9,7 @@ use App\Dto\Attribute\AttributeDto;
 use App\Dto\Attribute\AttributeQueryDto;
 use App\Dto\Attribute\AttributeRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\AttributeService;
+use App\Manager\AttributeManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -24,7 +24,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class AttributeController extends AbstractController
 {
     public function __construct(
-        private AttributeService $attributeService,
+        private AttributeManager $attributeManager,
         private EntityManagerInterface $em,
         ValidatorInterface $validator
     ) {
@@ -62,7 +62,7 @@ class AttributeController extends AbstractController
     )]
     public function list(#[MapQueryString] AttributeQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->attributeService->list($dto));
+        return $this->indexResponse($this->attributeManager->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -96,7 +96,7 @@ class AttributeController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\Attribute');
 
-        return $this->successResponse($this->attributeService->show($id));
+        return $this->successResponse($this->attributeManager->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -133,7 +133,7 @@ class AttributeController extends AbstractController
             type: AttributeRequestDto::class,
         )] array $dtos
     ): JsonResponse {
-        $this->attributeService->createAttributes($dtos);
+        $this->attributeManager->createAttributes($dtos);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -169,7 +169,7 @@ class AttributeController extends AbstractController
         int $id
     ): JsonResponse {
         $this->existsValidate($id, 'App\Entity\Attribute');
-        $this->attributeService->update($id, $dto);
+        $this->attributeManager->update($id, $dto);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -195,7 +195,7 @@ class AttributeController extends AbstractController
     public function delete(int $id): JsonResponse
     {
         $this->existsValidate($id, 'App\Entity\Attribute');
-        $this->attributeService->delete($id);
+        $this->attributeManager->delete($id);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -222,7 +222,7 @@ class AttributeController extends AbstractController
     {
         $this->em->getFilters()->disable('softdeleteable');
         $this->existsValidate($id, 'App\Entity\Attribute');
-        $this->attributeService->restore($id);
+        $this->attributeManager->restore($id);
         $this->em->flush();
 
         return $this->emptyResponse();

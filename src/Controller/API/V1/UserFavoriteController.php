@@ -9,7 +9,7 @@ use App\Dto\Response\ErrorResponse;
 use App\Dto\UserFavorite\UserFavoriteDto;
 use App\Dto\UserFavorite\UserFavoriteQueryDto;
 use App\Dto\UserFavorite\UserFavoriteRequestDto;
-use App\Service\UserFavoriteService;
+use App\Manager\UserFavoriteManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -24,7 +24,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class UserFavoriteController extends AbstractController
 {
     public function __construct(
-        private UserFavoriteService $userFavoriteService,
+        private UserFavoriteManager $userFavoriteManager,
         private EntityManagerInterface $em,
         ValidatorInterface $validator
     ) {
@@ -62,7 +62,7 @@ class UserFavoriteController extends AbstractController
     )]
     public function list(#[MapQueryString] UserFavoriteQueryDto $dto): JsonResponse
     {
-        return $this->indexResponse($this->userFavoriteService->list($dto, $this->getUser()));
+        return $this->indexResponse($this->userFavoriteManager->list($dto, $this->getUser()));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -96,7 +96,7 @@ class UserFavoriteController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\UserFavorite');
 
-        return $this->successResponse($this->userFavoriteService->show($id));
+        return $this->successResponse($this->userFavoriteManager->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -129,7 +129,7 @@ class UserFavoriteController extends AbstractController
             validationGroups: ['create'],
         )] UserFavoriteRequestDto $dto
     ): JsonResponse {
-        $this->userFavoriteService->create($dto, $this->getUser());
+        $this->userFavoriteManager->create($dto, $this->getUser());
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -168,7 +168,7 @@ class UserFavoriteController extends AbstractController
         int $id
     ): JsonResponse {
         $this->existsValidate($id, 'App\Entity\UserFavorite');
-        $this->userFavoriteService->update($id, $dto);
+        $this->userFavoriteManager->update($id, $dto);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -194,7 +194,7 @@ class UserFavoriteController extends AbstractController
     public function delete(int $id): JsonResponse
     {
         $this->existsValidate($id, 'App\Entity\UserFavorite');
-        $this->userFavoriteService->delete($id);
+        $this->userFavoriteManager->delete($id);
         $this->em->flush();
 
         return $this->emptyResponse();

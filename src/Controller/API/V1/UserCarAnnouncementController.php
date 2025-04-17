@@ -9,7 +9,7 @@ use App\Dto\Response\ErrorResponse;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementRequestDto;
-use App\Service\UserCarAnnouncementService;
+use App\Manager\UserCarAnnouncementManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
@@ -25,7 +25,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class UserCarAnnouncementController extends AbstractController
 {
     public function __construct(
-        private UserCarAnnouncementService $userCarAnnouncementService,
+        private UserCarAnnouncementManager $userCarAnnouncementManager,
         private EntityManagerInterface $em,
         ValidatorInterface $validator
     ) {
@@ -65,7 +65,7 @@ class UserCarAnnouncementController extends AbstractController
     public function list(
         #[MapQueryString(serializationContext: ['groups' => ['client']], validationGroups: ['client'])] UserCarAnnouncementQueryDto $dto
     ): JsonResponse {
-        return $this->indexResponse($this->userCarAnnouncementService->list($dto));
+        return $this->indexResponse($this->userCarAnnouncementManager->list($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -100,7 +100,7 @@ class UserCarAnnouncementController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
 
-        return $this->successResponse($this->userCarAnnouncementService->show($id));
+        return $this->successResponse($this->userCarAnnouncementManager->show($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -133,7 +133,7 @@ class UserCarAnnouncementController extends AbstractController
             validationGroups: ['create'],
         )] UserCarAnnouncementRequestDto $dto
     ): JsonResponse {
-        $this->userCarAnnouncementService->create($dto, $this->getUser());
+        $this->userCarAnnouncementManager->create($dto, $this->getUser());
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -172,7 +172,7 @@ class UserCarAnnouncementController extends AbstractController
         int $id
     ): JsonResponse {
         $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
-        $this->userCarAnnouncementService->update($id, $dto);
+        $this->userCarAnnouncementManager->update($id, $dto);
         $this->em->flush();
 
         return $this->emptyResponse();
@@ -198,7 +198,7 @@ class UserCarAnnouncementController extends AbstractController
     public function delete(int $id): JsonResponse
     {
         $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
-        $this->userCarAnnouncementService->delete($id);
+        $this->userCarAnnouncementManager->delete($id);
         $this->em->flush();
 
         return $this->emptyResponse();

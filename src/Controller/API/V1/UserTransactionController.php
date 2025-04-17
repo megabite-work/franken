@@ -7,8 +7,8 @@ use App\Dto\Response\ErrorResponse;
 use App\Dto\UserTransaction\UserTransactionDto;
 use App\Dto\UserTransaction\UserTransactionQueryDto;
 use App\Dto\UserTransaction\UserTransactionRequestDto;
+use App\Manager\UserTransactionManager;
 use App\Service\Payment\PaymentFactory;
-use App\Service\UserTransactionService;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -24,7 +24,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 class UserTransactionController extends AbstractController
 {
     public function __construct(
-        private UserTransactionService $userTransactionService,
+        private UserTransactionManager $userTransactionManager,
         private EntityManagerInterface $em,
         ValidatorInterface $validator
     ) {
@@ -64,7 +64,7 @@ class UserTransactionController extends AbstractController
     )]
     public function list(#[MapQueryString] UserTransactionQueryDto $dto): JsonResponse
     {
-        $userTransactions = $this->userTransactionService->list($dto);
+        $userTransactions = $this->userTransactionManager->list($dto);
 
         return $this->successResponse($userTransactions);
     }
@@ -114,7 +114,7 @@ class UserTransactionController extends AbstractController
     )]
     public function create(#[MapRequestPayload] UserTransactionRequestDto $dto, PaymentFactory $paymentFactory): JsonResponse
     {
-        $userTransaction = $this->userTransactionService->create($dto, $this->getUser());
+        $userTransaction = $this->userTransactionManager->create($dto, $this->getUser());
 
         if ($dto->provider === null) {
             return $this->emptyResponse(Response::HTTP_CREATED);
@@ -157,6 +157,6 @@ class UserTransactionController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\UserTransaction');
 
-        return $this->successResponse($this->userTransactionService->show($id));
+        return $this->successResponse($this->userTransactionManager->show($id));
     }
 }

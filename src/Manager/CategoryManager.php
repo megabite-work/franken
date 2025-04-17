@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Service;
+namespace App\Manager;
 
 use App\Dto\Category\CategoryDto;
 use App\Dto\Category\CategoryQueryDto;
@@ -13,7 +13,7 @@ use App\Exception\ErrorException;
 use App\Repository\CategoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class CategoryService
+final class CategoryManager
 {
     public function __construct(
         private EntityManagerInterface $em,
