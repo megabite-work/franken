@@ -19,8 +19,8 @@ class UserAnnouncementAccessRepository extends ServiceEntityRepository
 
     public function cleanExpiredAccesses(): void
     {
-        $this->createQueryBuilder('a')
-            ->delete()
+        $this->getEntityManager()->createQueryBuilder()
+            ->delete('App\Entity\UserAnnouncementAccess', 'a')
             ->where('a.expiresAt < :now')
             ->setParameter('now', new \DateTimeImmutable())
             ->getQuery()

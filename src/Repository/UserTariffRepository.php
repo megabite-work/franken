@@ -31,4 +31,15 @@ class UserTariffRepository extends ServiceEntityRepository
             ->getQuery()
             ->getOneOrNullResult();
     }
+
+    public function resetExpiredUserTariffs(): void
+    {
+        $this->getEntityManager()->createQueryBuilder()
+            ->update('App\Entity\UserTariff', 'ut')
+            ->set('ut.used', 0)
+            ->where('ut.expiresAt < :now')
+            ->setParameter('now', new \DateTimeImmutable())
+            ->getQuery()
+            ->execute();
+    }
 }
