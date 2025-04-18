@@ -30,6 +30,7 @@ final class TariffManager
             ->setPrice($dto->price)
             ->setSale($dto->sale)
             ->setBillingCycle($dto->billingCycle)
+            ->setExpiresAt($dto->expiresAt)
             ->setIsActive($dto->isActive);
         $this->em->persist($tariff);
     }
@@ -42,6 +43,7 @@ final class TariffManager
             ->setPrice($dto->price)
             ->setSale($dto->sale)
             ->setBillingCycle($dto->billingCycle)
+            ->setExpiresAt($dto->expiresAt)
             ->setIsActive($dto->isActive);
     }
 
@@ -88,5 +90,12 @@ final class TariffManager
 
         $this->userTariffManager->create($user, $tariff);
         $user->setBalance($user->getBalance() - $price);
+    }
+
+    public function markExpiredTariffsAsInactive()
+    {
+        $this->em
+            ->getRepository(Tariff::class)
+            ->markExpiredTariffsAsInactive();
     }
 }

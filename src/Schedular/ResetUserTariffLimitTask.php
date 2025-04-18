@@ -8,7 +8,7 @@ use App\Manager\UserTariffManager;
 use Symfony\Component\Scheduler\Attribute\AsCronTask;
 
 #[AsCronTask(expression: '4 1 * * *', timezone: 'Asia/Tashkent')]
-final class ResetExpiredUserTariffTask
+final class ResetUserTariffLimitTask
 {
     public function __construct(
         private UserTariffManager $userTariffManager
@@ -16,6 +16,6 @@ final class ResetExpiredUserTariffTask
 
     public function __invoke()
     {
-        $this->userTariffManager->resetExpiredUserTariffs();
+        $this->userTariffManager->resetUserTariffLimit();
     }
 }

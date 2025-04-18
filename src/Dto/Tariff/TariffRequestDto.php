@@ -32,7 +32,10 @@ final readonly class TariffRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Choice(choices: Tariff::BILLING_CYCLES, groups: ['create', 'update'])]
-        public string $billingCycle = 'month',
+        public string $billingCycle = Tariff::MONTHLY,
+        #[Groups(['create', 'update'])]
+        #[Assert\DateTime(format: 'Y-m-d H:i:s', groups: ['create', 'update'])]
+        public ?\DateTimeImmutable $expiresAt = null,
         #[Groups(['create', 'update'])]
         #[Assert\NotNull(groups: ['create', 'update'])]
         public ?bool $isActive = true,

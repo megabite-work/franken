@@ -15,6 +15,7 @@ final readonly class TariffDto
         public ?float $price = 1000,
         public ?float $sale = 0,
         public ?string $billingCycle = Tariff::MONTHLY,
+        public ?\DateTimeImmutable $expiresAt = null,
         public ?bool $isActive = true,
     ) {}
 
@@ -28,6 +29,7 @@ final readonly class TariffDto
                 price: $entity->getPrice(),
                 sale: $entity->getSale(),
                 billingCycle: $entity->getBillingCycle(),
+                expiresAt: $entity->getExpiresAt(),
                 isActive: $entity->getIsActive(),
             )
             : null;
@@ -43,6 +45,7 @@ final readonly class TariffDto
                 price: $entity->getPrice(),
                 sale: $entity->getSale(),
                 billingCycle: $entity->getBillingCycle(),
+                expiresAt: $entity->getExpiresAt(),
                 isActive: $entity->getIsActive(),
             )
             : null;

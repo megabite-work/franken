@@ -41,10 +41,10 @@ final class UserTariffManager
             ->setDailyUsed($userTariff->getDailyUsed() + 1);
     }
 
-    public function resetExpiredUserTariffs()
+    public function resetUserTariffLimit()
     {
         $this->em
             ->getRepository(UserTariff::class)
-            ->resetExpiredUserTariffs();
+            ->resetUserTariffLimit();
     }
 }

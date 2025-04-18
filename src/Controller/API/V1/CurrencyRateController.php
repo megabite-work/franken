@@ -7,7 +7,7 @@ namespace App\Controller\API\V1;
 use App\Controller\AbstractController;
 use App\Dto\CurrencyRate\CurrencyRateDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\CurrencyRateService;
+use App\Manager\CurrencyRateManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -18,7 +18,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class CurrencyRateController extends AbstractController
 {
     public function __construct(
-        private CurrencyRateService $currencyRateService,
+        private CurrencyRateManager $currencyRateManager,
     ) {}
 
     #[Route(path: "", methods: ["GET"])]
@@ -52,6 +52,6 @@ class CurrencyRateController extends AbstractController
     )]
     public function list(): JsonResponse
     {
-        return $this->indexResponse($this->currencyRateService->list());
+        return $this->indexResponse($this->currencyRateManager->list());
     }
 }

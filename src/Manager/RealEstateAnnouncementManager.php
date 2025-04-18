@@ -14,14 +14,14 @@ use App\Entity\Service;
 use App\Entity\User;
 use App\Entity\UserAnnouncementAccess;
 use App\Exception\ErrorException;
-use App\Service\CurrencyRateService;
+use App\Manager\CurrencyRateManager;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class RealEstateAnnouncementManager
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private CurrencyRateService $currencyRateService,
+        private CurrencyRateManager $currencyRateManager,
         private UserTariffManager $userTariffManager,
         private UserAnnouncementAccessManager $userAnnouncementAccessManager
     ) {}
@@ -31,7 +31,7 @@ final class RealEstateAnnouncementManager
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
         $realEstateAnnouncement = (new RealEstateAnnouncement())
-            ->setPrice($this->currencyRateService->convertAnnouncementPrice($dto->price, $dto->currency))
+            ->setPrice($this->currencyRateManager->convertAnnouncementPrice($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAdditionalFacility($dto->additionalFacility)
             ->setAddress($dto->address)
@@ -69,7 +69,7 @@ final class RealEstateAnnouncementManager
          */
         $realEstateAnnouncement = $this->em->getRepository(RealEstateAnnouncement::class)->findById($id);
         $realEstateAnnouncement
-            ->setPrice($this->currencyRateService->convertAnnouncementPrice($dto->price, $dto->currency))
+            ->setPrice($this->currencyRateManager->convertAnnouncementPrice($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAdditionalFacility($dto->additionalFacility)
             ->setAddress($dto->address)

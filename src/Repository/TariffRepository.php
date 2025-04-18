@@ -40,4 +40,16 @@ class TariffRepository extends ServiceEntityRepository
 
         return $qb;
     }
+
+    public function markExpiredTariffsAsInactive(): void
+    {
+        $this->getEntityManager()->createQueryBuilder()
+            ->update('App\Entity\Tariff', 't')
+            ->set('t.used', 0)
+            ->where('ut.expiresAt IS NOT NULL')
+            ->andWhere('ut.expiresAt < :now')
+            ->setParameter('now', new \DateTimeImmutable())
+            ->getQuery()
+            ->execute();
+    }
 }

@@ -32,7 +32,7 @@ class UserTariffRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
-    public function resetExpiredUserTariffs(): void
+    public function resetUserTariffLimit(): void
     {
         $this->getEntityManager()->createQueryBuilder()
             ->update('App\Entity\UserTariff', 'ut')

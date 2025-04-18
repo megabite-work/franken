@@ -12,16 +12,14 @@ use App\Entity\Category;
 use App\Entity\Service;
 use App\Entity\User;
 use App\Entity\UserCarAnnouncement;
-use App\Repository\UserCarAnnouncementRepository;
-use App\Service\CurrencyRateService;
+use App\Manager\CurrencyRateManager;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class UserCarAnnouncementManager
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private UserCarAnnouncementRepository $userCarAnnouncementRepository,
-        private CurrencyRateService $currencyRateService
+        private CurrencyRateManager $currencyRateManager
     ) {}
 
     public function create(UserCarAnnouncementRequestDto $dto, User $user): void
@@ -29,7 +27,7 @@ final class UserCarAnnouncementManager
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
         $userCarAnnouncement = (new UserCarAnnouncement())
-            ->setPrice($this->currencyRateService->convertAnnouncementPrice($dto->price, $dto->currency))
+            ->setPrice($this->currencyRateManager->convertAnnouncementPrice($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAddress($dto->address)
             ->setDetails($dto->details)
@@ -55,9 +53,9 @@ final class UserCarAnnouncementManager
 
     public function update(int $id, UserCarAnnouncementRequestDto $dto): void
     {
-        $userCarAnnouncement = $this->userCarAnnouncementRepository->findById($id);
+        $userCarAnnouncement = $this->em->getRepository(UserCarAnnouncement::class)->findById($id);
         $userCarAnnouncement
-            ->setPrice($this->currencyRateService->convertAnnouncementPrice($dto->price, $dto->currency))
+            ->setPrice($this->currencyRateManager->convertAnnouncementPrice($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAddress($dto->address)
             ->setDetails($dto->details)
@@ -87,13 +85,13 @@ final class UserCarAnnouncementManager
 
     public function delete(int $id): void
     {
-        $userCarAnnouncement = $this->userCarAnnouncementRepository->find($id);
+        $userCarAnnouncement = $this->em->getRepository(UserCarAnnouncement::class)->find($id);
         $this->em->remove($userCarAnnouncement);
     }
 
     public function list(UserCarAnnouncementQueryDto $dto): ListResponse
     {
-        $data = $this->userCarAnnouncementRepository->findAllByQuery($dto);
+        $data = $this->em->getRepository(UserCarAnnouncement::class)->findAllByQuery($dto);
 
         \array_walk_recursive($data, function (&$entity) use ($dto) {
             $entity = UserCarAnnouncementDto::fromEntity($entity);
@@ -105,7 +103,7 @@ final class UserCarAnnouncementManager
     public function show(int $id): UserCarAnnouncementDto
     {
         return UserCarAnnouncementDto::fromEntityFull(
-            $this->userCarAnnouncementRepository->findById($id)
+            $this->em->getRepository(UserCarAnnouncement::class)->findById($id)
         );
     }
 

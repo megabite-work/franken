@@ -37,7 +37,10 @@ class Tariff
     private ?float $sale = 0;
 
     #[ORM\Column]
-    private ?string $billingCycle = 'monthly';
+    private ?string $billingCycle = self::MONTHLY;
+
+    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    private ?\DateTimeImmutable $expiresAt;
 
     #[ORM\Column]
     private ?bool $isActive = true;
@@ -115,6 +118,18 @@ class Tariff
     public function setIsActive(?bool $isActive): self
     {
         $this->isActive = $isActive;
+
+        return $this;
+    }
+
+    public function getExpiresAt(): ?\DateTimeImmutable
+    {
+        return $this->expiresAt;
+    }
+
+    public function setExpiresAt(?\DateTimeImmutable $expiresAt): self
+    {
+        $this->expiresAt = $expiresAt;
 
         return $this;
     }
