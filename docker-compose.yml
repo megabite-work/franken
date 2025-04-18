@@ -41,7 +41,7 @@ services:
       - "postgres"
       - "-c"
       - "config_file=/etc/postgresql.conf"
- 
+
   minio:
     image: minio/minio
     container_name: ${COMPOSE_PROJECT_NAME}-minio
@@ -55,6 +55,23 @@ services:
     command: server /data --console-address ":9001"
     volumes:
       - "minio_data:/data"
+
+  minio-init:
+    image: minio/mc
+    container_name: ${COMPOSE_PROJECT_NAME}-mino-init
+    restart: "no"
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+        sleep 5;
+        mc alias set local http://minio:9000 ${MINIO_USER:-admin} ${MINIO_PASSWORD:-secret};
+        mc ls local/uploads || (
+          mc mb -p local/uploads &&
+          mc anonymous set public local/uploads
+        );
+        echo 'MinIO init done.';
+      "
 
   redis:
     container_name: ${COMPOSE_PROJECT_NAME}-redis

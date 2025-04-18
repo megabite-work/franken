@@ -69,3 +69,9 @@ app_refresh:
 	@$(APP) $(CIP)
 	@$(APP) php bin/console d:m:m -n
 	@$(APP) php bin/console c:c
+
+load-myid-locations:
+	@echo "====================="
+	@echo "Load myid locations"
+	@echo "====================="
+	@$(APP) php ./bin/console app:myid-location:import --file=data/myid_locations.csv
