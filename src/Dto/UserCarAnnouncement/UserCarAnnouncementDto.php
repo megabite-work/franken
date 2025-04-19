@@ -25,7 +25,7 @@ final readonly class UserCarAnnouncementDto
         #[Groups(['client', 'admin'])]
         public ?array $price = null,
         #[Groups(['client', 'admin'])]
-        public ?string $currency = 'uzs',
+        public ?string $currency = null,
         #[Groups(['client', 'admin'])]
         public ?array $images = [],
         #[Groups(['client', 'admin'])]

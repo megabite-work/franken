@@ -6,6 +6,7 @@ namespace App\Dto\RealEstateAnnouncement;
 
 use App\Dto\Category\CategoryDto;
 use App\Dto\User\UserDto;
+use App\Entity\CurrencyRate;
 use App\Entity\RealEstateAnnouncement;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -25,7 +26,7 @@ final readonly class RealEstateAnnouncementDto
         #[Groups(['client', 'admin'])]
         public ?array $price = null,
         #[Groups(['client', 'admin'])]
-        public ?string $currency = 'uzs',
+        public ?string $currency = null,
         #[Groups(['client', 'admin'])]
         public ?array $images = [],
         #[Groups(['client', 'admin'])]

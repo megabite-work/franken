@@ -4,6 +4,7 @@ namespace App\DataFixtures;
 
 use App\DataFixtures\AttributeFixtures;
 use App\Entity\Category;
+use App\Entity\CurrencyRate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
 use App\Entity\User;
@@ -79,8 +80,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                         ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
                     ],
                 ],
-                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
-                'currency' => 'uzs',
+                'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
+                'currency' => CurrencyRate::UZS,
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona'],
@@ -134,8 +135,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                         ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
                     ],
                 ],
-                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
-                'currency' => 'usd',
+                'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
+                'currency' => CurrencyRate::USD,
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona'],
@@ -189,8 +190,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                         ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
                     ],
                 ],
-                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
-                'currency' => 'uzs',
+                'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
+                'currency' => CurrencyRate::UZS,
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona'],
@@ -239,8 +240,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                         ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
                     ],
                 ],
-                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
-                'currency' => 'usd',
+                'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
+                'currency' => CurrencyRate::USD,
                 'videos' => null,
                 'address' => [
                     'region' => 'Toshkent shahri',
@@ -285,8 +286,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                         ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
                     ],
                 ],
-                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
-                'currency' => 'uzs',
+                'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
+                'currency' => CurrencyRate::UZS,
                 'videos' => null,
                 'address' => [
                     'region' => 'Toshkent shahri',

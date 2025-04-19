@@ -11,6 +11,13 @@ class CurrencyRate
 {
     use TimestampableEntity;
 
+    public const UZS = 'uzs';
+    public const USD = 'usd';
+    public const CURRENCY_TYPES = [
+        self::UZS,
+        self::USD,
+    ];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

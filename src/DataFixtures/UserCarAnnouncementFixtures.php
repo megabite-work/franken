@@ -4,6 +4,7 @@ namespace App\DataFixtures;
 
 use App\DataFixtures\RealEstateAnnouncementFixtures;
 use App\Entity\Category;
+use App\Entity\CurrencyRate;
 use App\Entity\Service;
 use App\Entity\User;
 use App\Entity\UserCarAnnouncement;
@@ -62,8 +63,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                         ['url' => 'https://via.placeholder.com/150', 'title' => ''],
                     ],
                 ],
-                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
-                'currency' => 'uzs',
+                'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
+                'currency' => CurrencyRate::UZS,
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                 ],
@@ -99,8 +100,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                         ['url' => 'https://via.placeholder.com/150', 'title' => ''],
                     ],
                 ],
-                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
-                'currency' => 'usd',
+                'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
+                'currency' => CurrencyRate::USD,
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                 ],
@@ -136,8 +137,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                         ['url' => 'https://via.placeholder.com/150', 'title' => ''],
                     ],
                 ],
-                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
-                'currency' => 'usd',
+                'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
+                'currency' => CurrencyRate::USD,
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                 ],
@@ -173,8 +174,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                         ['url' => 'https://via.placeholder.com/150', 'title' => ''],
                     ],
                 ],
-                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
-                'currency' => 'uzs',
+                'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
+                'currency' => CurrencyRate::UZS,
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                 ],
@@ -210,8 +211,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                         ['url' => 'https://via.placeholder.com/150', 'title' => ''],
                     ],
                 ],
-                'price' => ['usd' => 34_000, 'uzs' => 34_000_000],
-                'currency' => 'usd',
+                'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
+                'currency' => CurrencyRate::USD,
                 'videos' => [
                     ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
                 ],

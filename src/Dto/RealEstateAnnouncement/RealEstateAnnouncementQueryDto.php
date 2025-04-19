@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Dto\RealEstateAnnouncement;
 
+use App\Entity\Category;
+use App\Entity\CurrencyRate;
 use App\Entity\RealEstateAnnouncement;
 use App\Validator\Exists;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -13,8 +15,13 @@ final readonly class RealEstateAnnouncementQueryDto
 {
     public function __construct(
         #[Groups(['client', 'admin'])]
-        #[Exists('App\Entity\Category')]
-        public ?int $categoryId = null,
+        #[Assert\All(
+            constraints: [
+                new Exists(Category::class, groups: ['client', 'admin']),
+            ],
+            groups: ['client', 'admin']
+        )]
+        public ?array $categoryIds = null,
         #[Groups(['client', 'admin'])]
         #[Exists('App\Entity\Service')]
         public ?int $serviceId = null,
@@ -36,11 +43,21 @@ final readonly class RealEstateAnnouncementQueryDto
         #[Assert\Choice(choices: RealEstateAnnouncement::STATUSES, groups: ['client', 'admin'])]
         public ?string $status = null,
         #[Groups(['client', 'admin'])]
-        #[Assert\Length(max: 255, groups: ['client', 'admin'])]
-        public ?string $region = null,
+        #[Assert\All(
+            constraints: [
+                new Assert\Length(max: 255, groups: ['client', 'admin']),
+            ],
+            groups: ['client', 'admin']
+        )]
+        public ?array $regions = null,
         #[Groups(['client', 'admin'])]
-        #[Assert\Length(max: 255, groups: ['client', 'admin'])]
-        public ?string $district = null,
+        #[Assert\All(
+            constraints: [
+                new Assert\Length(max: 255, groups: ['client', 'admin']),
+            ],
+            groups: ['client', 'admin']
+        )]
+        public ?array $districts = null,
         #[Groups(['client', 'admin'])]
         #[Assert\All(
             constraints: [
@@ -56,7 +73,7 @@ final readonly class RealEstateAnnouncementQueryDto
         #[Groups(['admin', 'client'])]
         public ?float $priceTo = null,
         #[Groups(['client', 'admin'])]
-        #[Assert\Choice(choices: ['uzs', 'usd'], groups: ['client', 'admin'])]
-        public ?string $currency = 'uzs',
+        #[Assert\Choice(choices: CurrencyRate::CURRENCY_TYPES, groups: ['client', 'admin'])]
+        public ?string $currency = CurrencyRate::UZS,
     ) {}
 }

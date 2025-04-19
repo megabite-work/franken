@@ -35,7 +35,7 @@ final class CurrencyRateManager
         
         \array_map(function ($item) {
             if (
-                in_array($item['Ccy'], ['USD'])
+                in_array($item['Ccy'], CurrencyRate::CURRENCY_TYPES)
                 && !empty($item['Rate'])
                 && !empty($item['Date'])
             ) {
@@ -65,7 +65,7 @@ final class CurrencyRateManager
         $this->em->persist($entity);
     }
 
-    public function convertAnnouncementPrice(array $price, string $currency = 'usd'): array
+    public function convertAnnouncementPrice(array $price, string $currency = CurrencyRate::USD): array
     {
         $currencyRate = $this->em->getRepository(CurrencyRate::class)->findOneBy(['code' => $currency]);
 
@@ -74,10 +74,10 @@ final class CurrencyRateManager
             $currencyRate = $this->em->getRepository(CurrencyRate::class)->findOneBy(['code' => $currency]);
         }
 
-        if ($currency === 'uzs') {
-            $price['usd'] = round($price['uzs'] / $currencyRate->getRate(), 2);
-        } elseif ($currency === 'usd') {
-            $price['uzs'] = round($price['usd'] * $currencyRate->getRate(), 2);
+        if ($currency === CurrencyRate::UZS) {
+            $price[CurrencyRate::USD] = round($price[CurrencyRate::UZS] / $currencyRate->getRate(), 2);
+        } elseif ($currency === CurrencyRate::USD) {
+            $price[CurrencyRate::UZS] = round($price[CurrencyRate::USD] * $currencyRate->getRate(), 2);
         }
 
         return $price;

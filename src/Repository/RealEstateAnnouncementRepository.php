@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
 use App\Entity\RealEstateAnnouncement;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -49,9 +50,9 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, RealEstateAnnouncementQueryDto $dto): QueryBuilder
     {
-        if ($dto->categoryId) {
-            $qb->andWhere('c.id = :categoryId')
-                ->setParameter('categoryId', $dto->categoryId);
+        if ($dto->categoryIds) {
+            $qb->andWhere('c.id IN (:categoryIds)')
+                ->setParameter('categoryIds', $dto->categoryIds);
         }
         if ($dto->serviceId) {
             $qb->andWhere('s.id = :serviceId')
@@ -76,13 +77,13 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
         if ($dto->status) {
             $qb->andWhere('rea.status = :status')->setParameter('status', $dto->status);
         }
-        if ($dto->region) {
-            $qb->andWhere("JSONB_ILIKE(rea.address, 'region', :region) = true")
-                ->setParameter('region', "%{$dto->region}%");
+        if ($dto->regions) {
+            $qb->andWhere("JSONB_TEXT(rea.address, 'region') IN (:regions)")
+                ->setParameter('regions', $dto->regions);
         }
-        if ($dto->district) {
-            $qb->andWhere("JSONB_ILIKE(rea.address, 'district', :district) = true")
-                ->setParameter('district', "%{$dto->district}%");
+        if ($dto->districts) {
+            $qb->andWhere("JSONB_TEXT(rea.address, 'district') IN (:districts)")
+                ->setParameter('districts', $dto->districts);
         }
         if ($dto->infrastructures) {
             $qb->andWhere("JSONB_OR(rea.infrastructures, :infrastructures) = true")

@@ -49,19 +49,13 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, UserCarAnnouncementQueryDto $dto): QueryBuilder
     {
-        if ($dto->categoryId) {
-            $qb->andWhere('c.id = :categoryId')
-                ->setParameter('categoryId', $dto->categoryId);
+        if ($dto->categoryIds) {
+            $qb->andWhere('c.id IN (:categoryIds)')
+                ->setParameter('categoryIds', $dto->categoryIds);
         }
         if ($dto->serviceId) {
             $qb->andWhere('s.id = :serviceId')
                 ->setParameter('serviceId', $dto->serviceId);
-        }
-        if ($dto->order) {
-            $qb->orderBy('uca.id', $dto->order);
-        }
-        if ($dto->priceOrder) {
-            $qb->orderBy('uca.price', $dto->priceOrder);
         }
         if ($dto->from) {
             $qb->andWhere('uca.createdAt >= :from')->setParameter('from', $dto->from);
@@ -82,13 +76,19 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
         if ($dto->status) {
             $qb->andWhere('uca.status = :status')->setParameter('status', $dto->status);
         }
-        if ($dto->region) {
-            $qb->andWhere("JSONB_ILIKE(uca.address, 'region', :region) = true")
-                ->setParameter('region', "%{$dto->region}%");
+        if ($dto->regions) {
+            $qb->andWhere("JSONB_TEXT(uca.address, 'region') IN (:regions)")
+                ->setParameter('regions', $dto->regions);
         }
-        if ($dto->district) {
-            $qb->andWhere("JSONB_ILIKE(uca.address, 'district', :district) = true")
-                ->setParameter('district', "%{$dto->district}%");
+        if ($dto->districts) {
+            $qb->andWhere("JSONB_TEXT(uca.address, 'district') IN (:districts)")
+                ->setParameter('districts', $dto->districts);
+        }
+        if ($dto->order) {
+            $qb->orderBy('uca.id', $dto->order);
+        }
+        if ($dto->priceOrder) {
+            $qb->orderBy('uca.price', $dto->priceOrder);
         }
 
         return $qb;

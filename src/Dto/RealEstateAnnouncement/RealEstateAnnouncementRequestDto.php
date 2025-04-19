@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\RealEstateAnnouncement;
 
+use App\Entity\CurrencyRate;
 use App\Validator\Exists;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -20,8 +21,8 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Collection(fields: [
-            'uzs' => [new Assert\PositiveOrZero(groups: ['create', 'update'])],
-            'usd' => [new Assert\PositiveOrZero(groups: ['create', 'update'])]
+            CurrencyRate::UZS => [new Assert\PositiveOrZero(groups: ['create', 'update'])],
+            CurrencyRate::USD => [new Assert\PositiveOrZero(groups: ['create', 'update'])]
         ], groups: ['create', 'update'])]
         public array $price,
         #[Groups(['create', 'update'])]
@@ -71,7 +72,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Groups(['create', 'update'])]
         public ?array $equipment,
         #[Groups(['create', 'update'])]
-        #[Assert\Choice(choices: ['uzs', 'usd'], groups: ['create', 'update'])]
-        public ?string $currency = 'uzs',
+        #[Assert\Choice(choices: CurrencyRate::CURRENCY_TYPES, groups: ['create', 'update'])]
+        public ?string $currency = CurrencyRate::UZS,
     ) {}
 }
