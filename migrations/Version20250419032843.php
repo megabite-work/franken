@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250419011740 extends AbstractMigration
+final class Version20250419032843 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -62,6 +62,8 @@ final class Version20250419011740 extends AbstractMigration
         $this->addSql('CREATE TABLE user_service (user_id INT NOT NULL, service_id INT NOT NULL, PRIMARY KEY(user_id, service_id))');
         $this->addSql('CREATE INDEX IDX_B99084D8A76ED395 ON user_service (user_id)');
         $this->addSql('CREATE INDEX IDX_B99084D8ED5CA9E6 ON user_service (service_id)');
+        $this->addSql('CREATE TABLE user_activity (id SERIAL NOT NULL, user_id INT NOT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, ended_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, duration_in_seconds INT NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE UNIQUE INDEX UNIQ_4CF9ED5AA76ED395 ON user_activity (user_id)');
         $this->addSql('CREATE TABLE user_announcement_access (id SERIAL NOT NULL, user_id INT NOT NULL, type VARCHAR(255) NOT NULL, announcement_id INT NOT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, expires_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_347FF27DA76ED395 ON user_announcement_access (user_id)');
         $this->addSql('COMMENT ON COLUMN user_announcement_access.started_at IS \'(DC2Type:datetime_immutable)\'');
@@ -105,6 +107,7 @@ final class Version20250419011740 extends AbstractMigration
         $this->addSql('ALTER TABLE "user" ADD CONSTRAINT FK_8D93D6494DFE3A85 FOREIGN KEY (identification_id) REFERENCES identification (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE user_service ADD CONSTRAINT FK_B99084D8A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE user_service ADD CONSTRAINT FK_B99084D8ED5CA9E6 FOREIGN KEY (service_id) REFERENCES service (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
+        $this->addSql('ALTER TABLE user_activity ADD CONSTRAINT FK_4CF9ED5AA76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE user_announcement_access ADD CONSTRAINT FK_347FF27DA76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE user_car ADD CONSTRAINT FK_9C2B8716A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE user_car_announcement ADD CONSTRAINT FK_69752429A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
@@ -138,6 +141,7 @@ final class Version20250419011740 extends AbstractMigration
         $this->addSql('ALTER TABLE "user" DROP CONSTRAINT FK_8D93D6494DFE3A85');
         $this->addSql('ALTER TABLE user_service DROP CONSTRAINT FK_B99084D8A76ED395');
         $this->addSql('ALTER TABLE user_service DROP CONSTRAINT FK_B99084D8ED5CA9E6');
+        $this->addSql('ALTER TABLE user_activity DROP CONSTRAINT FK_4CF9ED5AA76ED395');
         $this->addSql('ALTER TABLE user_announcement_access DROP CONSTRAINT FK_347FF27DA76ED395');
         $this->addSql('ALTER TABLE user_car DROP CONSTRAINT FK_9C2B8716A76ED395');
         $this->addSql('ALTER TABLE user_car_announcement DROP CONSTRAINT FK_69752429A76ED395');
@@ -168,6 +172,7 @@ final class Version20250419011740 extends AbstractMigration
         $this->addSql('DROP TABLE tariff');
         $this->addSql('DROP TABLE "user"');
         $this->addSql('DROP TABLE user_service');
+        $this->addSql('DROP TABLE user_activity');
         $this->addSql('DROP TABLE user_announcement_access');
         $this->addSql('DROP TABLE user_car');
         $this->addSql('DROP TABLE user_car_announcement');

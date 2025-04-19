@@ -39,7 +39,7 @@ class CustomAuthenticator implements InteractiveAuthenticatorInterface
         array $options = [],
         ?PropertyAccessorInterface $propertyAccessor = null,
     ) {
-        $this->options = array_merge(['username_path' => 'phone', 'password_path' => 'password', 'check_path' => 'api_login_check'], $options);
+        $this->options = array_merge(['username_path' => 'login', 'password_path' => 'password', 'check_path' => 'api_login_check'], $options);
         $this->propertyAccessor = $propertyAccessor ?: PropertyAccess::createPropertyAccessor();
     }
 
@@ -81,7 +81,7 @@ class CustomAuthenticator implements InteractiveAuthenticatorInterface
                 },
                 $credential['password']
             );
-        $userBadge = new UserBadge($credential['username'], $this->userProvider->loadUserByIdentifier(...));
+        $userBadge = new UserBadge($credential['login'], $this->userProvider->loadUserByIdentifier(...));
         $passport = new Passport($userBadge, $credentials);
 
         return $passport;
@@ -130,9 +130,9 @@ class CustomAuthenticator implements InteractiveAuthenticatorInterface
     {
         $credentials = [];
         try {
-            $credentials['username'] = $this->propertyAccessor->getValue($data, $this->options['username_path']);
+            $credentials['login'] = $this->propertyAccessor->getValue($data, $this->options['username_path']);
 
-            if (!\is_string($credentials['username']) || '' === $credentials['username']) {
+            if (!\is_string($credentials['login']) || '' === $credentials['login']) {
                 throw new BadRequestHttpException(\sprintf('The key "%s" must be a non-empty string.', $this->options['username_path']));
             }
         } catch (AccessException $e) {

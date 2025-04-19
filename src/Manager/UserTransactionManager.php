@@ -16,7 +16,6 @@ final class UserTransactionManager
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private UserTransactionRepository $userTransactionRepository
     ) {}
 
     public function create(UserTransactionRequestDto $dto, User $user): UserTransaction
@@ -36,7 +35,7 @@ final class UserTransactionManager
 
     public function update(int $id, string $status): void
     {
-        $userTransaction = $this->userTransactionRepository->find($id);
+        $userTransaction = $this->em->getRepository(UserTransaction::class)->find($id);
         $userTransaction->setStatus($status);
     }
 
@@ -44,12 +43,12 @@ final class UserTransactionManager
     {
         return array_map(
             fn(UserTransaction $userTransaction) => UserTransactionDto::fromEntity($userTransaction),
-            $this->userTransactionRepository->findByQueryDto($dto)
+            $this->em->getRepository(UserTransaction::class)->findByQueryDto($dto)
         );
     }
 
     public function show(int $id): UserTransactionDto
     {
-        return UserTransactionDto::fromEntity($this->userTransactionRepository->find($id));
+        return UserTransactionDto::fromEntity($this->em->getRepository(UserTransaction::class)->find($id));
     }
 }

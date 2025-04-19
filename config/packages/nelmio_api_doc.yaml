@@ -29,7 +29,7 @@ nelmio_api_doc:
                                 schema:
                                     type: object
                                     properties:
-                                        phone:
+                                        login:
                                             type: string
                                         password:
                                             type: string
