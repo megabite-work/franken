@@ -16,7 +16,24 @@ class UserRepository extends ServiceEntityRepository
         parent::__construct($registry, User::class);
     }
 
-    public function findMe(int $id)
+    public function findAllByQuery(): array
+    {
+        $dql = 'SELECT u, i, rea, uca, re, uc, s, ut
+            FROM App\Entity\User u
+            LEFT JOIN u.identification i
+            LEFT JOIN u.realEstateAnnouncements rea
+            LEFT JOIN u.userCarAnnouncements uca
+            LEFT JOIN u.realEstates re
+            LEFT JOIN u.userCars uc
+            LEFT JOIN u.services s
+            LEFT JOIN u.userTransactions ut';
+
+        return $this->getEntityManager()
+            ->createQuery($dql)
+            ->getResult();
+    }
+
+    public function findById(int $id)
     {
         $dql = 'SELECT u, i, rea, uca, re, uc, s, ut
             FROM App\Entity\User u

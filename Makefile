@@ -75,3 +75,13 @@ load-myid-locations:
 	@echo "Load myid locations"
 	@echo "====================="
 	@$(APP) php ./bin/console app:myid-location:import --file=data/myid_locations.csv
+
+load-fixtures:
+	@echo "====================="
+	@echo "Load fixtures"
+	@echo "====================="
+	@$(APP) php ./bin/console d:d:d --force
+	@$(APP) php ./bin/console d:d:c
+	@$(APP) php ./bin/console d:m:m -n
+	@$(APP) php ./bin/console d:f:l -n
+	@$(APP) php ./bin/console app:myid-location:import --file=data/myid_locations.csv

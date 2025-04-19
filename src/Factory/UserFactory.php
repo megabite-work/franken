@@ -8,6 +8,14 @@ use Zenstruck\Foundry\Persistence\PersistentProxyObjectFactory;
 
 final class UserFactory extends PersistentProxyObjectFactory
 {
+    public const BONUSES = [
+        ['view' => 3, 'announcement' => 1],
+        ['view' => 3],
+        ['announcement' => 1],
+        ['view' => 1],
+        null,
+    ];
+    
     public function __construct(private UserPasswordHasherInterface $passwordHasher) {}
 
     public static function class(): string
@@ -15,16 +23,39 @@ final class UserFactory extends PersistentProxyObjectFactory
         return User::class;
     }
 
+    public function admin(): self
+    {
+        return $this->with([
+            'username' => 'admin',
+            'role' => User::ROLE_ADMIN,
+            'phone' => "+998901234567",
+            'balance' => 0,
+        ]);
+    }
+
+    public function operator(): self
+    {
+        return $this->with([
+            'username' => 'operator',
+            'role' => User::ROLE_OPERATOR,
+            'phone' => "+998991234567",
+            'balance' => 0,
+        ]);
+    }
+
     protected function defaults(): array|callable
     {
         return [
-            'phone' => "+998901234567",
-            'username' => 'username',
+            'phone' => "+998911234567",
+            'username' => 'user',
             'password' => 'P@assword25',
             'pincode' => '1234',
+            'role' => User::ROLE_USER,
+            'bonus' => null,
+            'lang' => self::faker()->randomElement(['uz', 'ru']),
+            'balance' => self::faker()->randomElement([100000, 0]),
             'createdAt' => self::faker()->dateTime(),
             'updatedAt' => self::faker()->dateTime(),
-            'bonus' => ['view' => 3, 'announcement' => 1]
         ];
     }
 

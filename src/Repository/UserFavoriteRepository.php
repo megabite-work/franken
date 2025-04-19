@@ -36,7 +36,7 @@ class UserFavoriteRepository extends ServiceEntityRepository
     {
         if ($dto->title) {
             $qb->andWhere('uf.title LIKE :title')
-                ->setParameter('title', '%' . $dto->title . '%');
+                ->setParameter('title', "%{$dto->title}%");
         }
         if ($dto->isActive) {
             $qb->andWhere('uf.isActive = :isActive')

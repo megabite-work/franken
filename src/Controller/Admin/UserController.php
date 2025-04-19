@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Controller\AbstractController;
+use App\Dto\Auth\RegisterDto;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\User\UserDto;
 use App\Manager\UserManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
@@ -91,5 +94,40 @@ class UserController extends AbstractController
         $this->existsValidate($id, 'App\Entity\User');
 
         return $this->successResponse($this->userManager->show($id));
+    }
+
+    #[Route(path: "", methods: ["POST"])]
+    #[OA\Post(
+        summary: 'Create administrative personal',
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(
+                ref: new Model(type: RegisterDto::class, groups: ['admin'])
+            ),
+            description: "User data.",
+            required: true
+        ),
+        responses: [
+            new OA\Response(
+                response: 201,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function create(
+        #[MapRequestPayload(
+            serializationContext: ['groups' => ['admin']],
+            validationGroups: ['admin'],
+        )] RegisterDto $dto
+    ): JsonResponse {
+        $this->userManager->createAdministrativePersonal($dto);
+
+        return $this->emptyResponse(Response::HTTP_CREATED);
     }
 }

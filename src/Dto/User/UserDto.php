@@ -21,6 +21,7 @@ final readonly class UserDto
         public ?string $phone = '+998901234567',
         public ?float $balance = 10000,
         public ?string $lang = 'uz',
+        public ?string $role = USER::ROLE_USER,
         public ?array $realEstates = null,
         public ?array $realEstateAnnouncements = null,
         public ?array $userCars = null,
@@ -41,6 +42,7 @@ final readonly class UserDto
                 phone: $entity->getPhone(),
                 balance: $entity->getBalance(),
                 lang: $entity->getLang(),
+                role: $entity->getRole(),
                 realEstates: RealEstateDto::fromEntities($entity->getRealEstates()->toArray()),
                 realEstateAnnouncements: RealEstateAnnouncementDto::fromEntities($entity->getRealEstateAnnouncements()->toArray()),
                 userCars: UserCarDto::fromEntities($entity->getUserCars()->toArray()),
@@ -63,6 +65,7 @@ final readonly class UserDto
                 phone: $entity->getPhone(),
                 balance: $entity->getBalance(),
                 lang: $entity->getLang(),
+                role: $entity->getRole(),
                 realEstates: RealEstateDto::fromEntities($entity->getRealEstates()->toArray()),
                 realEstateAnnouncements: RealEstateAnnouncementDto::fromEntities($entity->getRealEstateAnnouncements()->toArray()),
                 userCars: UserCarDto::fromEntities($entity->getUserCars()->toArray()),
@@ -84,6 +87,9 @@ final readonly class UserDto
                 username: $entity->getUsername(),
                 phone: $entity->getPhone(),
                 balance: $entity->getBalance(),
+                role: $entity->getRole(),
+                bonus: $entity->getBonus(),
+                isIdentified: $entity->isIdentified(),
             )
             : null;
     }
@@ -94,6 +100,8 @@ final readonly class UserDto
             ? new static(
                 id: $entity->getId(),
                 username: $entity->getUsername(),
+                role: $entity->getRole(),
+                phone: $entity->getPhone(),
             )
             : null;
     }

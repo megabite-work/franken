@@ -21,6 +21,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     use TimestampableEntity;
     use SoftDeleteableEntity;
 
+    public const ROLE_USER = 'ROLE_USER';
+    public const ROLE_OPERATOR = 'ROLE_OPERATOR';
+    public const ROLE_ADMIN = 'ROLE_ADMIN';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -43,6 +47,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 30, nullable: true)]
     private ?string $lang = 'uz';
+
+    #[ORM\Column(length: 30)]
+    private ?string $role = self::ROLE_USER;
 
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $bonus = null;
@@ -137,8 +144,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getRoles(): array
     {
-        $roles[] = 'ROLE_USER';
-        $roles[] = 'ROLE_ADMIN';
+        $roles[] = $this->role;
 
         return \array_unique($roles);
     }
@@ -274,6 +280,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setBonus(?array $bonus): self
     {
         $this->bonus = $bonus;
+
+        return $this;
+    }
+
+    public function getRole(): ?string
+    {
+        return $this->role;
+    }
+
+    public function setRole(?string $role): self
+    {
+        $this->role = $role;
 
         return $this;
     }

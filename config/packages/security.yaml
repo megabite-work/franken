@@ -1,4 +1,7 @@
 security:
+  role_hierarchy:
+    ROLE_OPERATOR: [ROLE_USER]
+    ROLE_ADMIN: [ROLE_OPERATOR]
   password_hashers:
     Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: "auto"
   providers:
@@ -7,7 +10,8 @@ security:
     api_doc_basic_auth:
       memory:
         users:
-          '%env(resolve:API_DOC_USERNAME)%':  { password: '%env(API_DOC_PASSWORD)%', roles: [ ROLE_API_DOC ] }
+          "%env(resolve:API_DOC_USERNAME)%":
+            { password: "%env(API_DOC_PASSWORD)%", roles: [ROLE_API_DOC] }
 
   firewalls:
     dev:
@@ -30,11 +34,31 @@ security:
   access_control:
     - { path: ^/api/auth/.+, roles: PUBLIC_ACCESS, methods: ["POST", "PATCH"] }
     - { path: ^/api/webhooks/.+, roles: PUBLIC_ACCESS, methods: ["POST"] }
-    - { path: ^/api/v1/categories($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
-    - { path: ^/api/v1/real-estate-announcements($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
-    - { path: ^/api/v1/user-car-announcements($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
-    - { path: ^/api/v1/services($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
-    - { path: ^/api/v1/tariffs($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - {
+        path: ^/api/v1/categories($|/\d+$),
+        roles: PUBLIC_ACCESS,
+        methods: ["GET"],
+      }
+    - {
+        path: ^/api/v1/real-estate-announcements($|/\d+$),
+        roles: PUBLIC_ACCESS,
+        methods: ["GET"],
+      }
+    - {
+        path: ^/api/v1/user-car-announcements($|/\d+$),
+        roles: PUBLIC_ACCESS,
+        methods: ["GET"],
+      }
+    - {
+        path: ^/api/v1/services($|/\d+$),
+        roles: PUBLIC_ACCESS,
+        methods: ["GET"],
+      }
+    - {
+        path: ^/api/v1/tariffs($|/\d+$),
+        roles: PUBLIC_ACCESS,
+        methods: ["GET"],
+      }
     - { path: ^/api/admin($|/.+), roles: ROLE_ADMIN }
     - { path: ^/api/.+, roles: IS_AUTHENTICATED_FULLY }
 
