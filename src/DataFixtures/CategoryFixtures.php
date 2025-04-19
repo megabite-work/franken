@@ -8,8 +8,8 @@ use Doctrine\Persistence\ObjectManager;
 
 class CategoryFixtures extends Fixture
 {
-    public const REAL_ESTATE_REFERENCE = 'real-estate';
-    public const TRANSPORT_REFERENCE = 'transport';
+    public const REAL_ESTATE_REFERENCE = 'realestate';
+    public const TRANSPORT_REFERENCE = 'usercar';
     
     public function load(ObjectManager $manager): void
     {

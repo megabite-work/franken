@@ -11,6 +11,13 @@ class UserFavorite
 {
     use TimestampableEntity;
 
+    public const TYPE_USER_CAR = 'usercar';
+    public const TYPE_REAL_ESTATE = 'realestate';
+    public const TYPES = [
+        self::TYPE_USER_CAR,
+        self::TYPE_REAL_ESTATE,
+    ];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -30,6 +37,9 @@ class UserFavorite
 
     #[ORM\Column]
     private ?bool $isActive = true;
+
+    #[ORM\Column]
+    private ?bool $autoNotify = true;
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'favorites')]
     private ?User $user;
@@ -107,6 +117,18 @@ class UserFavorite
     public function setType(?string $type): self
     {
         $this->type = $type;
+
+        return $this;
+    }
+
+    public function getAutoNotify(): ?bool
+    {
+        return $this->autoNotify;
+    }
+
+    public function setAutoNotify(?bool $autoNotify): self
+    {
+        $this->autoNotify = $autoNotify;
 
         return $this;
     }

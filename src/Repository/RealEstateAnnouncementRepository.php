@@ -3,9 +3,10 @@
 namespace App\Repository;
 
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
+use App\Entity\CurrencyRate;
 use App\Entity\RealEstateAnnouncement;
+use App\Entity\UserFavorite;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -95,7 +96,61 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
         if ($dto->priceOrder) {
             $qb->orderBy('rea.price', $dto->priceOrder);
         }
+        if ($dto->sort) {
+            $qb = match ($dto->sort) {
+                'latest' => $qb->orderBy('rea.createdAt', 'DESC'),
+                'cheaper_than_avg' => $qb
+                    ->andWhere("JSONB_FLOAT(rea.price, :currency) < (SELECT AVG(JSONB_FLOAT(rea2.price, :currency)) FROM App\Entity\RealEstateAnnouncement rea2)")
+                    ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
+                'expensive_than_avg' => $qb
+                    ->andWhere("JSONB_FLOAT(rea.price, :currency) > (SELECT AVG(JSONB_FLOAT(rea2.price, :currency)) FROM App\Entity\RealEstateAnnouncement rea2)")
+                    ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
+                'price_asc' => $qb->orderBy("JSONB_FLOAT(rea.price, :currency)", 'ASC')
+                    ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
+                'price_desc' => $qb->orderBy("JSONB_FLOAT(rea.price, :currency)", 'DESC')
+                    ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
+            };
+        }
+        if ($dto->roomCount) {
+            $qb->andWhere('rea.roomCount = :roomCount')
+                ->setParameter('roomCount', $dto->roomCount);
+        }
+        if ($dto->floorCount) {
+            $qb->andWhere('rea.floorCount = :floorCount')
+                ->setParameter('floorCount', $dto->floorCount);
+        }
+        if ($dto->floor) {
+            $qb->andWhere('rea.floor = :floor')
+                ->setParameter('floor', $dto->floor);
+        }
+        if ($dto->homeDetails) {
+            $qb->andWhere("JSONB_OR(rea.homeDetails, :homeDetails) = true")
+                ->setParameter('homeDetails', json_encode($dto->homeDetails, JSON_UNESCAPED_UNICODE));
+        }
+        if ($dto->buildingMaterials) {
+            $qb->andWhere("JSONB_OR(rea.buildingMaterials, :buildingMaterials) = true")
+                ->setParameter('buildingMaterials', json_encode($dto->buildingMaterials, JSON_UNESCAPED_UNICODE));
+        }
+        if ($dto->priceOptions) {
+            $qb->andWhere("JSONB_OR(rea.priceOptions, :priceOptions) = true")
+                ->setParameter('priceOptions', json_encode($dto->priceOptions, JSON_UNESCAPED_UNICODE));
+        }
 
         return $qb;
+    }
+
+    public function getRecentAnnouncementCountByUserFavorite(UserFavorite $userFavorite): int
+    {
+        $qb = $this->createQueryBuilder('rea')
+            ->select('COUNT(rea.id)')
+            ->join('rea.category', 'c')
+            ->join('rea.service', 's')
+            ->join('rea.user', 'u')
+            ->leftJoin('rea.operator', 'o')
+            ->where('rea.createdAt >= :createdAt')
+            ->setParameter('createdAt', $userFavorite->getUpdatedAt());
+        $dto = RealEstateAnnouncementQueryDto::fromArray($userFavorite->getFilter());
+        
+        return (int) $this->filter($qb, $dto)->getQuery()->getSingleScalarResult();
     }
 }

@@ -3,7 +3,9 @@
 namespace App\Repository;
 
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
+use App\Entity\CurrencyRate;
 use App\Entity\UserCarAnnouncement;
+use App\Entity\UserFavorite;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -90,7 +92,39 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
         if ($dto->priceOrder) {
             $qb->orderBy('uca.price', $dto->priceOrder);
         }
+        if ($dto->sort) {
+            $qb = match ($dto->sort) {
+                'latest' => $qb->orderBy('uca.createdAt', 'DESC'),
+                'cheaper_than_avg' => $qb
+                    ->andWhere("JSONB_FLOAT(uca.price, :currency) < (SELECT AVG(JSONB_FLOAT(uca2.price, :currency)) FROM App\Entity\RealEstateAnnouncement uca2)")
+                    ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
+                'expensive_than_avg' => $qb
+                    ->andWhere("JSONB_FLOAT(uca.price, :currency) > (SELECT AVG(JSONB_FLOAT(uca2.price, :currency)) FROM App\Entity\UserCarAnnouncement uca2)")
+                    ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
+                'price_asc' => $qb
+                    ->orderBy("JSONB_FLOAT(uca.price, :currency)", 'ASC')
+                    ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
+                'price_desc' => $qb
+                    ->orderBy("JSONB_FLOAT(uca.price, :currency)", 'DESC')
+                    ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
+            };
+        }
 
         return $qb;
+    }
+
+    public function getRecentAnnouncementCountByUserFavorite(UserFavorite $userFavorite): int
+    {
+        $qb = $this->createQueryBuilder('uca')
+            ->select('COUNT(uca.id)')
+            ->join('uca.category', 'c')
+            ->join('uca.service', 's')
+            ->join('uca.user', 'u')
+            ->leftJoin('uca.operator', 'o')
+            ->where('uca.createdAt >= :createdAt')
+            ->setParameter('createdAt', $userFavorite->getUpdatedAt());
+        $dto = UserCarAnnouncementQueryDto::fromArray($userFavorite->getFilter());
+
+        return (int) $this->filter($qb, $dto)->getQuery()->getSingleScalarResult();
     }
 }

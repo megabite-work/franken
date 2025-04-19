@@ -11,14 +11,16 @@ final readonly class UserFavoriteDto
     public function __construct(
         public int $id = 1,
         public ?int $announcementId = null,
-        public ?string $type = 'transport',
+        public ?string $type = UserFavorite::TYPE_USER_CAR,
         public ?string $title = 'Premium',
         public ?array $filter = ['name' => 'Premium', 'price' => '1000'],
         public bool $isActive = true,
+        public ?bool $autoNotify = true,
+        public ?int $recentCount = null,
         public \DateTimeInterface|string $createdAt = '2025-01-01 00:00:00',
     ) {}
 
-    public static function fromEntityFull(?UserFavorite $entity): ?static
+    public static function fromEntity(?UserFavorite $entity, ?int $recentCount = null): ?static
     {
         return $entity
             ? new static(
@@ -28,21 +30,8 @@ final readonly class UserFavoriteDto
                 type: $entity->getType(),
                 filter: $entity->getFilter(),
                 isActive: $entity->getIsActive(),
-                createdAt: $entity->getCreatedAt(),
-            )
-            : null;
-    }
-
-    public static function fromEntity(?UserFavorite $entity): ?static
-    {
-        return $entity
-            ? new static(
-                id: $entity->getId(),
-                announcementId: $entity->getAnnouncementId(),
-                title: $entity->getTitle(),
-                type: $entity->getType(),
-                filter: $entity->getFilter(),
-                isActive: $entity->getIsActive(),
+                autoNotify: $entity->getAutoNotify(),
+                recentCount: $recentCount,
                 createdAt: $entity->getCreatedAt(),
             )
             : null;
