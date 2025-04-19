@@ -36,7 +36,7 @@ class MinioService
         $this->endpoint = $minio['publicEndpoint'];
 
         if (!$this->s3Client->doesBucketExist($this->bucketName)) {
-            $this->s3Client->createBucket(['Bucket' => $this->bucketName]);
+            $this->s3Client->createBucket(['Bucket' => $this->bucketName, 'ACL' => 'public-read']);
         }
     }
 
