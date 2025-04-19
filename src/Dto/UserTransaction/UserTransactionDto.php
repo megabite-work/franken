@@ -13,14 +13,14 @@ final readonly class UserTransactionDto
     public function __construct(
         public ?int $id = 1,
         public ?string $type = 'input',
-        public ?array $typeName = ['uz' => 'Kirim', 'ru' => 'Пополнение', 'en' => 'Replenishment'],
+        public ?array $typeName = ['uz' => 'Kirim', 'ru' => 'Пополнение', 'uzc' => 'Replenishment'],
         public ?string $why = 'card',
-        public ?array $whyName = ['uz' => 'Karta orqali', 'ru' => 'По карте', 'en' => 'By card'],
+        public ?array $whyName = ['uz' => 'Karta orqali', 'ru' => 'По карте', 'uzc' => 'By card'],
         public ?float $amount = 10000,
         public ?int $source = 1,
         public ?string $sourceUrl = "/api/v1/services/1",
         public ?string $status = 'success',
-        public ?array $statusName = ['uz' => 'Muvaffaqiyatli', 'ru' => 'Успешно', 'en' => 'Successful'],
+        public ?array $statusName = ['uz' => 'Muvaffaqiyatli', 'ru' => 'Успешно', 'uzc' => 'Successful'],
         public ?object $user = null,
         public \DateTimeInterface|string $createdAt = '2025-01-01 00:00:00',
     ) {}

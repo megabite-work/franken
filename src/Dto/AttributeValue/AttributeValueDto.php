@@ -11,7 +11,7 @@ final readonly class AttributeValueDto
 {
     public function __construct(
         public int $id = 1,
-        public array $title = ['uz' => 'qiymat', 'ru' => 'значение', 'en' => 'attribute-value'],
+        public array $title = ['uz' => 'qiymat', 'ru' => 'значение', 'uzc' => 'attribute-value'],
         public ?object $attribute = null,
     ) {}
 

@@ -230,14 +230,14 @@ class RealEstateAnnouncement
     public function getStatusName(): ?array
     {
         return match ($this->status) {
-            self::STATUS_CREATED => ['uz' => 'Yaratildi', 'ru' => 'Создано', 'en' => 'Created'],
-            self::STATUS_ACCEPTED => ['uz' => 'Qabul qilindi', 'ru' => 'Принято', 'en' => 'Accepted'],
-            self::STATUS_REJECTED => ['uz' => 'Qabul qilinmadi', 'ru' => 'Не принято', 'en' => 'Rejected'],
-            self::STATUS_DELETED => ['uz' => 'O\'chirilgan', 'ru' => 'Удалено', 'en' => 'Deleted'],
-            self::STATUS_SENT_TO_MODERATION => ['uz' => 'Moderatsiyaga yuborildi', 'ru' => 'Отправлено на модерацию', 'en' => 'Sent to moderation'],
-            self::STATUS_ACTIVE => ['uz' => 'Faol', 'ru' => 'Активно', 'en' => 'Active'],
-            self::STATUS_NOT_ACTIVE => ['uz' => 'Nofaol', 'ru' => 'Не активно', 'en' => 'Not active'],
-            self::STATUS_EXPIRED => ['uz' => 'Muddati tugagan', 'ru' => 'Срок действия истек', 'en' => 'Expired'],
+            self::STATUS_CREATED => ['uz' => 'Yaratildi', 'ru' => 'Создано', 'uzc' => 'Created'],
+            self::STATUS_ACCEPTED => ['uz' => 'Qabul qilindi', 'ru' => 'Принято', 'uzc' => 'Accepted'],
+            self::STATUS_REJECTED => ['uz' => 'Qabul qilinmadi', 'ru' => 'Не принято', 'uzc' => 'Rejected'],
+            self::STATUS_DELETED => ['uz' => 'O\'chirilgan', 'ru' => 'Удалено', 'uzc' => 'Deleted'],
+            self::STATUS_SENT_TO_MODERATION => ['uz' => 'Moderatsiyaga yuborildi', 'ru' => 'Отправлено на модерацию', 'uzc' => 'Sent to moderation'],
+            self::STATUS_ACTIVE => ['uz' => 'Faol', 'ru' => 'Активно', 'uzc' => 'Active'],
+            self::STATUS_NOT_ACTIVE => ['uz' => 'Nofaol', 'ru' => 'Не активно', 'uzc' => 'Not active'],
+            self::STATUS_EXPIRED => ['uz' => 'Muddati tugagan', 'ru' => 'Срок действия истек', 'uzc' => 'Expired'],
         };
     }
 

@@ -19,7 +19,6 @@ final class Version20250419032843 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        // this up() migration is auto-generated, please modify it to your needs
         $this->addSql('CREATE TABLE attribute (id SERIAL NOT NULL, title JSONB NOT NULL, key VARCHAR(255) DEFAULT NULL, type VARCHAR(255) DEFAULT NULL, position INT DEFAULT NULL, has_other BOOLEAN NOT NULL, has_comment BOOLEAN NOT NULL, is_multiple_select BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE attribute_category_service (id SERIAL NOT NULL, category_id INT NOT NULL, service_id INT NOT NULL, attribute_id INT DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_D518985612469DE2 ON attribute_category_service (category_id)');
@@ -33,7 +32,6 @@ final class Version20250419032843 extends AbstractMigration
         $this->addSql('CREATE TABLE click_transaction (id SERIAL NOT NULL, user_transaction_id INT NOT NULL, click_trans_id INT NOT NULL, service_id INT NOT NULL, click_paydoc_id INT NOT NULL, merchant_trans_id VARCHAR(255) NOT NULL, merchant_prepare_id INT NOT NULL, amount DOUBLE PRECISION NOT NULL, action INT NOT NULL, error INT NOT NULL, error_note VARCHAR(255) NOT NULL, sign_time VARCHAR(255) NOT NULL, sign_string VARCHAR(255) NOT NULL, res_error INT NOT NULL, res_error_note VARCHAR(255) NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_D664FBB44451456 ON click_transaction (user_transaction_id)');
         $this->addSql('CREATE TABLE currency_rate (id SERIAL NOT NULL, title JSONB NOT NULL, code VARCHAR(255) NOT NULL, rate DOUBLE PRECISION NOT NULL, date VARCHAR(255) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
-        $this->addSql('CREATE TABLE file (id SERIAL NOT NULL, file_name VARCHAR(255) NOT NULL, path VARCHAR(255) NOT NULL, description VARCHAR(255) DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE identification (id SERIAL NOT NULL, request_id VARCHAR(64) NOT NULL, ip VARCHAR(32) NOT NULL, authorization_code VARCHAR(64) DEFAULT NULL, identifier_code VARCHAR(64) DEFAULT NULL, identifier VARCHAR(32) DEFAULT NULL, user_data JSONB DEFAULT NULL, expired_at INT DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE location (id SERIAL NOT NULL, parent_id INT DEFAULT NULL, title JSONB NOT NULL, code VARCHAR(255) NOT NULL, is_active BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_5E9E89CB727ACA70 ON location (parent_id)');
@@ -123,7 +121,6 @@ final class Version20250419032843 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        // this down() migration is auto-generated, please modify it to your needs
         $this->addSql('CREATE SCHEMA public');
         $this->addSql('ALTER TABLE attribute_category_service DROP CONSTRAINT FK_D518985612469DE2');
         $this->addSql('ALTER TABLE attribute_category_service DROP CONSTRAINT FK_D5189856ED5CA9E6');
@@ -159,7 +156,6 @@ final class Version20250419032843 extends AbstractMigration
         $this->addSql('DROP TABLE category');
         $this->addSql('DROP TABLE click_transaction');
         $this->addSql('DROP TABLE currency_rate');
-        $this->addSql('DROP TABLE file');
         $this->addSql('DROP TABLE identification');
         $this->addSql('DROP TABLE location');
         $this->addSql('DROP TABLE message');

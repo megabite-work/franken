@@ -97,7 +97,7 @@ class ServiceRepository extends ServiceEntityRepository
             $qb->andWhere($qb->expr()->orX(
                 $qb->expr()->eq("JSONB_ILIKE(s.title, 'uz', :title)", 'TRUE'),
                 $qb->expr()->eq("JSONB_ILIKE(s.title, 'ru', :title)", 'TRUE'),
-                $qb->expr()->eq("JSONB_ILIKE(s.title, 'en', :title)", 'TRUE')
+                $qb->expr()->eq("JSONB_ILIKE(s.title, 'uzc', :title)", 'TRUE')
             ))->setParameter('title', "%{$dto->title}%");
         }
 

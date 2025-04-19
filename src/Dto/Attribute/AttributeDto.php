@@ -11,7 +11,7 @@ final readonly class AttributeDto
 {
     public function __construct(
         public int $id = 1,
-        public array $title = ['uz' => 'attribut', 'ru' => 'атрибут', 'en' => 'attribute'],
+        public array $title = ['uz' => 'attribut', 'ru' => 'атрибут', 'uzc' => 'attribute'],
         public ?string $key = 'unique-key',
         public ?string $type = 'text',
         public ?int $order = 1,

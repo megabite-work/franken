@@ -30,13 +30,13 @@ class CategoryFixtures extends Fixture
     public function getCategories(): array
     {
         return [
-            ['title' => ['uz' => "Ko'chmas mulk", 'ru' => "Недвижимость", 'en' => "Real estate"], 'parent' => null, 'reference' => self::REAL_ESTATE_REFERENCE],
-            ['title' => ['uz' => "Ko'p qavatli uy", 'ru' => "Многоэтажный дом", 'en' => "Multi-storey building"], 'parent' => static::REAL_ESTATE_REFERENCE],
-            ['title' => ['uz' => "Individual turar joy", 'ru' => "Индивидуальное размещение", 'en' => "Individual accommodation"], 'parent' => static::REAL_ESTATE_REFERENCE],
-            ['title' => ['uz' => "Noturar uy-joy", 'ru' => "Необжитое место", 'en' => "Unsettled place"], 'parent' => static::REAL_ESTATE_REFERENCE],
-            ['title' => ['uz' => "Bo'sh yer", 'ru' => "Пустое место", 'en' => "Empty space"], 'parent' => static::REAL_ESTATE_REFERENCE],
-            ['title' => ['uz' => "Boshqa", 'ru' => "Другое", 'en' => "Other"], 'parent' => static::REAL_ESTATE_REFERENCE],
-            ['title' => ['uz' => "Transport", 'ru' => "Транспорт", 'en' => "Transport"], 'parent' => null, 'reference' => self::TRANSPORT_REFERENCE],
+            ['title' => ['uz' => "Ko'chmas mulk", 'ru' => "Недвижимость", 'uzc' => "Real estate"], 'parent' => null, 'reference' => self::REAL_ESTATE_REFERENCE],
+            ['title' => ['uz' => "Ko'p qavatli uy", 'ru' => "Многоэтажный дом", 'uzc' => "Multi-storey building"], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['title' => ['uz' => "Individual turar joy", 'ru' => "Индивидуальное размещение", 'uzc' => "Individual accommodation"], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['title' => ['uz' => "Noturar uy-joy", 'ru' => "Необжитое место", 'uzc' => "Unsettled place"], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['title' => ['uz' => "Bo'sh yer", 'ru' => "Пустое место", 'uzc' => "Empty space"], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['title' => ['uz' => "Boshqa", 'ru' => "Другое", 'uzc' => "Other"], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['title' => ['uz' => "Transport", 'ru' => "Транспорт", 'uzc' => "Transport"], 'parent' => null, 'reference' => self::TRANSPORT_REFERENCE],
         ];
     }
 }

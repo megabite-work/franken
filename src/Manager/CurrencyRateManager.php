@@ -59,7 +59,7 @@ final class CurrencyRateManager
                 [
                     'uz' => $item['CcyNm_UZ'] ?? '',
                     'ru' => $item['CcyNm_RU'] ?? '',
-                    'en' => $item['CcyNm_EN'] ?? '',
+                    'uzc' => $item['CcyNm_UZC'] ?? '',
                 ]
             );
         $this->em->persist($entity);

@@ -10,9 +10,9 @@ final readonly class CategoryDto
 {
     public function __construct(
         public int $id = 2,
-        public array $title = ['uz' => 'kategoriya', 'ru' => 'категория', 'en' => 'category'],
-        public object|array|null $parent = ['id' => 1, 'title' => ['uz' => 'kategoriya', 'ru' => 'категория', 'en' => 'category']],
-        public ?array $childrens = [['id' => 3, 'title' => ['uz' => 'kategoriya', 'ru' => 'категория', 'en' => 'category']]],
+        public array $title = ['uz' => 'kategoriya', 'ru' => 'категория', 'uzc' => 'category'],
+        public object|array|null $parent = ['id' => 1, 'title' => ['uz' => 'kategoriya', 'ru' => 'категория', 'uzc' => 'category']],
+        public ?array $childrens = [['id' => 3, 'title' => ['uz' => 'kategoriya', 'ru' => 'категория', 'uzc' => 'category']]],
     ) {}
 
     public static function fromEntityFull(?Category $entity): ?static

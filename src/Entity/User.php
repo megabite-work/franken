@@ -24,6 +24,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public const ROLE_USER = 'ROLE_USER';
     public const ROLE_OPERATOR = 'ROLE_OPERATOR';
     public const ROLE_ADMIN = 'ROLE_ADMIN';
+    public const LANGUAGE_UZBEK_LATIN = 'uz';
+    public const LANGUAGE_UZBEK_CYRILLIC = 'uzc';
+    public const LANGUAGE_RUSSIAN = 'ru';
+
+    public const ALL_LANGUAGES = [
+        self::LANGUAGE_UZBEK_LATIN,
+        self::LANGUAGE_UZBEK_CYRILLIC,
+        self::LANGUAGE_RUSSIAN,
+    ];
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -46,7 +55,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?float $balance = 0;
 
     #[ORM\Column(length: 30, nullable: true)]
-    private ?string $lang = 'uz';
+    private ?string $lang = self::LANGUAGE_UZBEK_LATIN;
 
     #[ORM\Column(length: 30)]
     private ?string $role = self::ROLE_USER;

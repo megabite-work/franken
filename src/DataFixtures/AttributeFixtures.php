@@ -25,7 +25,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
     {
         $serviceIds = [1, 2];
         foreach ($this->getAttributes() as $attribute) {
-            $key = $this->slugger->slug($attribute['title']['en'], '_')->lower();
+            $key = $this->slugger->slug($attribute['title']['uz'], '_')->lower();
             $attributeEntity = (new Attribute())
                 ->setTitle($attribute['title'])
                 ->setKey($key)
@@ -51,72 +51,72 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
     {
         return [
             [
-                'title' => ['uz' => "Qurilish materiallari", 'ru' => "Материалы строительства", 'en' => "Construction materials"],
+                'title' => ['uz' => "Qurilish materiallari", 'ru' => "Материалы строительства", 'uzc' => "Construction materials"],
                 'type' => 'checkbox',
                 'category_ids' => [2, 3, 4]
             ],
             [
-                'title' => ['uz' => "Honadon tafsilotlari", 'ru' => "Основные характеристики", 'en' => "Main characteristics"],
+                'title' => ['uz' => "Honadon tafsilotlari", 'ru' => "Основные характеристики", 'uzc' => "Main characteristics"],
                 'type' => 'checkbox',
                 'category_ids' => [2, 3, 4]
             ],
             [
-                'title' => ['uz' => "Atrofdagi obyektlar", 'ru' => "Объекты на территории", 'en' => "Objects on the territory"],
-                'type' => 'checkbox',
-                'category_ids' => [2, 3, 4, 5, 6]
-            ],
-            [
-                'title' => ['uz' => "Narx ma'lumotlari", 'ru' => "Цены", 'en' => "Prices"],
+                'title' => ['uz' => "Atrofdagi obyektlar", 'ru' => "Объекты на территории", 'uzc' => "Objects on the territory"],
                 'type' => 'checkbox',
                 'category_ids' => [2, 3, 4, 5, 6]
             ],
             [
-                'title' => ['uz' => "Infratuzilma", 'ru' => "Инфраструктура", 'en' => "Infrastructure"],
+                'title' => ['uz' => "Narx ma'lumotlari", 'ru' => "Цены", 'uzc' => "Prices"],
                 'type' => 'checkbox',
                 'category_ids' => [2, 3, 4, 5, 6]
             ],
             [
-                'title' => ['uz' => "Necha qavatli", 'ru' => "Количество этажей", 'en' => "Number of floors"],
+                'title' => ['uz' => "Infratuzilma", 'ru' => "Инфраструктура", 'uzc' => "Infrastructure"],
+                'type' => 'checkbox',
+                'category_ids' => [2, 3, 4, 5, 6]
+            ],
+            [
+                'title' => ['uz' => "Necha qavatli", 'ru' => "Количество этажей", 'uzc' => "Number of floors"],
                 'type' => 'number',
                 'category_ids' => [2, 3, 4]
             ],
             [
-                'title' => ['uz' => "Xonalar soni", 'ru' => "Количество комнат", 'en' => "Number of rooms"],
+                'title' => ['uz' => "Xonalar soni", 'ru' => "Количество комнат", 'uzc' => "Number of rooms"],
                 'type' => 'number',
                 'category_ids' => [2, 3, 4]
             ],
             [
-                'title' => ['uz' => "Nechanchi qavat", 'ru' => "Номер этажа", 'en' => "Floor number"],
+                'title' => ['uz' => "Nechanchi qavat", 'ru' => "Номер этажа", 'uzc' => "Floor number"],
                 'type' => 'number',
                 'category_ids' => [2, 3, 4]
             ],
             [
-                'title' => ['uz' => "Ta'miri va jihozlari", 'ru' => "Ремонт и оборудование", 'en' => "Repair and equipment"],
+                'title' => ['uz' => "Ta'miri va jihozlari", 'ru' => "Ремонт и оборудование", 'uzc' => "Repair and equipment"],
                 'type' => 'checkbox',
                 'category_ids' => [2, 3, 4]
             ],
             [
-                'title' => ['uz' => "Qo'shimcha qulayliklar", 'ru' => "Дополнительные удобства", 'en' => "Additional comforts"],
+                'title' => ['uz' => "Qo'shimcha qulayliklar", 'ru' => "Дополнительные удобства", 'uzc' => "Additional comforts"],
                 'type' => 'checkbox',
                 'category_ids' => [2, 3, 4]
             ],
             [
-                'title' => ['uz' => "Darvozalar soni", 'ru' => "Количество ворот", 'en' => "Number of gates"],
+                'title' => ['uz' => "Darvozalar soni", 'ru' => "Количество ворот", 'uzc' => "Number of gates"],
                 'type' => 'number',
                 'category_ids' => [3, 4]
             ],
             [
-                'title' => ['uz' => "Qurilish uslubi", 'ru' => "Стиль строительства", 'en' => "Construction style"],
+                'title' => ['uz' => "Qurilish uslubi", 'ru' => "Стиль строительства", 'uzc' => "Construction style"],
                 'type' => 'checkbox',
                 'category_ids' => [2, 3, 4]
             ],
             [
-                'title' => ['uz' => "Uy planirovkasi", 'ru' => "Планировка дома", 'en' => "House planning"],
+                'title' => ['uz' => "Uy planirovkasi", 'ru' => "Планировка дома", 'uzc' => "House planning"],
                 'type' => 'checkbox',
                 'category_ids' => [2, 3, 4]
             ],
             [
-                'title' => ['uz' => "Turi", 'ru' => "Тип", 'en' => "Type"],
+                'title' => ['uz' => "Turi", 'ru' => "Тип", 'uzc' => "Type"],
                 'type' => 'checkbox',
                 'category_ids' => [4]
             ],

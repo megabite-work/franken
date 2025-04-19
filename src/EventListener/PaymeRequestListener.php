@@ -21,7 +21,7 @@ final class PaymeRequestListener
     {
         $request = $event->getRequest();
 
-        if ($request->getPathInfo() !== '/api/v1/payments/payme/webhook') {
+        if ($request->getPathInfo() !== '/api/webhooks/payme') {
             return;
         }
 

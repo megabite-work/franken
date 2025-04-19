@@ -80,7 +80,7 @@ class AttributeRepository extends ServiceEntityRepository
             $qb->andWhere($qb->expr()->orX(
                 $qb->expr()->eq("JSONB_ILIKE(a.title, 'uz', :title)", 'TRUE'),
                 $qb->expr()->eq("JSONB_ILIKE(a.title, 'ru', :title)", 'TRUE'),
-                $qb->expr()->eq("JSONB_ILIKE(a.title, 'en', :title)", 'TRUE')
+                $qb->expr()->eq("JSONB_ILIKE(a.title, 'uzc', :title)", 'TRUE')
             ))->setParameter('title', "%{$dto->title}%");
         }
 

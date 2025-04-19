@@ -29,6 +29,6 @@ final readonly class PhoneVerifyDto
         #[Assert\NotBlank(groups: ["check"])]
         #[Assert\Regex(pattern: '/^\d{4}$/', groups: ["check"])]
         #[Assert\Length(min: 4, max: 4, groups: ['check'])]
-        public ?int $code = 5879,
+        public ?int $code = 1111,
     ) {}
 }

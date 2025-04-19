@@ -10,9 +10,9 @@ final readonly class ServiceDto
 {
     public function __construct(
         public int $id = 1,
-        public array $title = ['uz' => 'xizmat', 'ru' => 'сервис', 'en' => 'service'],
+        public array $title = ['uz' => 'xizmat', 'ru' => 'сервис', 'uzc' => 'service'],
         public ?string $image = 'https://via.placeholder.com/150',
-        public ?array $description = ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'en' => 'Lorem ipsum dolor sit amet.'],
+        public ?array $description = ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
         public ?float $price = 10000,
         public bool $isMain = false,
     ) {}

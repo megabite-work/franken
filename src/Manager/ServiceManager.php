@@ -11,6 +11,7 @@ use App\Dto\Service\ServiceRequestDto;
 use App\Entity\AttributeCategoryService;
 use App\Entity\Category;
 use App\Entity\Service as ServiceEntity;
+use App\Entity\Service;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class ServiceManager
@@ -49,7 +50,7 @@ final class ServiceManager
         }
 
         $existingCategoryIds = $this->em->getRepository(ServiceEntity::class)->sync($id, $dto->categoryIds);
-        $service = $this->em->getReference('App\Entity\Service', $id);
+        $service = $this->em->getReference(Service::class, $id);
         $categories = $this->em->getRepository(Category::class)->findBy(['id' => $dto->categoryIds]);
 
         foreach ($categories as $category) {

@@ -52,7 +52,7 @@ final class UserFactory extends PersistentProxyObjectFactory
             'pincode' => '1234',
             'role' => User::ROLE_USER,
             'bonus' => null,
-            'lang' => self::faker()->randomElement(['uz', 'ru']),
+            'lang' => self::faker()->randomElement(User::ALL_LANGUAGES),
             'balance' => self::faker()->randomElement([100000, 0]),
             'createdAt' => self::faker()->dateTime(),
             'updatedAt' => self::faker()->dateTime(),

@@ -21,11 +21,11 @@ final readonly class AttributeValueRequestDto
             fields: [
                 'uz' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
                 'ru' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
-                'en' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
+                'uzc' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
             ],
             groups: ['create', 'update']
         )]
-        #[OA\Property(type: 'object', example: ['uz' => 'nomlanishi', 'ru' => 'название', 'en' => 'title'])]
+        #[OA\Property(type: 'object', example: ['uz' => 'nomlanishi', 'ru' => 'название', 'uzc' => 'title'])]
         public array $title,
     ) {}
 }

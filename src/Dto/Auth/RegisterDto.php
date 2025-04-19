@@ -42,7 +42,7 @@ final readonly class RegisterDto
         public string $passwordConfirmation = 'P@assword25',
         #[Groups(['client', 'admin'])]
         #[Assert\NotBlank(allowNull: true, groups: ['client', 'admin'])]
-        #[Assert\Choice(choices: ['uz', 'ru', 'en'], message: 'Tilni tanlang', groups: ['client', 'admin'])]
+        #[Assert\Choice(choices: User::ALL_LANGUAGES, message: 'Tilni tanlang', groups: ['client', 'admin'])]
         public ?string $lang = 'uz',
         #[Groups(['admin'])]
         #[Assert\NotBlank(groups: ['admin'])]

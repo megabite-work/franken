@@ -21,7 +21,6 @@ class UserTransaction
     public const OUTPUT = 'output';
     public const WITH_CARD = 'card';
     public const FOR_TARIFF = 'tariff';
-    public const FOR_PACKAGE = 'package';
     public const FOR_REAL_ESTATE_ANNOUNCEMENT = 'realestate';
     public const FOR_USER_CAR_ANNOUNCEMENT = 'usercar';
     public const FOR_SERVICE = 'service';
@@ -31,7 +30,6 @@ class UserTransaction
     public const STATUS_CENCELLED = 'cenceled';
     public const FORS = [
         self::FOR_TARIFF,
-        self::FOR_PACKAGE,
         self::FOR_REAL_ESTATE_ANNOUNCEMENT,
         self::FOR_USER_CAR_ANNOUNCEMENT,
         self::FOR_SERVICE,
@@ -99,8 +97,8 @@ class UserTransaction
     public function getTypeName(): ?array
     {
         return match ($this->type) {
-            self::INPUT => ['uz' => 'Kirim', 'ru' => 'Пополнение', 'en' => 'Replenishment'],
-            self::OUTPUT => ['uz' => 'Chiqim', 'ru' => 'Вывод', 'en' => 'Withdrawal'],
+            self::INPUT => ['uz' => 'Kirim', 'ru' => 'Пополнение', 'uzc' => 'Replenishment'],
+            self::OUTPUT => ['uz' => 'Chiqim', 'ru' => 'Вывод', 'uzc' => 'Withdrawal'],
         };
     }
 
@@ -131,11 +129,10 @@ class UserTransaction
     public function getWhyName(): ?array
     {
         return match ($this->why) {
-            self::WITH_CARD => ['uz' => 'Karta orqali', 'ru' => 'По карте', 'en' => 'By card'],
-            self::FOR_TARIFF => ['uz' => 'Tarif', 'ru' => 'Тариф', 'en' => 'Tariff'],
-            self::FOR_PACKAGE => ['uz' => 'Paket', 'ru' => 'Пакет', 'en' => 'Package'],
-            self::FOR_USER_CAR_ANNOUNCEMENT, self::FOR_REAL_ESTATE_ANNOUNCEMENT => ['uz' => 'E\'lon', 'ru' => 'Объявление', 'en' => 'Announcement'],
-            self::FOR_SERVICE => ['uz' => 'Xizmat', 'ru' => 'Услуга', 'en' => 'Service'],
+            self::WITH_CARD => ['uz' => 'Karta orqali', 'ru' => 'По карте', 'uzc' => 'By card'],
+            self::FOR_TARIFF => ['uz' => 'Tarif', 'ru' => 'Тариф', 'uzc' => 'Tariff'],
+            self::FOR_USER_CAR_ANNOUNCEMENT, self::FOR_REAL_ESTATE_ANNOUNCEMENT => ['uz' => 'E\'lon', 'ru' => 'Объявление', 'uzc' => 'Announcement'],
+            self::FOR_SERVICE => ['uz' => 'Xizmat', 'ru' => 'Услуга', 'uzc' => 'Service'],
         };
     }
 
@@ -155,7 +152,6 @@ class UserTransaction
     {
         return match ($this->type) {
             self::FOR_TARIFF => "/api/v1/tariffs/{$this->source}",
-            self::FOR_PACKAGE => "/api/v1/packages/{$this->source}",
             self::FOR_USER_CAR_ANNOUNCEMENT => "/api/v1/user-car-announcements/{$this->source}",
             self::FOR_REAL_ESTATE_ANNOUNCEMENT => "/api/v1/real-estate-announcements/{$this->source}",
             self::FOR_SERVICE => "/api/v1/services/{$this->source}",
@@ -178,10 +174,10 @@ class UserTransaction
     public function getStatusName(): ?array
     {
         return match ($this->status) {
-            self::STATUS_SUCCESS => ['uz' => 'Muvaffaqiyatli', 'ru' => 'Успешно', 'en' => 'Successful'],
-            self::STATUS_FAILED => ['uz' => 'Muvaffaqiyatsiz', 'ru' => 'Неуспешно', 'en' => 'Unsuccessful'],
-            self::STATUS_PENDING => ['uz' => 'Kutilmoqda', 'ru' => 'В обработке', 'en' => 'Pending'],
-            self::STATUS_CENCELLED => ['uz' => 'Bekor qilindi', 'ru' => 'Отменено', 'en' => 'Cancelled'],
+            self::STATUS_SUCCESS => ['uz' => 'Muvaffaqiyatli', 'ru' => 'Успешно', 'uzc' => 'Successful'],
+            self::STATUS_FAILED => ['uz' => 'Muvaffaqiyatsiz', 'ru' => 'Неуспешно', 'uzc' => 'Unsuccessful'],
+            self::STATUS_PENDING => ['uz' => 'Kutilmoqda', 'ru' => 'В обработке', 'uzc' => 'Pending'],
+            self::STATUS_CENCELLED => ['uz' => 'Bekor qilindi', 'ru' => 'Отменено', 'uzc' => 'Cancelled'],
         };
     }
 
