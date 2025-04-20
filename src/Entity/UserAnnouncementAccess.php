@@ -13,8 +13,9 @@ class UserAnnouncementAccess
 {
     use TimestampableEntity;
 
-    public const TYPE_REAL_ESTATE = "real_estate";
-    public const TYPE_USER_CAR = "user_car";
+    public const DEFAULT_EXPIRED_DAY = 15;
+    public const TYPE_REAL_ESTATE = "realestate";
+    public const TYPE_USER_CAR = "usercar";
     public const TYPES = [self::TYPE_REAL_ESTATE, self::TYPE_USER_CAR];
 
     #[ORM\Id]

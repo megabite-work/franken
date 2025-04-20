@@ -21,6 +21,7 @@ class ServiceFixtures extends Fixture
                 ->setDescription($service['description'])
                 ->setPrice($service['price'])
                 ->setIsMain($service['isMain'])
+                ->setIsActive($service['isActive'])
                 ->setKey($service['key']);
             $manager->persist($serviceEntity);
             
@@ -44,6 +45,7 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/150',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'isMain' => true,
+                'isActive' => true,
                 'key' => 'I',
                 'category_ids' => [1, 7],
             ],
@@ -53,6 +55,7 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/151',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'isMain' => true,
+                'isActive' => true,
                 'key' => 'S',
                 'category_ids' => [1, 7],
             ],
@@ -62,6 +65,7 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/152',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'isMain' => false,
+                'isActive' => false,
                 'key' => null,
                 'category_ids' => [1, 7],
             ],
@@ -71,6 +75,7 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/153',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'isMain' => false,
+                'isActive' => false,
                 'key' => null,
                 'category_ids' => [1, 7],
             ],
@@ -80,6 +85,7 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/154',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'isMain' => false,
+                'isActive' => false,
                 'key' => null,
                 'category_ids' => [1, 7],
             ],
@@ -89,6 +95,7 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/155',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'isMain' => false,
+                'isActive' => false,
                 'key' => null,
                 'category_ids' => [1, 7],
             ],
@@ -98,6 +105,7 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/156',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'isMain' => false,
+                'isActive' => false,
                 'key' => null,
                 'category_ids' => [1, 7],
             ],
@@ -107,6 +115,7 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/157',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'isMain' => false,
+                'isActive' => false,
                 'key' => null,
                 'category_ids' => [1, 7],
             ],
@@ -116,6 +125,7 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/159',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'isMain' => false,
+                'isActive' => true,
                 'key' => RealEstate::FETCH_SERVICE_KEY,
                 'category_ids' => [1],
             ],
@@ -125,6 +135,7 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/159',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'isMain' => false,
+                'isActive' => true,
                 'key' => RealEstateAnnouncement::VIEW_CONTACT_SERVICE_KEY,
                 'category_ids' => [1],
             ],

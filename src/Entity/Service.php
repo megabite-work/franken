@@ -39,6 +39,9 @@ class Service
     #[ORM\Column]
     protected ?bool $isMain = false;
 
+    #[ORM\Column]
+    protected ?bool $isActive = false;
+
     #[ORM\Column(length: 255, nullable: true)]
     protected ?string $key = null;
 
@@ -155,6 +158,18 @@ class Service
     public function setKey(?string $key): self
     {
         $this->key = $key;
+
+        return $this;
+    }
+
+    public function getIsActive(): ?bool
+    {
+        return $this->isActive;
+    }
+
+    public function setIsActive(?bool $isActive): self
+    {
+        $this->isActive = $isActive;
 
         return $this;
     }

@@ -127,4 +127,14 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
 
         return (int) $this->filter($qb, $dto)->getQuery()->getSingleScalarResult();
     }
+
+    public function findAllIndexedById(array $ids = []): array
+    {
+        return $this->createQueryBuilder('uca')
+            ->indexBy('uca', 'uca.id')
+            ->where('uca.id IN (:ids)')
+            ->setParameter('ids', $ids)
+            ->getQuery()
+            ->getResult();
+    }
 }

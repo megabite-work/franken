@@ -150,7 +150,17 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
             ->where('rea.createdAt >= :createdAt')
             ->setParameter('createdAt', $userFavorite->getUpdatedAt());
         $dto = RealEstateAnnouncementQueryDto::fromArray($userFavorite->getFilter());
-        
+
         return (int) $this->filter($qb, $dto)->getQuery()->getSingleScalarResult();
+    }
+
+    public function findAllIndexedById(array $ids = []): array
+    {
+        return $this->createQueryBuilder('rea')
+            ->indexBy('rea', 'rea.id')
+            ->where('rea.id IN (:ids)')
+            ->setParameter('ids', $ids)
+            ->getQuery()
+            ->getResult();
     }
 }

@@ -83,9 +83,13 @@ class ServiceRepository extends ServiceEntityRepository
         if ($dto->withTrashed) {
             $this->getEntityManager()->getFilters()->disable('softdeleteable');
         }
-        if ($dto->isMain) {
+        if ($dto->isMain !== null) {
             $qb->andWhere('s.isMain = :isMain')
                 ->setParameter('isMain', $dto->isMain);
+        }
+        if ($dto->isActive !== null) {
+            $qb->andWhere('s.isActive = :isActive')
+                ->setParameter('isActive', $dto->isActive);
         }
         if ($dto->categoryId) {
             $category = $this->getEntityManager()->getReference(Category::class, $dto->categoryId);

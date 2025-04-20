@@ -29,18 +29,21 @@ final class ServiceManager
             ->setDescription($dto->description)
             ->setPrice($dto->price)
             ->setIsMain($dto->isMain)
+            ->setIsActive($dto->isActive)
             ->setKey($key);
         $this->em->persist($service);
     }
 
     public function update(int $id, ServiceRequestDto $dto): void
     {
-        $this->em->getRepository(ServiceEntity::class)->findById($id)
+        $this->em->find(ServiceEntity::class, $id)
             ->setTitle($dto->title)
             ->setImage($dto->image)
             ->setDescription($dto->description)
             ->setPrice($dto->price)
-            ->setIsMain($dto->isMain);
+            ->setIsMain($dto->isMain)
+            ->setIsActive($dto->isActive)
+            ->setKey($dto->isMain ? substr($dto->title['uz'], 0, 1) : null);
     }
 
     public function sync(int $id, ServiceRequestDto $dto): void
@@ -65,13 +68,13 @@ final class ServiceManager
 
     public function delete(int $id): void
     {
-        $service = $this->em->getRepository(ServiceEntity::class)->find($id);
+        $service = $this->em->find(ServiceEntity::class, $id);
         $this->em->remove($service);
     }
 
     public function restore(int $id): void
     {
-        $service = $this->em->getRepository(ServiceEntity::class)->findById($id);
+        $service = $this->em->find(ServiceEntity::class, $id);
         $service->setDeletedAt(null);
     }
 

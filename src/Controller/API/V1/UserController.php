@@ -6,10 +6,12 @@ namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
+use App\Dto\UserAnnouncementAccess\UserAnnouncementAccessDto;
 use App\Dto\User\UserActivityRequestDto;
 use App\Dto\User\UserDto;
 use App\Entity\UserActivity;
 use App\Manager\UserActivityManager;
+use App\Manager\UserAnnouncementAccessManager;
 use App\Manager\UserManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -92,5 +94,39 @@ class UserController extends AbstractController
         $userActivityManager->trackActivity($this->getUser(), $dto);
 
         return $this->emptyResponse(Response::HTTP_OK);
+    }
+
+    #[Route(path: "{id<\d+>}/buyed-announcements", methods: ["GET"])]
+    #[OA\Get(
+        summary: 'List of buyed announcements for user',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'array',
+                            items: new OA\Items(
+                                ref: new Model(type: UserAnnouncementAccessDto::class),
+                            )
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function buyedAnnouncements(UserAnnouncementAccessManager $userAnnouncementAccessManager): JsonResponse
+    {
+        return $this->indexResponse($userAnnouncementAccessManager->list());
     }
 }

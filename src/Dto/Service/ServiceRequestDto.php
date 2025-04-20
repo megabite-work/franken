@@ -55,5 +55,8 @@ final readonly class ServiceRequestDto
         #[Groups(['create', 'update'])]
         #[OA\Property(type: 'boolean', example: false)]
         public ?bool $isMain = false,
+        #[Groups(['create', 'update'])]
+        #[OA\Property(type: 'boolean', example: false)]
+        public ?bool $isActive = false,
     ) {}
 }

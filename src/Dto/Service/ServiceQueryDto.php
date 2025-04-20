@@ -15,6 +15,7 @@ final readonly class ServiceQueryDto
         #[Assert\Length(max: 255)]
         public ?string $title = null,
         public ?bool $isMain = null,
+        public ?bool $isActive = null,
         public ?bool $withTrashed = null,
     ) {}
 }
