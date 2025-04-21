@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Doctrine\Paginator\Paginator;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
 use App\Entity\CurrencyRate;
 use App\Entity\RealEstateAnnouncement;
@@ -20,7 +21,7 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
         parent::__construct($registry, RealEstateAnnouncement::class);
     }
 
-    public function findAllByQuery(RealEstateAnnouncementQueryDto $dto): array
+    public function findAllByQuery(RealEstateAnnouncementQueryDto $dto): Paginator
     {
         $qb = $this->createQueryBuilder('rea')
             ->select('rea', 'c', 's', 'u', 'o')
@@ -30,7 +31,7 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
             ->leftJoin('rea.operator', 'o');
         $qb = $this->filter($qb, $dto);
 
-        return $qb->getQuery()->getResult();
+        return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
     public function findById(int $id): ?RealEstateAnnouncement

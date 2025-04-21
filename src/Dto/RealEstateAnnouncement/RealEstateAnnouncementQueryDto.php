@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\RealEstateAnnouncement;
 
+use App\Doctrine\Paginator\Paginator;
 use App\Dto\UserFavorite\UserFavoriteFilterInterface;
 use App\Entity\Category;
 use App\Entity\CurrencyRate;
@@ -113,6 +114,12 @@ final readonly class RealEstateAnnouncementQueryDto implements UserFavoriteFilte
             groups: ['client', 'admin', 'create', 'update']
         )]
         public ?array $priceOptions = null,
+        #[Groups(['client', 'admin'])]
+        #[Assert\Positive(groups: ['client', 'admin'])]
+        public int $page = 1,
+        #[Groups(['client', 'admin'])]
+        #[Assert\Positive(groups: ['client', 'admin'])]
+        public int $perPage = Paginator::ITEMS_PER_PAGE
     ) {}
 
     public function toArray(): array

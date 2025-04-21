@@ -9,6 +9,7 @@ use App\Dto\Payment\ClickResponseDto;
 use App\Entity\ClickTransaction;
 use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
+use App\Manager\UserTransactionManager;
 use App\Service\Payment\PaymentInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -48,7 +49,8 @@ class ClickPayment implements PaymentInterface
 
     public function __construct(
         #[Autowire(param: 'click')] array $click,
-        private EntityManagerInterface $em
+        private EntityManagerInterface $em,
+        private UserTransactionManager $userTransactionManager
     ) {
         if (
             empty($click['merchantId']) ||
@@ -80,8 +82,11 @@ class ClickPayment implements PaymentInterface
         };
     }
 
-    public function getPaymentLink(int $id, float $amount): string
+    public function getPaymentLink(UserTransaction $userTransaction): string
     {
+        $id = $userTransaction->getId();
+        $amount = $userTransaction->getAmount();
+        
         return "https://my.click.uz/services/pay?service_id={$this->serviceId}&merchant_id={$this->merchantId}&amount={$amount}&transaction_param={$id}";
     }
 
@@ -129,8 +134,7 @@ class ClickPayment implements PaymentInterface
         $userTransaction = $this->em->find(UserTransaction::class, $dto->merchantPrepareId);
 
         if ($dto->error === static::SUCCESS && $response->error === static::SUCCESS) {
-            $userTransaction->setStatus(UserTransaction::STATUS_SUCCESS);
-            $this->updateUserBalance($userTransaction);
+            $this->userTransactionManager->updateUserTransactionStatus($userTransaction, UserTransaction::STATUS_SUCCESS);
         }
 
         $this->em->flush();
@@ -276,13 +280,5 @@ class ClickPayment implements PaymentInterface
         );
 
         return $response;
-    }
-
-    public function updateUserBalance(UserTransaction $userTransaction): void
-    {
-        if ($userTransaction->getType() === UserTransaction::INPUT) {
-            $user = $userTransaction->getUser();
-            $user->setBalance($user->getBalance() + $userTransaction->getAmount());
-        }
     }
 }

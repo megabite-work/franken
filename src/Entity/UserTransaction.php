@@ -28,12 +28,17 @@ class UserTransaction
     public const STATUS_FAILED = 'failed';
     public const STATUS_PENDING = 'pending';
     public const STATUS_CENCELLED = 'cenceled';
+    public const STATUS_RESERVED = 'reserved';
     public const FORS = [
         self::FOR_TARIFF,
         self::FOR_REAL_ESTATE_ANNOUNCEMENT,
         self::FOR_USER_CAR_ANNOUNCEMENT,
         self::FOR_SERVICE,
         self::WITH_CARD
+    ];
+    public const TYPES = [
+        self::INPUT,
+        self::OUTPUT,
     ];
 
     #[ORM\Id]
@@ -150,7 +155,7 @@ class UserTransaction
 
     public function getSourceUrl(): ?string
     {
-        return match ($this->type) {
+        return match ($this->why) {
             self::FOR_TARIFF => "/api/v1/tariffs/{$this->source}",
             self::FOR_USER_CAR_ANNOUNCEMENT => "/api/v1/user-car-announcements/{$this->source}",
             self::FOR_REAL_ESTATE_ANNOUNCEMENT => "/api/v1/real-estate-announcements/{$this->source}",
@@ -178,6 +183,7 @@ class UserTransaction
             self::STATUS_FAILED => ['uz' => 'Muvaffaqiyatsiz', 'ru' => 'Неуспешно', 'uzc' => 'Unsuccessful'],
             self::STATUS_PENDING => ['uz' => 'Kutilmoqda', 'ru' => 'В обработке', 'uzc' => 'Pending'],
             self::STATUS_CENCELLED => ['uz' => 'Bekor qilindi', 'ru' => 'Отменено', 'uzc' => 'Cancelled'],
+            self::STATUS_RESERVED => ['uz' => 'Zaxiralangan', 'ru' => 'Зарезервировано', 'uzc' => 'Reserved'],
         };
     }
 

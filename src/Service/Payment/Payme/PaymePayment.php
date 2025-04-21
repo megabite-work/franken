@@ -9,6 +9,7 @@ use App\Dto\Payment\PaymeResponseDto;
 use App\Entity\PaymeTransaction;
 use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
+use App\Manager\UserTransactionManager;
 use App\Service\Payment\PaymentInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -60,7 +61,8 @@ class PaymePayment implements PaymentInterface
 
     public function __construct(
         #[Autowire(param: 'payme')] array $payme,
-        private EntityManagerInterface $em
+        private EntityManagerInterface $em,
+        private UserTransactionManager $userTransactionManager
     ) {
         if (
             empty($payme['merchantId']) ||
@@ -100,9 +102,10 @@ class PaymePayment implements PaymentInterface
         }
     }
 
-    public function getPaymentLink(int $id, float $amount): string
+    public function getPaymentLink(UserTransaction $userTransaction): string
     {
-        $amount *= 100;
+        $amount = $userTransaction->getAmount() * 100;
+        $id = $userTransaction->getId();
         $paymeUrl = base64_encode("m={$this->merchantId};ac.order_id={$id};a={$amount}");
 
         return "https://checkout.paycom.uz/$paymeUrl";
@@ -249,8 +252,7 @@ class PaymePayment implements PaymentInterface
         $paymeTransaction->setState(static::STATE_COMPLETED);
         $paymeTransaction->setPerformTime($this->microtime());
         $userTransaction = $paymeTransaction->getUserTransaction();
-        $userTransaction->setStatus(UserTransaction::STATUS_SUCCESS);
-        $this->updateUserBalance($userTransaction);
+        $this->userTransactionManager->updateUserTransactionStatus($userTransaction, UserTransaction::STATUS_SUCCESS);
         $this->em->flush();
 
         return $this->successPerformTransaction(
@@ -295,8 +297,7 @@ class PaymePayment implements PaymentInterface
         $paymeTransaction->setCancelTime($cancelTime);
         $paymeTransaction->setReason($reason);
         $userTransaction = $paymeTransaction->getUserTransaction();
-        $userTransaction->setStatus(UserTransaction::STATUS_CENCELLED);
-        $this->updateUserBalance($userTransaction);
+        $this->userTransactionManager->updateUserTransactionStatus($userTransaction, UserTransaction::STATUS_CENCELLED);
         $this->em->flush();
 
         return $this->successCancelTransaction($paymeTransaction->getState(), $cancelTime, $paymeTransaction->getId());
@@ -363,16 +364,5 @@ class PaymePayment implements PaymentInterface
     private function setFiscalData(): PaymeResponseDto
     {
         return $this->successSetFiscalData();
-    }
-
-    public function updateUserBalance(UserTransaction $userTransaction): void
-    {
-        if ($userTransaction->getType() === UserTransaction::INPUT && $userTransaction->getStatus() === UserTransaction::STATUS_SUCCESS) {
-            $user = $userTransaction->getUser();
-            $user->setBalance($user->getBalance() + $userTransaction->getAmount());
-        } elseIf ($userTransaction->getType() === UserTransaction::INPUT && $userTransaction->getStatus() === UserTransaction::STATUS_CENCELLED) {
-            $user = $userTransaction->getUser();
-            $user->setBalance($user->getBalance() - $userTransaction->getAmount());
-        }
     }
 }

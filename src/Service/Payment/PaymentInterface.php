@@ -11,6 +11,5 @@ interface PaymentInterface
     public const PROVIDERS = [self::CLICK, self::PAYME];
     public const CLICK = 'click';
     public const PAYME = 'payme';
-    public function getPaymentLink(int $id, float $amount): string;
-    public function updateUserBalance(UserTransaction $userTransaction): void;
+    public function getPaymentLink(UserTransaction $userTransaction): string;
 }

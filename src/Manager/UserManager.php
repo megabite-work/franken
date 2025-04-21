@@ -6,6 +6,7 @@ namespace App\Manager;
 
 use App\Dto\Auth\RegisterDto;
 use App\Dto\Response\ListResponse;
+use App\Dto\UserCarAnnouncement\UserQueryDto;
 use App\Dto\User\UserDto;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
@@ -18,15 +19,16 @@ final class UserManager
         private UserPasswordHasherInterface $passwordHasher,
     ) {}
 
-    public function list(): ListResponse
+    public function list(UserQueryDto $dto): ListResponse
     {
-        $data = $this->em->getRepository(User::class)->findAllByQuery();
+        $paginator = $this->em->getRepository(User::class)->findAllByQuery($dto);
+        $data = $paginator->getData();
 
         \array_walk_recursive($data, function (&$entity) {
             $entity = UserDto::fromEntity($entity);
         });
 
-        return new ListResponse($data);
+        return new ListResponse($data, $paginator->getPagination());
     }
 
     public function show(int $id): UserDto

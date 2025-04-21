@@ -91,13 +91,14 @@ final class UserCarAnnouncementManager
 
     public function list(UserCarAnnouncementQueryDto $dto): ListResponse
     {
-        $data = $this->em->getRepository(UserCarAnnouncement::class)->findAllByQuery($dto);
+        $paginator = $this->em->getRepository(UserCarAnnouncement::class)->findAllByQuery($dto);
+        $data = $paginator->getData();
 
         \array_walk_recursive($data, function (&$entity) use ($dto) {
             $entity = UserCarAnnouncementDto::fromEntity($entity);
         });
 
-        return new ListResponse($data);
+        return new ListResponse($data, $paginator->getPagination());
     }
 
     public function show(int $id): UserCarAnnouncementDto

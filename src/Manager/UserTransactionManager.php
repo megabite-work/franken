@@ -9,16 +9,17 @@ use App\Dto\UserTransaction\UserTransactionQueryDto;
 use App\Dto\UserTransaction\UserTransactionRequestDto;
 use App\Entity\User;
 use App\Entity\UserTransaction;
-use App\Repository\UserTransactionRepository;
+use App\Service\Payment\PaymentFactory;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class UserTransactionManager
 {
     public function __construct(
         private EntityManagerInterface $em,
+        private PaymentFactory $paymentFactory,
     ) {}
 
-    public function create(UserTransactionRequestDto $dto, User $user): UserTransaction
+    public function create(UserTransactionRequestDto $dto, User $user): UserTransactionDto
     {
         $userTransaction = (new UserTransaction())
             ->setUser($user)
@@ -30,7 +31,7 @@ final class UserTransactionManager
         $this->em->persist($userTransaction);
         $this->em->flush();
 
-        return $userTransaction;
+        return UserTransactionDto::fromEntity($userTransaction);
     }
 
     public function update(int $id, string $status): void
@@ -50,5 +51,29 @@ final class UserTransactionManager
     public function show(int $id): UserTransactionDto
     {
         return UserTransactionDto::fromEntity($this->em->getRepository(UserTransaction::class)->find($id));
+    }
+
+    public function createPaymentLink(int $id, UserTransactionRequestDto $dto, User $user): string
+    {
+        $userTransaction = $this->em
+            ->getRepository(UserTransaction::class)
+            ->findOneBy(['id' => $id, 'user' => $user]);
+
+        return $this->paymentFactory
+            ->getPaymentProvider($dto->provider)
+            ->getPaymentLink($userTransaction);
+    }
+
+    public function updateUserTransactionStatus(UserTransaction $userTransaction, string $status): void
+    {
+        $userTransaction->setStatus($status);
+        
+        if ($userTransaction->getType() === UserTransaction::INPUT && $status === UserTransaction::STATUS_SUCCESS) {
+            $user = $userTransaction->getUser();
+            $user->setBalance($user->getBalance() + $userTransaction->getAmount());
+        } elseIf ($userTransaction->getType() === UserTransaction::INPUT && $status === UserTransaction::STATUS_CENCELLED) {
+            $user = $userTransaction->getUser();
+            $user->setBalance($user->getBalance() - $userTransaction->getAmount());
+        }
     }
 }

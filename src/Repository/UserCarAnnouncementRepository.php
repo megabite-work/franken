@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Doctrine\Paginator\Paginator;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
 use App\Entity\CurrencyRate;
 use App\Entity\UserCarAnnouncement;
@@ -20,7 +21,7 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
         parent::__construct($registry, UserCarAnnouncement::class);
     }
 
-    public function findAllByQuery(UserCarAnnouncementQueryDto $dto): array
+    public function findAllByQuery(UserCarAnnouncementQueryDto $dto): Paginator
     {
         $qb = $this->createQueryBuilder('uca')
             ->select('uca', 'c', 's', 'u', 'o')
@@ -30,7 +31,7 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
             ->leftJoin('uca.operator', 'o');
         $qb = $this->filter($qb, $dto);
 
-        return $qb->getQuery()->getResult();
+        return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
     public function findById(int $id): ?UserCarAnnouncement

@@ -8,6 +8,7 @@ use App\Controller\AbstractController;
 use App\Dto\Auth\RegisterDto;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\UserAnnouncementAccess\UserAnnouncementAccessDto;
+use App\Dto\UserCarAnnouncement\UserQueryDto;
 use App\Dto\User\UserDto;
 use App\Manager\UserAnnouncementAccessManager;
 use App\Manager\UserManager;
@@ -15,6 +16,7 @@ use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -59,9 +61,10 @@ class UserController extends AbstractController
             ),
         ]
     )]
-    public function list(): JsonResponse
-    {
-        return $this->indexResponse($this->userManager->list());
+    public function list(
+        #[MapQueryString(serializationContext: ['groups' => ['admin']], validationGroups: ['admin'])] UserQueryDto $dto
+    ): JsonResponse {
+        return $this->indexResponse($this->userManager->list($dto));
     }
 
     #[Route(path: "{id<\d+>}/buyed-announcements", methods: ["GET"])]

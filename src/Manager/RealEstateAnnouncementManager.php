@@ -113,13 +113,14 @@ final class RealEstateAnnouncementManager
 
     public function list(RealEstateAnnouncementQueryDto $dto): ListResponse
     {
-        $data = $this->em->getRepository(RealEstateAnnouncement::class)->findAllByQuery($dto);
+        $paginator = $this->em->getRepository(RealEstateAnnouncement::class)->findAllByQuery($dto);
+        $data = $paginator->getData();
 
         \array_walk_recursive($data, function (&$entity) {
             $entity = RealEstateAnnouncementDto::fromEntity($entity);
         });
 
-        return new ListResponse($data);
+        return new ListResponse($data, $paginator->getPagination());
     }
 
     public function show(int $id, User $user): RealEstateAnnouncementDto

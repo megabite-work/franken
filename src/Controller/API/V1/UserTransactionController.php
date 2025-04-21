@@ -7,6 +7,7 @@ use App\Dto\Response\ErrorResponse;
 use App\Dto\UserTransaction\UserTransactionDto;
 use App\Dto\UserTransaction\UserTransactionQueryDto;
 use App\Dto\UserTransaction\UserTransactionRequestDto;
+use App\Entity\UserTransaction;
 use App\Manager\UserTransactionManager;
 use App\Service\Payment\PaymentFactory;
 use Doctrine\ORM\EntityManagerInterface;
@@ -79,7 +80,7 @@ class UserTransactionController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 200,
+                response: 201,
                 description: 'Successfully.',
                 content: new OA\JsonContent(
                     type: 'object',
@@ -87,21 +88,10 @@ class UserTransactionController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            properties: [
-                                new OA\Property(
-                                    property: 'payment_link',
-                                    type: 'string',
-                                    example: 'https://example.com/payment-link',
-                                    description: 'Payment link for the transaction.',
-                                )
-                            ]
+                            ref: new Model(type: UserTransactionDto::class),
                         )
                     ]
                 )
-            ),
-            new OA\Response(
-                response: 201,
-                description: 'Successfully.',
             ),
             new OA\Response(
                 response: 400,
@@ -112,18 +102,12 @@ class UserTransactionController extends AbstractController
             ),
         ]
     )]
-    public function create(#[MapRequestPayload] UserTransactionRequestDto $dto, PaymentFactory $paymentFactory): JsonResponse
+    public function create(#[MapRequestPayload] UserTransactionRequestDto $dto): JsonResponse
     {
-        $userTransaction = $this->userTransactionManager->create($dto, $this->getUser());
-
-        if ($dto->provider === null) {
-            return $this->emptyResponse(Response::HTTP_CREATED);
-        }
-        
-        $paymentProvider = $paymentFactory->getPaymentProvider($dto->provider);
-        $paymentLink = $paymentProvider->getPaymentLink($userTransaction->getId(), $userTransaction->getAmount());
-
-        return $this->successResponse(compact('paymentLink'));
+        return $this->successResponse(
+            $this->userTransactionManager->create($dto, $this->getUser()),
+            Response::HTTP_CREATED
+        );
     }
 
     #[Route('/{id<\d+>}', methods: ['GET'])]
@@ -158,5 +142,53 @@ class UserTransactionController extends AbstractController
         $this->existsValidate($id, 'App\Entity\UserTransaction');
 
         return $this->successResponse($this->userTransactionManager->show($id));
+    }
+
+    #[Route('/{id<\d+>}/payment-link', methods: ['POST'])]
+    #[OA\Get(
+        summary: 'Create payment link for user transaction.',
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(ref: new Model(type: UserTransactionRequestDto::class, groups: ['payment_link'])),
+            description: "User transaction data.",
+            required: true
+        ),
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'object',
+                            properties: [
+                                new OA\Property(
+                                    property: 'payment_link',
+                                    type: 'string',
+                                    example: 'https://example.com/payment-link',
+                                    description: 'Payment link for the transaction.',
+                                )
+                            ]
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function createPaymentLink(int $id, #[MapRequestPayload] UserTransactionRequestDto $dto): JsonResponse
+    {
+        $this->existsValidate($id, UserTransaction::class);
+        $paymentLink = $this->userTransactionManager
+            ->createPaymentLink($id, $dto, $this->getUser());
+
+        return $this->successResponse(compact('paymentLink'));
     }
 }

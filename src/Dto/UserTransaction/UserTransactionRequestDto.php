@@ -12,7 +12,7 @@ final readonly class UserTransactionRequestDto
 {
     public function __construct(
         #[Assert\NotBlank]
-        #[Assert\Choice(choices: ["input", "output"])]
+        #[Assert\Choice(choices: UserTransaction::TYPES)]
         public string $type,
         #[Assert\NotBlank]
         #[Assert\Choice(choices: UserTransaction::FORS)]
@@ -22,7 +22,7 @@ final readonly class UserTransactionRequestDto
         public float $amount,
         #[Assert\NotBlank(allowNull: true)]
         public ?string $source,
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(allowNull: true)]
         #[Assert\Choice(choices: PaymentInterface::PROVIDERS)]
         public ?string $provider = null,
     ) {}
