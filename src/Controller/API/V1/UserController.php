@@ -30,11 +30,11 @@ class UserController extends AbstractController
 
     #[Route(path: "/me", methods: ["GET"])]
     #[OA\Get(
-        summary: 'Get user by token',
+        summary: 'Get user by token. If user not found, return null.',
         responses: [
             new OA\Response(
                 response: 200,
-                description: 'Successfully.',
+                description: 'Get user by token. If user not found, return null.',
                 content: new OA\JsonContent(
                     type: 'object',
                     properties: [
@@ -57,7 +57,11 @@ class UserController extends AbstractController
     )]
     public function me(): JsonResponse
     {
-        return $this->successResponse($this->userManager->me($this->getUser()->getId()));
+        return $this->successResponse(
+            $this->getUser() !== null
+                ? $this->userManager->me($this->getUser()->getId())
+                : null
+        );
     }
 
     #[Route(path: "/activity", methods: ["POST"])]

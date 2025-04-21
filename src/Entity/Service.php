@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Entity\AttributeCategoryService;
+use App\Entity\CategoryServiceEntity;
 use App\Entity\UserCarAnnouncement;
 use App\Repository\ServiceRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -57,12 +58,16 @@ class Service
     #[ORM\OneToMany(targetEntity: AttributeCategoryService::class, mappedBy: "service")]
     private Collection $attributeCategoryServices;
 
+    #[ORM\OneToMany(targetEntity: CategoryServiceEntity::class, mappedBy: "service")]
+    private Collection $categoryServiceEntities;
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
         $this->userCarAnnouncements = new ArrayCollection();
         $this->realEstateAnnouncements = new ArrayCollection();
         $this->attributeCategoryServices = new ArrayCollection();
+        $this->categoryServiceEntities = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -172,5 +177,10 @@ class Service
         $this->isActive = $isActive;
 
         return $this;
+    }
+
+    public function getCategoryServiceEntities(): Collection
+    {
+        return $this->categoryServiceEntities;
     }
 }

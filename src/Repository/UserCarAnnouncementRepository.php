@@ -50,6 +50,19 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
+    public function getCountByServiceId(int $serviceId): int
+    {
+        $dql = 'SELECT COUNT(uca.id)
+            FROM App\Entity\UserCarAnnouncement uca
+            JOIN uca.service s
+            WHERE s.id = :serviceId';
+
+        return $this->getEntityManager()
+            ->createQuery($dql)
+            ->setParameter('serviceId', $serviceId)
+            ->getSingleScalarResult();
+    }
+
     private function filter(QueryBuilder $qb, UserCarAnnouncementQueryDto $dto): QueryBuilder
     {
         if ($dto->categoryIds) {

@@ -238,5 +238,5 @@ class AuthController extends AbstractController
         $this->em->flush();
 
         return $this->emptyResponse(Response::HTTP_OK);
-    }
+    }  
 }

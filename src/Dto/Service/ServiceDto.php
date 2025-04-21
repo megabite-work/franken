@@ -15,7 +15,6 @@ final readonly class ServiceDto
         public ?array $description = ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
         public ?float $price = 10000,
         public bool $isMain = false,
-        public bool $isActive = false,
     ) {}
 
     public static function fromEntity(?Service $entity): ?static
@@ -28,7 +27,6 @@ final readonly class ServiceDto
                 description: $entity->getDescription(),
                 price: $entity->getPrice(),
                 isMain: $entity->getIsMain(),
-                isActive: $entity->getIsActive(),
             )
             : null;
     }

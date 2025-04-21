@@ -50,6 +50,19 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
+    public function getCountByServiceId(int $serviceId): int
+    {
+        $dql = 'SELECT COUNT(rea.id)
+            FROM App\Entity\RealEstateAnnouncement rea
+            JOIN rea.service s
+            WHERE s.id = :serviceId';
+
+        return $this->getEntityManager()
+            ->createQuery($dql)
+            ->setParameter('serviceId', $serviceId)
+            ->getSingleScalarResult();
+    }
+
     private function filter(QueryBuilder $qb, RealEstateAnnouncementQueryDto $dto): QueryBuilder
     {
         if ($dto->categoryIds) {

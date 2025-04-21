@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250420024838 extends AbstractMigration
+final class Version20250421141004 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -30,6 +30,9 @@ final class Version20250420024838 extends AbstractMigration
         $this->addSql('CREATE INDEX IDX_FE4FBB82B6E62EFA ON attribute_value (attribute_id)');
         $this->addSql('CREATE TABLE category (id SERIAL NOT NULL, parent_id INT DEFAULT NULL, title JSONB NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_64C19C1727ACA70 ON category (parent_id)');
+        $this->addSql('CREATE TABLE category_service (id SERIAL NOT NULL, category_id INT NOT NULL, service_id INT NOT NULL, is_active BOOLEAN NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE INDEX IDX_2645DAAC12469DE2 ON category_service (category_id)');
+        $this->addSql('CREATE INDEX IDX_2645DAACED5CA9E6 ON category_service (service_id)');
         $this->addSql('CREATE TABLE click_transaction (id SERIAL NOT NULL, user_transaction_id INT NOT NULL, click_trans_id INT NOT NULL, service_id INT NOT NULL, click_paydoc_id INT NOT NULL, merchant_trans_id VARCHAR(255) NOT NULL, merchant_prepare_id INT NOT NULL, amount DOUBLE PRECISION NOT NULL, action INT NOT NULL, error INT NOT NULL, error_note VARCHAR(255) NOT NULL, sign_time VARCHAR(255) NOT NULL, sign_string VARCHAR(255) NOT NULL, res_error INT NOT NULL, res_error_note VARCHAR(255) NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_D664FBB44451456 ON click_transaction (user_transaction_id)');
         $this->addSql('CREATE TABLE currency_rate (id SERIAL NOT NULL, title JSONB NOT NULL, code VARCHAR(255) NOT NULL, rate DOUBLE PRECISION NOT NULL, date VARCHAR(255) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
@@ -95,6 +98,8 @@ final class Version20250420024838 extends AbstractMigration
         $this->addSql('ALTER TABLE attribute_category_service ADD CONSTRAINT FK_D5189856B6E62EFA FOREIGN KEY (attribute_id) REFERENCES attribute (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE attribute_value ADD CONSTRAINT FK_FE4FBB82B6E62EFA FOREIGN KEY (attribute_id) REFERENCES attribute (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE category ADD CONSTRAINT FK_64C19C1727ACA70 FOREIGN KEY (parent_id) REFERENCES category (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
+        $this->addSql('ALTER TABLE category_service ADD CONSTRAINT FK_2645DAAC12469DE2 FOREIGN KEY (category_id) REFERENCES category (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
+        $this->addSql('ALTER TABLE category_service ADD CONSTRAINT FK_2645DAACED5CA9E6 FOREIGN KEY (service_id) REFERENCES service (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE click_transaction ADD CONSTRAINT FK_D664FBB44451456 FOREIGN KEY (user_transaction_id) REFERENCES user_transaction (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE location ADD CONSTRAINT FK_5E9E89CB727ACA70 FOREIGN KEY (parent_id) REFERENCES location (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE payme_transaction ADD CONSTRAINT FK_35F8096444451456 FOREIGN KEY (user_transaction_id) REFERENCES user_transaction (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
@@ -129,6 +134,8 @@ final class Version20250420024838 extends AbstractMigration
         $this->addSql('ALTER TABLE attribute_category_service DROP CONSTRAINT FK_D5189856B6E62EFA');
         $this->addSql('ALTER TABLE attribute_value DROP CONSTRAINT FK_FE4FBB82B6E62EFA');
         $this->addSql('ALTER TABLE category DROP CONSTRAINT FK_64C19C1727ACA70');
+        $this->addSql('ALTER TABLE category_service DROP CONSTRAINT FK_2645DAAC12469DE2');
+        $this->addSql('ALTER TABLE category_service DROP CONSTRAINT FK_2645DAACED5CA9E6');
         $this->addSql('ALTER TABLE click_transaction DROP CONSTRAINT FK_D664FBB44451456');
         $this->addSql('ALTER TABLE location DROP CONSTRAINT FK_5E9E89CB727ACA70');
         $this->addSql('ALTER TABLE payme_transaction DROP CONSTRAINT FK_35F8096444451456');
@@ -156,6 +163,7 @@ final class Version20250420024838 extends AbstractMigration
         $this->addSql('DROP TABLE attribute_category_service');
         $this->addSql('DROP TABLE attribute_value');
         $this->addSql('DROP TABLE category');
+        $this->addSql('DROP TABLE category_service');
         $this->addSql('DROP TABLE click_transaction');
         $this->addSql('DROP TABLE currency_rate');
         $this->addSql('DROP TABLE identification');
