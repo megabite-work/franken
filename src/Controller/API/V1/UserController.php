@@ -8,6 +8,7 @@ use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\UserAnnouncementAccess\UserAnnouncementAccessDto;
 use App\Dto\User\UserActivityRequestDto;
+use App\Entity\User;
 use App\Manager\UserActivityManager;
 use App\Manager\UserAnnouncementAccessManager;
 use App\Manager\UserManager;
@@ -91,8 +92,10 @@ class UserController extends AbstractController
             ),
         ]
     )]
-    public function buyedAnnouncements(UserAnnouncementAccessManager $userAnnouncementAccessManager): JsonResponse
+    public function buyedAnnouncements(int $id, UserAnnouncementAccessManager $userAnnouncementAccessManager): JsonResponse
     {
-        return $this->indexResponse($userAnnouncementAccessManager->list());
+        $this->existsValidate($id, User::class);
+        
+        return $this->indexResponse($userAnnouncementAccessManager->list($id));
     }
 }

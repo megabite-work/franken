@@ -19,12 +19,12 @@ class UserFavoriteRepository extends ServiceEntityRepository
         parent::__construct($registry, UserFavorite::class);
     }
 
-    public function findAllByQuery(UserFavoriteQueryDto $dto, User $user): array
+    public function findAllSearchByQuery(UserFavoriteQueryDto $dto, User $user): array
     {
         $qb = $this->createQueryBuilder('uf')
             ->select('uf')
             ->where('uf.type = :type')
-            ->where('uf.user = :user')
+            ->andWhere('uf.user = :user')
             ->setParameter('user', $user)
             ->setParameter('type', $dto->type);
         $qb = $this->filter($qb, $dto);
@@ -41,6 +41,10 @@ class UserFavoriteRepository extends ServiceEntityRepository
         if ($dto->isActive) {
             $qb->andWhere('uf.isActive = :isActive')
                 ->setParameter('isActive', $dto->isActive);
+        }
+        if ($dto->autoNotify) {
+            $qb->andWhere('uf.autoNotify = :autoNotify')
+                ->setParameter('autoNotify', $dto->autoNotify);
         }
 
         return $qb;

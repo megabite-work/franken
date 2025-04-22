@@ -19,5 +19,6 @@ final readonly class UserFavoriteQueryDto
         public ?bool $isActive = null,
         #[Assert\Type(type: ['bool'])]
         public ?bool $autoNotify = null,
+        public ?bool $isSearch = null,
     ) {}
 }

@@ -156,9 +156,6 @@ final readonly class UserCarAnnouncementDto
             ? new static(
                 id: $entity->getId(),
                 slug: $entity->getSlug(),
-                userId: $entity->getUser()->getId(),
-                categoryId: $entity->getCategory()->getId(),
-                serviceId: $entity->getService()->getId(),
                 price: $entity->getPrice(),
                 currency: $entity->getCurrency(),
                 images: $entity->getImages(),

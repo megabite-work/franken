@@ -119,12 +119,17 @@ final readonly class RealEstateAnnouncementQueryDto implements UserFavoriteFilte
         )]
         public ?array $priceOptions = null,
         #[Groups(['client', 'admin'])]
-        #[Assert\Collection(fields: [
-            'longitude' => [new Assert\NotBlank(groups: ['client', 'admin']), new Assert\Type(type: 'numeric', groups: ['client', 'admin']), new Assert\Range(min: -90, max: 90, groups: ['client', 'admin'])],
-            'latitude' => [new Assert\NotBlank(groups: ['client', 'admin']), new Assert\Type(type: 'numeric', groups: ['client', 'admin']), new Assert\Range(min: -180, max: 180, groups: ['client', 'admin'])],
-            'radius' => [new Assert\NotBlank(groups: ['client', 'admin']), new Assert\Type(type: 'integer', groups: ['client', 'admin']), new Assert\Positive(groups: ['client', 'admin'])],
-        ], groups: ['client', 'admin'])]
-        public ?array $location = null,
+        #[Assert\Type(type: 'numeric', groups: ['client', 'admin'])]
+        #[Assert\Range(min: -180, max: 180, groups: ['client', 'admin'])]
+        public ?float $longitude = null,
+        #[Groups(['client', 'admin'])]
+        #[Assert\Type(type: 'numeric', groups: ['client', 'admin'])]
+        #[Assert\Range(min: -90, max: 90, groups: ['client', 'admin'])]
+        public ?float $latitude = null,
+        #[Groups(['client', 'admin'])]
+        #[Assert\Type(type: 'numeric', groups: ['client', 'admin'])]
+        #[Assert\Positive(groups: ['client', 'admin'])]
+        public ?int $radius = null,
         #[Groups(['client', 'admin'])]
         public bool $count = false,
         #[Groups(['client', 'admin'])]

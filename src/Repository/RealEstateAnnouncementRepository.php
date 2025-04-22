@@ -64,6 +64,18 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
+    public function findByIds(array $ids): array
+    {
+        $dql = 'SELECT rea
+            FROM App\Entity\RealEstateAnnouncement rea
+            WHERE rea.id IN (:ids)';
+
+        return $this->getEntityManager()
+            ->createQuery($dql)
+            ->setParameter('ids', $ids)
+            ->getResult();
+    }
+
     public function getCountByServiceId(int $serviceId): int
     {
         $dql = 'SELECT COUNT(rea.id)
@@ -118,11 +130,11 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
             $qb->andWhere("JSONB_TEXT(rea.address, 'district') IN (:districts)")
                 ->setParameter('districts', $dto->districts);
         }
-        if ($dto->location) {
+        if ($dto->longitude && $dto->latitude && $dto->radius) {
             $qb->andWhere('ST_DWithin(rea.location, :longitude, :latitude, :radius) = true')
-                ->setParameter('longitude', $dto->location['longitude'])
-                ->setParameter('latitude', $dto->location['latitude'])
-                ->setParameter('radius', $dto->location['radius']);
+                ->setParameter('longitude', $dto->longitude)
+                ->setParameter('latitude', $dto->latitude)
+                ->setParameter('radius', $dto->radius);
         }
         if ($dto->infrastructures) {
             $qb->andWhere("JSONB_OR(rea.infrastructures, :infrastructures) = true")

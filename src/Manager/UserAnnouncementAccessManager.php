@@ -56,11 +56,14 @@ final class UserAnnouncementAccessManager
         );
     }
 
-    public function list(): ListResponse
+    public function list(int $id): ListResponse
     {
+        $user = $this->em->getReference(User::class, $id);
         $realEstates = [];
         $userCars = [];
-        $data = $this->em->getRepository(UserAnnouncementAccess::class)->findAll();
+        $data = $this->em
+            ->getRepository(UserAnnouncementAccess::class)
+            ->findBy(['user' => $user]);
 
         foreach ($data as $access) {
             if ($access->getType() === UserAnnouncementAccess::TYPE_REAL_ESTATE) {
@@ -69,7 +72,7 @@ final class UserAnnouncementAccessManager
                 $userCars[] = $access->getAnnouncementId();
             }
         }
-        
+
         $realEstateAnnouncements = $this->em->getRepository(RealEstateAnnouncement::class)->findAllIndexedById($realEstates);
         $userCarAnnouncements = $this->em->getRepository(UserCarAnnouncement::class)->findAllIndexedById($userCars);
 
@@ -80,7 +83,7 @@ final class UserAnnouncementAccessManager
             } else {
                 $announcement = $userCarAnnouncements[$entity->getAnnouncementId()] ? UserCarAnnouncementDto::fromEntity($userCarAnnouncements[$entity->getAnnouncementId()]) : null;
             }
-            
+
             $entity = UserAnnouncementAccessDto::fromEntity($entity, $announcement);
         });
 

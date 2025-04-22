@@ -16,13 +16,16 @@ class PointType extends Type
         return 'GEOGRAPHY(POINT, 4326)';
     }
 
-    public function convertToDatabaseValue($location, AbstractPlatform $platform): string
+    public function convertToDatabaseValue($location, AbstractPlatform $platform): ?string
     {
+        if ($location === null) {
+            return null;
+        }
         if (!is_array($location) || !isset($location['latitude']) || !isset($location['longitude'])) {
             throw new \InvalidArgumentException("Invalid location format");
         }
 
-        return sprintf('SRID=4326;POINT(%F %F)', $location['longitude'], $location['latitude']);
+        return sprintf('SRID=4326;POINT(%f %f)', $location['longitude'], $location['latitude']);
     }
 
     public function convertToPHPValue($location, AbstractPlatform $platform): ?array
@@ -30,10 +33,18 @@ class PointType extends Type
         if ($location === null) {
             return null;
         }
+        if (str_starts_with($location, 'SRID=')) {
+            $location = substr($location, strpos($location, ';') + 1);
+        }
 
-        sscanf($location, 'POINT(%F %F)', $longitude, $latitude);
+        sscanf($location, 'POINT(%f %f)', $longitude, $latitude);
 
-        return ['latitude' => $latitude, 'longitude' => $longitude];
+        return ['longitude' => $longitude, 'latitude' => $latitude];
+    }
+
+    public function convertToPHPValueSQL($sqlExpr, $platform)
+    {
+        return sprintf('ST_AsText(%s)', $sqlExpr);
     }
 
     public function getName(): string
