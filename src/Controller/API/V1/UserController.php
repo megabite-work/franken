@@ -8,8 +8,6 @@ use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\UserAnnouncementAccess\UserAnnouncementAccessDto;
 use App\Dto\User\UserActivityRequestDto;
-use App\Dto\User\UserDto;
-use App\Entity\UserActivity;
 use App\Manager\UserActivityManager;
 use App\Manager\UserAnnouncementAccessManager;
 use App\Manager\UserManager;
@@ -27,42 +25,6 @@ class UserController extends AbstractController
     public function __construct(
         private UserManager $userManager,
     ) {}
-
-    #[Route(path: "/me", methods: ["GET"])]
-    #[OA\Get(
-        summary: 'Get user by token. If user not found, return null.',
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: 'Get user by token. If user not found, return null.',
-                content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'data',
-                            type: 'object',
-                            ref: new Model(type: UserDto::class),
-                        )
-                    ]
-                )
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function me(): JsonResponse
-    {
-        return $this->successResponse(
-            $this->getUser() !== null
-                ? $this->userManager->me($this->getUser()->getId())
-                : null
-        );
-    }
 
     #[Route(path: "/activity", methods: ["POST"])]
     #[OA\Post(

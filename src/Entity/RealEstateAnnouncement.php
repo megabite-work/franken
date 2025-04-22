@@ -58,6 +58,9 @@ class RealEstateAnnouncement
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $address = null;
 
+    #[ORM\Column(type: 'point', nullable: true)]
+    private ?array $location = null;
+
     #[ORM\Column(nullable: true)]
     private ?float $area = null;
 
@@ -580,6 +583,18 @@ class RealEstateAnnouncement
     public function setCurrency(?string $currency): self
     {
         $this->currency = $currency;
+
+        return $this;
+    }
+
+    public function getLocation(): ?array
+    {
+        return $this->location;
+    }
+
+    public function setLocation(?array $location): self
+    {
+        $this->location = $location;
 
         return $this;
     }

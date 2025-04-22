@@ -10,6 +10,7 @@ use App\Dto\Auth\PincodeDto;
 use App\Dto\Auth\RegisterDto;
 use App\Dto\Auth\ResetPasswordDto;
 use App\Dto\Response\ErrorResponse;
+use App\Dto\User\UserDto;
 use App\Manager\AuthorizationManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -238,5 +239,41 @@ class AuthController extends AbstractController
         $this->em->flush();
 
         return $this->emptyResponse(Response::HTTP_OK);
-    }  
+    }
+
+    #[Route(path: "/me", methods: ["POST"])]
+    #[OA\Post(
+        summary: 'Fetch user by token. If user not found, return null.',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Fetch user by token. If user not found, return null.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'object',
+                            ref: new Model(type: UserDto::class),
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function me(): JsonResponse
+    {
+        return $this->successResponse(
+            $this->getUser() !== null
+                ? $this->authorizationManager->me($this->getUser()->getId())
+                : []
+        );
+    }
 }

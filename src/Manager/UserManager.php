@@ -38,13 +38,6 @@ final class UserManager
         );
     }
 
-    public function me(int $id): UserDto
-    {
-        return UserDto::forMe(
-            $this->em->getRepository(User::class)->findById($id)
-        );
-    }
-
     public function createAdministrativePersonal(RegisterDto $dto): void
     {
         $user = (new User())

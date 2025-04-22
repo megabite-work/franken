@@ -3,6 +3,7 @@ doctrine:
         url: '%env(resolve:DATABASE_URL)%'
         types:
             json_unicode: App\Doctrine\Type\JsonUnicodeType
+            point: App\Doctrine\Type\PointType
         profiling_collect_backtrace: '%kernel.debug%'
         use_savepoints: true
     orm:
@@ -28,6 +29,8 @@ doctrine:
                 class: Gedmo\SoftDeleteable\Filter\SoftDeleteableFilter
                 enabled: true
         dql:
+            numeric_functions:
+                ST_DWithin: App\Doctrine\Functions\STDWithin
             string_functions:
                 JSONB_ILIKE: App\Doctrine\Functions\JsonbIlike
                 JSONB_CONTAINS: App\Doctrine\Functions\JsonbContains

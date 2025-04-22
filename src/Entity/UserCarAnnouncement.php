@@ -60,6 +60,9 @@ class UserCarAnnouncement
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $address = null;
 
+    #[ORM\Column(type: 'point', nullable: true)]
+    private ?array $location = null;
+
     #[ORM\Column(nullable: true)]
     private ?int $views = 0;
 
@@ -477,6 +480,19 @@ class UserCarAnnouncement
     public function setCurrency(?string $currency): self
     {
         $this->currency = $currency;
+
+        return $this;
+    }
+
+
+    public function getLocation(): ?array
+    {
+        return $this->location;
+    }
+
+    public function setLocation(?array $location): self
+    {
+        $this->location = $location;
 
         return $this;
     }

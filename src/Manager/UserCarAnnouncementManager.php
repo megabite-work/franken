@@ -30,6 +30,7 @@ final class UserCarAnnouncementManager
             ->setPrice($this->currencyRateManager->convertAnnouncementPrice($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAddress($dto->address)
+            ->setLocation($dto->location)
             ->setDetails($dto->details)
             ->setPriceOptions($dto->priceOptions)
             ->setVideos($dto->videos)
@@ -53,11 +54,15 @@ final class UserCarAnnouncementManager
 
     public function update(int $id, UserCarAnnouncementRequestDto $dto): void
     {
+        /**
+         * @var UserCarAnnouncement $userCarAnnouncement
+         */
         $userCarAnnouncement = $this->em->getRepository(UserCarAnnouncement::class)->findById($id);
         $userCarAnnouncement
             ->setPrice($this->currencyRateManager->convertAnnouncementPrice($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAddress($dto->address)
+            ->setLocation($dto->location)
             ->setDetails($dto->details)
             ->setPriceOptions($dto->priceOptions)
             ->setVideos($dto->videos)

@@ -100,6 +100,12 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
             $qb->andWhere("JSONB_TEXT(uca.address, 'district') IN (:districts)")
                 ->setParameter('districts', $dto->districts);
         }
+        if ($dto->location) {
+            $qb->andWhere('ST_DWithin(uca.location, :longitude, :latitude, :radius) = true')
+                ->setParameter('longitude', $dto->location['longitude'])
+                ->setParameter('latitude', $dto->location['latitude'])
+                ->setParameter('radius', $dto->location['radius']);
+        }
         if ($dto->order) {
             $qb->orderBy('uca.id', $dto->order);
         }

@@ -26,6 +26,7 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 ->setCurrency($item['currency'])
                 ->setVideos($item['videos'])
                 ->setAddress($item['address'])
+                ->setLocation($item['location'])
                 ->setUser($this->em->getReference(User::class, $item['user']))
                 ->setCategory($this->em->getReference(Category::class, $item['category']))
                 ->setService($this->em->getReference(Service::class, $item['service']))
@@ -74,8 +75,10 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'street' => 'Yunusobod ko\'chasi',
                     'home' => '45-uy',
                     'flat' => '1-xonadon',
-                    'latitude' => 41.342,
+                ],
+                'location' => [
                     'longitude' => 69.342,
+                    'latitude' => 41.342,
                 ],
                 'user' => 1,
                 'category' => 7,
@@ -111,8 +114,10 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'street' => 'Yunusobod ko\'chasi',
                     'home' => '45-uy',
                     'flat' => '1-xonadon',
-                    'latitude' => 41.342,
+                ],
+                'location' => [
                     'longitude' => 69.342,
+                    'latitude' => 41.342,
                 ],
                 'user' => 1,
                 'category' => 7,
@@ -148,8 +153,10 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'street' => 'Yunusobod ko\'chasi',
                     'home' => '45-uy',
                     'flat' => '1-xonadon',
-                    'latitude' => 41.342,
+                ],
+                'location' => [
                     'longitude' => 69.342,
+                    'latitude' => 41.342,
                 ],
                 'user' => 1,
                 'category' => 7,
@@ -185,8 +192,10 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'street' => 'Yunusobod ko\'chasi',
                     'home' => '45-uy',
                     'flat' => '1-xonadon',
-                    'latitude' => 41.342,
+                ],
+                'location' => [
                     'longitude' => 69.342,
+                    'latitude' => 41.342,
                 ],
                 'user' => 1,
                 'category' => 2,
@@ -222,8 +231,10 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'street' => 'Yunusobod ko\'chasi',
                     'home' => '45-uy',
                     'flat' => '1-xonadon',
-                    'latitude' => 41.342,
+                ],
+                'location' => [
                     'longitude' => 69.342,
+                    'latitude' => 41.342,
                 ],
                 'user' => 1,
                 'category' => 7,

@@ -35,6 +35,7 @@ final class RealEstateAnnouncementManager
             ->setCurrency($dto->currency)
             ->setAdditionalFacility($dto->additionalFacility)
             ->setAddress($dto->address)
+            ->setLocation($dto->location)
             ->setArea($dto->area)
             ->setBuildingMaterials($dto->buildingMaterials)
             ->setBuildingStyle($dto->buildingStyle)
@@ -73,6 +74,7 @@ final class RealEstateAnnouncementManager
             ->setCurrency($dto->currency)
             ->setAdditionalFacility($dto->additionalFacility)
             ->setAddress($dto->address)
+            ->setLocation($dto->location)
             ->setArea($dto->area)
             ->setBuildingMaterials($dto->buildingMaterials)
             ->setBuildingStyle($dto->buildingStyle)
@@ -113,14 +115,26 @@ final class RealEstateAnnouncementManager
 
     public function list(RealEstateAnnouncementQueryDto $dto): ListResponse
     {
-        $paginator = $this->em->getRepository(RealEstateAnnouncement::class)->findAllByQuery($dto);
-        $data = $paginator->getData();
+        if ($dto->count) {
+            $count = $this->em->getRepository(RealEstateAnnouncement::class)->countByFilter($dto);
+            $data = compact('count');
+            $pagination = null;
+        } else {
+            $paginator = $this->em->getRepository(RealEstateAnnouncement::class)->findAllByQuery($dto);
+            $data = $paginator->getData();
+            $pagination = $paginator->getPagination();
 
-        \array_walk_recursive($data, function (&$entity) {
-            $entity = RealEstateAnnouncementDto::fromEntity($entity);
-        });
+            \array_walk_recursive($data, function (&$entity) {
+                $entity = RealEstateAnnouncementDto::fromEntity($entity);
+            });
+        }
+        
+        return new ListResponse($data, $pagination);
+    }
 
-        return new ListResponse($data, $paginator->getPagination());
+    public function countByFilter(RealEstateAnnouncementQueryDto $dto): int
+    {
+        return $this->em->getRepository(RealEstateAnnouncement::class)->countByFilter($dto);
     }
 
     public function show(int $id, User $user): RealEstateAnnouncementDto

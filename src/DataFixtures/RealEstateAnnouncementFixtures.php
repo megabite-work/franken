@@ -26,6 +26,7 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 ->setCurrency($item['currency'])
                 ->setVideos($item['videos'])
                 ->setAddress($item['address'])
+                ->setLocation($item['location'])
                 ->setArea($item['area'])
                 ->setFloorCount($item['floorCount'])
                 ->setFloor($item['floor'])
@@ -92,8 +93,10 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                     'street' => 'Yunusobod ko\'chasi',
                     'home' => '45-uy',
                     'flat' => '1-xonadon',
-                    'latitude' => 41.342,
+                ],
+                'location' => [
                     'longitude' => 69.342,
+                    'latitude' => 41.342,
                 ],
                 'area' => 100,
                 'floorCount' => 3,
@@ -147,8 +150,10 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                     'street' => 'Yunusobod ko\'chasi',
                     'home' => '45-uy',
                     'flat' => '1-xonadon',
-                    'latitude' => 41.342,
+                ],
+                'location' => [
                     'longitude' => 69.342,
+                    'latitude' => 41.342,
                 ],
                 'area' => 78,
                 'floor' => null,
@@ -202,8 +207,10 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                     'street' => 'Yunusobod ko\'chasi',
                     'home' => '45-uy',
                     'flat' => '1-xonadon',
-                    'latitude' => 41.342,
+                ],
+                'location' => [
                     'longitude' => 69.342,
+                    'latitude' => 41.342,
                 ],
                 'area' => 100,
                 'floor' => null,
@@ -248,8 +255,11 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                     'district' => 'Yunusobod tumani',
                     'street' => 'Yunusobod ko\'chasi',
                     'home' => '45-uy',
-                    'latitude' => 41.342,
+                    'flat' => '1-xonadon',
+                ],
+                'location' => [
                     'longitude' => 69.342,
+                    'latitude' => 41.342,
                 ],
                 'area' => 100,
                 'floor' => null,
@@ -294,8 +304,11 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                     'district' => 'Yunusobod tumani',
                     'street' => 'Yunusobod ko\'chasi',
                     'home' => '45-uy',
-                    'latitude' => 41.342,
+                    'flat' => '1-xonadon',
+                ],
+                'location' => [
                     'longitude' => 69.342,
+                    'latitude' => 41.342,
                 ],
                 'area' => null,
                 'floor' => null,

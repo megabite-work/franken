@@ -34,6 +34,20 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
+    public function countByFilter(RealEstateAnnouncementQueryDto $dto): int
+    {
+        $qb = $this->createQueryBuilder('rea')
+            ->select('COUNT(rea.id)')
+            ->join('rea.category', 'c')
+            ->join('rea.service', 's')
+            ->join('rea.user', 'u')
+            ->leftJoin('rea.operator', 'o');
+
+        return $this->filter($qb, $dto)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
     public function findById(int $id): ?RealEstateAnnouncement
     {
         $dql = 'SELECT rea, c, s, u, o
@@ -65,6 +79,10 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, RealEstateAnnouncementQueryDto $dto): QueryBuilder
     {
+        if ($dto->userId) {
+            $qb->andWhere('u.id = :userId')
+                ->setParameter('userId', $dto->userId);
+        }
         if ($dto->categoryIds) {
             $qb->andWhere('c.id IN (:categoryIds)')
                 ->setParameter('categoryIds', $dto->categoryIds);
@@ -99,6 +117,12 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
         if ($dto->districts) {
             $qb->andWhere("JSONB_TEXT(rea.address, 'district') IN (:districts)")
                 ->setParameter('districts', $dto->districts);
+        }
+        if ($dto->location) {
+            $qb->andWhere('ST_DWithin(rea.location, :longitude, :latitude, :radius) = true')
+                ->setParameter('longitude', $dto->location['longitude'])
+                ->setParameter('latitude', $dto->location['latitude'])
+                ->setParameter('radius', $dto->location['radius']);
         }
         if ($dto->infrastructures) {
             $qb->andWhere("JSONB_OR(rea.infrastructures, :infrastructures) = true")

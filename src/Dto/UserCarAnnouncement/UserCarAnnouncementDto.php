@@ -33,6 +33,8 @@ final readonly class UserCarAnnouncementDto
         #[Groups(['client', 'admin'])]
         public ?array $address = [],
         #[Groups(['client', 'admin'])]
+        public ?array $location = [],
+        #[Groups(['client', 'admin'])]
         public ?int $views = 0,
         #[Groups(['client', 'admin'])]
         public ?string $status = null,
@@ -92,6 +94,7 @@ final readonly class UserCarAnnouncementDto
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
+                location: $entity->getLocation(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),
@@ -126,6 +129,7 @@ final readonly class UserCarAnnouncementDto
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
+                location: $entity->getLocation(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),
@@ -160,6 +164,7 @@ final readonly class UserCarAnnouncementDto
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
+                location: $entity->getLocation(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),
@@ -191,6 +196,7 @@ final readonly class UserCarAnnouncementDto
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
+                location: $entity->getLocation(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),

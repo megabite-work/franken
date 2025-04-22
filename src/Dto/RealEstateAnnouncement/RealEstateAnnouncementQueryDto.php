@@ -10,6 +10,7 @@ use App\Entity\Category;
 use App\Entity\CurrencyRate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
+use App\Entity\User;
 use App\Validator\Exists;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -28,6 +29,9 @@ final readonly class RealEstateAnnouncementQueryDto implements UserFavoriteFilte
         #[Groups(['client', 'admin', 'create', 'update'])]
         #[Exists(Service::class)]
         public ?int $serviceId = null,
+        #[Groups(['client', 'admin'])]
+        #[Exists(User::class)]
+        public ?int $userId = null,
         #[Groups(['client', 'admin', 'create', 'update'])]
         #[Assert\Length(min: 3, max: 4, groups: ['client', 'admin', 'create', 'update'])]
         #[Assert\Choice(choices: ['ASC', 'DESC'], groups: ['client', 'admin', 'create', 'update'])]
@@ -114,6 +118,15 @@ final readonly class RealEstateAnnouncementQueryDto implements UserFavoriteFilte
             groups: ['client', 'admin', 'create', 'update']
         )]
         public ?array $priceOptions = null,
+        #[Groups(['client', 'admin'])]
+        #[Assert\Collection(fields: [
+            'longitude' => [new Assert\NotBlank(groups: ['client', 'admin']), new Assert\Type(type: 'numeric', groups: ['client', 'admin']), new Assert\Range(min: -90, max: 90, groups: ['client', 'admin'])],
+            'latitude' => [new Assert\NotBlank(groups: ['client', 'admin']), new Assert\Type(type: 'numeric', groups: ['client', 'admin']), new Assert\Range(min: -180, max: 180, groups: ['client', 'admin'])],
+            'radius' => [new Assert\NotBlank(groups: ['client', 'admin']), new Assert\Type(type: 'integer', groups: ['client', 'admin']), new Assert\Positive(groups: ['client', 'admin'])],
+        ], groups: ['client', 'admin'])]
+        public ?array $location = null,
+        #[Groups(['client', 'admin'])]
+        public bool $count = false,
         #[Groups(['client', 'admin'])]
         #[Assert\Positive(groups: ['client', 'admin'])]
         public int $page = 1,

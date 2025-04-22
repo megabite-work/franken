@@ -8,6 +8,7 @@ use App\Dto\Auth\PhoneVerifyDto;
 use App\Dto\Auth\PincodeDto;
 use App\Dto\Auth\RegisterDto;
 use App\Dto\Auth\ResetPasswordDto;
+use App\Dto\User\UserDto;
 use App\Entity\Otp;
 use App\Entity\User;
 use App\Exception\ErrorException;
@@ -85,5 +86,12 @@ final class AuthorizationManager
     {
         $user = $this->em->getRepository(User::class)->findOneBy(['phone' => $dto->phone]);
         $user->setPassword($this->passwordHasher->hashPassword($user, $dto->password));
+    }
+
+    public function me(int $id): UserDto
+    {
+        return UserDto::forMe(
+            $this->em->getRepository(User::class)->findById($id)
+        );
     }
 }

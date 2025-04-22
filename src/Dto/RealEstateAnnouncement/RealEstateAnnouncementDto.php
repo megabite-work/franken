@@ -34,6 +34,8 @@ final readonly class RealEstateAnnouncementDto
         #[Groups(['client', 'admin'])]
         public ?array $address = [],
         #[Groups(['client', 'admin'])]
+        public ?array $location = [],
+        #[Groups(['client', 'admin'])]
         public ?float $area = 0,
         #[Groups(['client', 'admin'])]
         public ?int $views = 0,
@@ -109,6 +111,7 @@ final readonly class RealEstateAnnouncementDto
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
+                location: $entity->getLocation(),
                 area: $entity->getArea(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),
@@ -151,6 +154,7 @@ final readonly class RealEstateAnnouncementDto
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
+                location: $entity->getLocation(),
                 area: $entity->getArea(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),
@@ -192,6 +196,7 @@ final readonly class RealEstateAnnouncementDto
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
+                location: $entity->getLocation(),
                 area: $entity->getArea(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),
@@ -230,6 +235,7 @@ final readonly class RealEstateAnnouncementDto
                 images: $entity->getImages(),
                 videos: $entity->getVideos(),
                 address: $entity->getAddress(),
+                location: $entity->getLocation(),
                 area: $entity->getArea(),
                 views: $entity->getViews(),
                 status: $entity->getStatus(),

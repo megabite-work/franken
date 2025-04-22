@@ -30,7 +30,22 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Groups(['create', 'update'])]
         public ?array $videos,
         #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Collection(fields: [
+            'region' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])],
+            'district' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])],
+            'street' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])],
+            'home' => [new Assert\Length(max: 255, groups: ['create', 'update'])],
+            'flat' => [new Assert\Length(max: 255, groups: ['create', 'update'])],
+        ], groups: ['create', 'update'])]
         public ?array $address,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Collection(fields: [
+            'longitude' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Type(type: 'numeric', groups: ['create', 'update']), new Assert\Range(min: -90, max: 90, groups: ['create', 'update'])],
+            'latitude' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Type(type: 'numeric', groups: ['create', 'update']), new Assert\Range(min: -180, max: 180, groups: ['create', 'update'])],
+        ], groups: ['create', 'update'])]
+        public ?array $location,
         #[Groups(['create', 'update'])]
         public ?float $area,
         #[Groups(['update'])]

@@ -59,11 +59,6 @@ security:
         roles: PUBLIC_ACCESS,
         methods: ["GET"],
       }
-    - {
-        path: ^/api/v1/users/me,
-        roles: PUBLIC_ACCESS,
-        methods: ["GET"],
-      }
     - { path: ^/api/admin($|/.+), roles: ROLE_ADMIN }
     - { path: ^/api/v1/main, roles: PUBLIC_ACCESS, methods: ["GET"] }
     - { path: ^/api/.+, roles: IS_AUTHENTICATED_FULLY }
