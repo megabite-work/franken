@@ -9,6 +9,7 @@ use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
 use App\Dto\Response\ListResponse;
 use App\Entity\Category;
+use App\Entity\RealEstate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
 use App\Entity\User;
@@ -30,6 +31,7 @@ final class RealEstateAnnouncementManager
     {
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
+        $realEstate = $this->em->getReference(RealEstate::class, $dto->realEstateId);
         $realEstateAnnouncement = (new RealEstateAnnouncement())
             ->setPrice($this->currencyRateManager->convertAnnouncementPrice($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
@@ -59,6 +61,7 @@ final class RealEstateAnnouncementManager
             ->setCategory($category)
             ->setService($service)
             ->setUser($user)
+            ->setRealEstate($realEstate)
             ->setSlug($this->generateSlug($service->getKey()));
         $this->em->persist($realEstateAnnouncement);
     }
@@ -151,9 +154,9 @@ final class RealEstateAnnouncementManager
 
     public function contact(int $id, User $user, ?bool $fromBalance = false): void
     {
-        if (!empty($user->getBonus() && !empty($user->getBonus()['view']))) {
+        if (!empty($user->getBonus()) && !empty($user->getBonus()['view'])) {
             $limit = (int) $user->getBonus()['view'] - 1;
-            $bonus = $limit > 0 ? ['view' => $limit] : null;
+            $bonus = $limit > 0 ? ['view' => $limit] : ['view' => 0];
             $user->setBonus($bonus);
         } elseif ($fromBalance) {
             $service = $this->em

@@ -3,10 +3,12 @@
 namespace App\DataFixtures;
 
 use App\DataFixtures\RealEstateAnnouncementFixtures;
+use App\DataFixtures\UserCarFixtures;
 use App\Entity\Category;
 use App\Entity\CurrencyRate;
 use App\Entity\Service;
 use App\Entity\User;
+use App\Entity\UserCar;
 use App\Entity\UserCarAnnouncement;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
@@ -28,6 +30,7 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 ->setAddress($item['address'])
                 ->setLocation($item['location'])
                 ->setUser($this->em->getReference(User::class, $item['user']))
+                ->setUserCar($this->em->getReference(UserCar::class, $item['userCarId']))
                 ->setCategory($this->em->getReference(Category::class, $item['category']))
                 ->setService($this->em->getReference(Service::class, $item['service']))
                 ->setDetails($item['details'])
@@ -80,7 +83,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'longitude' => 69.342,
                     'latitude' => 41.342,
                 ],
-                'user' => 1,
+                'user' => 3,
+                'userCarId' => 1,
                 'category' => 7,
                 'service' => 1,
                 'details' => ["1998-yil qurilgan", "Lift mavjud"],
@@ -119,7 +123,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'longitude' => 69.342,
                     'latitude' => 41.342,
                 ],
-                'user' => 1,
+                'user' => 3,
+                'userCarId' => 2,
                 'category' => 7,
                 'service' => 1,
                 'details' => ["1998-yil qurilgan", "Lift mavjud"],
@@ -158,7 +163,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'longitude' => 69.342,
                     'latitude' => 41.342,
                 ],
-                'user' => 1,
+                'user' => 3,
+                'userCarId' => 1,
                 'category' => 7,
                 'service' => 1,
                 'details' => ["1998-yil qurilgan", "Lift mavjud"],
@@ -197,7 +203,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'longitude' => 69.342,
                     'latitude' => 41.342,
                 ],
-                'user' => 1,
+                'user' => 3,
+                'userCarId' => 2,
                 'category' => 2,
                 'service' => 1,
                 'details' => ["1998-yil qurilgan", "Lift mavjud"],
@@ -236,7 +243,8 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'longitude' => 69.342,
                     'latitude' => 41.342,
                 ],
-                'user' => 1,
+                'user' => 3,
+                'userCarId' => 1,
                 'category' => 7,
                 'service' => 1,
                 'details' => ["1998-yil qurilgan", "Lift mavjud"],
@@ -262,6 +270,7 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
     public function getDependencies(): array
     {
         return [
+            UserCarFixtures::class,
             RealEstateAnnouncementFixtures::class,
         ];
     }

@@ -1,0 +1,95 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Manager;
+
+use App\Dto\Response\ListResponse;
+use App\Dto\UserCar\UserCarDto;
+use App\Entity\Service;
+use App\Entity\User;
+use App\Entity\UserCar;
+use App\Exception\ErrorException;
+use App\Service\Hamkor\HamkorService;
+use Doctrine\ORM\EntityManagerInterface;
+
+final class UserCarManager
+{
+    public function __construct(
+        private EntityManagerInterface $em,
+        private HamkorService $hamkorService,
+    ) {}
+
+    public function fetch(User $user): array
+    {
+        $price = $this->em
+            ->getRepository(Service::class)
+            ->findOneBy(['key' => UserCar::FETCH_SERVICE_KEY])
+            ->getPrice();
+        $identifier = $user->getIdentification()?->getIdentifier();
+
+        if (! $identifier || $user->getBalance() < $price) {
+            throw new ErrorException('User Car', 'User not identified or not enough balance');
+        }
+
+        $hamkorResponse = $this->hamkorService->getRealEstateAndTransport(
+            $user->getIdentification()->getIdentifier()
+        );
+
+        $user->setBalance($user->getBalance() - $price);
+        // if ($user->getBonus() === null) {
+        //     $user->setBonus([
+        //         'view' => 3,
+        //         'announcement' => 1,
+        //     ]);
+        // }
+
+        $result = array_map(
+            fn($item) => $this->create($item, $user),
+            $hamkorResponse->userCars
+        );
+        $this->em->flush();
+
+        return $result;
+    }
+
+    public function list(User $user): ListResponse
+    {
+        $data = $this->em->getRepository(UserCar::class)->findBy(['user' => $user]);
+
+        \array_walk_recursive($data, function (&$entity) {
+            $entity = UserCarDto::fromEntity($entity);
+        });
+
+        return new ListResponse($data);
+    }
+
+    public function show(int $id, User $user): UserCarDto
+    {
+        return UserCarDto::fromEntity(
+            $this->em->getRepository(UserCar::class)
+                ->findOneBy(criteria: compact('id', 'user'))
+        );
+    }
+
+    private function create(array $item, User $user): UserCarDto
+    {
+        $userCar = (new UserCar())
+            ->setModel($item['MODEL'])
+            ->setColor($item['COLOR'])
+            ->setManufacturingYear($item['YEAR'])
+            ->setAutoType($item['AUTOTYPE'])
+            ->setBodyNumber($item['KUZOV'])
+            ->setEngineNumber($item['MOTOR'])
+            ->setShassiNumber($item['SHASSI'])
+            ->setRegNumber($item['GOS_NUMBER'])
+            ->setRegDate($item['REG_DATE'])
+            ->setDivision($item['DIVISION'])
+            ->setOwner($item['OWNER'])
+            ->setOwnerAddress($item['ADDRES'])
+            ->setUser($user);
+        $this->em->persist($userCar);
+
+        return UserCarDto::fromEntity($userCar);
+    }
+}

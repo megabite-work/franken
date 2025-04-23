@@ -34,10 +34,15 @@ class HamkorService
     private function request(string $url, array $body): array
     {
         try {
+            $headers = [
+                'Authorization' => 'Bearer ' . $this->getToken(),
+            ];
+
             $response = $this->hamkorClient->request(
                 'POST',
                 $url,
                 [
+                    'headers' => $headers,
                     'json' => $body
                 ]
             );
@@ -58,5 +63,10 @@ class HamkorService
             $response['dataObject'],
             $response['dataCar']
         );
+    }
+
+    private function getToken(): string
+    {
+        return ''; // TODO: implement token run 
     }
 }

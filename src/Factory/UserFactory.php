@@ -54,6 +54,7 @@ final class UserFactory extends PersistentProxyObjectFactory
             'bonus' => null,
             'lang' => self::faker()->randomElement(User::ALL_LANGUAGES),
             'balance' => self::faker()->randomElement([100000, 0]),
+            'identification' => null,
             'createdAt' => self::faker()->dateTime(),
             'updatedAt' => self::faker()->dateTime(),
         ];

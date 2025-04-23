@@ -29,17 +29,20 @@ final class RealEstateManager
         $identifier = $user->getIdentification()?->getIdentifier();
 
         if (! $identifier || $user->getBalance() < $price) {
-            throw new ErrorException('Tariff', 'User not identified or not enough balance');
+            throw new ErrorException('RealEstate', 'User not identified or not enough balance');
         }
 
         $hamkorResponse = $this->hamkorService->getRealEstateAndTransport(
             $user->getIdentification()->getIdentifier()
         );
-        $user->setBalance($user->getBalance() - $price)
-            ->setBonus([
+
+        $user->setBalance($user->getBalance() - $price);
+        if ($user->getBonus() === null) {
+            $user->setBonus([
                 'view' => 3,
                 'announcement' => 1,
             ]);
+        }
 
         $result = array_map(
             fn($item) => $this->create($item, $user),

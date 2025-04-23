@@ -106,12 +106,19 @@ class UserCarAnnouncement
     private ?string $message = null;
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'userCarAnnouncements')]
+    #[ORM\JoinColumn(nullable: false)]
     private ?User $user = null;
 
+    #[ORM\ManyToOne(targetEntity: UserCar::class)]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?UserCar $userCar = null;
+
     #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'userCarAnnouncements')]
+    #[ORM\JoinColumn(nullable: false)]
     private ?Category $category = null;
 
     #[ORM\ManyToOne(targetEntity: Service::class, inversedBy: 'userCarAnnouncements')]
+    #[ORM\JoinColumn(nullable: false)]
     private ?Service $service = null;
     
     #[ORM\ManyToOne(targetEntity: User::class)]
@@ -493,6 +500,18 @@ class UserCarAnnouncement
     public function setLocation(?array $location): self
     {
         $this->location = $location;
+
+        return $this;
+    }
+
+    public function getUserCar(): ?UserCar
+    {
+        return $this->userCar;
+    }
+
+    public function setUserCar(?UserCar $userCar): self
+    {
+        $this->userCar = $userCar;
 
         return $this;
     }

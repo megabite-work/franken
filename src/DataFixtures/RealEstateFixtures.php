@@ -1,0 +1,72 @@
+<?php
+
+namespace App\DataFixtures;
+
+use App\Entity\RealEstate;
+use App\Entity\User;
+use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\Persistence\ObjectManager;
+
+class RealEstateFixtures extends Fixture
+{
+    public function __construct(private EntityManagerInterface $em) {}
+
+    public function load(ObjectManager $manager): void
+    {
+        foreach ($this->getData() as $item) {
+            $entity = (new RealEstate())
+                ->setCadastreCode($item['cadastreCode'])
+                ->setTitle($item['title'])
+                ->setInvCost($item['invCost'])
+                ->setAddress($item['address'])
+                ->setTotalArea($item['totalArea'])
+                ->setLandArea($item['landArea'])
+                ->setExtraLandArea($item['extraLandArea'])
+                ->setPercentage($item['percentage'])
+                ->setUser($this->em->getReference(User::class, $item['user']));
+            $manager->persist($entity);
+        }
+
+        $manager->flush();
+    }
+
+    public function getData(): array
+    {
+        return [
+            [
+                'cadastreCode' => '17:15:02:04:03:0043:0001:045',
+                'title' => 'Kvartira',
+                'invCost' => 54_766_660,
+                'address' => [
+                    'region' => 'Toshkent shahri',
+                    'district' => 'Yunusobod tumani',
+                    'street' => 'Yunusobod ko\'chasi',
+                    'home' => '45-uy',
+                    'flat' => '1-xonadon',
+                ],
+                'totalArea' => 56.93,
+                'landArea' => null,
+                'extraLandArea' => 0,
+                'percentage' => 0,
+                'user' => 3,
+            ],
+            [
+                'cadastreCode' => '17:10:04:03:01:0324',
+                'title' => 'Индивидуальный дом',
+                'invCost' => 103_407_496,
+                'address' => [
+                    'region' => 'Toshkent shahri',
+                    'district' => 'Yunusobod tumani',
+                    'street' => 'ТУРАОБОД ko\'chasi',
+                    'home' => '45-uy',
+                ],
+                'totalArea' => 182.08,
+                'landArea' => 2040,
+                'extraLandArea' => 0,
+                'percentage' => 0,
+                'user' => 3,
+            ],
+        ];
+    }
+}

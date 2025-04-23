@@ -11,6 +11,7 @@ use App\Dto\UserCarAnnouncement\UserCarAnnouncementRequestDto;
 use App\Entity\Category;
 use App\Entity\Service;
 use App\Entity\User;
+use App\Entity\UserCar;
 use App\Entity\UserCarAnnouncement;
 use App\Manager\CurrencyRateManager;
 use Doctrine\ORM\EntityManagerInterface;
@@ -26,6 +27,7 @@ final class UserCarAnnouncementManager
     {
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
+        $userCar = $this->em->getReference(UserCar::class, $dto->userCarId);
         $userCarAnnouncement = (new UserCarAnnouncement())
             ->setPrice($this->currencyRateManager->convertAnnouncementPrice($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
@@ -48,6 +50,7 @@ final class UserCarAnnouncementManager
             ->setCategory($category)
             ->setService($service)
             ->setUser($user)
+            ->setUserCar($userCar)
             ->setSlug($this->generateSlug($service->getKey()));
         $this->em->persist($userCarAnnouncement);
     }

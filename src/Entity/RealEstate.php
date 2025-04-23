@@ -4,16 +4,12 @@ namespace App\Entity;
 
 use App\Repository\RealEstateRepository;
 use Doctrine\ORM\Mapping as ORM;
-use Gedmo\Mapping\Annotation as Gedmo;
-use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: RealEstateRepository::class)]
-#[Gedmo\SoftDeleteable]
 class RealEstate
 {
     use TimestampableEntity;
-    use SoftDeleteableEntity;
 
     public const FETCH_SERVICE_KEY = 'RE_A/U';
 

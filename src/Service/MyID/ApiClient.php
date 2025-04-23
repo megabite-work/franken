@@ -12,7 +12,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 final class ApiClient
 {
     public function __construct(
-        private readonly HttpClientInterface $MyIdClient,
+        private readonly HttpClientInterface $myIdClient,
         private readonly LoggerInterface $logger,
         #[Autowire(param: 'myId')] private readonly array $myId,
     ) {}
@@ -27,7 +27,7 @@ final class ApiClient
         ]);
 
         try {
-            $response = $this->MyIdClient->request(
+            $response = $this->myIdClient->request(
                 'POST',
                 '/api/v1/oauth2/access-token',
                 [
@@ -58,7 +58,7 @@ final class ApiClient
     public function getUserInfo(string $accessToken): array
     {
         try {
-            $response = $this->MyIdClient->request('GET', '/api/v1/users/me', [
+            $response = $this->myIdClient->request('GET', '/api/v1/users/me', [
                 'headers' => [
                     'Content-Type' => 'application/json',
                     'Authorization' => "Bearer {$accessToken}",

@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Dto\RealEstateAnnouncement;
 
+use App\Entity\Category;
 use App\Entity\CurrencyRate;
+use App\Entity\RealEstate;
+use App\Entity\Service;
 use App\Validator\Exists;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -12,11 +15,17 @@ use Symfony\Component\Validator\Constraints as Assert;
 final readonly class RealEstateAnnouncementRequestDto
 {
     public function __construct(
+        #[Groups(['create'])]
+        #[Assert\NotBlank(groups: ['create'])]
+        #[Exists(RealEstate::class, groups: ['create'])]
+        public ?int $realEstateId,
         #[Groups(['create', 'update'])]
-        #[Exists('App\Entity\Category', groups: ['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Exists(Category::class, groups: ['create', 'update'])]
         public ?int $categoryId,
         #[Groups(['create', 'update'])]
-        #[Exists('App\Entity\Service', groups: ['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Exists(Service::class, groups: ['create', 'update'])]
         public ?int $serviceId,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]

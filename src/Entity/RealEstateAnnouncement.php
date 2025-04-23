@@ -125,12 +125,19 @@ class RealEstateAnnouncement
     private ?string $message = null;
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'realEstateAnnouncements')]
+    #[ORM\JoinColumn(nullable: false)]
     private ?User $user = null;
 
+    #[ORM\ManyToOne(targetEntity: RealEstate::class)]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?RealEstate $realEstate = null;
+
     #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'realEstateAnnouncements')]
+    #[ORM\JoinColumn(nullable: false)]
     private ?Category $category = null;
 
     #[ORM\ManyToOne(targetEntity: Service::class, inversedBy: 'realEstateAnnouncements')]
+    #[ORM\JoinColumn(nullable: false)]
     private ?Service $service = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
@@ -595,6 +602,18 @@ class RealEstateAnnouncement
     public function setLocation(?array $location): self
     {
         $this->location = $location;
+
+        return $this;
+    }
+
+    public function getRealEstate(): ?RealEstate
+    {
+        return $this->realEstate;
+    }
+
+    public function setRealEstate(?RealEstate $realEstate): self
+    {
+        $this->realEstate = $realEstate;
 
         return $this;
     }

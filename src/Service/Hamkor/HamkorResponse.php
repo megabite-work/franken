@@ -7,6 +7,6 @@ final readonly class HamkorResponse
 {
     public function __construct(
         public array $realEstates = [],
-        public array $transports = [],
+        public array $userCars = [],
     ) {}
 }

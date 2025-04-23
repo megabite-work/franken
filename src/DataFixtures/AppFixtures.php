@@ -2,6 +2,7 @@
 
 namespace App\DataFixtures;
 
+use App\Factory\IdentificationFactory;
 use App\Factory\UserFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -12,13 +13,13 @@ class AppFixtures extends Fixture
     {
         UserFactory::new()->admin()->create();
         UserFactory::new()->operator()->create();
-        UserFactory::createMany(
-            5,
-            fn(int $i) => [
-                'phone' => "+9989{$i}1234567",
-                'username' => "user{$i}",
-                'bonus' => UserFactory::BONUSES[$i - 1],
-            ]
+        UserFactory::new()->create(
+                [
+                    'phone' => "+998911234567",
+                    'username' => "user1",
+                    'bonus' => ['view' => 3, 'announcement' => 1],
+                    'identification' => IdentificationFactory::createOne(),
+                ]
         );
     }
 }

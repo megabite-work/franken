@@ -4,16 +4,34 @@ namespace App\Entity;
 
 use App\Repository\UserCarRepository;
 use Doctrine\ORM\Mapping as ORM;
-use Gedmo\Mapping\Annotation as Gedmo;
-use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: UserCarRepository::class)]
-#[Gedmo\SoftDeleteable]
 class UserCar
 {
     use TimestampableEntity;
-    use SoftDeleteableEntity;
+
+    public const FETCH_SERVICE_KEY = 'UC_A/U';
+    public const YHXBB_FUEL_TYPES = [
+        '1' => 'ГБАСПГ',
+        '2' => 'ГБАСНГ',
+        '3' => 'Дизель',
+        '4' => 'Бензин',
+        '5' => 'Электр',
+    ];
+    public const YHXBB_AUTO_TYPES = [
+        '1' => 'Автобус',
+        '2' => 'Легковой автомобиль',
+        '3' => 'Прицеп',
+        '4' => 'Мотоцикл',
+        '5' => 'Электротранспорт',
+        '6' => 'Грузовой автомобиль',
+        '7' => 'Микроавтобус',
+        '8' => 'Спецтранспорт',
+        '9' => 'Другой',
+        '10' => 'Грузопассажирский',
+        '11' => 'Полуприцеп',
+    ];
     
     #[ORM\Id]
     #[ORM\GeneratedValue]

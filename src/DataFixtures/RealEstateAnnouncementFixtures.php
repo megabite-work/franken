@@ -5,6 +5,7 @@ namespace App\DataFixtures;
 use App\DataFixtures\AttributeFixtures;
 use App\Entity\Category;
 use App\Entity\CurrencyRate;
+use App\Entity\RealEstate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
 use App\Entity\User;
@@ -33,6 +34,7 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 ->setRoomCount($item['roomCount'])
                 ->setLandArea($item['landArea'])
                 ->setUser($this->em->getReference(User::class, $item['user']))
+                ->setRealEstate($this->em->getReference(RealEstate::class, $item['realEstateId']))
                 ->setCategory($this->em->getReference(Category::class, $item['category']))
                 ->setService($this->em->getReference(Service::class, $item['service']))
                 ->setGateCount($item['gateCount'])
@@ -103,7 +105,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 'floor' => 2,
                 'roomCount' => 3,
                 'landArea' => null,
-                'user' => 1,
+                'user' => 3,
+                'realEstateId' => 1,
                 'category' => 2,
                 'service' => 1,
                 'gateCount' => null,
@@ -160,7 +163,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 'floorCount' => 2,
                 'roomCount' => 3,
                 'landArea' => 100,
-                'user' => 1,
+                'user' => 3,
+                'realEstateId' => 2,
                 'category' => 3,
                 'service' => 1,
                 'gateCount' => 1,
@@ -217,7 +221,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 'floorCount' => 3,
                 'roomCount' => 3,
                 'landArea' => 100,
-                'user' => 1,
+                'user' => 3,
+                'realEstateId' => 1,
                 'category' => 4,
                 'service' => 1,
                 'gateCount' => 1,
@@ -266,7 +271,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 'floorCount' => null,
                 'roomCount' => null,
                 'landArea' => 100,
-                'user' => 1,
+                'user' => 3,
+                'realEstateId' => 2,
                 'category' => 5,
                 'service' => 1,
                 'gateCount' => null,
@@ -315,7 +321,8 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 'floorCount' => null,
                 'roomCount' => null,
                 'landArea' => 100,
-                'user' => 1,
+                'user' => 3,
+                'realEstateId' => 1,
                 'category' => 6,
                 'service' => 1,
                 'gateCount' => null,
@@ -343,6 +350,7 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
     public function getDependencies(): array
     {
         return [
+            RealEstateFixtures::class,
             AttributeFixtures::class,
         ];
     }
