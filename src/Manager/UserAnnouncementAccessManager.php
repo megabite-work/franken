@@ -49,11 +49,15 @@ final class UserAnnouncementAccessManager
             return true;
         }
 
-        return $this->em->getRepository(UserAnnouncementAccess::class)->hasUserAnnouncementAccess(
-            user: $user,
-            announcementId: $announcement->getId(),
-            type: $announcement instanceof RealEstateAnnouncement ? UserAnnouncementAccess::TYPE_REAL_ESTATE : UserAnnouncementAccess::TYPE_USER_CAR,
-        );
+        return $this->em
+            ->getRepository(UserAnnouncementAccess::class)
+            ->hasUserAnnouncementAccess(
+                user: $user,
+                announcementId: $announcement->getId(),
+                type: $announcement instanceof RealEstateAnnouncement
+                    ? UserAnnouncementAccess::TYPE_REAL_ESTATE
+                    : UserAnnouncementAccess::TYPE_USER_CAR,
+            );
     }
 
     public function list(int $id): ListResponse

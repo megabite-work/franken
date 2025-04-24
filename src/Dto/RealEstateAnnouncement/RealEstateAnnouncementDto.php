@@ -6,7 +6,6 @@ namespace App\Dto\RealEstateAnnouncement;
 
 use App\Dto\Category\CategoryDto;
 use App\Dto\User\UserDto;
-use App\Entity\CurrencyRate;
 use App\Entity\RealEstateAnnouncement;
 use Symfony\Component\Serializer\Attribute\Groups;
 

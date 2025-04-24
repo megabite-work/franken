@@ -94,7 +94,6 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                     'district' => 'Yunusobod tumani',
                     'street' => 'Yunusobod ko\'chasi',
                     'home' => '45-uy',
-                    'flat' => '1-xonadon',
                 ],
                 'location' => [
                     'longitude' => 69.342,

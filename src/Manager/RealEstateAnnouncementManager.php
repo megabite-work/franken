@@ -97,7 +97,6 @@ final class RealEstateAnnouncementManager
             ->setPlanningImage($dto->planningImage)
             ->setHomeDetails($dto->homeDetails)
             ->setHomePlan($dto->homePlan)
-            ->setViews($dto->views)
             ->setLandArea($dto->landArea);
 
         if ($dto->categoryId !== null && $dto->categoryId !== $realEstateAnnouncement->getCategory()->getId()) {
@@ -131,7 +130,7 @@ final class RealEstateAnnouncementManager
                 $entity = RealEstateAnnouncementDto::fromEntity($entity);
             });
         }
-        
+
         return new ListResponse($data, $pagination);
     }
 
@@ -147,8 +146,10 @@ final class RealEstateAnnouncementManager
          */
         $realEstateAnnouncement = $this->em->getRepository(RealEstateAnnouncement::class)->findById($id);
         $this->incrementView($realEstateAnnouncement, $user);
-        $hasUserAnnouncementAccess = $this->userAnnouncementAccessManager->hasUserAnnouncementAccess($realEstateAnnouncement, $user);
+        $hasUserAnnouncementAccess = $this->userAnnouncementAccessManager
+            ->hasUserAnnouncementAccess($realEstateAnnouncement, $user);
         $this->em->flush();
+        
         return RealEstateAnnouncementDto::fromEntityFull($realEstateAnnouncement, $hasUserAnnouncementAccess);
     }
 
