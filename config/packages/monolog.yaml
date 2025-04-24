@@ -1,15 +1,21 @@
 monolog:
     channels:
         - deprecation # Deprecations are logged in the dedicated "deprecation" channel when it exists
-
+        - currency # Custom channel for currency service
 when@dev:
     monolog:
         handlers:
+            currency:
+                type: rotating_file
+                path: '%kernel.logs_dir%/currency/currency.log'
+                level: info
+                max_files: 7
+                channels: ['currency']
             main:
                 type: stream
                 path: "%kernel.logs_dir%/%kernel.environment%.log"
                 level: debug
-                channels: ["!event", "!deprecation", "!nelmio_api_doc"]
+                channels: ["!event", "!deprecation", "!nelmio_api_doc", "!currency"]
             # uncomment to get logging in your browser
             # you may have to allow bigger header sizes in your Web server configuration
             #firephp:
