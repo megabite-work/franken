@@ -151,7 +151,7 @@ class Identification
         return $userData['profile']['middleName'] ?? '';
     }
 
-    public function getBirthDate(): ?\DateTimeInterface
+    public function getBirthDate(): ?string
     {
         $userData = $this->getUserData();
         if (!$userData) {
@@ -169,7 +169,7 @@ class Identification
             return null;
         }
 
-        return $birthDate;
+        return $birthDate->format('d.m.Y');
     }
 
     public function getGender(): ?string

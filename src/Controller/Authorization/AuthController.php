@@ -24,7 +24,6 @@ use Symfony\Component\Routing\Attribute\Route;
 
 #[Route(path: "/api/auth", format: 'json')]
 #[Tag(name: 'Authorization')]
-#[Security(name: null)]
 class AuthController extends AbstractController
 {
     public function __construct(
@@ -54,6 +53,7 @@ class AuthController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function verifyCode(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['verify']],
@@ -105,6 +105,7 @@ class AuthController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function checkVerifyCode(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['check']],
@@ -139,6 +140,7 @@ class AuthController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function register(#[MapRequestPayload] RegisterDto $dto): JsonResponse
     {
         $this->authorizationManager->register($dto);
@@ -169,6 +171,7 @@ class AuthController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function pincode(#[MapRequestPayload] PincodeDto $dto): JsonResponse
     {
         $this->authorizationManager->setPincode($dto);
@@ -199,6 +202,7 @@ class AuthController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function forgot(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['forgot']],
@@ -233,6 +237,7 @@ class AuthController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function resetPassword(#[MapRequestPayload] ResetPasswordDto $dto): JsonResponse
     {
         $this->authorizationManager->resetPasssword($dto);
