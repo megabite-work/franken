@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
+use App\Dto\RealEstateAnnouncement\MarketDto;
+use App\Dto\RealEstateAnnouncement\MetroStationDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
@@ -231,5 +233,77 @@ class RealEstateAnnouncementController extends AbstractController
         $this->em->flush();
 
         return $this->emptyResponse();
+    }
+
+    #[Route(path: "/metro", methods: ["GET"])]
+    #[OA\Get(
+        summary: 'Get metro stations',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'array',
+                            items: new OA\Items(
+                                ref: new Model(type: MetroStationDto::class),
+                            )
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function metroStations(): JsonResponse
+    {
+        return $this->successResponse(MetroStationDto::fromArray());
+    }
+
+    #[Route(path: "/markets", methods: ["GET"])]
+    #[OA\Get(
+        summary: 'Get markets',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'array',
+                            items: new OA\Items(
+                                ref: new Model(type: MarketDto::class),
+                            )
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function market(#[MapQueryParameter] bool $isFarmer = true): JsonResponse
+    {
+        return $this->successResponse(
+            $isFarmer
+                ? MarketDto::farmerMarkets()
+                : MarketDto::constructionMarkets()
+        );
     }
 }
