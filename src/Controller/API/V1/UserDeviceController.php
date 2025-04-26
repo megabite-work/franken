@@ -7,6 +7,7 @@ use App\Dto\Response\ErrorResponse;
 use App\Dto\UserDevice\UserDeviceDto;
 use App\Dto\UserDevice\UserDeviceQueryDto;
 use App\Dto\UserDevice\UserDeviceRequestDto;
+use App\Entity\UserDevice;
 use App\Manager\UserDeviceManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
@@ -95,6 +96,32 @@ class UserDeviceController extends AbstractController
         $this->userDeviceManager->create($dto);
 
         return $this->emptyResponse(Response::HTTP_CREATED);
+    }
+
+    #[Route('/{deviceToken}', methods: ['PATCH'])]
+    #[OA\Patch(
+        summary: 'Update user device last activity.',
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    #[Security(name: null)]
+    public function update(string $deviceToken): JsonResponse 
+    {
+        $this->existsValidate($deviceToken, UserDevice::class, 'deviceToken');
+        $this->userDeviceManager->update($deviceToken);
+
+        return $this->emptyResponse();
     }
 
     #[Route('/{id<\d+>}', methods: ['DELETE'])]

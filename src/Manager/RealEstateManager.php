@@ -6,6 +6,7 @@ namespace App\Manager;
 
 use App\Dto\RealEstate\RealEstateDto;
 use App\Dto\Response\ListResponse;
+use App\Entity\Location;
 use App\Entity\RealEstate;
 use App\Entity\Service;
 use App\Entity\User;
@@ -73,10 +74,12 @@ final class RealEstateManager
 
     private function create(array $item, User $user): RealEstateDto
     {
+        $location = $this->em->getRepository(Location::class)
+            ->findDistrictByCodeWithParent(intval($item['ns11_code']));
         $address = [
-            'region' => $item['ns10_code'],
-            'district' => $item['ns11_code'],
-            'address' => $item['address'],
+            'region' => $location->getParent()->getTitle()['uz'],
+            'district' => $location->getTitle()['uz'],
+            'street' => $item['address'],
         ];
         $realEstate = (new RealEstate())
             ->setTitle($item['obj_name'])

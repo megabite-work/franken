@@ -28,6 +28,13 @@ final class UserDeviceManager
         $this->em->flush();
     }
 
+    public function update(string $deviceToken): void
+    {
+        $device = $this->em->getRepository(UserDevice::class)->findOneBy(['deviceToken' => $deviceToken]);
+        $device->setLastActiveAt(new \DateTimeImmutable());
+        $this->em->flush();
+    }
+
     public function delete(int $id): void
     {
         $device = $this->em->getRepository(UserDevice::class)->find($id);

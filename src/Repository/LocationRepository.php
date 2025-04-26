@@ -28,6 +28,19 @@ class LocationRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
+    public function findDistrictByCodeWithParent(int $code): ?Location
+    {
+        return $this->getEntityManager()
+            ->createQuery(
+                'SELECT l, p
+                FROM App\Entity\Location l 
+                JOIN l.parent p
+                WHERE l.code = :code'
+            )
+            ->setParameter('code', $code)
+            ->getOneOrNullResult();
+    }
+
     private function filter(QueryBuilder $qb, LocationQueryDto $dto): QueryBuilder
     {
         if ($dto->parentId) {

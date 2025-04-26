@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Dto\RealEstate;
 
 use App\Entity\RealEstate;
+use OpenApi\Attributes as OA;
 
 final readonly class RealEstateDto
 {
@@ -12,6 +13,11 @@ final readonly class RealEstateDto
         public int $id = 1,
         public ?string $cadastreCode = null,
         public ?string $title = null,
+        #[OA\Property(type: 'object', properties: [
+            new OA\Property(property: 'region', type: 'string', example: 'Toshkent shahar'),
+            new OA\Property(property: 'district', type: 'string', example: 'Yunusobod tumani'),
+            new OA\Property(property: 'street', type: 'string', example: "Yunusobod ko'chasi 45 uy"),
+        ])]
         public ?array $address = null,
         public ?int $invCost = null,
         public ?float $totalArea = null,
@@ -45,7 +51,7 @@ final readonly class RealEstateDto
     {
         return $entities
             ? \array_map(
-                fn (RealEstate $entity) => self::fromEntity($entity),
+                fn(RealEstate $entity) => self::fromEntity($entity),
                 $entities,
             )
             : null;
