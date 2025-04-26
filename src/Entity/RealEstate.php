@@ -12,6 +12,7 @@ class RealEstate
     use TimestampableEntity;
 
     public const FETCH_SERVICE_KEY = 'RE_A/U';
+    public const DEFAULT_ACTIVE_DATE = 10;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -48,6 +49,11 @@ class RealEstate
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    public function isActive(): bool
+    {
+        return (new \DateTimeImmutable())->diff($this->getCreatedAt())->days <= self::DEFAULT_ACTIVE_DATE;
     }
 
     public function getCadastreCode(): ?string

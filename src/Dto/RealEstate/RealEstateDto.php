@@ -18,7 +18,8 @@ final readonly class RealEstateDto
         public ?float $landArea = null,
         public ?float $extraLandArea = null,
         public ?float $percentage = null,
-        
+        public ?\DateTimeInterface $createdAt = null,
+        public ?bool $isActive = null,
     ) {}
 
     public static function fromEntity(?RealEstate $entity): ?static
@@ -34,6 +35,8 @@ final readonly class RealEstateDto
                 landArea: $entity->getLandArea(),
                 extraLandArea: $entity->getExtraLandArea(),
                 percentage: $entity->getPercentage(),
+                createdAt: $entity->getCreatedAt(),
+                isActive: $entity->isActive(),
             )
             : null;
     }
