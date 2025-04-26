@@ -14,6 +14,7 @@ use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
 use App\Entity\User;
 use App\Entity\UserAnnouncementAccess;
+use App\Entity\UserDevice;
 use App\Exception\ErrorException;
 use App\Manager\CurrencyRateManager;
 use Doctrine\ORM\EntityManagerInterface;
@@ -137,17 +138,23 @@ final class RealEstateAnnouncementManager
         return $this->em->getRepository(RealEstateAnnouncement::class)->countByFilter($dto);
     }
 
-    public function show(int $id, User $user): RealEstateAnnouncementDto
+    public function show(int $id, ?User $user = null, ?string $deviceToken = null): RealEstateAnnouncementDto
     {
         /**
          * @var RealEstateAnnouncement $realEstateAnnouncement
          */
         $realEstateAnnouncement = $this->em->getRepository(RealEstateAnnouncement::class)->findById($id);
-        $this->incrementView($realEstateAnnouncement, $user);
-        $hasUserAnnouncementAccess = $this->userAnnouncementAccessManager
-            ->hasUserAnnouncementAccess($realEstateAnnouncement, $user);
+        if ($user instanceof User) {
+            $this->incrementView($realEstateAnnouncement, $user);
+            $hasUserAnnouncementAccess = $this->userAnnouncementAccessManager
+                ->hasUserAnnouncementAccess($realEstateAnnouncement, $user);
+        } else if (!empty($deviceToken)) {
+            $realEstateAnnouncement->setViews($realEstateAnnouncement->getViews() + 1);
+            $hasUserAnnouncementAccess = $this->userAnnouncementAccessManager
+                ->hasDeviceTokenAnnouncementAccess($realEstateAnnouncement, $deviceToken);
+        }
         $this->em->flush();
-        
+
         return RealEstateAnnouncementDto::fromEntityFull($realEstateAnnouncement, $hasUserAnnouncementAccess);
     }
 
@@ -170,8 +177,18 @@ final class RealEstateAnnouncementManager
         } else {
             $this->userTariffManager->checkUserTariffUsedAndDecrement($user);
         }
-
         $this->userAnnouncementAccessManager->create($user, $id, UserAnnouncementAccess::TYPE_REAL_ESTATE);
+    }
+
+    public function contactByDeviceToken(int $id, string $deviceToken): void
+    {
+        $deviceTokenEntity = $this->em->getRepository(UserDevice::class)->findOneBy(['deviceToken' => $deviceToken]);
+        if (!empty($deviceTokenEntity->getBonus()) && $deviceTokenEntity->getBonus() > 0) {
+            $deviceTokenEntity->setBonus($deviceTokenEntity->getBonus() - 1);
+            $this->userAnnouncementAccessManager->createByDeviceToken($deviceToken, $id, UserAnnouncementAccess::TYPE_REAL_ESTATE);
+        } else {
+            throw new ErrorException('Announcement', 'Not enough bonus');
+        }
     }
 
     private function generateSlug(string $key = 'I'): string

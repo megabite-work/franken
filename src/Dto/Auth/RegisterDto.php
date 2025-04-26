@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Dto\Auth;
 
 use App\Entity\User;
+use App\Entity\UserDevice;
+use App\Validator\Exists;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -14,6 +16,10 @@ use Symfony\Component\Validator\Constraints as Assert;
 final readonly class RegisterDto
 {
     public function __construct(
+        #[Groups(['client'])]
+        #[Assert\NotBlank(groups: ['client'])]
+        #[Exists(UserDevice::class, field: 'deviceToken', groups: ['client'])]
+        public ?string $deviceToken = 'deviceToken',
         #[Groups(['client', 'admin'])]
         #[Assert\NotBlank(groups: ['client', 'admin'])]
         #[Assert\Length(min: 3, max: 30, groups: ['client', 'admin'])]

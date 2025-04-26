@@ -10,6 +10,14 @@ nelmio_api_doc:
                     type: http
                     scheme: bearer
                     bearerFormat: JWT
+        parameters:
+            Device-Token:
+                name: Device-Token
+                in: header
+                required: true
+                schema:
+                    type: string
+                description: Device token for the device
         # servers:
         #     - url: "https://api.yourdomain.com"
         #       description: "Main API Server"

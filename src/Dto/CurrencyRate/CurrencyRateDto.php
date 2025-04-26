@@ -11,7 +11,7 @@ final readonly class CurrencyRateDto
     public function __construct(
         public int $id = 1,
         public array $title = ['uz' => 'nomlanishi', 'ru' => 'название', 'uzc' => 'title'],
-        public ?string $code = 'USD',
+        public ?string $code = CurrencyRate::USD,
         public ?float $rate = 12897.25,
         public ?string $date = '10.04.2025',
     ) {}

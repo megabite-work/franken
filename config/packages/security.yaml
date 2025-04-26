@@ -34,6 +34,7 @@ security:
   access_control:
     - { path: ^/api/auth/.+, roles: PUBLIC_ACCESS, methods: ["POST", "PATCH"] }
     - { path: ^/api/webhooks/.+, roles: PUBLIC_ACCESS, methods: ["POST"] }
+    - { path: ^/api/v1/webhooks/devices$, roles: PUBLIC_ACCESS, methods: ["POST"] }
     - {
         path: ^/api/v1/categories($|/\d+$),
         roles: PUBLIC_ACCESS,
@@ -43,6 +44,11 @@ security:
         path: ^/api/v1/real-estate-announcements($|/\d+$),
         roles: PUBLIC_ACCESS,
         methods: ["GET"],
+      }
+    - {
+        path: ^/api/v1/real-estate-announcements/\d+/contact$,
+        roles: PUBLIC_ACCESS,
+        methods: ["POST"],
       }
     - {
         path: ^/api/v1/user-car-announcements($|/\d+$),

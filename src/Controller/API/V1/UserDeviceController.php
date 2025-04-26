@@ -8,10 +8,11 @@ use App\Dto\UserDevice\UserDeviceDto;
 use App\Dto\UserDevice\UserDeviceQueryDto;
 use App\Dto\UserDevice\UserDeviceRequestDto;
 use App\Manager\UserDeviceManager;
-use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
+use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Annotation\Route;
@@ -23,7 +24,6 @@ class UserDeviceController extends AbstractController
 {
     public function __construct(
         private UserDeviceManager $userDeviceManager,
-        private EntityManagerInterface $em,
         ValidatorInterface $validator
     ) {
         $this->validator = $validator;
@@ -77,7 +77,7 @@ class UserDeviceController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 201,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -89,12 +89,12 @@ class UserDeviceController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function create(#[MapRequestPayload] UserDeviceRequestDto $dto)
     {
-        $this->userDeviceManager->create($dto, $this->getUser());
-        $this->em->flush();
+        $this->userDeviceManager->create($dto);
 
-        return $this->emptyResponse();
+        return $this->emptyResponse(Response::HTTP_CREATED);
     }
 
     #[Route('/{id<\d+>}', methods: ['DELETE'])]
@@ -118,7 +118,6 @@ class UserDeviceController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\UserDevice');
         $this->userDeviceManager->delete($id);
-        $this->em->flush();
 
         return $this->emptyResponse();
     }

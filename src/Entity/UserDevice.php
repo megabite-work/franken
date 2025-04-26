@@ -17,13 +17,15 @@ class UserDevice
     use TimestampableEntity;
     use SoftDeleteableEntity;
 
+    public const DEFAULT_VIEW_COUNT = 3;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: "CASCADE")]
+    #[ORM\JoinColumn(onDelete: "CASCADE")]
     private ?User $user = null;
 
     #[ORM\Column(type: "string", unique: true)]
@@ -40,6 +42,9 @@ class UserDevice
 
     #[ORM\Column(type: "datetime_immutable")]
     private \DateTimeImmutable $lastActiveAt;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $bonus = self::DEFAULT_VIEW_COUNT;
 
     public function __construct()
     {
@@ -119,6 +124,18 @@ class UserDevice
     public function setLastActiveAt(\DateTimeImmutable $lastActiveAt): self
     {
         $this->lastActiveAt = $lastActiveAt;
+
+        return $this;
+    }
+
+    public function getBonus(): ?int
+    {
+        return $this->bonus;
+    }
+
+    public function setBonus(?int $bonus): self
+    {
+        $this->bonus = $bonus;
 
         return $this;
     }

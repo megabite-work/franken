@@ -23,6 +23,7 @@ final class AuthorizationManager
         private EntityManagerInterface $em,
         private MessageBusInterface $bus,
         private UserPasswordHasherInterface $passwordHasher,
+        private UserDeviceManager $userDeviceManager,
     ) {}
 
     public function sendOtp(PhoneVerifyDto $dto): void
@@ -74,6 +75,7 @@ final class AuthorizationManager
             ->setLang($dto->lang);
         $user->setPassword($this->passwordHasher->hashPassword($user, $dto->password));
         $this->em->persist($user);
+        $this->userDeviceManager->assignToUser($dto->deviceToken, $user);
     }
 
     public function setPincode(PincodeDto $dto): void

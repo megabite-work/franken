@@ -13,7 +13,6 @@ class UserAnnouncementAccess
 {
     use TimestampableEntity;
 
-    public const DEFAULT_EXPIRED_DAY = 15;
     public const TYPE_REAL_ESTATE = "realestate";
     public const TYPE_USER_CAR = "usercar";
     public const TYPES = [self::TYPE_REAL_ESTATE, self::TYPE_USER_CAR];
@@ -36,8 +35,8 @@ class UserAnnouncementAccess
     #[ORM\Column(type: "datetime_immutable")]
     private \DateTimeImmutable $startedAt;
 
-    #[ORM\Column(type: "datetime_immutable")]
-    private \DateTimeImmutable $expiresAt;
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $deviceToken = null;
 
     public function __construct()
     {
@@ -73,18 +72,6 @@ class UserAnnouncementAccess
         return $this;
     }
 
-    public function getExpiresAt(): \DateTimeImmutable
-    {
-        return $this->expiresAt;
-    }
-
-    public function setExpiresAt(\DateTimeImmutable $expiresAt): self
-    {
-        $this->expiresAt = $expiresAt;
-
-        return $this;
-    }
-
     public function getType(): ?string
     {
         return $this->type;
@@ -105,6 +92,18 @@ class UserAnnouncementAccess
     public function setAnnouncementId(?int $announcementId): self
     {
         $this->announcementId = $announcementId;
+
+        return $this;
+    }
+
+    public function getDeviceToken(): ?string
+    {
+        return $this->deviceToken;
+    }
+
+    public function setDeviceToken(?string $deviceToken): self
+    {
+        $this->deviceToken = $deviceToken;
 
         return $this;
     }

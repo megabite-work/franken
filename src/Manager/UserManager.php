@@ -6,8 +6,8 @@ namespace App\Manager;
 
 use App\Dto\Auth\RegisterDto;
 use App\Dto\Response\ListResponse;
-use App\Dto\UserCarAnnouncement\UserQueryDto;
 use App\Dto\User\UserDto;
+use App\Dto\User\UserQueryDto;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;

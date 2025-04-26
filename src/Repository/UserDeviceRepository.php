@@ -41,6 +41,10 @@ class UserDeviceRepository extends ServiceEntityRepository
             $qb->andWhere('d.deviceType = :deviceType')
                 ->setParameter('deviceType', $dto->deviceType);
         }
+        if ($dto->deviceToken) {
+            $qb->andWhere('d.deviceToken = :deviceToken')
+                ->setParameter('deviceToken', $dto->deviceToken);
+        }
         if ($dto->userId) {
             $user = $this->getEntityManager()->getReference(User::class, $dto->userId);
             $qb->andWhere('d.user = :user')

@@ -30,17 +30,24 @@ final class UserAnnouncementAccessManager
             $userAnnouncementAccess = (new UserAnnouncementAccess())
                 ->setUser($user)
                 ->setType($type)
-                ->setAnnouncementId($announcementId)
-                ->setExpiresAt(new \DateTimeImmutable(sprintf('+%d days', UserAnnouncementAccess::DEFAULT_EXPIRED_DAY)));
+                ->setAnnouncementId($announcementId);
             $this->em->persist($userAnnouncementAccess);
         }
     }
 
-    public function cleanExpiredUserAnnouncementAccess()
+    public function createByDeviceToken(string $deviceToken, int $announcementId, string $type): void
     {
-        $this->em
+        $userAnnouncementAccess = $this->em
             ->getRepository(UserAnnouncementAccess::class)
-            ->cleanExpiredAccesses();
+            ->findOneBy(['deviceToken' => $deviceToken, 'type' => $type, 'announcementId' => $announcementId]);
+
+        if ($userAnnouncementAccess === null) {
+            $userAnnouncementAccess = (new UserAnnouncementAccess())
+                ->setDeviceToken($deviceToken)
+                ->setType($type)
+                ->setAnnouncementId($announcementId);
+            $this->em->persist($userAnnouncementAccess);
+        }
     }
 
     public function hasUserAnnouncementAccess(RealEstateAnnouncement|UserCarAnnouncement $announcement, User $user): bool
@@ -53,6 +60,19 @@ final class UserAnnouncementAccessManager
             ->getRepository(UserAnnouncementAccess::class)
             ->hasUserAnnouncementAccess(
                 user: $user,
+                announcementId: $announcement->getId(),
+                type: $announcement instanceof RealEstateAnnouncement
+                    ? UserAnnouncementAccess::TYPE_REAL_ESTATE
+                    : UserAnnouncementAccess::TYPE_USER_CAR,
+            );
+    }
+
+    public function hasDeviceTokenAnnouncementAccess(RealEstateAnnouncement|UserCarAnnouncement $announcement, string $deviceToken): bool
+    {
+        return $this->em
+            ->getRepository(UserAnnouncementAccess::class)
+            ->hasDeviceTokenAnnouncementAccess(
+                deviceToken: $deviceToken,
                 announcementId: $announcement->getId(),
                 type: $announcement instanceof RealEstateAnnouncement
                     ? UserAnnouncementAccess::TYPE_REAL_ESTATE

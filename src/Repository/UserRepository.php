@@ -3,7 +3,7 @@
 namespace App\Repository;
 
 use App\Doctrine\Paginator\Paginator;
-use App\Dto\UserCarAnnouncement\UserQueryDto;
+use App\Dto\User\UserQueryDto;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;

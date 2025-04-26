@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Dto\UserDevice;
 
+use App\Entity\UserDevice;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[UniqueEntity(
-    ['deviceToken'],
+    'deviceToken',
     message: 'This device is already registered',
-    entityClass: 'App\Entity\UserDevice'
+    entityClass: UserDevice::class,
 )]
 final readonly class UserDeviceRequestDto
 {

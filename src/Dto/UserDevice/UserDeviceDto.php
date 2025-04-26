@@ -13,6 +13,7 @@ final readonly class UserDeviceDto
         public int $id,
         public string $deviceToken,
         public string $deviceType,
+        public ?int $bonus = null,
         public \DateTimeInterface|string $createdAt = '2025-01-01 00:00:00',
         public \DateTimeInterface|string $lastActiveAt = '2025-01-01 00:00:00',
     ) {}
@@ -21,11 +22,12 @@ final readonly class UserDeviceDto
     {
         return $entity
             ? new static(
-                $entity->getId(),
-                $entity->getDeviceToken(),
-                $entity->getDeviceType(),
-                $entity->getCreatedAt(),
-                $entity->getLastActiveAt()
+                id: $entity->getId(),
+                deviceToken: $entity->getDeviceToken(),
+                deviceType: $entity->getDeviceType(),
+                bonus: $entity->getBonus(),
+                createdAt: $entity->getCreatedAt(),
+                lastActiveAt: $entity->getLastActiveAt()
             )
             : null;
     }

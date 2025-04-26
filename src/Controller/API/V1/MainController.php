@@ -19,10 +19,6 @@ use Symfony\Component\Routing\Attribute\Route;
 #[OA\Tag(name: 'Home Page')]
 class MainController extends AbstractController
 {
-    public function __construct(
-        private ServiceManager $serviceManager,
-    ) {}
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'Get main page',

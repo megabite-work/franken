@@ -12,12 +12,15 @@ use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
 use App\Dto\Response\ErrorResponse;
 use App\Entity\RealEstateAnnouncement;
+use App\Entity\UserDevice;
+use App\Exception\ErrorException;
 use App\Manager\RealEstateAnnouncementManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
@@ -76,6 +79,15 @@ class RealEstateAnnouncementController extends AbstractController
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
         summary: 'Get real estate announcement',
+        parameters: [
+            new OA\Parameter(
+                name: 'Device-Token',
+                in: 'header',
+                description: 'Device token',
+                required: false,
+                schema: new OA\Schema(type: 'string')
+            ),
+        ],
         responses: [
             new OA\Response(
                 response: 200,
@@ -101,11 +113,19 @@ class RealEstateAnnouncementController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function show(int $id): JsonResponse
+    public function show(int $id, Request $request): JsonResponse
     {
         $this->existsValidate($id, RealEstateAnnouncement::class);
 
-        return $this->successResponse($this->realEstateAnnouncementManager->show($id, $this->getUser()));
+        $deviceToken = null;
+        if ($request->headers->has('Device-Token')) {
+            $deviceToken = $request->headers->get('Device-Token');
+            $this->existsValidate($deviceToken, UserDevice::class, 'deviceToken');
+        }
+
+        return $this->successResponse(
+            $this->realEstateAnnouncementManager->show($id, $this->getUser(), $deviceToken)
+        );
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -212,6 +232,15 @@ class RealEstateAnnouncementController extends AbstractController
     #[Route(path: "/{id<\d+>}/contact", methods: ["POST"])]
     #[OA\Post(
         summary: 'View contact real estate announcement',
+        parameters: [
+            new OA\Parameter(
+                name: 'Device-Token',
+                in: 'header',
+                description: 'Device token',
+                required: false,
+                schema: new OA\Schema(type: 'string')
+            ),
+        ],
         responses: [
             new OA\Response(
                 response: 204,
@@ -226,10 +255,21 @@ class RealEstateAnnouncementController extends AbstractController
             ),
         ]
     )]
-    public function contact(int $id, #[MapQueryParameter] ?bool $fromBalance = false): JsonResponse
+    #[Security(name: null)]
+    public function contact(int $id, Request $request, #[MapQueryParameter] ?bool $fromBalance = false): JsonResponse
     {
         $this->existsValidate($id, RealEstateAnnouncement::class);
-        $this->realEstateAnnouncementManager->contact($id, $this->getUser(), $fromBalance);
+
+        if ($this->getUser() === null && $request->headers->has('Device-Token')) {
+            $deviceToken = $request->headers->get('Device-Token');
+            $this->existsValidate($deviceToken, UserDevice::class, 'deviceToken');
+            $this->realEstateAnnouncementManager->contactByDeviceToken($id, $deviceToken);
+        } else if ($this->getUser() !== null) {
+            $this->realEstateAnnouncementManager->contact($id, $this->getUser(), $fromBalance);
+        } else {
+            throw new ErrorException('Announcement', 'User or device token not found');
+        }
+
         $this->em->flush();
 
         return $this->emptyResponse();

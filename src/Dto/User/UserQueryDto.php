@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Dto\UserCarAnnouncement;
+namespace App\Dto\User;
 
 use App\Doctrine\Paginator\Paginator;
 use Symfony\Component\Serializer\Attribute\Groups;

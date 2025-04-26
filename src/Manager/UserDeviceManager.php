@@ -9,37 +9,54 @@ use App\Dto\UserDevice\UserDeviceQueryDto;
 use App\Dto\UserDevice\UserDeviceRequestDto;
 use App\Entity\User;
 use App\Entity\UserDevice;
-use App\Repository\UserDeviceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class UserDeviceManager
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private UserDeviceRepository $userDeviceRepository
     ) {}
 
-    public function create(UserDeviceRequestDto $dto, User $user): void
+    public function create(UserDeviceRequestDto $dto): void
     {
         $device = (new UserDevice())
-            ->setUser($user)
             ->setDeviceToken($dto->deviceToken)
+            ->setBonus(UserDevice::DEFAULT_VIEW_COUNT)
             ->setDeviceType($dto->deviceType);
 
         $this->em->persist($device);
+        $this->em->flush();
     }
-    
+
     public function delete(int $id): void
     {
-        $device = $this->userDeviceRepository->find($id);
+        $device = $this->em->getRepository(UserDevice::class)->find($id);
         $this->em->remove($device);
+        $this->em->flush();
     }
 
     public function list(UserDeviceQueryDto $dto): array
     {
         return array_map(
             fn(UserDevice $userDevice) => UserDeviceDto::fromEntity($userDevice),
-            $this->userDeviceRepository->findByQueryDto($dto)
+            $this->em->getRepository(UserDevice::class)->findByQueryDto($dto)
         );
+    }
+
+    public function exists(string $deviceToken): bool
+    {
+        return $this->em
+            ->getRepository(UserDevice::class)
+            ->findOneBy(['deviceToken' => $deviceToken]) !== null;
+    }
+
+    public function assignToUser(string $deviceToken, User $user): void
+    {
+        $userDevice = $this->em
+            ->getRepository(UserDevice::class)
+            ->findOneBy(['deviceToken' => $deviceToken]);
+        $userDevice->setUser($user);
+        $user->setBonus(['view' => $userDevice->getBonus()]);
+        $userDevice->setBonus(0);
     }
 }

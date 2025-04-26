@@ -37,11 +37,10 @@ final class RealEstateManager
         );
 
         $user->setBalance($user->getBalance() - $price);
-        if ($user->getBonus() === null) {
-            $user->setBonus([
-                'view' => 3,
-                'announcement' => 1,
-            ]);
+        if (!isset($user->getBonus()['announcement'])) {
+            $bonus = $user->getBonus();
+            $bonus['announcement'] = 1;
+            $user->setBonus($bonus);
         }
 
         $result = array_map(
