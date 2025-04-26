@@ -46,6 +46,9 @@ class UserDevice
     #[ORM\Column(nullable: true)]
     private ?int $bonus = self::DEFAULT_VIEW_COUNT;
 
+    #[ORM\Column(nullable: true)]
+    private ?string $lang = null;
+
     public function __construct()
     {
         $this->lastActiveAt = new \DateTimeImmutable();
@@ -136,6 +139,18 @@ class UserDevice
     public function setBonus(?int $bonus): self
     {
         $this->bonus = $bonus;
+
+        return $this;
+    }
+
+    public function getLang(): ?string
+    {
+        return $this->lang;
+    }
+
+    public function setLang(?string $lang): self
+    {
+        $this->lang = $lang;
 
         return $this;
     }

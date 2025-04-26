@@ -9,6 +9,7 @@ use App\Dto\Response\ErrorResponse;
 use App\Dto\Service\ServiceDto;
 use App\Dto\Service\ServiceQueryDto;
 use App\Dto\Service\ServiceRequestDto;
+use App\Entity\Service;
 use App\Manager\ServiceManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -94,7 +95,7 @@ class ServiceController extends AbstractController
     )]
     public function show(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Service');
+        $this->existsValidate($id, Service::class);
 
         return $this->successResponse($this->serviceManager->show($id));
     }
@@ -167,7 +168,7 @@ class ServiceController extends AbstractController
         ServiceRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\Service');
+        $this->existsValidate($id, Service::class);
         $this->serviceManager->update($id, $dto);
         $this->em->flush();
 
@@ -193,7 +194,7 @@ class ServiceController extends AbstractController
     )]
     public function delete(int $id): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Service');
+        $this->existsValidate($id, Service::class);
         $this->serviceManager->delete($id);
         $this->em->flush();
 
@@ -220,7 +221,7 @@ class ServiceController extends AbstractController
     public function restore(int $id): JsonResponse
     {
         $this->em->getFilters()->disable('softdeleteable');
-        $this->existsValidate($id, 'App\Entity\Service');
+        $this->existsValidate($id, Service::class);
         $this->serviceManager->restore($id);
         $this->em->flush();
 
@@ -252,7 +253,7 @@ class ServiceController extends AbstractController
         ServiceRequestDto $dto,
         int $id
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\Service');
+        $this->existsValidate($id, Service::class);
         $this->serviceManager->sync($id, $dto);
         $this->em->flush();
 

@@ -22,6 +22,7 @@ final class UserDeviceManager
         $device = (new UserDevice())
             ->setDeviceToken($dto->deviceToken)
             ->setBonus(UserDevice::DEFAULT_VIEW_COUNT)
+            ->setLang($dto->lang)
             ->setDeviceType($dto->deviceType);
 
         $this->em->persist($device);
@@ -63,7 +64,7 @@ final class UserDeviceManager
             ->getRepository(UserDevice::class)
             ->findOneBy(['deviceToken' => $deviceToken]);
         $userDevice->setUser($user);
-        $user->setBonus(['view' => $userDevice->getBonus()]);
+        $user->setBonus(['view' => $userDevice->getBonus()])->setLang($userDevice->getLang());
         $userDevice->setBonus(0);
     }
 }

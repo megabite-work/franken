@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\UserDevice;
 
+use App\Entity\User;
 use App\Entity\UserDevice;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -21,5 +22,8 @@ final readonly class UserDeviceRequestDto
         #[Assert\NotBlank]
         #[Assert\Choice(choices: ["ios", "android", "web"])]
         public string $deviceType,
+        #[Assert\NotBlank()]
+        #[Assert\Choice(choices: User::ALL_LANGUAGES)]
+        public ?string $lang = 'uz',
     ) {}
 }
