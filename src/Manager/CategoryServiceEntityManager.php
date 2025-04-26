@@ -14,11 +14,13 @@ use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
 use App\Entity\UserCarAnnouncement;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
 
 final class CategoryServiceEntityManager
 {
     public function __construct(
         private EntityManagerInterface $em,
+        private LoggerInterface $logger
     ) {}
 
     public function upsert(CategoryServiceEntityRequestDto $dto): CategoryServiceEntityDto
@@ -77,7 +79,7 @@ final class CategoryServiceEntityManager
             $announcementCount = null;
             
             if ($entity->getIsActive()) {
-                $entityName = $entity->getCategory()->getTitle()['uz'] === 'Transpoert' ? UserCarAnnouncement::class : RealEstateAnnouncement::class;
+                $entityName = $entity->getCategory()->getTitle()['uz'] === 'Transport' ? UserCarAnnouncement::class : RealEstateAnnouncement::class;
                 $announcementCount = $this->em
                     ->getRepository($entityName)
                     ->getCountByServiceId($entity->getService()->getId());

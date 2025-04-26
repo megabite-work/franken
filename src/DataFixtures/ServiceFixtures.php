@@ -2,8 +2,8 @@
 
 namespace App\DataFixtures;
 
-use App\Entity\AttributeCategoryService;
 use App\Entity\Category;
+use App\Entity\CategoryServiceEntity;
 use App\Entity\RealEstate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
@@ -24,12 +24,13 @@ class ServiceFixtures extends Fixture
                 ->setIsActive($service['isActive'])
                 ->setKey($service['key']);
             $manager->persist($serviceEntity);
-            
-            foreach ($service['category_ids'] as $categoryId) {
-                $attributeCategoryService = (new AttributeCategoryService())
+
+            foreach ($service['category_ids'] as $categoryId => $isActive) {
+                $categoryServiceEntity = (new CategoryServiceEntity())
                     ->setCategory($manager->getReference(Category::class, (int) $categoryId))
-                    ->setService($serviceEntity);
-                $manager->persist($attributeCategoryService);
+                    ->setService($serviceEntity)
+                    ->setIsActive($isActive);
+                $manager->persist($categoryServiceEntity);
             }
         }
 
@@ -47,7 +48,7 @@ class ServiceFixtures extends Fixture
                 'isMain' => true,
                 'isActive' => true,
                 'key' => 'I',
-                'category_ids' => [1, 7],
+                'category_ids' => [1 => true, 7 => false],
             ],
             [
                 'title' => ['uz' => "Sotuv", 'ru' => "Продажа", 'uzc' => "Sale"],
@@ -57,7 +58,7 @@ class ServiceFixtures extends Fixture
                 'isMain' => true,
                 'isActive' => true,
                 'key' => 'S',
-                'category_ids' => [1, 7],
+                'category_ids' => [1 => true, 7 => true],
             ],
             [
                 'title' => ['uz' => "Sug'urta", 'ru' => "Страхование", 'uzc' => "Insurance"],
@@ -67,7 +68,7 @@ class ServiceFixtures extends Fixture
                 'isMain' => false,
                 'isActive' => false,
                 'key' => null,
-                'category_ids' => [1, 7],
+                'category_ids' => [1 => false, 7 => false],
             ],
             [
                 'title' => ['uz' => "Bozor narxini baxolash", 'ru' => "Оценка рыночной цены", 'uzc' => "Market price assessment"],
@@ -77,7 +78,7 @@ class ServiceFixtures extends Fixture
                 'isMain' => false,
                 'isActive' => false,
                 'key' => null,
-                'category_ids' => [1, 7],
+                'category_ids' => [1 => false, 7 => false],
             ],
             [
                 'title' => ['uz' => "Foto obzor", 'ru' => "Фотообзор", 'uzc' => "Photo tour"],
@@ -87,7 +88,7 @@ class ServiceFixtures extends Fixture
                 'isMain' => false,
                 'isActive' => false,
                 'key' => null,
-                'category_ids' => [1, 7],
+                'category_ids' => [1 => false, 7 => false],
             ],
             [
                 'title' => ['uz' => "Video obzor", 'ru' => "Видеобзор", 'uzc' => "Video tour"],
@@ -97,7 +98,7 @@ class ServiceFixtures extends Fixture
                 'isMain' => false,
                 'isActive' => false,
                 'key' => null,
-                'category_ids' => [1, 7],
+                'category_ids' => [1 => false, 7 => false],
             ],
             [
                 'title' => ['uz' => "Ishonchli boshqaruv", 'ru' => "Надежное управление", 'uzc' => "Reliable management"],
@@ -107,7 +108,7 @@ class ServiceFixtures extends Fixture
                 'isMain' => false,
                 'isActive' => false,
                 'key' => null,
-                'category_ids' => [1, 7],
+                'category_ids' => [1 => false, 7 => false],
             ],
             [
                 'title' => ['uz' => "Ta'mirlash", 'ru' => "Ремонт", 'uzc' => "Repair"],
@@ -117,7 +118,7 @@ class ServiceFixtures extends Fixture
                 'isMain' => false,
                 'isActive' => false,
                 'key' => null,
-                'category_ids' => [1, 7],
+                'category_ids' => [1 => false, 7 => false],
             ],
             [
                 'title' => ['uz' => "Mulklarni olish/yangilash", 'ru' => "Получение/обновление недвижимости", 'uzc' => "Real estate acquisition/update"],
@@ -127,7 +128,7 @@ class ServiceFixtures extends Fixture
                 'isMain' => false,
                 'isActive' => true,
                 'key' => RealEstate::FETCH_SERVICE_KEY,
-                'category_ids' => [1],
+                'category_ids' => [1 => true],
             ],
             [
                 'title' => ['uz' => "E'lon kontaktini ko'rish", 'ru' => "Просмотреть контакты объявления", 'uzc' => "View announcement contact"],
@@ -137,7 +138,7 @@ class ServiceFixtures extends Fixture
                 'isMain' => false,
                 'isActive' => true,
                 'key' => RealEstateAnnouncement::VIEW_CONTACT_SERVICE_KEY,
-                'category_ids' => [1],
+                'category_ids' => [1 => true],
             ],
         ];
     }
