@@ -71,16 +71,11 @@ class MyIDLocationImportCommand extends Command
                 }
 
                 $location = $this->locationManager->create(['uz' => $data[1], 'uzc' => $data[0], 'ru' => $data[2]], $data[3], $parent);
-                $output->writeln(
-                    \sprintf(
-                        'Location with name "%s" has been created',
-                        $location->getTitle()['uzc']
-                    )
-                );
             }
-
+            
             \fclose($handle);
         }
+        $output->writeln('Locations imported. How many: ' . $row);
 
         return Command::SUCCESS;
     }

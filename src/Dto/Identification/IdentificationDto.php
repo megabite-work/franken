@@ -23,17 +23,31 @@ final readonly class IdentificationDto
         #[Groups(['identification'])]
         #[OA\Property(type: 'string', example: 'base64_encoded_string')]
         public ?string $client = null,
-        public ?string $identifierCode = null,
+        #[Groups(['index'])]
+        #[OA\Property(type: 'string', example: '12345678912345')]
         public ?string $identifier = null,
+        #[Groups(['index'])]
+        #[OA\Property(type: 'string', example: 'first name')]
         public ?string $firstName = null,
+        #[Groups(['index'])]
+        #[OA\Property(type: 'string', example: 'last name')]
         public ?string $lastName = null,
+        #[Groups(['index'])]
+        #[OA\Property(type: 'string', example: 'middle name')]
         public ?string $middleName = null,
+        #[Groups(['index'])]
+        #[OA\Property(type: 'string', example: '05.10.1998')]
         public ?string $birthDate = null,
+        #[Groups(['index'])]
+        #[OA\Property(type: 'string', example: 'male/female')]
         public ?string $gender = null,
+        #[Groups(['index'])]
+        #[OA\Property(type: 'string', example: 'permanent address')]
+        public ?string $permanentAddress = null,
+        public ?string $identifierCode = null,
         public ?string $passport = null,
         public ?string $passportIssuedBy = null,
         public ?string $passportIssuedDate = null,
-        public ?string $permanentAddress = null,
     ) {}
 
     public static function forInitialize(?Identification $entity, ?string $client = null): ?static
@@ -53,15 +67,11 @@ final readonly class IdentificationDto
         return $entity
             ? new static(
                 identifier: $entity->getIdentifier(),
-                identifierCode: $entity->getIdentifierCode(),
                 firstName: $entity->getFirstName(),
                 lastName: $entity->getLastName(),
                 middleName: $entity->getMiddleName(),
                 birthDate: $entity->getBirthDate(),
                 gender: $entity->getGender(),
-                passport: $entity->getPassport(),
-                passportIssuedBy: $entity->getPassportIssuedBy(),
-                passportIssuedDate: $entity->getPassportIssuedDate(),
                 permanentAddress: $entity->getPermanentAddress(),
             )
             : null;

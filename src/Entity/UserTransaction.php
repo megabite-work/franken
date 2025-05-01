@@ -6,16 +6,12 @@ use App\Repository\UserTransactionRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Gedmo\Mapping\Annotation as Gedmo;
-use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: UserTransactionRepository::class)]
-#[Gedmo\SoftDeleteable]
 class UserTransaction
 {
     use TimestampableEntity;
-    use SoftDeleteableEntity;
 
     public const INPUT = 'input';
     public const OUTPUT = 'output';

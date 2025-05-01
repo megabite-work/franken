@@ -21,24 +21,30 @@ final class IdentificationFactory extends PersistentProxyObjectFactory
     {
         return [
             'requestId' => self::faker()->uuid(),
-            'authorizationCode' => self::faker()->text(64),
-            'expiredAt' => self::faker()->randomNumber(),
-            'identifier' => '40510986940059',
-            'identifierCode' => self::faker()->text(64),
             'ip' => self::faker()->ipv4(),
+            'authorizationCode' => self::faker()->uuid(),
             'userData' => [
                 'profile' => [
-                    'firstName' => 'JAHONGIR',
-                    'middleName' => 'KARIMJONOVICH',
-                    'lastName' => 'NORQULOV',
-                    'pinfl' => '40510986940059',
-                    'sdkHash' => self::faker()->text(64),
-                    'gender' => '1',
-                    'birthDate' => '15.03.2000',
-                ]
+                    'firstName' => self::faker()->firstName(),
+                    'middleName' => self::faker()->firstNameMale(),
+                    'lastName' => self::faker()->lastName(),
+                    'pinfl' => self::faker()->randomNumber(7, true) . self::faker()->randomNumber(7, true),
+                    'sdkHash' => self::faker()->uuid(),
+                    'gender' => self::faker()->randomElement(['1', '2']),
+                    'birthDate' => self::faker()->date('d.m.Y', '-25 years'),
+                ],
+                'document' => [
+                    'passData' => 'AD' . self::faker()->randomNumber(7, true),
+                    'issuedBy' => self::faker()->company(),
+                    'issuedDate' => self::faker()->date('d.m.Y'),
+                ],
+                'address' => [
+                    'permanentAddress' => self::faker()->address(),
+                ],
             ],
-            'createdAt' => self::faker()->dateTime(),
-            'updatedAt' => self::faker()->dateTime(),
+            'expiredAt' => self::faker()->unixTime(),
+            'createdAt' => new \DateTime("2025-01-01 00:00:00"),
+            'updatedAt' => new \DateTime("2025-01-01 00:00:00"),
         ];
     }
 

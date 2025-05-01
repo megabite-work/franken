@@ -14,12 +14,18 @@ class AppFixtures extends Fixture
         UserFactory::new()->admin()->create();
         UserFactory::new()->operator()->create();
         UserFactory::new()->create(
-                [
-                    'phone' => "+998911234567",
-                    'username' => "user1",
-                    'bonus' => ['view' => 3, 'announcement' => 1],
-                    'identification' => IdentificationFactory::createOne(),
-                ]
+            [
+                'phone' => "+998911234567",
+                'username' => "user1",
+                'bonus' => ['view' => 3, 'announcement' => 1],
+                'identification' => IdentificationFactory::createOne(
+                    [
+                        'createdAt' => new \DateTime(),
+                        'updatedAt' => new \DateTime()
+                    ]
+                ),
+            ]
         );
+        IdentificationFactory::createMany(4);
     }
 }
