@@ -141,8 +141,11 @@ class UserCarAnnouncementController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 201,
                 description: 'Successfully.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: UserCarAnnouncementDto::class, groups: ['client'])
+                ),
             ),
             new OA\Response(
                 response: 400,
@@ -159,10 +162,10 @@ class UserCarAnnouncementController extends AbstractController
             validationGroups: ['create'],
         )] UserCarAnnouncementRequestDto $dto
     ): JsonResponse {
-        $this->userCarAnnouncementManager->create($dto, $this->getUser());
+        $data =$this->userCarAnnouncementManager->create($dto, $this->getUser());
         $this->em->flush();
 
-        return $this->emptyResponse();
+        return $this->successResponse($data);
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]

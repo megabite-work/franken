@@ -20,13 +20,13 @@ final readonly class UserCarAnnouncementRequestDto
         #[Assert\NotBlank(groups: ['create'])]
         #[Exists(UserCar::class, groups: ['create'])]
         public ?int $userCarId,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Exists(Category::class, groups: ['create', 'update'])]
+        #[Groups(['create'])]
+        #[Assert\NotBlank(groups: ['create'])]
+        #[Exists(Category::class, groups: ['create'])]
         public ?int $categoryId,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Exists(Service::class, groups: ['create', 'update'])]
+        #[Groups(['create'])]
+        #[Assert\NotBlank(groups: ['create'])]
+        #[Exists(Service::class, groups: ['create'])]
         public ?int $serviceId,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]

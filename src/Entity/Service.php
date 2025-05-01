@@ -46,8 +46,8 @@ class Service
     #[ORM\Column(length: 255, nullable: true)]
     protected ?string $key = null;
 
-    #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'services')]
-    private Collection $users;
+    #[ORM\ManyToMany(targetEntity: UserService::class, mappedBy: 'service')]
+    private Collection $userServices;
 
     #[ORM\OneToMany(targetEntity: RealEstateAnnouncement::class, mappedBy: 'service')]
     private Collection $realEstateAnnouncements;
@@ -63,7 +63,7 @@ class Service
 
     public function __construct()
     {
-        $this->users = new ArrayCollection();
+        $this->userServices = new ArrayCollection();
         $this->userCarAnnouncements = new ArrayCollection();
         $this->realEstateAnnouncements = new ArrayCollection();
         $this->attributeCategoryServices = new ArrayCollection();
@@ -125,7 +125,7 @@ class Service
 
     public function getUsers(): Collection
     {
-        return $this->users;
+        return $this->userServices;
     }
 
     public function getAttributeCategoryServices(): Collection

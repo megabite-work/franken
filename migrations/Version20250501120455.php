@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250426121500 extends AbstractMigration
+final class Version20250501120455 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -64,9 +64,6 @@ final class Version20250426121500 extends AbstractMigration
         $this->addSql('COMMENT ON COLUMN tariff.expires_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('CREATE TABLE "user" (id SERIAL NOT NULL, identification_id INT DEFAULT NULL, phone VARCHAR(255) NOT NULL, password VARCHAR(255) NOT NULL, username VARCHAR(255) NOT NULL, pincode VARCHAR(255) DEFAULT NULL, balance DOUBLE PRECISION NOT NULL, lang VARCHAR(30) DEFAULT NULL, role VARCHAR(30) NOT NULL, bonus JSONB DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_8D93D6494DFE3A85 ON "user" (identification_id)');
-        $this->addSql('CREATE TABLE user_service (user_id INT NOT NULL, service_id INT NOT NULL, PRIMARY KEY(user_id, service_id))');
-        $this->addSql('CREATE INDEX IDX_B99084D8A76ED395 ON user_service (user_id)');
-        $this->addSql('CREATE INDEX IDX_B99084D8ED5CA9E6 ON user_service (service_id)');
         $this->addSql('CREATE TABLE user_activity (id SERIAL NOT NULL, user_id INT NOT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, ended_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, duration_in_seconds INT NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_4CF9ED5AA76ED395 ON user_activity (user_id)');
         $this->addSql('CREATE TABLE user_announcement_access (id SERIAL NOT NULL, user_id INT NOT NULL, type VARCHAR(255) NOT NULL, announcement_id INT NOT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, device_token VARCHAR(255) DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
@@ -89,6 +86,9 @@ final class Version20250426121500 extends AbstractMigration
         $this->addSql('COMMENT ON COLUMN user_device.last_active_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('CREATE TABLE user_favorite (id SERIAL NOT NULL, user_id INT DEFAULT NULL, filter JSONB DEFAULT NULL, announcement_id INT DEFAULT NULL, type VARCHAR(255) DEFAULT NULL, title VARCHAR(255) DEFAULT NULL, is_active BOOLEAN NOT NULL, auto_notify BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_88486AD9A76ED395 ON user_favorite (user_id)');
+        $this->addSql('CREATE TABLE user_service (id SERIAL NOT NULL, user_id INT NOT NULL, service_id INT NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE INDEX IDX_B99084D8A76ED395 ON user_service (user_id)');
+        $this->addSql('CREATE INDEX IDX_B99084D8ED5CA9E6 ON user_service (service_id)');
         $this->addSql('CREATE TABLE user_tariff (id SERIAL NOT NULL, user_id INT NOT NULL, tariff_id INT DEFAULT NULL, used INT NOT NULL, daily_used INT NOT NULL, "limit" INT NOT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, expires_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_F1373B40A76ED395 ON user_tariff (user_id)');
         $this->addSql('CREATE INDEX IDX_F1373B4092348FD2 ON user_tariff (tariff_id)');
@@ -113,8 +113,6 @@ final class Version20250426121500 extends AbstractMigration
         $this->addSql('ALTER TABLE real_estate_announcement ADD CONSTRAINT FK_8354E0BAED5CA9E6 FOREIGN KEY (service_id) REFERENCES service (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE real_estate_announcement ADD CONSTRAINT FK_8354E0BA584598A3 FOREIGN KEY (operator_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE "user" ADD CONSTRAINT FK_8D93D6494DFE3A85 FOREIGN KEY (identification_id) REFERENCES identification (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
-        $this->addSql('ALTER TABLE user_service ADD CONSTRAINT FK_B99084D8A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
-        $this->addSql('ALTER TABLE user_service ADD CONSTRAINT FK_B99084D8ED5CA9E6 FOREIGN KEY (service_id) REFERENCES service (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE user_activity ADD CONSTRAINT FK_4CF9ED5AA76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE user_announcement_access ADD CONSTRAINT FK_347FF27DA76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE user_car ADD CONSTRAINT FK_9C2B8716A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
@@ -125,6 +123,8 @@ final class Version20250426121500 extends AbstractMigration
         $this->addSql('ALTER TABLE user_car_announcement ADD CONSTRAINT FK_69752429584598A3 FOREIGN KEY (operator_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE user_device ADD CONSTRAINT FK_6C7DADB3A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE user_favorite ADD CONSTRAINT FK_88486AD9A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
+        $this->addSql('ALTER TABLE user_service ADD CONSTRAINT FK_B99084D8A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
+        $this->addSql('ALTER TABLE user_service ADD CONSTRAINT FK_B99084D8ED5CA9E6 FOREIGN KEY (service_id) REFERENCES service (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE user_tariff ADD CONSTRAINT FK_F1373B40A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE user_tariff ADD CONSTRAINT FK_F1373B4092348FD2 FOREIGN KEY (tariff_id) REFERENCES tariff (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE user_transaction ADD CONSTRAINT FK_DB2CCC44A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
@@ -151,8 +151,6 @@ final class Version20250426121500 extends AbstractMigration
         $this->addSql('ALTER TABLE real_estate_announcement DROP CONSTRAINT FK_8354E0BAED5CA9E6');
         $this->addSql('ALTER TABLE real_estate_announcement DROP CONSTRAINT FK_8354E0BA584598A3');
         $this->addSql('ALTER TABLE "user" DROP CONSTRAINT FK_8D93D6494DFE3A85');
-        $this->addSql('ALTER TABLE user_service DROP CONSTRAINT FK_B99084D8A76ED395');
-        $this->addSql('ALTER TABLE user_service DROP CONSTRAINT FK_B99084D8ED5CA9E6');
         $this->addSql('ALTER TABLE user_activity DROP CONSTRAINT FK_4CF9ED5AA76ED395');
         $this->addSql('ALTER TABLE user_announcement_access DROP CONSTRAINT FK_347FF27DA76ED395');
         $this->addSql('ALTER TABLE user_car DROP CONSTRAINT FK_9C2B8716A76ED395');
@@ -163,6 +161,8 @@ final class Version20250426121500 extends AbstractMigration
         $this->addSql('ALTER TABLE user_car_announcement DROP CONSTRAINT FK_69752429584598A3');
         $this->addSql('ALTER TABLE user_device DROP CONSTRAINT FK_6C7DADB3A76ED395');
         $this->addSql('ALTER TABLE user_favorite DROP CONSTRAINT FK_88486AD9A76ED395');
+        $this->addSql('ALTER TABLE user_service DROP CONSTRAINT FK_B99084D8A76ED395');
+        $this->addSql('ALTER TABLE user_service DROP CONSTRAINT FK_B99084D8ED5CA9E6');
         $this->addSql('ALTER TABLE user_tariff DROP CONSTRAINT FK_F1373B40A76ED395');
         $this->addSql('ALTER TABLE user_tariff DROP CONSTRAINT FK_F1373B4092348FD2');
         $this->addSql('ALTER TABLE user_transaction DROP CONSTRAINT FK_DB2CCC44A76ED395');
@@ -185,13 +185,13 @@ final class Version20250426121500 extends AbstractMigration
         $this->addSql('DROP TABLE service');
         $this->addSql('DROP TABLE tariff');
         $this->addSql('DROP TABLE "user"');
-        $this->addSql('DROP TABLE user_service');
         $this->addSql('DROP TABLE user_activity');
         $this->addSql('DROP TABLE user_announcement_access');
         $this->addSql('DROP TABLE user_car');
         $this->addSql('DROP TABLE user_car_announcement');
         $this->addSql('DROP TABLE user_device');
         $this->addSql('DROP TABLE user_favorite');
+        $this->addSql('DROP TABLE user_service');
         $this->addSql('DROP TABLE user_tariff');
         $this->addSql('DROP TABLE user_transaction');
     }

@@ -19,7 +19,7 @@ final class UserTransactionManager
         private PaymentFactory $paymentFactory,
     ) {}
 
-    private function createAndPersist(User $user, string $type, float $amount, string $why, ?string $source = null, ?string $status = null): UserTransaction
+    public function createAndPersist(User $user, string $type, float $amount, string $why, ?string $source = null, ?string $status = null): UserTransaction
     {
         $userTransaction = new UserTransaction($user, $type, $amount, $why, $source, $status);
         $this->em->persist($userTransaction);
@@ -39,7 +39,7 @@ final class UserTransactionManager
         );
     }
 
-    public function createAndPersistForAnnouncement(User $user, float $amount, string $why, int $source): UserTransaction
+    public function createAndPersistForAnnouncement(User $user, float $amount, string $why, int $source, ?string $status = null): UserTransaction
     {
         return $this->createAndPersist(
             $user,
@@ -47,7 +47,7 @@ final class UserTransactionManager
             $amount,
             $why,
             (string) $source,
-            UserTransaction::STATUS_SUCCESS
+            $status
         );
     }
 

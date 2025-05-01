@@ -7,6 +7,7 @@ namespace App\Manager;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementUpdateStatusDto;
 use App\Dto\Response\ListResponse;
 use App\Entity\Category;
 use App\Entity\RealEstate;
@@ -27,10 +28,11 @@ final class RealEstateAnnouncementManager
         private CurrencyRateManager $currencyRateManager,
         private UserTariffManager $userTariffManager,
         private UserAnnouncementAccessManager $userAnnouncementAccessManager,
-        private UserTransactionManager $userTransactionManager
+        private UserTransactionManager $userTransactionManager,
+        private UserServiceManager $userServiceManager
     ) {}
 
-    public function create(RealEstateAnnouncementRequestDto $dto, User $user): void
+    public function create(RealEstateAnnouncementRequestDto $dto, User $user): RealEstateAnnouncementDto
     {
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
@@ -66,6 +68,79 @@ final class RealEstateAnnouncementManager
             ->setRealEstate($realEstate)
             ->setSlug($this->generateSlug($service->getKey()));
         $this->em->persist($realEstateAnnouncement);
+
+        return RealEstateAnnouncementDto::fromEntity($realEstateAnnouncement);
+    }
+
+    public function updateStatus(int $id, RealEstateAnnouncementUpdateStatusDto $dto, ?User $operator = null): void
+    {
+        /** 
+         * @var RealEstateAnnouncement $realEstateAnnouncement
+         */
+        $realEstateAnnouncement = $this->em->getRepository(RealEstateAnnouncement::class)->findById($id);
+        $user = $realEstateAnnouncement->getUser();
+        $service = $realEstateAnnouncement->getService();
+
+        if ($dto->status === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_CREATED) {
+            if (!empty($user->getBonus()) && !empty($user->getBonus()['announcement'])) {
+                $bonus = $user->getBonus();
+                $limit = (int) $bonus['announcement'] - 1;
+                $bonus['announcement'] = $limit > 0 ? $limit : 0;
+                $user->setBonus($bonus);
+            } else {
+                if ($user->getBalance() < $service->getPrice()) {
+                    throw new ErrorException('Announcement', 'Not enough balance');
+                }
+
+                $user->setBalance($user->getBalance() - $service->getPrice());
+                $this->userTransactionManager->createAndPersist(
+                    $user,
+                    UserTransaction::RESERVED,
+                    $service->getPrice(),
+                    UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT,
+                    $realEstateAnnouncement->getId(),
+                );
+            }
+        } elseif ($dto->status === RealEstateAnnouncement::STATUS_CREATED && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION) {
+            $usertransaction = $this->em
+                ->getRepository(UserTransaction::class)
+                ->findOneBy([
+                    'type' => UserTransaction::RESERVED,
+                    'source' => $realEstateAnnouncement->getId(),
+                    'user' => $user,
+                    'why' => UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT,
+                ]);
+            $usertransaction->setStatus(UserTransaction::STATUS_CENCELLED);
+            $user->setBalance($user->getBalance() + $usertransaction->getAmount());
+        } elseif ($operator) {
+            if ($dto->status === RealEstateAnnouncement::STATUS_ACCEPTED && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION) {
+                $usertransaction = $this->em
+                    ->getRepository(UserTransaction::class)
+                    ->findOneBy([
+                        'type' => UserTransaction::RESERVED,
+                        'source' => $realEstateAnnouncement->getId(),
+                        'user' => $user,
+                        'why' => UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT,
+                    ]);
+                $usertransaction->setStatus(UserTransaction::STATUS_SUCCESS)->setType(UserTransaction::OUTPUT);
+                $this->userServiceManager->createAndPersist($user, $service);
+            } elseif ($dto->status === RealEstateAnnouncement::STATUS_REJECTED && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION) {
+                $usertransaction = $this->em
+                    ->getRepository(UserTransaction::class)
+                    ->findOneBy([
+                        'type' => UserTransaction::RESERVED,
+                        'source' => $realEstateAnnouncement->getId(),
+                        'user' => $user,
+                        'why' => UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT,
+                    ]);
+                $usertransaction->setStatus(UserTransaction::STATUS_CENCELLED)->setType(UserTransaction::RESERVED);
+                $user->setBalance($user->getBalance() + $usertransaction->getAmount());
+            }
+            
+            $realEstateAnnouncement->setMessage($dto->message)->setOperator($user);
+        }
+        
+        $realEstateAnnouncement->setStatus($dto->status);
     }
 
     public function update(int $id, RealEstateAnnouncementRequestDto $dto): void
@@ -99,15 +174,6 @@ final class RealEstateAnnouncementManager
             ->setHomeDetails($dto->homeDetails)
             ->setHomePlan($dto->homePlan)
             ->setLandArea($dto->landArea);
-
-        if ($dto->categoryId !== null && $dto->categoryId !== $realEstateAnnouncement->getCategory()->getId()) {
-            $category = $this->em->getReference(Category::class, $dto->categoryId);
-            $realEstateAnnouncement->setCategory($category);
-        }
-        if ($dto->serviceId !== null && $dto->serviceId !== $realEstateAnnouncement->getService()->getId()) {
-            $service = $this->em->getReference(Service::class, $dto->serviceId);
-            $realEstateAnnouncement->setService($service);
-        }
     }
 
     public function delete(int $id): void
@@ -158,8 +224,9 @@ final class RealEstateAnnouncementManager
     public function contact(int $id, User $user, ?bool $fromBalance = false): void
     {
         if (!empty($user->getBonus()) && !empty($user->getBonus()['view'])) {
-            $limit = (int) $user->getBonus()['view'] - 1;
-            $bonus = $limit > 0 ? ['view' => $limit] : ['view' => 0];
+            $bonus = $user->getBonus();
+            $limit = (int) $bonus['view'] - 1;
+            $bonus['view'] = $limit > 0 ? $limit : 0;
             $user->setBonus($bonus);
         } elseif ($fromBalance) {
             $service = $this->em
@@ -172,6 +239,7 @@ final class RealEstateAnnouncementManager
 
             $user->setBalance($user->getBalance() - $service->getPrice());
             $this->userTransactionManager->createAndPersistForAnnouncement($user, $service->getPrice(), UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT, $service->getId());
+            $this->userServiceManager->createAndPersist($user, $service);
         } else {
             $this->userTariffManager->checkUserTariffUsedAndDecrement($user);
         }

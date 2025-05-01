@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Entity\UserCarAnnouncement;
+use App\Entity\UserService;
 use App\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -78,9 +79,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: UserCarAnnouncement::class, mappedBy: 'user')]
     private Collection $userCarAnnouncements;
 
-    #[ORM\ManyToMany(targetEntity: Service::class, inversedBy: 'users')]
-    #[ORM\JoinTable(name: 'user_service')]
-    private Collection $services;
+    #[ORM\OneToMany(targetEntity: UserService::class, mappedBy: 'user')]
+    private Collection $userServices;
 
     #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: 'user')]
     private Collection $userTransactions;
@@ -90,7 +90,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function __construct()
     {
-        $this->services = new ArrayCollection();
+        $this->userServices = new ArrayCollection();
         $this->userCars = new ArrayCollection();
         $this->realEstates = new ArrayCollection();
         $this->userTransactions = new ArrayCollection();
@@ -180,23 +180,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getServices(): Collection
     {
-        return $this->services;
-    }
-    
-    public function addService(Service $service): static
-    {
-        if (! $this->services->contains($service)) {
-            $this->services->add($service);
-        }
-
-        return $this;
-    }
-
-    public function removeService(Service $service): void
-    {
-        if ($this->services->contains($service)) {
-            $this->services->removeElement($service);
-        }
+        return $this->userServices;
     }
 
     public function getFavorites(): Collection
@@ -212,27 +196,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getUserTransactions(): Collection
     {
         return $this->userTransactions;
-    }
-
-    public function addUserTransaction(UserTransaction $userTransaction): static
-    {
-        if (!$this->userTransactions->contains($userTransaction)) {
-            $this->userTransactions->add($userTransaction);
-            $userTransaction->setUser($this);
-        }
-
-        return $this;
-    }
-
-    public function removeUserTransaction(UserTransaction $userTransaction): static
-    {
-        if ($this->userTransactions->removeElement($userTransaction)) {
-            if ($userTransaction->getUser() === $this) {
-                $userTransaction->setUser(null);
-            }
-        }
-
-        return $this;
     }
 
     public function getBalance(): ?float

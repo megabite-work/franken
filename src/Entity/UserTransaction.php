@@ -15,6 +15,7 @@ class UserTransaction
 
     public const INPUT = 'input';
     public const OUTPUT = 'output';
+    public const RESERVED = 'reserved';
     public const WITH_CARD = 'card';
     public const FOR_TARIFF = 'tariff';
     public const FOR_REAL_ESTATE_ANNOUNCEMENT = 'realestate';
@@ -24,7 +25,6 @@ class UserTransaction
     public const STATUS_FAILED = 'failed';
     public const STATUS_PENDING = 'pending';
     public const STATUS_CENCELLED = 'cenceled';
-    public const STATUS_RESERVED = 'reserved';
     public const FORS = [
         self::FOR_TARIFF,
         self::FOR_REAL_ESTATE_ANNOUNCEMENT,
@@ -104,8 +104,9 @@ class UserTransaction
     public function getTypeName(): ?array
     {
         return match ($this->type) {
-            self::INPUT => ['uz' => 'Kirim', 'ru' => 'Пополнение', 'uzc' => 'Replenishment'],
-            self::OUTPUT => ['uz' => 'Chiqim', 'ru' => 'Вывод', 'uzc' => 'Withdrawal'],
+            self::INPUT => ['uz' => 'Kirim', 'ru' => 'Пополнение', 'uzc' => 'Кирим'],
+            self::OUTPUT => ['uz' => 'Chiqim', 'ru' => 'Вывод', 'uzc' => 'Чиқим'],
+            self::RESERVED => ['uz' => 'Zahiraga olingan', 'ru' => 'Зарезервировано', 'uzc' => 'Захирага олинган'],
         };
     }
 
@@ -185,7 +186,6 @@ class UserTransaction
             self::STATUS_FAILED => ['uz' => 'Muvaffaqiyatsiz', 'ru' => 'Неуспешно', 'uzc' => 'Unsuccessful'],
             self::STATUS_PENDING => ['uz' => 'Kutilmoqda', 'ru' => 'В обработке', 'uzc' => 'Pending'],
             self::STATUS_CENCELLED => ['uz' => 'Bekor qilindi', 'ru' => 'Отменено', 'uzc' => 'Cancelled'],
-            self::STATUS_RESERVED => ['uz' => 'Zaxiralangan', 'ru' => 'Зарезервировано', 'uzc' => 'Reserved'],
         };
     }
 

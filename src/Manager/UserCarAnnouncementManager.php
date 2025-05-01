@@ -19,6 +19,7 @@ use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
 use App\Manager\CurrencyRateManager;
 use App\Manager\UserAnnouncementAccessManager;
+use App\Manager\UserServiceManager;
 use App\Manager\UserTariffManager;
 use App\Manager\UserTransactionManager;
 use Doctrine\ORM\EntityManagerInterface;
@@ -30,10 +31,11 @@ final class UserCarAnnouncementManager
         private CurrencyRateManager $currencyRateManager,
         private UserAnnouncementAccessManager $userAnnouncementAccessManager,
         private UserTariffManager $userTariffManager,
-        private UserTransactionManager $userTransactionManager
+        private UserTransactionManager $userTransactionManager,
+        private UserServiceManager $userServiceManager
     ) {}
 
-    public function create(UserCarAnnouncementRequestDto $dto, User $user): void
+    public function create(UserCarAnnouncementRequestDto $dto, User $user): UserCarAnnouncementDto
     {
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
@@ -62,6 +64,8 @@ final class UserCarAnnouncementManager
             ->setUserCar($userCar)
             ->setSlug($this->generateSlug($service->getKey()));
         $this->em->persist($userCarAnnouncement);
+
+        return UserCarAnnouncementDto::fromEntity($userCarAnnouncement);
     }
 
     public function update(int $id, UserCarAnnouncementRequestDto $dto): void
@@ -88,15 +92,6 @@ final class UserCarAnnouncementManager
             ->setColor($dto->color)
             ->setState($dto->state)
             ->setDrivenKm($dto->drivenKm);
-
-        if ($dto->categoryId !== null && $dto->categoryId !== $userCarAnnouncement->getCategory()->getId()) {
-            $category = $this->em->getReference(Category::class, $dto->categoryId);
-            $userCarAnnouncement->setCategory($category);
-        }
-        if ($dto->serviceId !== null && $dto->serviceId !== $userCarAnnouncement->getService()->getId()) {
-            $service = $this->em->getReference(Service::class, $dto->serviceId);
-            $userCarAnnouncement->setService($service);
-        }
     }
 
     public function delete(int $id): void
@@ -147,8 +142,9 @@ final class UserCarAnnouncementManager
     public function contact(int $id, User $user, ?bool $fromBalance = false): void
     {
         if (!empty($user->getBonus()) && !empty($user->getBonus()['view'])) {
-            $limit = (int) $user->getBonus()['view'] - 1;
-            $bonus = $limit > 0 ? ['view' => $limit] : ['view' => 0];
+            $bonus = $user->getBonus();
+            $limit = (int) $bonus['view'] - 1;
+            $bonus['view'] = $limit > 0 ? $limit : 0;
             $user->setBonus($bonus);
         } elseif ($fromBalance) {
             $service = $this->em
@@ -161,6 +157,7 @@ final class UserCarAnnouncementManager
 
             $user->setBalance($user->getBalance() - $service->getPrice());
             $this->userTransactionManager->createAndPersistForAnnouncement($user, $service->getPrice(), UserTransaction::FOR_USER_CAR_ANNOUNCEMENT, $service->getId());
+            $this->userServiceManager->createAndPersist($user, $service);
         } else {
             $this->userTariffManager->checkUserTariffUsedAndDecrement($user);
         }
