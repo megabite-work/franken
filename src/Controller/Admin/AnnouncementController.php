@@ -167,6 +167,6 @@ class AnnouncementController extends AbstractController
     {
         $this->existsValidate($id, UserCarAnnouncement::class);
 
-        return $this->successResponse($this->userCarAnnouncementManager->show($id));
+        return $this->successResponse($this->userCarAnnouncementManager->show($id, $this->getUser()));
     }
 }

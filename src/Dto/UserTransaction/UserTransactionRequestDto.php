@@ -4,26 +4,21 @@ declare(strict_types=1);
 
 namespace App\Dto\UserTransaction;
 
-use App\Entity\UserTransaction;
 use App\Service\Payment\PaymentInterface;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class UserTransactionRequestDto
 {
     public function __construct(
-        #[Assert\NotBlank]
-        #[Assert\Choice(choices: UserTransaction::TYPES)]
-        public string $type,
-        #[Assert\NotBlank]
-        #[Assert\Choice(choices: UserTransaction::FORS)]
-        public string $why,
-        #[Assert\NotBlank]
-        #[Assert\Positive]
+        #[Groups(['payment_link'])]
+        #[Assert\NotBlank(groups: ['payment_link'])]
+        #[Assert\Positive(groups: ['payment_link'])]
+        #[Assert\Range(min: 1000, max: 10000000, groups: ['payment_link'])]
         public float $amount,
-        #[Assert\NotBlank(allowNull: true)]
-        public ?string $source,
-        #[Assert\NotBlank(allowNull: true)]
-        #[Assert\Choice(choices: PaymentInterface::PROVIDERS)]
-        public ?string $provider = null,
+        #[Groups(['payment_link'])]
+        #[Assert\NotBlank(groups: ['payment_link'])]
+        #[Assert\Choice(choices: PaymentInterface::PROVIDERS, groups: ['payment_link'])]
+        public string $provider ,
     ) {}
 }

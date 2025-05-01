@@ -67,8 +67,14 @@ class UserTransaction
     #[ORM\OneToMany(targetEntity: PaymeTransaction::class, mappedBy: "userTransaction")]
     private Collection $paymeTransactions;
 
-    public function __construct()
+    public function __construct(User $user, string $type, float $amount, string $why, ?string $source = null, ?string $status = null)
     {
+        $this->user = $user;
+        $this->type = $type;
+        $this->amount = $amount;
+        $this->why = $why;
+        $this->source = $source;
+        $this->status = $status ?? self::STATUS_PENDING;
         $this->clickTransactions = new ArrayCollection();
         $this->paymeTransactions = new ArrayCollection();
     }

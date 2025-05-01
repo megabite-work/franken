@@ -9,12 +9,10 @@ use App\Dto\UserTransaction\UserTransactionQueryDto;
 use App\Dto\UserTransaction\UserTransactionRequestDto;
 use App\Entity\UserTransaction;
 use App\Manager\UserTransactionManager;
-use App\Service\Payment\PaymentFactory;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
@@ -70,46 +68,6 @@ class UserTransactionController extends AbstractController
         return $this->successResponse($userTransactions);
     }
 
-    #[Route('', methods: ['POST'])]
-    #[OA\Post(
-        summary: 'Create User transaction.',
-        requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: UserTransactionRequestDto::class)),
-            description: "User transaction data.",
-            required: true
-        ),
-        responses: [
-            new OA\Response(
-                response: 201,
-                description: 'Successfully.',
-                content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'data',
-                            type: 'object',
-                            ref: new Model(type: UserTransactionDto::class),
-                        )
-                    ]
-                )
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function create(#[MapRequestPayload] UserTransactionRequestDto $dto): JsonResponse
-    {
-        return $this->successResponse(
-            $this->userTransactionManager->create($dto, $this->getUser()),
-            Response::HTTP_CREATED
-        );
-    }
-
     #[Route('/{id<\d+>}', methods: ['GET'])]
     #[OA\Get(
         summary: 'Get user transaction.',
@@ -139,14 +97,14 @@ class UserTransactionController extends AbstractController
     )]
     public function show(int $id)
     {
-        $this->existsValidate($id, 'App\Entity\UserTransaction');
+        $this->existsValidate($id, UserTransaction::class);
 
         return $this->successResponse($this->userTransactionManager->show($id));
     }
 
-    #[Route('/{id<\d+>}/payment-link', methods: ['POST'])]
+    #[Route('/payment-link', methods: ['POST'])]
     #[OA\Get(
-        summary: 'Create payment link for user transaction.',
+        summary: 'Create payment link with user transaction.',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: UserTransactionRequestDto::class, groups: ['payment_link'])),
             description: "User transaction data.",

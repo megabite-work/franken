@@ -19,25 +19,58 @@ final class UserTransactionManager
         private PaymentFactory $paymentFactory,
     ) {}
 
-    public function create(UserTransactionRequestDto $dto, User $user): UserTransactionDto
+    private function createAndPersist(User $user, string $type, float $amount, string $why, ?string $source = null, ?string $status = null): UserTransaction
     {
-        $userTransaction = (new UserTransaction())
-            ->setUser($user)
-            ->setType($dto->type)
-            ->setAmount($dto->amount)
-            ->setSource($dto->source)
-            ->setWhy($dto->why)
-            ->setStatus(UserTransaction::STATUS_PENDING);
+        $userTransaction = new UserTransaction($user, $type, $amount, $why, $source, $status);
         $this->em->persist($userTransaction);
-        $this->em->flush();
 
-        return UserTransactionDto::fromEntity($userTransaction);
+        return $userTransaction;
     }
 
-    public function update(int $id, string $status): void
+    public function createAndPersistForService(User $user, float $amount, int $source): UserTransaction
     {
-        $userTransaction = $this->em->getRepository(UserTransaction::class)->find($id);
-        $userTransaction->setStatus($status);
+        return $this->createAndPersist(
+            $user,
+            UserTransaction::OUTPUT,
+            $amount,
+            UserTransaction::FOR_SERVICE,
+            (string) $source,
+            UserTransaction::STATUS_SUCCESS
+        );
+    }
+
+    public function createAndPersistForAnnouncement(User $user, float $amount, string $why, int $source): UserTransaction
+    {
+        return $this->createAndPersist(
+            $user,
+            UserTransaction::OUTPUT,
+            $amount,
+            $why,
+            (string) $source,
+            UserTransaction::STATUS_SUCCESS
+        );
+    }
+
+    public function createAndPersistForTariff(User $user, float $amount, int $source): UserTransaction
+    {
+        return $this->createAndPersist(
+            $user,
+            UserTransaction::OUTPUT,
+            $amount,
+            UserTransaction::FOR_TARIFF,
+            (string) $source,
+            UserTransaction::STATUS_SUCCESS
+        );
+    }
+
+    public function createAndPersistForProvider(User $user, float $amount): UserTransaction
+    {
+        return $this->createAndPersist(
+            $user,
+            UserTransaction::INPUT,
+            $amount,
+            UserTransaction::WITH_CARD,
+        );
     }
 
     public function list(UserTransactionQueryDto $dto): array
@@ -50,14 +83,16 @@ final class UserTransactionManager
 
     public function show(int $id): UserTransactionDto
     {
-        return UserTransactionDto::fromEntity($this->em->getRepository(UserTransaction::class)->find($id));
+        return UserTransactionDto::fromEntity(
+            $this->em->getRepository(UserTransaction::class)
+                ->find($id)
+        );
     }
 
     public function createPaymentLink(int $id, UserTransactionRequestDto $dto, User $user): string
     {
-        $userTransaction = $this->em
-            ->getRepository(UserTransaction::class)
-            ->findOneBy(['id' => $id, 'user' => $user]);
+        $userTransaction = $this->createAndPersistForProvider($user, $dto->amount);
+        $this->em->flush();
 
         return $this->paymentFactory
             ->getPaymentProvider($dto->provider)
@@ -67,11 +102,11 @@ final class UserTransactionManager
     public function updateUserTransactionStatus(UserTransaction $userTransaction, string $status): void
     {
         $userTransaction->setStatus($status);
-        
+
         if ($userTransaction->getType() === UserTransaction::INPUT && $status === UserTransaction::STATUS_SUCCESS) {
             $user = $userTransaction->getUser();
             $user->setBalance($user->getBalance() + $userTransaction->getAmount());
-        } elseIf ($userTransaction->getType() === UserTransaction::INPUT && $status === UserTransaction::STATUS_CENCELLED) {
+        } elseif ($userTransaction->getType() === UserTransaction::INPUT && $status === UserTransaction::STATUS_CENCELLED) {
             $user = $userTransaction->getUser();
             $user->setBalance($user->getBalance() - $userTransaction->getAmount());
         }

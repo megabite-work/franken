@@ -15,6 +15,7 @@ use App\Entity\Service;
 use App\Entity\User;
 use App\Entity\UserAnnouncementAccess;
 use App\Entity\UserDevice;
+use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
 use App\Manager\CurrencyRateManager;
 use Doctrine\ORM\EntityManagerInterface;
@@ -25,7 +26,8 @@ final class RealEstateAnnouncementManager
         private EntityManagerInterface $em,
         private CurrencyRateManager $currencyRateManager,
         private UserTariffManager $userTariffManager,
-        private UserAnnouncementAccessManager $userAnnouncementAccessManager
+        private UserAnnouncementAccessManager $userAnnouncementAccessManager,
+        private UserTransactionManager $userTransactionManager
     ) {}
 
     public function create(RealEstateAnnouncementRequestDto $dto, User $user): void
@@ -133,11 +135,6 @@ final class RealEstateAnnouncementManager
         return new ListResponse($data, $pagination);
     }
 
-    public function countByFilter(RealEstateAnnouncementQueryDto $dto): int
-    {
-        return $this->em->getRepository(RealEstateAnnouncement::class)->countByFilter($dto);
-    }
-
     public function show(int $id, ?User $user = null, ?string $deviceToken = null): RealEstateAnnouncementDto
     {
         /**
@@ -174,6 +171,7 @@ final class RealEstateAnnouncementManager
             }
 
             $user->setBalance($user->getBalance() - $service->getPrice());
+            $this->userTransactionManager->createAndPersistForAnnouncement($user, $service->getPrice(), UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT, $service->getId());
         } else {
             $this->userTariffManager->checkUserTariffUsedAndDecrement($user);
         }

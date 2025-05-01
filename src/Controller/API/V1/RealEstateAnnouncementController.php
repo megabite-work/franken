@@ -124,7 +124,11 @@ class RealEstateAnnouncementController extends AbstractController
         }
 
         return $this->successResponse(
-            $this->realEstateAnnouncementManager->show($id, $this->getUser(), $deviceToken)
+            $this->realEstateAnnouncementManager->show(
+                $id,
+                $this->getUser(),
+                $deviceToken
+            )
         );
     }
 
