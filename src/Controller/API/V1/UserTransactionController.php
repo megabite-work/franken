@@ -103,7 +103,7 @@ class UserTransactionController extends AbstractController
     }
 
     #[Route('/payment-link', methods: ['POST'])]
-    #[OA\Get(
+    #[OA\Post(
         summary: 'Create payment link with user transaction.',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: UserTransactionRequestDto::class, groups: ['payment_link'])),
