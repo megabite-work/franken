@@ -85,3 +85,17 @@ load-fixtures:
 	@$(APP) php ./bin/console d:m:m -n
 	@$(APP) php ./bin/console d:f:l -n
 	@$(APP) php ./bin/console app:myid-location:import --file=data/myid_locations.csv
+
+###
+deploy:
+	@echo "Pull the latest image"
+	docker compose pull
+	@echo "Up the container"
+	docker compose up --force-recreate --build -d
+	@echo "Delete old image"
+	docker image prune -f
+	@echo "Migrate database"
+	@$(APP) php ./bin/console d:m:m -n
+	@echo "Done"
+
+.PHONY: deploy
