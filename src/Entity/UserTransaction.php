@@ -6,19 +6,16 @@ use App\Repository\UserTransactionRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Gedmo\Mapping\Annotation as Gedmo;
-use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: UserTransactionRepository::class)]
-#[Gedmo\SoftDeleteable]
 class UserTransaction
 {
     use TimestampableEntity;
-    use SoftDeleteableEntity;
 
     public const INPUT = 'input';
     public const OUTPUT = 'output';
+    public const RESERVED = 'reserved';
     public const WITH_CARD = 'card';
     public const FOR_TARIFF = 'tariff';
     public const FOR_REAL_ESTATE_ANNOUNCEMENT = 'realestate';
@@ -28,7 +25,6 @@ class UserTransaction
     public const STATUS_FAILED = 'failed';
     public const STATUS_PENDING = 'pending';
     public const STATUS_CENCELLED = 'cenceled';
-    public const STATUS_RESERVED = 'reserved';
     public const FORS = [
         self::FOR_TARIFF,
         self::FOR_REAL_ESTATE_ANNOUNCEMENT,
@@ -71,8 +67,14 @@ class UserTransaction
     #[ORM\OneToMany(targetEntity: PaymeTransaction::class, mappedBy: "userTransaction")]
     private Collection $paymeTransactions;
 
-    public function __construct()
+    public function __construct(User $user, string $type, float $amount, string $why, ?string $source = null, ?string $status = null)
     {
+        $this->user = $user;
+        $this->type = $type;
+        $this->amount = $amount;
+        $this->why = $why;
+        $this->source = $source;
+        $this->status = $status ?? self::STATUS_PENDING;
         $this->clickTransactions = new ArrayCollection();
         $this->paymeTransactions = new ArrayCollection();
     }
@@ -102,8 +104,9 @@ class UserTransaction
     public function getTypeName(): ?array
     {
         return match ($this->type) {
-            self::INPUT => ['uz' => 'Kirim', 'ru' => 'Пополнение', 'uzc' => 'Replenishment'],
-            self::OUTPUT => ['uz' => 'Chiqim', 'ru' => 'Вывод', 'uzc' => 'Withdrawal'],
+            self::INPUT => ['uz' => 'Kirim', 'ru' => 'Пополнение', 'uzc' => 'Кирим'],
+            self::OUTPUT => ['uz' => 'Chiqim', 'ru' => 'Вывод', 'uzc' => 'Чиқим'],
+            self::RESERVED => ['uz' => 'Zahiraga olingan', 'ru' => 'Зарезервировано', 'uzc' => 'Захирага олинган'],
         };
     }
 
@@ -183,7 +186,6 @@ class UserTransaction
             self::STATUS_FAILED => ['uz' => 'Muvaffaqiyatsiz', 'ru' => 'Неуспешно', 'uzc' => 'Unsuccessful'],
             self::STATUS_PENDING => ['uz' => 'Kutilmoqda', 'ru' => 'В обработке', 'uzc' => 'Pending'],
             self::STATUS_CENCELLED => ['uz' => 'Bekor qilindi', 'ru' => 'Отменено', 'uzc' => 'Cancelled'],
-            self::STATUS_RESERVED => ['uz' => 'Zaxiralangan', 'ru' => 'Зарезервировано', 'uzc' => 'Reserved'],
         };
     }
 

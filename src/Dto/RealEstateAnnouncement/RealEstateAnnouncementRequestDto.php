@@ -20,13 +20,13 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\NotBlank(groups: ['create'])]
         #[Exists(RealEstate::class, groups: ['create'])]
         public ?int $realEstateId,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Exists(Category::class, groups: ['create', 'update'])]
+        #[Groups(['create'])]
+        #[Assert\NotBlank(groups: ['create'])]
+        #[Exists(Category::class, groups: ['create'])]
         public ?int $categoryId,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Exists(Service::class, groups: ['create', 'update'])]
+        #[Groups(['create'])]
+        #[Assert\NotBlank(groups: ['create'])]
+        #[Exists(Service::class, groups: ['create'])]
         public ?int $serviceId,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]

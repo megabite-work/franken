@@ -7,16 +7,12 @@ use App\Repository\AttributeRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Gedmo\Mapping\Annotation as Gedmo;
-use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: AttributeRepository::class)]
-#[Gedmo\SoftDeleteable]
 class Attribute
 {
     use TimestampableEntity;
-    use SoftDeleteableEntity;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]

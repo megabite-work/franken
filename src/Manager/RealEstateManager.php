@@ -19,25 +19,25 @@ final class RealEstateManager
     public function __construct(
         private EntityManagerInterface $em,
         private HamkorService $hamkorService,
+        private UserTransactionManager $userTransactionManager,
+        private UserServiceManager $userServiceManager
     ) {}
 
     public function fetch(User $user): array
     {
-        $price = $this->em
+        $service = $this->em
             ->getRepository(Service::class)
-            ->findOneBy(['key' => RealEstate::FETCH_SERVICE_KEY])
-            ->getPrice();
+            ->findOneBy(['key' => RealEstate::FETCH_SERVICE_KEY]);
         $identifier = $user->getIdentification()?->getIdentifier();
 
-        if (! $identifier || $user->getBalance() < $price) {
+        if (! $identifier || $user->getBalance() < $service->getPrice()) {
             throw new ErrorException('RealEstate', 'User not identified or not enough balance');
         }
 
-        $hamkorResponse = $this->hamkorService->getRealEstateAndTransport(
-            $user->getIdentification()->getIdentifier()
-        );
-
-        $user->setBalance($user->getBalance() - $price);
+        $hamkorResponse = $this->hamkorService->getRealEstateAndTransport($user->getIdentification()->getIdentifier());
+        $user->setBalance($user->getBalance() - $service->getPrice());
+        $this->userTransactionManager->createAndPersistForService($user, $service->getPrice(), $service->getId());
+        $this->userServiceManager->createAndPersist($user, $service);
         if (!isset($user->getBonus()['announcement'])) {
             $bonus = $user->getBonus();
             $bonus['announcement'] = 1;

@@ -10,6 +10,8 @@ use App\Entity\Service;
 use App\Entity\User;
 use App\Entity\UserCar;
 use App\Exception\ErrorException;
+use App\Manager\UserServiceManager;
+use App\Manager\UserTransactionManager;
 use App\Service\Hamkor\HamkorService;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -18,17 +20,18 @@ final class UserCarManager
     public function __construct(
         private EntityManagerInterface $em,
         private HamkorService $hamkorService,
+        private UserTransactionManager $userTransactionManager,
+        private UserServiceManager $userServiceManager
     ) {}
 
     public function fetch(User $user): array
     {
-        $price = $this->em
+        $service = $this->em
             ->getRepository(Service::class)
-            ->findOneBy(['key' => UserCar::FETCH_SERVICE_KEY])
-            ->getPrice();
+            ->findOneBy(['key' => UserCar::FETCH_SERVICE_KEY]);
         $identifier = $user->getIdentification()?->getIdentifier();
 
-        if (! $identifier || $user->getBalance() < $price) {
+        if (! $identifier || $user->getBalance() < $service->getPrice()) {
             throw new ErrorException('User Car', 'User not identified or not enough balance');
         }
 
@@ -36,7 +39,9 @@ final class UserCarManager
             $user->getIdentification()->getIdentifier()
         );
 
-        $user->setBalance($user->getBalance() - $price);
+        $user->setBalance($user->getBalance() - $service->getPrice());
+        $this->userTransactionManager->createAndPersistForService($user, $service->getPrice(), $service->getId());
+        $this->userServiceManager->createAndPersist($user, $service);
         // if ($user->getBonus() === null) {
         //     $user->setBonus([
         //         'view' => 3,

@@ -20,13 +20,13 @@ final readonly class UserCarAnnouncementRequestDto
         #[Assert\NotBlank(groups: ['create'])]
         #[Exists(UserCar::class, groups: ['create'])]
         public ?int $userCarId,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Exists(Category::class, groups: ['create', 'update'])]
+        #[Groups(['create'])]
+        #[Assert\NotBlank(groups: ['create'])]
+        #[Exists(Category::class, groups: ['create'])]
         public ?int $categoryId,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Exists(Service::class, groups: ['create', 'update'])]
+        #[Groups(['create'])]
+        #[Assert\NotBlank(groups: ['create'])]
+        #[Exists(Service::class, groups: ['create'])]
         public ?int $serviceId,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
@@ -39,6 +39,61 @@ final readonly class UserCarAnnouncementRequestDto
             new OA\Property(property: CurrencyRate::USD, type: 'number')
         ])]
         public array $price,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Collection(fields: [
+            'region' => [
+                new Assert\NotBlank(groups: ['create', 'update']),
+                new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])
+            ],
+            'district' => [
+                new Assert\NotBlank(groups: ['create', 'update']),
+                new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])
+            ],
+            'street' => [
+                new Assert\NotBlank(groups: ['create', 'update']),
+                new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])
+            ],
+            'home' => [new Assert\Length(max: 255, groups: ['create', 'update'])],
+        ], groups: ['create', 'update'])]
+        #[OA\Property(type: 'object', properties: [
+            new OA\Property(property: 'region', type: 'string', description: 'Region name'),
+            new OA\Property(property: 'district', type: 'string', description: 'District name'),
+            new OA\Property(property: 'street', type: 'string', description: 'Street name'),
+            new OA\Property(property: 'home', type: 'string', nullable: true, description: 'Home number'),
+        ])]
+        public ?array $address,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Collection(fields: [
+            'longitude' => [
+                new Assert\NotBlank(groups: ['create', 'update']),
+                new Assert\Type(type: 'numeric', groups: ['create', 'update']),
+                new Assert\Range(min: -90, max: 90, groups: ['create', 'update'])
+            ],
+            'latitude' => [
+                new Assert\NotBlank(groups: ['create', 'update']),
+                new Assert\Type(type: 'numeric', groups: ['create', 'update']),
+                new Assert\Range(min: -180, max: 180, groups: ['create', 'update'])
+            ],
+        ], groups: ['create', 'update'])]
+        #[OA\Property(type: 'object', properties: [
+            new OA\Property(
+                property: 'longitude',
+                type: 'number',
+                format: 'float',
+                description: 'Longitude of the location',
+                example: 74.123456
+            ),
+            new OA\Property(
+                property: 'latitude',
+                type: 'number',
+                format: 'float',
+                description: 'Latitude of the location',
+                example: 40.123456
+            ),
+        ])]
+        public ?array $location,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\All(
@@ -96,61 +151,6 @@ final readonly class UserCarAnnouncementRequestDto
             ]
         )]
         public ?array $videos = [],
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Collection(fields: [
-            'region' => [
-                new Assert\NotBlank(groups: ['create', 'update']),
-                new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])
-            ],
-            'district' => [
-                new Assert\NotBlank(groups: ['create', 'update']),
-                new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])
-            ],
-            'street' => [
-                new Assert\NotBlank(groups: ['create', 'update']),
-                new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])
-            ],
-            'home' => [new Assert\Length(max: 255, groups: ['create', 'update'])],
-        ], groups: ['create', 'update'])]
-        #[OA\Property(type: 'object', properties: [
-            new OA\Property(property: 'region', type: 'string', description: 'Region name'),
-            new OA\Property(property: 'district', type: 'string', description: 'District name'),
-            new OA\Property(property: 'street', type: 'string', description: 'Street name'),
-            new OA\Property(property: 'home', type: 'string', nullable: true, description: 'Home number'),
-        ])]
-        public ?array $address,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Collection(fields: [
-            'longitude' => [
-                new Assert\NotBlank(groups: ['create', 'update']),
-                new Assert\Type(type: 'numeric', groups: ['create', 'update']),
-                new Assert\Range(min: -90, max: 90, groups: ['create', 'update'])
-            ],
-            'latitude' => [
-                new Assert\NotBlank(groups: ['create', 'update']),
-                new Assert\Type(type: 'numeric', groups: ['create', 'update']),
-                new Assert\Range(min: -180, max: 180, groups: ['create', 'update'])
-            ],
-        ], groups: ['create', 'update'])]
-        #[OA\Property(type: 'object', properties: [
-            new OA\Property(
-                property: 'longitude',
-                type: 'number',
-                format: 'float',
-                description: 'Longitude of the location',
-                example: 74.123456
-            ),
-            new OA\Property(
-                property: 'latitude',
-                type: 'number',
-                format: 'float',
-                description: 'Latitude of the location',
-                example: 40.123456
-            ),
-        ])]
-        public ?array $location,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
@@ -256,7 +256,7 @@ final readonly class UserCarAnnouncementRequestDto
         public ?string $color = null,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Length(min: 3, max: 255, groups: ['create', 'update'])] 
+        #[Assert\Length(min: 3, max: 255, groups: ['create', 'update'])]
         #[OA\Property(
             type: 'string',
             description: 'State of the car',

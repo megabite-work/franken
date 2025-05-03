@@ -10,6 +10,7 @@ use App\Dto\RealEstateAnnouncement\MetroStationDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
+use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementUpdateStatusDto;
 use App\Dto\Response\ErrorResponse;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserDevice;
@@ -124,7 +125,11 @@ class RealEstateAnnouncementController extends AbstractController
         }
 
         return $this->successResponse(
-            $this->realEstateAnnouncementManager->show($id, $this->getUser(), $deviceToken)
+            $this->realEstateAnnouncementManager->show(
+                $id,
+                $this->getUser(),
+                $deviceToken
+            )
         );
     }
 
@@ -142,6 +147,9 @@ class RealEstateAnnouncementController extends AbstractController
             new OA\Response(
                 response: 201,
                 description: 'Successfully.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: RealEstateAnnouncementDto::class, groups: ['client'])
+                ),
             ),
             new OA\Response(
                 response: 400,
@@ -158,10 +166,49 @@ class RealEstateAnnouncementController extends AbstractController
             validationGroups: ['create'],
         )] RealEstateAnnouncementRequestDto $dto
     ): JsonResponse {
-        $this->realEstateAnnouncementManager->create($dto, $this->getUser());
+        $data = $this->realEstateAnnouncementManager->create($dto, $this->getUser());
         $this->em->flush();
 
-        return $this->emptyResponse(Response::HTTP_CREATED);
+        return $this->successResponse($data);
+    }
+
+    #[Route(path: "/{id<\d+>}/status", methods: ["PATCH"])]
+    #[OA\Patch(
+        summary: 'Update real estate announcement',
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(
+                ref: new Model(type: RealEstateAnnouncementUpdateStatusDto::class, groups: ['client'])
+            ),
+            description: "Real estate announcement data.",
+            required: true
+        ),
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function updateStatus(
+        #[MapRequestPayload(
+            serializationContext: ['groups' => ['client']],
+            validationGroups: ['client']
+        )]
+        RealEstateAnnouncementUpdateStatusDto $dto,
+        int $id
+    ): JsonResponse {
+        $this->existsValidate($id, RealEstateAnnouncement::class);
+        $this->realEstateAnnouncementManager->updateStatus($id, $dto);
+        $this->em->flush();
+
+        return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]

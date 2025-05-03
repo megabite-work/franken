@@ -11,19 +11,31 @@ use App\Dto\UserCarAnnouncement\UserCarAnnouncementRequestDto;
 use App\Entity\Category;
 use App\Entity\Service;
 use App\Entity\User;
+use App\Entity\UserAnnouncementAccess;
 use App\Entity\UserCar;
 use App\Entity\UserCarAnnouncement;
+use App\Entity\UserDevice;
+use App\Entity\UserTransaction;
+use App\Exception\ErrorException;
 use App\Manager\CurrencyRateManager;
+use App\Manager\UserAnnouncementAccessManager;
+use App\Manager\UserServiceManager;
+use App\Manager\UserTariffManager;
+use App\Manager\UserTransactionManager;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class UserCarAnnouncementManager
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private CurrencyRateManager $currencyRateManager
+        private CurrencyRateManager $currencyRateManager,
+        private UserAnnouncementAccessManager $userAnnouncementAccessManager,
+        private UserTariffManager $userTariffManager,
+        private UserTransactionManager $userTransactionManager,
+        private UserServiceManager $userServiceManager
     ) {}
 
-    public function create(UserCarAnnouncementRequestDto $dto, User $user): void
+    public function create(UserCarAnnouncementRequestDto $dto, User $user): UserCarAnnouncementDto
     {
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
@@ -52,6 +64,8 @@ final class UserCarAnnouncementManager
             ->setUserCar($userCar)
             ->setSlug($this->generateSlug($service->getKey()));
         $this->em->persist($userCarAnnouncement);
+
+        return UserCarAnnouncementDto::fromEntity($userCarAnnouncement);
     }
 
     public function update(int $id, UserCarAnnouncementRequestDto $dto): void
@@ -78,15 +92,6 @@ final class UserCarAnnouncementManager
             ->setColor($dto->color)
             ->setState($dto->state)
             ->setDrivenKm($dto->drivenKm);
-
-        if ($dto->categoryId !== null && $dto->categoryId !== $userCarAnnouncement->getCategory()->getId()) {
-            $category = $this->em->getReference(Category::class, $dto->categoryId);
-            $userCarAnnouncement->setCategory($category);
-        }
-        if ($dto->serviceId !== null && $dto->serviceId !== $userCarAnnouncement->getService()->getId()) {
-            $service = $this->em->getReference(Service::class, $dto->serviceId);
-            $userCarAnnouncement->setService($service);
-        }
     }
 
     public function delete(int $id): void
@@ -97,21 +102,91 @@ final class UserCarAnnouncementManager
 
     public function list(UserCarAnnouncementQueryDto $dto): ListResponse
     {
-        $paginator = $this->em->getRepository(UserCarAnnouncement::class)->findAllByQuery($dto);
-        $data = $paginator->getData();
+        if ($dto->count) {
+            $count = $this->em->getRepository(UserCarAnnouncement::class)->countByFilter($dto);
+            $data = compact('count');
+            $pagination = null;
+        } else {
+            $paginator = $this->em->getRepository(UserCarAnnouncement::class)->findAllByQuery($dto);
+            $data = $paginator->getData();
+            $pagination = $paginator->getPagination();
 
-        \array_walk_recursive($data, function (&$entity) use ($dto) {
-            $entity = UserCarAnnouncementDto::fromEntity($entity);
-        });
+            \array_walk_recursive($data, function (&$entity) use ($dto) {
+                $entity = UserCarAnnouncementDto::fromEntity($entity);
+            });
+        }
 
-        return new ListResponse($data, $paginator->getPagination());
+        return new ListResponse($data, $pagination);
     }
 
-    public function show(int $id): UserCarAnnouncementDto
+    public function show(int $id, ?User $user = null, ?string $deviceToken = null): UserCarAnnouncementDto
     {
-        return UserCarAnnouncementDto::fromEntityFull(
-            $this->em->getRepository(UserCarAnnouncement::class)->findById($id)
-        );
+        /**
+         * @var UserCarAnnouncement $userCarAnnouncement
+         */
+        $userCarAnnouncement = $this->em->getRepository(UserCarAnnouncement::class)->findById($id);
+        if ($user instanceof User) {
+            $this->incrementView($userCarAnnouncement, $user);
+            $hasUserAnnouncementAccess = $this->userAnnouncementAccessManager
+                ->hasUserAnnouncementAccess($userCarAnnouncement, $user);
+        } else if (!empty($deviceToken)) {
+            $userCarAnnouncement->setViews($userCarAnnouncement->getViews() + 1);
+            $hasUserAnnouncementAccess = $this->userAnnouncementAccessManager
+                ->hasDeviceTokenAnnouncementAccess($userCarAnnouncement, $deviceToken);
+        }
+        $this->em->flush();
+
+        return UserCarAnnouncementDto::fromEntityFull($userCarAnnouncement, $hasUserAnnouncementAccess);
+    }
+
+    public function contact(int $id, User $user, ?bool $fromBalance = false): void
+    {
+        if (!empty($user->getBonus()) && !empty($user->getBonus()['view'])) {
+            $bonus = $user->getBonus();
+            $limit = (int) $bonus['view'] - 1;
+            $bonus['view'] = $limit > 0 ? $limit : 0;
+            $user->setBonus($bonus);
+        } elseif ($fromBalance) {
+            $service = $this->em
+                ->getRepository(Service::class)
+                ->findOneBy(['key' => UserCarAnnouncement::VIEW_CONTACT_SERVICE_KEY]);
+
+            if ($user->getBalance() < $service->getPrice()) {
+                throw new ErrorException('Announcement', 'Not enough balance');
+            }
+
+            $user->setBalance($user->getBalance() - $service->getPrice());
+            $this->userTransactionManager->createAndPersistForAnnouncement($user, $service->getPrice(), UserTransaction::FOR_USER_CAR_ANNOUNCEMENT, $service->getId());
+            $this->userServiceManager->createAndPersist($user, $service);
+        } else {
+            $this->userTariffManager->checkUserTariffUsedAndDecrement($user);
+        }
+        $this->userAnnouncementAccessManager->create($user, $id, UserAnnouncementAccess::TYPE_USER_CAR);
+    }
+
+    public function contactByDeviceToken(int $id, string $deviceToken): void
+    {
+        $deviceTokenEntity = $this->em->getRepository(UserDevice::class)->findOneBy(['deviceToken' => $deviceToken]);
+        if (!empty($deviceTokenEntity->getBonus()) && $deviceTokenEntity->getBonus() > 0) {
+            $deviceTokenEntity->setBonus($deviceTokenEntity->getBonus() - 1);
+            $this->userAnnouncementAccessManager->createByDeviceToken($deviceToken, $id, UserAnnouncementAccess::TYPE_USER_CAR);
+        } else {
+            throw new ErrorException('Announcement', 'Not enough bonus');
+        }
+    }
+
+    public function markExpired()
+    {
+        $this->em->getRepository(UserCarAnnouncement::class)->markExpired();
+    }
+
+    private function incrementView(UserCarAnnouncement $announcement, User $user): void
+    {
+        if ($user->getId() === $announcement->getUser()->getId() || \in_array("ROLE_ADMIN", $user->getRoles(), true)) {
+            return;
+        }
+
+        $announcement->setViews($announcement->getViews() + 1);
     }
 
     private function generateSlug(string $key = 'I'): string

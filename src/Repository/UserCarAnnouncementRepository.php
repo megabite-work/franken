@@ -34,6 +34,20 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
+    public function countByFilter(UserCarAnnouncementQueryDto $dto): int
+    {
+        $qb = $this->createQueryBuilder('uca')
+            ->select('COUNT(uca.id)')
+            ->join('uca.category', 'c')
+            ->join('uca.service', 's')
+            ->join('uca.user', 'u')
+            ->leftJoin('uca.operator', 'o');
+
+        return $this->filter($qb, $dto)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
     public function findById(int $id): ?UserCarAnnouncement
     {
         $dql = 'SELECT uca, c, s, u, o
@@ -156,5 +170,18 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
             ->setParameter('ids', $ids)
             ->getQuery()
             ->getResult();
+    }
+
+    public function markExpired()
+    {
+        $this->getEntityManager()->createQueryBuilder()
+            ->update('App\Entity\UserCarAnnouncement', 'uca')
+            ->set('uca.expiredAt', ':expiredAt')
+            ->where('uca.acceptedAt < :now')
+            ->andWhere('uca.expiredAt IS NULL')
+            ->setParameter('expiredAt', new \DateTimeImmutable())
+            ->setParameter('now', new \DateTimeImmutable('-' . UserCarAnnouncement::DEFAULT_EXPIRED_DAYS . ' days'))
+            ->getQuery()
+            ->execute();
     }
 }

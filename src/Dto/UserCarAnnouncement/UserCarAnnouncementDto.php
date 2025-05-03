@@ -80,9 +80,11 @@ final readonly class UserCarAnnouncementDto
         public ?object $category = null,
         #[Groups(['admin'])]
         public ?object $operator = null,
+        #[Groups(['client'])]
+        public ?bool $hasUserAnnouncementAccess = null,
     ) {}
 
-    public static function fromEntityFull(?UserCarAnnouncement $entity): ?static
+    public static function fromEntityFull(?UserCarAnnouncement $entity, bool $hasUserAnnouncementAccess = false): ?static
     {
         return $entity
             ? new static(
@@ -112,6 +114,7 @@ final readonly class UserCarAnnouncementDto
                 createdAt: $entity->getCreatedAt(),
                 user: UserDto::fromEntity($entity->getUser()),
                 category: CategoryDto::fromEntity($entity->getCategory()),
+                hasUserAnnouncementAccess: $hasUserAnnouncementAccess
             )
             : null;
     }

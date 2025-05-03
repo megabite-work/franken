@@ -4,16 +4,12 @@ namespace App\Entity;
 
 use App\Repository\IdentificationRepository;
 use Doctrine\ORM\Mapping as ORM;
-use Gedmo\Mapping\Annotation as Gedmo;
-use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: IdentificationRepository::class)]
-#[Gedmo\SoftDeleteable]
 class Identification
 {
     use TimestampableEntity;
-    use SoftDeleteableEntity;
 
     public const DEFAULT_EXPIRATION_TIME = 1200; // 20 minutes
 
@@ -180,7 +176,7 @@ class Identification
         }
 
         // 1- Мужчина, 2- Женщина
-        return $userData['profile']['gender'] ?? null;
+        return $userData['profile']['gender'] == 1 ? 'male' : 'female';
     }
 
     public function getPassport(): ?string

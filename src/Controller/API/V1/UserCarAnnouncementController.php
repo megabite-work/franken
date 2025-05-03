@@ -9,12 +9,17 @@ use App\Dto\Response\ErrorResponse;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementRequestDto;
+use App\Entity\UserCarAnnouncement;
+use App\Entity\UserDevice;
+use App\Exception\ErrorException;
 use App\Manager\UserCarAnnouncementManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
@@ -71,6 +76,15 @@ class UserCarAnnouncementController extends AbstractController
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
     #[OA\Get(
         summary: 'Get user car announcement',
+        parameters: [
+            new OA\Parameter(
+                name: 'Device-Token',
+                in: 'header',
+                description: 'Device token',
+                required: false,
+                schema: new OA\Schema(type: 'string')
+            ),
+        ],
         responses: [
             new OA\Response(
                 response: 200,
@@ -96,11 +110,23 @@ class UserCarAnnouncementController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function show(int $id): JsonResponse
+    public function show(int $id, Request $request): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
+        $this->existsValidate($id, UserCarAnnouncement::class);
+        $deviceToken = null;
 
-        return $this->successResponse($this->userCarAnnouncementManager->show($id));
+        if ($request->headers->has('Device-Token')) {
+            $deviceToken = $request->headers->get('Device-Token');
+            $this->existsValidate($deviceToken, UserDevice::class, 'deviceToken');
+        }
+
+        return $this->successResponse(
+            $this->userCarAnnouncementManager->show(
+                $id,
+                $this->getUser(),
+                $deviceToken
+            )
+        );
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -115,8 +141,11 @@ class UserCarAnnouncementController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 201,
                 description: 'Successfully.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: UserCarAnnouncementDto::class, groups: ['client'])
+                ),
             ),
             new OA\Response(
                 response: 400,
@@ -133,10 +162,10 @@ class UserCarAnnouncementController extends AbstractController
             validationGroups: ['create'],
         )] UserCarAnnouncementRequestDto $dto
     ): JsonResponse {
-        $this->userCarAnnouncementManager->create($dto, $this->getUser());
+        $data =$this->userCarAnnouncementManager->create($dto, $this->getUser());
         $this->em->flush();
 
-        return $this->emptyResponse();
+        return $this->successResponse($data);
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
@@ -199,6 +228,52 @@ class UserCarAnnouncementController extends AbstractController
     {
         $this->existsValidate($id, 'App\Entity\UserCarAnnouncement');
         $this->userCarAnnouncementManager->delete($id);
+        $this->em->flush();
+
+        return $this->emptyResponse();
+    }
+
+    #[Route(path: "/{id<\d+>}/contact", methods: ["POST"])]
+    #[OA\Post(
+        summary: 'View contact user car announcement',
+        parameters: [
+            new OA\Parameter(
+                name: 'Device-Token',
+                in: 'header',
+                description: 'Device token',
+                required: false,
+                schema: new OA\Schema(type: 'string')
+            ),
+        ],
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    #[Security(name: null)]
+    public function contact(int $id, Request $request, #[MapQueryParameter] ?bool $fromBalance = false): JsonResponse
+    {
+        $this->existsValidate($id, UserCarAnnouncement::class);
+
+        if ($this->getUser() === null && $request->headers->has('Device-Token')) {
+            $deviceToken = $request->headers->get('Device-Token');
+            $this->existsValidate($deviceToken, UserDevice::class, 'deviceToken');
+            $this->userCarAnnouncementManager->contactByDeviceToken($id, $deviceToken);
+        } else if ($this->getUser() !== null) {
+            $this->userCarAnnouncementManager->contact($id, $this->getUser(), $fromBalance);
+        } else {
+            throw new ErrorException('Announcement', 'User or device token not found');
+        }
+
         $this->em->flush();
 
         return $this->emptyResponse();

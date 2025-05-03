@@ -10,16 +10,16 @@ use App\Dto\Tariff\TariffQueryDto;
 use App\Dto\Tariff\TariffRequestDto;
 use App\Entity\Tariff;
 use App\Entity\User;
+use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
-use App\Repository\TariffRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class TariffManager
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private TariffRepository $tariffRepository,
-        private UserTariffManager $userTariffManager
+        private UserTariffManager $userTariffManager,
+        private UserTransactionManager $userTransactionManager
     ) {}
 
     public function create(TariffRequestDto $dto): void
@@ -37,7 +37,7 @@ final class TariffManager
 
     public function update(int $id, TariffRequestDto $dto): void
     {
-        $tariff = $this->tariffRepository->find($id);
+        $tariff = $this->em->getRepository(Tariff::class)->find($id);
         $tariff->setTitle($dto->title)
             ->setLimit($dto->limit)
             ->setPrice($dto->price)
@@ -49,19 +49,19 @@ final class TariffManager
 
     public function delete(int $id): void
     {
-        $tariff = $this->tariffRepository->find($id);
+        $tariff = $this->em->getRepository(Tariff::class)->find($id);
         $this->em->remove($tariff);
     }
 
     public function restore(int $id): void
     {
-        $tariff = $this->tariffRepository->find($id);
+        $tariff = $this->em->getRepository(Tariff::class)->find($id);
         $tariff->setDeletedAt(null);
     }
 
     public function list(TariffQueryDto $dto): ListResponse
     {
-        $data = $this->tariffRepository->findAllByQuery($dto);
+        $data = $this->em->getRepository(Tariff::class)->findAllByQuery($dto);
 
         \array_walk_recursive($data, function (&$entity) {
             $entity = TariffDto::fromEntity($entity);
@@ -73,7 +73,7 @@ final class TariffManager
     public function show(int $id): TariffDto
     {
         return TariffDto::fromEntity(
-            $this->tariffRepository->find($id)
+            $this->em->getRepository(Tariff::class)->find($id)
         );
     }
 
@@ -90,6 +90,11 @@ final class TariffManager
 
         $this->userTariffManager->create($user, $tariff);
         $user->setBalance($user->getBalance() - $price);
+        $this->userTransactionManager->createAndPersistForTariff(
+            $user,
+            $price,
+            $tariff->getId()
+        );
     }
 
     public function markExpiredTariffsAsInactive()

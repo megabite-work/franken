@@ -8,8 +8,7 @@ use App\Controller\AbstractController;
 use App\Dto\Identification\IdentificationDto;
 use App\Dto\Identification\IdentificationRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Service\MyID\IdentificationService;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Manager\IdentificationManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -23,8 +22,7 @@ use Symfony\Component\Routing\Annotation\Route;
 class IdentificationController extends AbstractController
 {
     public function __construct(
-        private EntityManagerInterface $em,
-        private IdentificationService $identificationService
+        private IdentificationManager $identificationManager
     ) {}
 
     #[Route('', methods: ['POST'])]
@@ -50,10 +48,7 @@ class IdentificationController extends AbstractController
     )]
     public function create(Request $request): JsonResponse
     {
-        $data = $this->identificationService->create($request->getClientIp());
-        $this->em->flush();
-
-        return $this->successResponse($data);
+        return $this->successResponse($this->identificationManager->create($request->getClientIp()));
     }
 
     #[Route(path: '/identification', methods: ['POST'])]
@@ -71,6 +66,9 @@ class IdentificationController extends AbstractController
             new OA\Response(
                 response: 200,
                 description: 'Successfully.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: IdentificationDto::class, groups: ['index']),
+                )
             ),
             new OA\Response(
                 response: 400,
@@ -85,8 +83,38 @@ class IdentificationController extends AbstractController
         #[MapRequestPayload(serializationContext: ['groups' => ['identification']], validationGroups: ['identification'])] IdentificationRequestDto $dto,
         Request $request
     ): JsonResponse {
-        $this->identificationService->identification($dto, $request->getClientIp(), $this->getUser());
+        return $this->successResponse(
+            $this->identificationManager->identification(
+                $dto,
+                $request->getClientIp(),
+                $this->getUser()
+            )
+        );
+    }
 
-        return $this->emptyResponse(Response::HTTP_OK);
+    #[Route(path: '', methods: ['GET'])]
+    #[OA\Get(
+        summary: 'Get identification by authentication user',
+        description: 'Get identification by authentication user',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: IdentificationDto::class, groups: ['index']),
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function getIdentificationByUser(): JsonResponse
+    {
+        return $this->successResponse($this->identificationManager->getIdentificationByUser($this->getUser()));
     }
 }

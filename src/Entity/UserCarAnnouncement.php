@@ -36,6 +36,8 @@ class UserCarAnnouncement
         self::STATUS_NOT_ACTIVE,
         self::STATUS_EXPIRED,
     ];
+    public const VIEW_CONTACT_SERVICE_KEY = 'ACV';
+    public const DEFAULT_EXPIRED_DAYS = 10;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -127,7 +129,7 @@ class UserCarAnnouncement
     #[ORM\Column]
     private bool $isReposition = false;
 
-    #[ORM\Column(type: "datetime_immutable")]
+    #[ORM\Column(type: "datetime_immutable", nullable: true)]
     private ?\DateTimeImmutable $sendModerationAt = null;
 
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
@@ -135,6 +137,12 @@ class UserCarAnnouncement
 
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
     private ?\DateTimeImmutable $stoppedAt = null;
+
+    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    private ?\DateTimeImmutable $payedAt = null;
+
+    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    private ?\DateTimeImmutable $acceptedAt = null;
 
     public function getId(): ?int
     {
@@ -431,36 +439,36 @@ class UserCarAnnouncement
         return $this;
     }
 
-    public function getSendModerationAt(): \DateTimeImmutable
+    public function getSendModerationAt(): ?\DateTimeImmutable
     {
         return $this->sendModerationAt;
     }
 
-    public function setSendModerationAt(\DateTimeImmutable $sendModerationAt): self
+    public function setSendModerationAt(?\DateTimeImmutable $sendModerationAt): self
     {
         $this->sendModerationAt = $sendModerationAt;
 
         return $this;
     }
 
-    public function getExpiredAt(): \DateTimeImmutable
+    public function getExpiredAt(): ?\DateTimeImmutable
     {
         return $this->expiredAt;
     }
 
-    public function setExpiredAt(\DateTimeImmutable $expiredAt): self
+    public function setExpiredAt(?\DateTimeImmutable $expiredAt): self
     {
         $this->expiredAt = $expiredAt;
 
         return $this;
     }
 
-    public function getStoppedAt(): \DateTimeImmutable
+    public function getStoppedAt(): ?\DateTimeImmutable
     {
         return $this->stoppedAt;
     }
 
-    public function setStoppedAt(\DateTimeImmutable $stoppedAt): self
+    public function setStoppedAt(?\DateTimeImmutable $stoppedAt): self
     {
         $this->stoppedAt = $stoppedAt;
 
@@ -512,6 +520,30 @@ class UserCarAnnouncement
     public function setUserCar(?UserCar $userCar): self
     {
         $this->userCar = $userCar;
+
+        return $this;
+    }
+
+    public function getPayedAt(): ?\DateTimeImmutable
+    {
+        return $this->payedAt;
+    }
+
+    public function setPayedAt(?\DateTimeImmutable $payedAt): self
+    {
+        $this->payedAt = $payedAt;
+
+        return $this;
+    }
+
+    public function getAcceptedAt(): ?\DateTimeImmutable
+    {
+        return $this->acceptedAt;
+    }
+
+    public function setAcceptedAt(?\DateTimeImmutable $acceptedAt): self
+    {
+        $this->acceptedAt = $acceptedAt;
 
         return $this;
     }
