@@ -81,7 +81,12 @@ final class RealEstateAnnouncementManager
         $user = $realEstateAnnouncement->getUser();
         $service = $realEstateAnnouncement->getService();
 
-        if ($dto->status === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_CREATED) {
+        if ($dto->status === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_EXPIRED) {
+            $realEstateAnnouncement->setSendModerationAt(new \DateTimeImmutable())->setIsReposition(true);
+        } elseif (
+            $dto->status === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION &&
+            \in_array($realEstateAnnouncement->getStatus(), [RealEstateAnnouncement::STATUS_CREATED, RealEstateAnnouncement::STATUS_REJECTED], true)
+        ) {
             if (!empty($user->getBonus()) && !empty($user->getBonus()['announcement'])) {
                 $bonus = $user->getBonus();
                 $limit = (int) $bonus['announcement'] - 1;
@@ -100,7 +105,9 @@ final class RealEstateAnnouncementManager
                     UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT,
                     $realEstateAnnouncement->getId(),
                 );
+                $realEstateAnnouncement->setPayedAt(new \DateTimeImmutable());
             }
+            $realEstateAnnouncement->setSendModerationAt(new \DateTimeImmutable())->setPayedAt(new \DateTimeImmutable());
         } elseif ($dto->status === RealEstateAnnouncement::STATUS_CREATED && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION) {
             $usertransaction = $this->em
                 ->getRepository(UserTransaction::class)
@@ -110,36 +117,44 @@ final class RealEstateAnnouncementManager
                     'user' => $user,
                     'why' => UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT,
                 ]);
+            $realEstateAnnouncement->setSendModerationAt(null)->setPayedAt(null);
             $usertransaction->setStatus(UserTransaction::STATUS_CENCELLED);
             $user->setBalance($user->getBalance() + $usertransaction->getAmount());
+        } elseif ($dto->status === RealEstateAnnouncement::STATUS_NOT_ACTIVE && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_ACTIVE) {
+            $realEstateAnnouncement->setStoppedAt(new \DateTimeImmutable());
+        } elseif ($dto->status === RealEstateAnnouncement::STATUS_DELETED) {
+            $realEstateAnnouncement->setDeletedAt(new \DateTime());
+        } elseif ($dto->status === RealEstateAnnouncement::STATUS_ACTIVE && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_NOT_ACTIVE) {
+            $realEstateAnnouncement->setStoppedAt(null);
         } elseif ($operator) {
-            if ($dto->status === RealEstateAnnouncement::STATUS_ACCEPTED && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION) {
-                $usertransaction = $this->em
-                    ->getRepository(UserTransaction::class)
-                    ->findOneBy([
-                        'type' => UserTransaction::RESERVED,
-                        'source' => $realEstateAnnouncement->getId(),
-                        'user' => $user,
-                        'why' => UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT,
-                    ]);
-                $usertransaction->setStatus(UserTransaction::STATUS_SUCCESS)->setType(UserTransaction::OUTPUT);
-                $this->userServiceManager->createAndPersist($user, $service);
-            } elseif ($dto->status === RealEstateAnnouncement::STATUS_REJECTED && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION) {
-                $usertransaction = $this->em
-                    ->getRepository(UserTransaction::class)
-                    ->findOneBy([
-                        'type' => UserTransaction::RESERVED,
-                        'source' => $realEstateAnnouncement->getId(),
-                        'user' => $user,
-                        'why' => UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT,
-                    ]);
-                $usertransaction->setStatus(UserTransaction::STATUS_CENCELLED)->setType(UserTransaction::RESERVED);
-                $user->setBalance($user->getBalance() + $usertransaction->getAmount());
-            }
-            
+            $usertransaction = $this->em
+                ->getRepository(UserTransaction::class)
+                ->findOneBy([
+                    'type' => UserTransaction::RESERVED,
+                    'source' => $realEstateAnnouncement->getId(),
+                    'user' => $user,
+                    'why' => UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT,
+                ]);
             $realEstateAnnouncement->setMessage($dto->message)->setOperator($user);
+
+            if ($dto->status === RealEstateAnnouncement::STATUS_ACCEPTED && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION) {
+                $realEstateAnnouncement->setAcceptedAt(new \DateTimeImmutable());
+                if ($realEstateAnnouncement->getPayedAt()) {
+                    $usertransaction->setStatus(UserTransaction::STATUS_SUCCESS)->setType(UserTransaction::OUTPUT);
+                    $this->userServiceManager->createAndPersist($user, $service);
+                } 
+            } elseif ($dto->status === RealEstateAnnouncement::STATUS_REJECTED && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION) {
+                if ($realEstateAnnouncement->getPayedAt()) {
+                    $usertransaction->setStatus(UserTransaction::STATUS_CENCELLED)->setType(UserTransaction::RESERVED);
+                    $user->setBalance($user->getBalance() + $usertransaction->getAmount());
+                } elseif (!empty($user->getBonus()) && isset($user->getBonus()['announcement'])) {
+                    $bonus = $user->getBonus();
+                    $bonus['announcement'] += 1;
+                    $user->setBonus($bonus);
+                }
+            }
         }
-        
+
         $realEstateAnnouncement->setStatus($dto->status);
     }
 
@@ -255,6 +270,11 @@ final class RealEstateAnnouncementManager
         } else {
             throw new ErrorException('Announcement', 'Not enough bonus');
         }
+    }
+
+    public function markExpired()
+    {
+        $this->em->getRepository(RealEstateAnnouncement::class)->markExpired();
     }
 
     private function generateSlug(string $key = 'I'): string

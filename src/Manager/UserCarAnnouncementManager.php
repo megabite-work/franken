@@ -175,6 +175,11 @@ final class UserCarAnnouncementManager
         }
     }
 
+    public function markExpired()
+    {
+        $this->em->getRepository(UserCarAnnouncement::class)->markExpired();
+    }
+
     private function incrementView(UserCarAnnouncement $announcement, User $user): void
     {
         if ($user->getId() === $announcement->getUser()->getId() || \in_array("ROLE_ADMIN", $user->getRoles(), true)) {

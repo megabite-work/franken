@@ -213,4 +213,17 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    public function markExpired()
+    {
+        $this->getEntityManager()->createQueryBuilder()
+            ->update('App\Entity\RealEstateAnnouncement', 'rea')
+            ->set('rea.expiredAt', ':expiredAt')
+            ->where('rea.acceptedAt < :now')
+            ->andWhere('rea.expiredAt IS NULL')
+            ->setParameter('expiredAt', new \DateTimeImmutable())
+            ->setParameter('now', new \DateTimeImmutable('-' . RealEstateAnnouncement::DEFAULT_EXPIRED_DAYS . ' days'))
+            ->getQuery()
+            ->execute();
+    }
 }

@@ -171,4 +171,17 @@ class UserCarAnnouncementRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    public function markExpired()
+    {
+        $this->getEntityManager()->createQueryBuilder()
+            ->update('App\Entity\UserCarAnnouncement', 'uca')
+            ->set('uca.expiredAt', ':expiredAt')
+            ->where('uca.acceptedAt < :now')
+            ->andWhere('uca.expiredAt IS NULL')
+            ->setParameter('expiredAt', new \DateTimeImmutable())
+            ->setParameter('now', new \DateTimeImmutable('-' . UserCarAnnouncement::DEFAULT_EXPIRED_DAYS . ' days'))
+            ->getQuery()
+            ->execute();
+    }
 }
