@@ -45,7 +45,7 @@ COPY ./docker/cron/root /etc/crontabs/root
 COPY --chown=www-data:www-data ./ ./
 
 RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader && \
-  composer jwt:generate && \
+  php bin/console lexik:jwt:generate-keypair --skip-if-exists && \
   chown -R www-data:www-data /var/www/html
 
 ENTRYPOINT ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]
