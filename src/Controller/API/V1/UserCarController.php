@@ -56,7 +56,6 @@ class UserCarController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function list(): JsonResponse {
         return $this->indexResponse($this->userCarManager->list($this->getUser()));
     }
@@ -88,7 +87,6 @@ class UserCarController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function show(int $id): JsonResponse
     {
         $this->existsValidate($id, UserCar::class);

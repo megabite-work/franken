@@ -7,7 +7,6 @@ namespace App\Dto\User;
 use App\Dto\Identification\IdentificationDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
 use App\Dto\RealEstate\RealEstateDto;
-use App\Dto\Service\ServiceDto;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
 use App\Dto\UserCar\UserCarDto;
 use App\Dto\UserTransaction\UserTransactionDto;
@@ -42,7 +41,6 @@ final readonly class UserDto
         public ?array $userCars = null,
         #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: UserCarAnnouncementDto::class)))]
         public ?array $userCarAnnouncements = null,
-        public ?array $services = null,
         #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: UserTransactionDto::class)))]
         public ?array $userTransactions = null,
         #[OA\Property(type: 'object', ref: new Model(type: IdentificationDto::class))]
@@ -69,7 +67,6 @@ final readonly class UserDto
                 realEstateAnnouncements: RealEstateAnnouncementDto::fromEntities($entity->getRealEstateAnnouncements()->toArray()),
                 userCars: UserCarDto::fromEntities($entity->getUserCars()->toArray()),
                 userCarAnnouncements: UserCarAnnouncementDto::fromEntities($entity->getUserCarAnnouncements()->toArray()),
-                services: ServiceDto::fromEntities($entity->getServices()->toArray()),
                 userTransactions: UserTransactionDto::fromEntities($entity->getUserTransactions()->toArray()),
                 identification: IdentificationDto::fromEntity($entity->getIdentification()),
                 isIdentified: $entity->isIdentified(),
@@ -113,8 +110,6 @@ final readonly class UserDto
                 realEstateAnnouncements: RealEstateAnnouncementDto::fromEntities($entity->getRealEstateAnnouncements()->toArray()),
                 userCars: UserCarDto::fromEntities($entity->getUserCars()->toArray()),
                 userCarAnnouncements: UserCarAnnouncementDto::fromEntities($entity->getUserCarAnnouncements()->toArray()),
-                services: ServiceDto::fromEntities($entity->getServices()->toArray()),
-                userTransactions: UserTransactionDto::fromEntities($entity->getUserTransactions()->toArray()),
                 identification: IdentificationDto::fromEntity($entity->getIdentification()),
                 isIdentified: $entity->isIdentified(),
                 bonus: $entity->getBonus(),

@@ -30,15 +30,13 @@ class UserRepository extends ServiceEntityRepository
 
     public function findById(int $id)
     {
-        $dql = 'SELECT u, i, rea, uca, re, uc, s, ut
+        $dql = 'SELECT u, i, rea, uca, re, uc
             FROM App\Entity\User u
             LEFT JOIN u.identification i
             LEFT JOIN u.realEstateAnnouncements rea
             LEFT JOIN u.userCarAnnouncements uca
             LEFT JOIN u.realEstates re
             LEFT JOIN u.userCars uc
-            LEFT JOIN u.services s
-            LEFT JOIN u.userTransactions ut
             WHERE u.id = :id';
 
         return $this->getEntityManager()

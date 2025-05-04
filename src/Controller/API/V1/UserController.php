@@ -90,7 +90,7 @@ class UserController extends AbstractController
         return $this->emptyResponse(Response::HTTP_OK);
     }
 
-    #[Route(path: "{id<\d+>}/buyed-announcements", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}/buyed-announcements", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of buyed announcements for user',
         responses: [
@@ -122,7 +122,7 @@ class UserController extends AbstractController
     public function buyedAnnouncements(int $id, UserAnnouncementAccessManager $userAnnouncementAccessManager): JsonResponse
     {
         $this->existsValidate($id, User::class);
-
+        
         return $this->indexResponse($userAnnouncementAccessManager->list($id));
     }
 
