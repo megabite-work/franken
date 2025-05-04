@@ -44,8 +44,8 @@ final class UserCarManager
         $this->userServiceManager->createAndPersist($user, $service);
         // if ($user->getBonus() === null) {
         //     $user->setBonus([
-        //         'view' => 3,
-        //         'announcement' => 1,
+        //         'view' => User::DEFAULT_VIEW_COUNT,
+        //         'post' => User::DEFAULT_POST_COUNT,
         //     ]);
         // }
 

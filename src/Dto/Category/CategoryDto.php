@@ -5,14 +5,20 @@ declare(strict_types=1);
 namespace App\Dto\Category;
 
 use App\Entity\Category;
+use Nelmio\ApiDocBundle\Attribute\Model;
+use OpenApi\Attributes as OA;
 
 final readonly class CategoryDto
 {
     public function __construct(
-        public int $id = 2,
-        public array $title = ['uz' => 'kategoriya', 'ru' => 'категория', 'uzc' => 'category'],
-        public object|array|null $parent = ['id' => 1, 'title' => ['uz' => 'kategoriya', 'ru' => 'категория', 'uzc' => 'category']],
-        public ?array $childrens = [['id' => 3, 'title' => ['uz' => 'kategoriya', 'ru' => 'категория', 'uzc' => 'category']]],
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $id = null,
+        #[OA\Property(type: 'object', example: ['uz' => 'kategoriya', 'ru' => 'категория', 'uzc' => 'category'])]
+        public ?array $title = null,
+        #[OA\Property(type: 'object', ref: new Model(type: CategoryDto::class))]
+        public ?object $parent = null,
+        #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: CategoryDto::class)))]
+        public ?array $childrens = null,
     ) {}
 
     public static function fromEntityFull(?Category $entity): ?static

@@ -2,6 +2,7 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\User;
 use App\Factory\IdentificationFactory;
 use App\Factory\UserFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -17,7 +18,7 @@ class AppFixtures extends Fixture
             [
                 'phone' => "+998911234567",
                 'username' => "user1",
-                'bonus' => ['view' => 3, 'announcement' => 1],
+                'bonus' => ['view' => User::DEFAULT_VIEW_COUNT, 'post' => User::DEFAULT_POST_COUNT],
                 'identification' => IdentificationFactory::createOne(
                     [
                         'createdAt' => new \DateTime(),

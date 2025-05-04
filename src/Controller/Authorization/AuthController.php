@@ -122,7 +122,7 @@ class AuthController extends AbstractController
     #[OA\Post(
         summary: 'Register',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: RegisterDto::class)),
+            content: new OA\JsonContent(ref: new Model(type: RegisterDto::class, groups: ['client'])),
             description: "Register data.",
             required: true
         ),
@@ -130,6 +130,9 @@ class AuthController extends AbstractController
             new OA\Response(
                 response: 201,
                 description: 'Successfully.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: UserDto::class),
+                )
             ),
             new OA\Response(
                 response: 400,
@@ -141,12 +144,12 @@ class AuthController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function register(#[MapRequestPayload] RegisterDto $dto): JsonResponse
+    public function register(#[MapRequestPayload(serializationContext: ['groups' => ['client']], validationGroups: ['client'])] RegisterDto $dto): JsonResponse
     {
-        $this->authorizationManager->register($dto);
+        $data = $this->authorizationManager->register($dto);
         $this->em->flush();
 
-        return $this->emptyResponse(Response::HTTP_CREATED);
+        return $this->successResponse($data, Response::HTTP_CREATED);
     }
 
     #[Route(path: "/pincode", methods: ["POST"])]

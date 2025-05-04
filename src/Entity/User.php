@@ -28,6 +28,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public const LANGUAGE_UZBEK_LATIN = 'uz';
     public const LANGUAGE_UZBEK_CYRILLIC = 'uzc';
     public const LANGUAGE_RUSSIAN = 'ru';
+    public const DEFAULT_VIEW_COUNT = 3;
+    public const DEFAULT_POST_COUNT = 1;
 
     public const ALL_LANGUAGES = [
         self::LANGUAGE_UZBEK_LATIN,

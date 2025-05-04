@@ -34,7 +34,7 @@ security:
   access_control:
     - { path: ^/api/auth/.+, roles: PUBLIC_ACCESS, methods: ["POST", "PATCH"] }
     - { path: ^/api/webhooks/.+, roles: PUBLIC_ACCESS, methods: ["POST"] }
-    - { path: ^/api/v1/webhooks/devices$, roles: PUBLIC_ACCESS, methods: ["POST"] }
+    - { path: ^/api/v1/devices$, roles: PUBLIC_ACCESS, methods: ["POST"] }
     - {
         path: ^/api/v1/categories($|/\d+$),
         roles: PUBLIC_ACCESS,

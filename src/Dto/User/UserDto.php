@@ -49,7 +49,7 @@ final readonly class UserDto
         public ?object $identification = null,
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isIdentified = null,
-        #[OA\Property(type: 'object', example: ['view' => 3, 'announcement' => 1])]
+        #[OA\Property(type: 'object', example: ['view' => User::DEFAULT_VIEW_COUNT, 'post' => User::DEFAULT_POST_COUNT])]
         public ?array $bonus = null,
     ) {}
 

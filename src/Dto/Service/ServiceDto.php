@@ -5,16 +5,23 @@ declare(strict_types=1);
 namespace App\Dto\Service;
 
 use App\Entity\Service;
+use OpenApi\Attributes as OA;
 
 final readonly class ServiceDto
 {
     public function __construct(
-        public int $id = 1,
-        public array $title = ['uz' => 'xizmat', 'ru' => 'сервис', 'uzc' => 'service'],
-        public ?string $image = 'https://via.placeholder.com/150',
-        public ?array $description = ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
-        public ?float $price = 10000,
-        public bool $isMain = false,
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $id = 1,
+        #[OA\Property(type: 'object', example: ['uz' => 'xizmat', 'ru' => 'сервис', 'uzc' => 'хизмат'])]
+        public ?array $title = null,
+        #[OA\Property(type: 'string', format: 'uri', example: 'https://via.placeholder.com/150')]
+        public ?string $image = null,
+        #[OA\Property(type: 'object', example: ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'])]
+        public ?array $description = null,
+        #[OA\Property(type: 'float', example: 10000)]
+        public ?float $price = null,
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $isMain = false,
     ) {}
 
     public static function fromEntity(?Service $entity): ?static

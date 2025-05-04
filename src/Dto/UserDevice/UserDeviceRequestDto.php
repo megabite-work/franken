@@ -22,8 +22,8 @@ final readonly class UserDeviceRequestDto
         #[Assert\NotBlank]
         #[Assert\Choice(choices: ["ios", "android", "web"])]
         public string $deviceType,
-        #[Assert\NotBlank()]
+        #[Assert\NotBlank]
         #[Assert\Choice(choices: User::ALL_LANGUAGES)]
-        public ?string $lang = 'uz',
+        public ?string $lang = User::LANGUAGE_UZBEK_LATIN,
     ) {}
 }

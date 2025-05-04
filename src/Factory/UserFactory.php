@@ -9,10 +9,10 @@ use Zenstruck\Foundry\Persistence\PersistentProxyObjectFactory;
 final class UserFactory extends PersistentProxyObjectFactory
 {
     public const BONUSES = [
-        ['view' => 3, 'announcement' => 1],
-        ['view' => 3],
-        ['announcement' => 1],
-        ['view' => 1],
+        ['view' => User::DEFAULT_VIEW_COUNT, 'post' => User::DEFAULT_POST_COUNT],
+        ['view' => User::DEFAULT_VIEW_COUNT],
+        ['post' => User::DEFAULT_POST_COUNT],
+        ['view' => User::DEFAULT_VIEW_COUNT - 1],
         null,
     ];
     

@@ -68,17 +68,18 @@ final class AuthorizationManager
         return true;
     }
 
-    public function register(RegisterDto $dto): void
+    public function register(RegisterDto $dto): UserDto
     {
         $user = (new User())
             ->setPhone($dto->phone)
             ->setUsername($dto->username)
             ->setFirstName($dto->firstName)
-            ->setLastName($dto->lastName)
-            ->setLang($dto->lang);
+            ->setLastName($dto->lastName);
         $user->setPassword($this->passwordHasher->hashPassword($user, $dto->password));
         $this->em->persist($user);
         $this->userDeviceManager->assignToUser($dto->deviceToken, $user);
+
+        return UserDto::fromEntity($user);
     }
 
     public function setPincode(PincodeDto $dto): void

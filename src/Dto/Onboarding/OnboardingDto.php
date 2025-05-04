@@ -10,7 +10,7 @@ final readonly class OnboardingDto
 {
     public function __construct(
         public int $id = 1,
-        public array $title = ['uz' => 'xizmat', 'ru' => 'сервис', 'uzc' => 'service'],
+        public array $title = ['uz' => 'nomlanishi', 'ru' => 'название', 'uzc' => 'номланиши'],
         public ?string $image = 'https://via.placeholder.com/150',
         public ?array $description = ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
         public ?int $order = 1,
