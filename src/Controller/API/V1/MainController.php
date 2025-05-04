@@ -10,8 +10,6 @@ use App\Controller\AbstractController;
 use App\Dto\CategoryServiceEntity\CategoryServiceEntityDto;
 use App\Dto\Onboarding\OnboardingDto;
 use App\Dto\Response\ErrorResponse;
-use App\Manager\CategoryServiceEntityManager;
-use App\Manager\OnboardingManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;

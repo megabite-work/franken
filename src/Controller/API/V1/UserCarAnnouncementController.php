@@ -18,9 +18,6 @@ use App\Dto\UserCarAnnouncement\UserCarAnnouncementRequestDto;
 use App\Entity\UserCarAnnouncement;
 use App\Entity\UserDevice;
 use App\Exception\ErrorException;
-use App\Manager\UserCarAnnouncementManager;
-use Doctrine\ORM\EntityManagerInterface;
-use Kreait\Firebase\Request\CreateUser;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -31,7 +28,6 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/user-car-announcements", format: 'json')]
 #[OA\Tag(name: 'User Car Announcement')]

@@ -15,8 +15,6 @@ use App\Dto\Message\MessageQueryDto;
 use App\Dto\Message\MessageRequestDto;
 use App\Dto\Response\ErrorResponse;
 use App\Entity\Message;
-use App\Manager\MessageManager;
-use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -24,7 +22,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/messages", format: 'json')]
 #[OA\Tag(name: 'Admin Message')]

@@ -15,8 +15,6 @@ use App\Dto\Tariff\TariffDto;
 use App\Dto\Tariff\TariffQueryDto;
 use App\Dto\Tariff\TariffRequestDto;
 use App\Entity\Tariff;
-use App\Manager\TariffManager;
-use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -24,7 +22,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/tariffs", format: 'json')]
 #[OA\Tag(name: 'Admin Tariff')]
