@@ -6,6 +6,10 @@ namespace App\Controller\Admin;
 
 use App\Action\RealEstateAnnouncement\GetAllRealEstateAnnouncementsAction;
 use App\Action\RealEstateAnnouncement\GetRealEstateAnnouncementByIdAction;
+use App\Action\RealEstateAnnouncement\UpdateStatusRealEstateAnnouncementAction;
+use App\Action\UserCarAnnouncement\GetAllUserCarAnnouncementsAction;
+use App\Action\UserCarAnnouncement\GetUserCarAnnouncementByIdAction;
+use App\Action\UserCarAnnouncement\UpdateStatusUserCarAnnouncementAction;
 use App\Controller\AbstractController;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
@@ -13,6 +17,7 @@ use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementUpdateStatusDto;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
+use App\Dto\UserCarAnnouncement\UserCarAnnouncementUpdateStatusDto;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserCarAnnouncement;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -64,7 +69,7 @@ class AnnouncementController extends AbstractController
     ): JsonResponse {
         return $this->indexResponse($action($dto));
     }
-    
+
     #[Route(path: "/user-cars", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of user car announcements',
@@ -95,9 +100,13 @@ class AnnouncementController extends AbstractController
         ]
     )]
     public function listUserCars(
-        #[MapQueryString(serializationContext: ['groups' => ['admin']], validationGroups: ['admin'])] UserCarAnnouncementQueryDto $dto
+        #[MapQueryString(
+            serializationContext: ['groups' => ['admin']],
+            validationGroups: ['admin']
+        )] UserCarAnnouncementQueryDto $dto,
+        GetAllUserCarAnnouncementsAction $action
     ): JsonResponse {
-        return $this->indexResponse($this->userCarAnnouncementManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}/real-estates", methods: ["GET"])]
@@ -161,11 +170,11 @@ class AnnouncementController extends AbstractController
             ),
         ]
     )]
-    public function showUserCar(int $id): JsonResponse
+    public function showUserCar(int $id, GetUserCarAnnouncementByIdAction $action): JsonResponse
     {
         $this->existsValidate($id, UserCarAnnouncement::class);
 
-        return $this->successResponse($this->userCarAnnouncementManager->show($id, $this->getUser()));
+        return $this->successResponse($action($id, $this->getUser()));
     }
 
     #[Route(path: "/real-estates/{id<\d+>}/status", methods: ["PATCH"])]
@@ -192,17 +201,56 @@ class AnnouncementController extends AbstractController
             ),
         ]
     )]
-    public function updateStatus(
+    public function updateStatusRealEstate(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['admin']],
             validationGroups: ['admin']
         )]
         RealEstateAnnouncementUpdateStatusDto $dto,
-        int $id
+        int $id,
+        UpdateStatusRealEstateAnnouncementAction $action
     ): JsonResponse {
         $this->existsValidate($id, RealEstateAnnouncement::class);
-        $this->realEstateAnnouncementManager->updateStatus($id, $dto);
-        $this->em->flush();
+        $action($id, $dto);
+
+        return $this->emptyResponse();
+    }
+
+    #[Route(path: "/user-cars/{id<\d+>}/status", methods: ["PATCH"])]
+    #[OA\Patch(
+        summary: 'Update user car announcement',
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(
+                ref: new Model(type: UserCarAnnouncementUpdateStatusDto::class, groups: ['admin'])
+            ),
+            description: "User car announcement data.",
+            required: true
+        ),
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function updateStatusUserCar(
+        #[MapRequestPayload(
+            serializationContext: ['groups' => ['admin']],
+            validationGroups: ['admin']
+        )]
+        UserCarAnnouncementUpdateStatusDto $dto,
+        int $id,
+        UpdateStatusUserCarAnnouncementAction $action
+    ): JsonResponse {
+        $this->existsValidate($id, UserCarAnnouncement::class);
+        $action($id, $dto);
 
         return $this->emptyResponse();
     }
