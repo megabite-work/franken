@@ -4,32 +4,27 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Action\Onboarding\CreateOnboardingAction;
+use App\Action\Onboarding\DeleteOnboardingAction;
+use App\Action\Onboarding\GetAllOnboardingsAction;
+use App\Action\Onboarding\GetOnboardingByIdAction;
+use App\Action\Onboarding\UpdateOnboardingAction;
 use App\Controller\AbstractController;
 use App\Dto\Onboarding\OnboardingDto;
 use App\Dto\Onboarding\OnboardingRequestDto;
 use App\Dto\Response\ErrorResponse;
 use App\Entity\Onboarding;
-use App\Manager\OnboardingManager;
-use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/onboarding", format: 'json')]
 #[OA\Tag(name: 'Admin Onboarding')]
 class OnboardingController extends AbstractController
 {
-    public function __construct(
-        private OnboardingManager $onboardingManager,
-        private EntityManagerInterface $em,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of Onboardings',
@@ -59,9 +54,9 @@ class OnboardingController extends AbstractController
             ),
         ]
     )]
-    public function list(): JsonResponse
+    public function list(GetAllOnboardingsAction $action): JsonResponse
     {
-        return $this->indexResponse($this->onboardingManager->list());
+        return $this->indexResponse($action());
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -91,11 +86,11 @@ class OnboardingController extends AbstractController
             ),
         ]
     )]
-    public function show(int $id): JsonResponse
+    public function show(int $id, GetOnboardingByIdAction $action): JsonResponse
     {
         $this->existsValidate($id, Onboarding::class);
 
-        return $this->successResponse($this->onboardingManager->show($id));
+        return $this->successResponse($action($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -110,8 +105,18 @@ class OnboardingController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 201,
                 description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'object',
+                            ref: new Model(type: OnboardingDto::class),
+                        )
+                    ]
+                )
             ),
             new OA\Response(
                 response: 400,
@@ -126,12 +131,10 @@ class OnboardingController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-        )] OnboardingRequestDto $dto
+        )] OnboardingRequestDto $dto,
+        CreateOnboardingAction $action
     ): JsonResponse {
-        $this->onboardingManager->create($dto);
-        $this->em->flush();
-
-        return $this->emptyResponse();
+        return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
@@ -164,11 +167,11 @@ class OnboardingController extends AbstractController
             validationGroups: ['update']
         )]
         OnboardingRequestDto $dto,
-        int $id
+        int $id,
+        UpdateOnboardingAction $action
     ): JsonResponse {
         $this->existsValidate($id, Onboarding::class);
-        $this->onboardingManager->update($id, $dto);
-        $this->em->flush();
+        $action($id, $dto);
 
         return $this->emptyResponse();
     }
@@ -190,11 +193,10 @@ class OnboardingController extends AbstractController
             ),
         ]
     )]
-    public function delete(int $id): JsonResponse
+    public function delete(int $id, DeleteOnboardingAction $action): JsonResponse
     {
         $this->existsValidate($id, Onboarding::class);
-        $this->onboardingManager->delete($id);
-        $this->em->flush();
+        $action($id);
 
         return $this->emptyResponse();
     }

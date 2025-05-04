@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\API\V1;
 
 use App\Action\CategoryService\GetCategoryAndMainServicesAction;
+use App\Action\Onboarding\GetAllOnboardingsAction;
 use App\Controller\AbstractController;
 use App\Dto\CategoryServiceEntity\CategoryServiceEntityDto;
 use App\Dto\Onboarding\OnboardingDto;
@@ -130,8 +131,8 @@ class MainController extends AbstractController
             ),
         ]
     )]
-    public function list(OnboardingManager $onboardingManager): JsonResponse
+    public function list(GetAllOnboardingsAction $action): JsonResponse
     {
-        return $this->indexResponse($onboardingManager->list());
+        return $this->indexResponse($action());
     }
 }
