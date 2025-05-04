@@ -2,29 +2,21 @@
 
 namespace App\Controller\API\V1;
 
+use App\Action\Location\GetAllLocationsAction;
 use App\Controller\AbstractController;
 use App\Dto\Location\LocationDto;
 use App\Dto\Location\LocationQueryDto;
 use App\Dto\Response\ErrorResponse;
-use App\Manager\LocationManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route('/locations', format: 'json')]
 #[OA\Tag(name: 'Location')]
 final class LocationController extends AbstractController
 {
-    public function __construct(
-        private LocationManager $locationManager,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of locations',
@@ -54,8 +46,8 @@ final class LocationController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] LocationQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] LocationQueryDto $dto, GetAllLocationsAction $action): JsonResponse
     {
-        return $this->indexResponse($this->locationManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
 }

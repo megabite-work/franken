@@ -15,7 +15,7 @@ final class DeleteAttributeAction
 
     public function __invoke(int $id): void
     {
-        $attribute = $this->em->getRepository(Attribute::class)->find($id);
+        $attribute = $this->em->find(Attribute::class, $id);
         $this->em->remove($attribute);
         $this->em->flush();
     }

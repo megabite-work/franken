@@ -2,6 +2,8 @@
 
 namespace App\Command;
 
+use App\Action\Location\CreateLocationAction;
+use App\Action\Location\GetLocationByCodeAction;
 use App\Manager\LocationManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -18,9 +20,9 @@ class MyIDLocationImportCommand extends Command
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private LocationManager $locationManager
-        )
-    {
+        private GetLocationByCodeAction $getLocationByCodeAction,
+        private CreateLocationAction $createLocationAction
+    ) {
         parent::__construct();
     }
 
@@ -57,22 +59,29 @@ class MyIDLocationImportCommand extends Command
                     continue;
                 }
 
-                if ($this->locationManager->findLocationByCode($data[3])) {
+                if (($this->getLocationByCodeAction)($data[3])) {
                     continue;
                 }
 
                 $parent = null;
                 if ($data[4]) {
-                    $parent = $this->locationManager->findLocationByCode($data[4]);
+                    $parent = ($this->getLocationByCodeAction)($data[4]);
 
                     if (!$parent) {
-                        $parent = $this->locationManager->create(['uz' => $data[1], 'uzc' => $data[0], 'ru' => $data[2]], $data[3]);
+                        $parent = ($this->createLocationAction)(
+                            ['uz' => $data[1], 'uzc' => $data[0], 'ru' => $data[2]],
+                            $data[3]
+                        );
                     }
                 }
 
-                $location = $this->locationManager->create(['uz' => $data[1], 'uzc' => $data[0], 'ru' => $data[2]], $data[3], $parent);
+                $location = ($this->createLocationAction)(
+                    ['uz' => $data[1], 'uzc' => $data[0], 'ru' => $data[2]],
+                    $data[3],
+                    $parent
+                );
             }
-            
+
             \fclose($handle);
         }
         $output->writeln('Locations imported. How many: ' . $row);

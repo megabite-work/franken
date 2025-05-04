@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
+use App\Action\CategoryService\GetCategoryAndMainServicesAction;
 use App\Controller\AbstractController;
 use App\Dto\CategoryServiceEntity\CategoryServiceEntityDto;
 use App\Dto\Onboarding\OnboardingDto;
@@ -49,9 +50,9 @@ class MainController extends AbstractController
             ),
         ]
     )]
-    public function main(CategoryServiceEntityManager $categoryServiceEntityManager): JsonResponse
+    public function main(GetCategoryAndMainServicesAction $action): JsonResponse
     {
-        return $this->indexResponse($categoryServiceEntityManager->getMainServices());
+        return $this->indexResponse($action());
     }
 
     #[Route('/languages', methods: ['GET'])]

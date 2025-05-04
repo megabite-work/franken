@@ -4,30 +4,24 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
+use App\Action\Message\GetAllMessagesAction;
+use App\Action\Message\GetMessageByIdAction;
 use App\Controller\AbstractController;
 use App\Dto\Message\MessageDto;
 use App\Dto\Message\MessageQueryDto;
 use App\Dto\Response\ErrorResponse;
-use App\Manager\MessageManager;
+use App\Entity\Message;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/messages", format: 'json')]
 #[OA\Tag(name: 'Message')]
 class MessageController extends AbstractController
 {
-    public function __construct(
-        private MessageManager $messageManager,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of messages',
@@ -58,9 +52,10 @@ class MessageController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] MessageQueryDto $dto): JsonResponse
+
+    public function list(#[MapQueryString] MessageQueryDto $dto, GetAllMessagesAction $action): JsonResponse
     {
-        return $this->indexResponse($this->messageManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -91,10 +86,10 @@ class MessageController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function show(int $id): JsonResponse
+    public function show(int $id, GetMessageByIdAction $action): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Message');
+        $this->existsValidate($id, Message::class);
 
-        return $this->successResponse($this->messageManager->show($id));
+        return $this->successResponse($action($id));
     }
 }

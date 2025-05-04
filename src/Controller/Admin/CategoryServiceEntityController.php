@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Action\CategoryService\DeleteCategoryServiceAction;
+use App\Action\CategoryService\GetAllCategoryServicesAction;
+use App\Action\CategoryService\GetCategoryServiceByIdAction;
+use App\Action\CategoryService\UpsertCategoryServiceAction;
 use App\Controller\AbstractController;
 use App\Dto\CategoryServiceEntity\CategoryServiceEntityDto;
 use App\Dto\CategoryServiceEntity\CategoryServiceEntityQueryDto;
 use App\Dto\CategoryServiceEntity\CategoryServiceEntityRequestDto;
 use App\Dto\Response\ErrorResponse;
 use App\Entity\CategoryServiceEntity;
-use App\Manager\CategoryServiceEntityManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -18,19 +21,11 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/category-services", format: 'json')]
 #[OA\Tag(name: 'Admin Category Service')]
 class CategoryServiceEntityController extends AbstractController
 {
-    public function __construct(
-        private CategoryServiceEntityManager $categoryServiceEntityManager,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of category services',
@@ -61,9 +56,9 @@ class CategoryServiceEntityController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] CategoryServiceEntityQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] CategoryServiceEntityQueryDto $dto, GetAllCategoryServicesAction $action): JsonResponse
     {
-        return $this->indexResponse($this->categoryServiceEntityManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -94,11 +89,11 @@ class CategoryServiceEntityController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function show(int $id): JsonResponse
+    public function show(int $id, GetCategoryServiceByIdAction $action): JsonResponse
     {
         $this->existsValidate($id, CategoryServiceEntity::class);
 
-        return $this->successResponse($this->categoryServiceEntityManager->show($id));
+        return $this->successResponse($action($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -134,9 +129,10 @@ class CategoryServiceEntityController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['upsert']],
             validationGroups: ['upsert']
-        )] CategoryServiceEntityRequestDto $dto
+        )] CategoryServiceEntityRequestDto $dto,
+        UpsertCategoryServiceAction $action
     ): JsonResponse {
-        return $this->successResponse($this->categoryServiceEntityManager->upsert($dto));
+        return $this->successResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
@@ -156,10 +152,10 @@ class CategoryServiceEntityController extends AbstractController
             ),
         ]
     )]
-    public function delete(int $id): JsonResponse
+    public function delete(int $id, DeleteCategoryServiceAction $action): JsonResponse
     {
         $this->existsValidate($id, CategoryServiceEntity::class);
-        $this->categoryServiceEntityManager->delete($id);
+        $action($id);
 
         return $this->emptyResponse();
     }
