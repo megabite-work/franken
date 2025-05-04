@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Action\Tariff\CreateTariffAction;
+use App\Action\Tariff\DeleteTariffAction;
+use App\Action\Tariff\GetAllTariffsAction;
+use App\Action\Tariff\GetTariffByIdAction;
+use App\Action\Tariff\UpdateTariffAction;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\Tariff\TariffDto;
@@ -25,14 +30,6 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 #[OA\Tag(name: 'Admin Tariff')]
 class TariffController extends AbstractController
 {
-    public function __construct(
-        private TariffManager $tariffManager,
-        private EntityManagerInterface $em,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of tariffs',
@@ -62,9 +59,9 @@ class TariffController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] TariffQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] TariffQueryDto $dto, GetAllTariffsAction $action): JsonResponse
     {
-        return $this->indexResponse($this->tariffManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -94,11 +91,11 @@ class TariffController extends AbstractController
             ),
         ]
     )]
-    public function show(int $id): JsonResponse
+    public function show(int $id, GetTariffByIdAction $action): JsonResponse
     {
         $this->existsValidate($id, Tariff::class);
 
-        return $this->successResponse($this->tariffManager->show($id));
+        return $this->successResponse($action($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -115,6 +112,16 @@ class TariffController extends AbstractController
             new OA\Response(
                 response: 201,
                 description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'object',
+                            ref: new Model(type: TariffDto::class),
+                        )
+                    ]
+                )
             ),
             new OA\Response(
                 response: 400,
@@ -129,12 +136,10 @@ class TariffController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-        )] TariffRequestDto $dto
+        )] TariffRequestDto $dto,
+        CreateTariffAction $action
     ): JsonResponse {
-        $this->tariffManager->create($dto);
-        $this->em->flush();
-
-        return $this->emptyResponse(Response::HTTP_CREATED);
+        return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
@@ -167,11 +172,11 @@ class TariffController extends AbstractController
             validationGroups: ['update']
         )]
         TariffRequestDto $dto,
-        int $id
+        int $id,
+        UpdateTariffAction $action
     ): JsonResponse {
         $this->existsValidate($id, Tariff::class);
-        $this->tariffManager->update($id, $dto);
-        $this->em->flush();
+        $action($id, $dto);
 
         return $this->emptyResponse();
     }
@@ -193,38 +198,10 @@ class TariffController extends AbstractController
             ),
         ]
     )]
-    public function delete(int $id): JsonResponse
+    public function delete(int $id, DeleteTariffAction $action): JsonResponse
     {
         $this->existsValidate($id, Tariff::class);
-        $this->tariffManager->delete($id);
-        $this->em->flush();
-
-        return $this->emptyResponse();
-    }
-
-    #[Route(path: "/{id<\d+>}/restore", methods: ["PATCH"])]
-    #[OA\Patch(
-        summary: 'Restore soft deleted tariff',
-        responses: [
-            new OA\Response(
-                response: 204,
-                description: 'Successfully.',
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function restore(int $id): JsonResponse
-    {
-        $this->em->getFilters()->disable('softdeleteable');
-        $this->existsValidate($id, Tariff::class);
-        $this->tariffManager->restore($id);
-        $this->em->flush();
+        $action($id);
 
         return $this->emptyResponse();
     }

@@ -4,32 +4,25 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
+use App\Action\Tariff\BuyTariffAction;
+use App\Action\Tariff\GetAllTariffsAction;
+use App\Action\Tariff\GetTariffByIdAction;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\Tariff\TariffDto;
 use App\Dto\Tariff\TariffQueryDto;
 use App\Entity\Tariff;
-use App\Manager\TariffManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/tariffs", format: 'json')]
 #[OA\Tag(name: 'Tariff')]
 class TariffController extends AbstractController
 {
-    public function __construct(
-        private TariffManager $tariffManager,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of tariffs',
@@ -60,9 +53,9 @@ class TariffController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] TariffQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] TariffQueryDto $dto, GetAllTariffsAction $action): JsonResponse
     {
-        return $this->indexResponse($this->tariffManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -93,11 +86,11 @@ class TariffController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function show(int $id): JsonResponse
+    public function show(int $id, GetTariffByIdAction $action): JsonResponse
     {
         $this->existsValidate($id, Tariff::class);
 
-        return $this->successResponse($this->tariffManager->show($id));
+        return $this->successResponse($action($id));
     }
 
     #[Route(path: "/{id<\d+>}/buy", methods: ["POST"])]
@@ -105,7 +98,7 @@ class TariffController extends AbstractController
         summary: 'Buy Tariff',
         responses: [
             new OA\Response(
-                response: 200,
+                response: 204,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -117,11 +110,11 @@ class TariffController extends AbstractController
             ),
         ]
     )]
-    public function buy(int $id): JsonResponse
+    public function buy(int $id, BuyTariffAction $action): JsonResponse
     {
         $this->existsValidate($id, Tariff::class);
-        $this->tariffManager->buy($id, $this->getUser());
+        $action($id, $this->getUser());
 
-        return $this->emptyResponse(Response::HTTP_OK);
+        return $this->emptyResponse();
     }
 }
