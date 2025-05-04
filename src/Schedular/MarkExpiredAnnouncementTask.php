@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Schedular;
 
-use App\Manager\RealEstateAnnouncementManager;
+use App\Action\RealEstateAnnouncement\MarkExpiredRealEstateAnnouncementAction;
 use App\Manager\UserCarAnnouncementManager;
 use Symfony\Component\Scheduler\Attribute\AsCronTask;
 
@@ -12,13 +12,13 @@ use Symfony\Component\Scheduler\Attribute\AsCronTask;
 final class MarkExpiredAnnouncementTask
 {
     public function __construct(
-        private RealEstateAnnouncementManager $realEstateAnnouncementManager,
+        private MarkExpiredRealEstateAnnouncementAction $markExpiredRealEstateAnnouncementAction,
         private UserCarAnnouncementManager $userCarAnnouncementManager
     ) {}
 
     public function __invoke()
     {
-        $this->realEstateAnnouncementManager->markExpired();
+        ($this->markExpiredRealEstateAnnouncementAction)();
         $this->userCarAnnouncementManager->markExpired();
     }
 }

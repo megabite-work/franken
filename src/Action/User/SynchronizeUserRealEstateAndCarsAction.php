@@ -6,12 +6,12 @@ namespace App\Action\User;
 
 use App\Action\UserCar\UpsertRealEstateAction;
 use App\Action\UserCar\UpsertUserCarAction;
-use App\Action\UserService\CreateAndPersistUserServiceAction;
-use App\Action\UserTransaction\CreateAndPersistUserTransactionAction;
 use App\Entity\RealEstate;
 use App\Entity\Service;
 use App\Entity\User;
 use App\Exception\ErrorException;
+use App\Manager\UserServiceManager;
+use App\Manager\UserTransactionManager;
 use App\Service\Hamkor\HamkorResponse;
 use App\Service\Hamkor\HamkorService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -21,10 +21,10 @@ final class SynchronizeUserRealEstateAndCarsAction
     public function __construct(
         private EntityManagerInterface $em,
         private HamkorService $hamkorService,
-        private CreateAndPersistUserTransactionAction $createAndPersistUserTransactionAction,
-        private CreateAndPersistUserServiceAction $createAndPersistUserServiceAction,
         private UpsertRealEstateAction $upsertRealEstateAction,
-        private UpsertUserCarAction $upsertUserCarAction
+        private UpsertUserCarAction $upsertUserCarAction,
+        private UserTransactionManager $userTransactionManager,
+        private UserServiceManager $userServiceManager,
     ) {}
 
     public function __invoke(User $user): array
@@ -41,8 +41,8 @@ final class SynchronizeUserRealEstateAndCarsAction
         // $hamkorResponse = $this->hamkorService->getRealEstateAndTransport($user->getIdentification()->getIdentifier());
         $hamkorResponse = $this->getMockData($user->getIdentification()->getId());
         $user->setBalance($user->getBalance() - $service->getPrice());
-        ($this->createAndPersistUserTransactionAction)($user, $service->getPrice(), $service->getId());
-        ($this->createAndPersistUserServiceAction)($user, $service);
+        $this->userTransactionManager->createAndPersistForService($user, $service->getPrice(), $service->getId());
+        $this->userServiceManager->createAndPersist($user, $service);
         if (!isset($user->getBonus()['announcement'])) {
             $bonus = $user->getBonus();
             $bonus['announcement'] = 1;

@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
+use App\Action\RealEstateAnnouncement\CreateRealEstateAnnouncementAction;
+use App\Action\RealEstateAnnouncement\DeleteRealEstateAnnouncementAction;
+use App\Action\RealEstateAnnouncement\GetAllRealEstateAnnouncementsAction;
+use App\Action\RealEstateAnnouncement\GetRealEstateAnnouncementByIdAction;
+use App\Action\RealEstateAnnouncement\UpdateRealEstateAnnouncementAction;
+use App\Action\RealEstateAnnouncement\UpdateStatusRealEstateAnnouncementAction;
+use App\Action\RealEstateAnnouncement\ViewContactRealEstateAnnouncementAction;
 use App\Controller\AbstractController;
 use App\Dto\RealEstateAnnouncement\MarketDto;
 use App\Dto\RealEstateAnnouncement\MetroStationDto;
@@ -15,8 +22,6 @@ use App\Dto\Response\ErrorResponse;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserDevice;
 use App\Exception\ErrorException;
-use App\Manager\RealEstateAnnouncementManager;
-use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -27,20 +32,11 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/real-estate-announcements", format: 'json')]
 #[OA\Tag(name: 'Real Estate Announcement')]
 class RealEstateAnnouncementController extends AbstractController
 {
-    public function __construct(
-        private RealEstateAnnouncementManager $realEstateAnnouncementManager,
-        private EntityManagerInterface $em,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of real estate announcements',
@@ -72,9 +68,13 @@ class RealEstateAnnouncementController extends AbstractController
     )]
     #[Security(name: null)]
     public function list(
-        #[MapQueryString(serializationContext: ['groups' => ['client']], validationGroups: ['client'])] RealEstateAnnouncementQueryDto $dto
+        #[MapQueryString(
+            serializationContext: ['groups' => ['client']],
+            validationGroups: ['client']
+        )] RealEstateAnnouncementQueryDto $dto,
+        GetAllRealEstateAnnouncementsAction $action
     ): JsonResponse {
-        return $this->indexResponse($this->realEstateAnnouncementManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -114,7 +114,7 @@ class RealEstateAnnouncementController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function show(int $id, Request $request): JsonResponse
+    public function show(int $id, Request $request, GetRealEstateAnnouncementByIdAction $action): JsonResponse
     {
         $this->existsValidate($id, RealEstateAnnouncement::class);
 
@@ -124,13 +124,7 @@ class RealEstateAnnouncementController extends AbstractController
             $this->existsValidate($deviceToken, UserDevice::class, 'deviceToken');
         }
 
-        return $this->successResponse(
-            $this->realEstateAnnouncementManager->show(
-                $id,
-                $this->getUser(),
-                $deviceToken
-            )
-        );
+        return $this->successResponse($action($id, $this->getUser(), $deviceToken));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -164,12 +158,10 @@ class RealEstateAnnouncementController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-        )] RealEstateAnnouncementRequestDto $dto
+        )] RealEstateAnnouncementRequestDto $dto,
+        CreateRealEstateAnnouncementAction $action
     ): JsonResponse {
-        $data = $this->realEstateAnnouncementManager->create($dto, $this->getUser());
-        $this->em->flush();
-
-        return $this->successResponse($data);
+        return $this->successResponse($action($dto, $this->getUser()), Response::HTTP_CREATED);
     }
 
     #[Route(path: "/{id<\d+>}/status", methods: ["PATCH"])]
@@ -202,11 +194,11 @@ class RealEstateAnnouncementController extends AbstractController
             validationGroups: ['client']
         )]
         RealEstateAnnouncementUpdateStatusDto $dto,
-        int $id
+        int $id,
+        UpdateStatusRealEstateAnnouncementAction $action
     ): JsonResponse {
         $this->existsValidate($id, RealEstateAnnouncement::class);
-        $this->realEstateAnnouncementManager->updateStatus($id, $dto);
-        $this->em->flush();
+        $action($id, $dto);
 
         return $this->emptyResponse();
     }
@@ -241,11 +233,11 @@ class RealEstateAnnouncementController extends AbstractController
             validationGroups: ['update']
         )]
         RealEstateAnnouncementRequestDto $dto,
-        int $id
+        int $id,
+        UpdateRealEstateAnnouncementAction $action
     ): JsonResponse {
         $this->existsValidate($id, RealEstateAnnouncement::class);
-        $this->realEstateAnnouncementManager->update($id, $dto);
-        $this->em->flush();
+        $action($id, $dto);
 
         return $this->emptyResponse();
     }
@@ -267,11 +259,10 @@ class RealEstateAnnouncementController extends AbstractController
             ),
         ]
     )]
-    public function delete(int $id): JsonResponse
+    public function delete(int $id, DeleteRealEstateAnnouncementAction $action): JsonResponse
     {
         $this->existsValidate($id, RealEstateAnnouncement::class);
-        $this->realEstateAnnouncementManager->delete($id);
-        $this->em->flush();
+        $action($id);
 
         return $this->emptyResponse();
     }
@@ -303,21 +294,19 @@ class RealEstateAnnouncementController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function contact(int $id, Request $request, #[MapQueryParameter] ?bool $fromBalance = false): JsonResponse
+    public function contact(int $id, Request $request, ViewContactRealEstateAnnouncementAction $action, #[MapQueryParameter] ?bool $fromBalance = false): JsonResponse
     {
         $this->existsValidate($id, RealEstateAnnouncement::class);
 
         if ($this->getUser() === null && $request->headers->has('Device-Token')) {
             $deviceToken = $request->headers->get('Device-Token');
             $this->existsValidate($deviceToken, UserDevice::class, 'deviceToken');
-            $this->realEstateAnnouncementManager->contactByDeviceToken($id, $deviceToken);
+            $action->contactByDeviceToken($id, $deviceToken);
         } else if ($this->getUser() !== null) {
-            $this->realEstateAnnouncementManager->contact($id, $this->getUser(), $fromBalance);
+            $action->contact($id, $this->getUser(), $fromBalance);
         } else {
             throw new ErrorException('Announcement', 'User or device token not found');
         }
-
-        $this->em->flush();
 
         return $this->emptyResponse();
     }

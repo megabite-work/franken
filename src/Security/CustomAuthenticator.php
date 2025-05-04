@@ -17,6 +17,7 @@ use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Security\Http\Authentication\AuthenticationFailureHandlerInterface;
 use Symfony\Component\Security\Http\Authenticator\InteractiveAuthenticatorInterface;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Credentials\CustomCredentials;
@@ -35,7 +36,7 @@ class CustomAuthenticator implements InteractiveAuthenticatorInterface
         private HttpUtils $httpUtils,
         private UserProvider $userProvider,
         private AuthenticationSuccessHandler $successHandler,
-        private AuthenticationFailureHandler $failureHandler,
+        private ?AuthenticationFailureHandlerInterface $failureHandler = null,
         array $options = [],
         ?PropertyAccessorInterface $propertyAccessor = null,
     ) {
@@ -110,7 +111,7 @@ class CustomAuthenticator implements InteractiveAuthenticatorInterface
                 $errorMessage = strtr($exception->getMessageKey(), $exception->getMessageData());
             }
 
-            return new JsonResponse(['error' => $errorMessage], Response::HTTP_UNAUTHORIZED);
+            return new JsonResponse(['error' => [['path' => 'Authorization', 'error' => $errorMessage]]], Response::HTTP_UNAUTHORIZED);
         }
 
         return $this->failureHandler->onAuthenticationFailure($request, $exception);

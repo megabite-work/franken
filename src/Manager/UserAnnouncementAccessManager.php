@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace App\Manager;
 
-use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
-use App\Dto\Response\ListResponse;
-use App\Dto\UserAnnouncementAccess\UserAnnouncementAccessDto;
-use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\User;
 use App\Entity\UserAnnouncementAccess;
@@ -78,39 +74,5 @@ final class UserAnnouncementAccessManager
                     ? UserAnnouncementAccess::TYPE_REAL_ESTATE
                     : UserAnnouncementAccess::TYPE_USER_CAR,
             );
-    }
-
-    public function list(int $id): ListResponse
-    {
-        $user = $this->em->getReference(User::class, $id);
-        $realEstates = [];
-        $userCars = [];
-        $data = $this->em
-            ->getRepository(UserAnnouncementAccess::class)
-            ->findBy(['user' => $user]);
-
-        foreach ($data as $access) {
-            if ($access->getType() === UserAnnouncementAccess::TYPE_REAL_ESTATE) {
-                $realEstates[] = $access->getAnnouncementId();
-            } else {
-                $userCars[] = $access->getAnnouncementId();
-            }
-        }
-
-        $realEstateAnnouncements = $this->em->getRepository(RealEstateAnnouncement::class)->findAllIndexedById($realEstates);
-        $userCarAnnouncements = $this->em->getRepository(UserCarAnnouncement::class)->findAllIndexedById($userCars);
-
-        \array_walk_recursive($data, function (&$entity) use ($realEstateAnnouncements, $userCarAnnouncements) {
-            $announcement = null;
-            if ($entity->getType() === UserAnnouncementAccess::TYPE_REAL_ESTATE) {
-                $announcement = $realEstateAnnouncements[$entity->getAnnouncementId()] ? RealEstateAnnouncementDto::fromEntity($realEstateAnnouncements[$entity->getAnnouncementId()]) : null;
-            } else {
-                $announcement = $userCarAnnouncements[$entity->getAnnouncementId()] ? UserCarAnnouncementDto::fromEntity($userCarAnnouncements[$entity->getAnnouncementId()]) : null;
-            }
-
-            $entity = UserAnnouncementAccessDto::fromEntity($entity, $announcement);
-        });
-
-        return new ListResponse($data);
     }
 }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Action\RealEstateAnnouncement\GetAllRealEstateAnnouncementsAction;
+use App\Action\RealEstateAnnouncement\GetRealEstateAnnouncementByIdAction;
 use App\Controller\AbstractController;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
@@ -13,30 +15,17 @@ use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserCarAnnouncement;
-use App\Manager\RealEstateAnnouncementManager;
-use App\Manager\UserCarAnnouncementManager;
-use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/announcements", format: 'json')]
 #[OA\Tag(name: 'Admin Announcements')]
 class AnnouncementController extends AbstractController
 {
-    public function __construct(
-        private RealEstateAnnouncementManager $realEstateAnnouncementManager,
-        private UserCarAnnouncementManager $userCarAnnouncementManager,
-        private EntityManagerInterface $em,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "/real-estates", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of real estate announcements',
@@ -67,10 +56,15 @@ class AnnouncementController extends AbstractController
         ]
     )]
     public function listRealEstates(
-        #[MapQueryString(serializationContext: ['groups' => ['admin']], validationGroups: ['admin'])] RealEstateAnnouncementQueryDto $dto
+        #[MapQueryString(
+            serializationContext: ['groups' => ['admin']],
+            validationGroups: ['admin']
+        )] RealEstateAnnouncementQueryDto $dto,
+        GetAllRealEstateAnnouncementsAction $action
     ): JsonResponse {
-        return $this->indexResponse($this->realEstateAnnouncementManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
+    
     #[Route(path: "/user-cars", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of user car announcements',
@@ -133,11 +127,11 @@ class AnnouncementController extends AbstractController
             ),
         ]
     )]
-    public function showRealEstate(int $id): JsonResponse
+    public function showRealEstate(int $id, GetRealEstateAnnouncementByIdAction $action): JsonResponse
     {
         $this->existsValidate($id, RealEstateAnnouncement::class);
 
-        return $this->successResponse($this->realEstateAnnouncementManager->show($id, $this->getUser()));
+        return $this->successResponse($action($id, $this->getUser()));
     }
 
     #[Route(path: "/{id<\d+>}/user-cars", methods: ["GET"])]
