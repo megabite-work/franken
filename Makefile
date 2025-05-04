@@ -94,8 +94,13 @@ deploy:
 	docker compose up --force-recreate --build -d
 	@echo "Delete old image"
 	docker image prune -f
-	@echo "Migrate database"
+	# @echo "Migrate database"
+	# @$(APP) php ./bin/console d:m:m -n
+	# @echo "Done"
+	@$(APP) php ./bin/console d:d:d --force
+	@$(APP) php ./bin/console d:d:c
 	@$(APP) php ./bin/console d:m:m -n
-	@echo "Done"
+	@$(APP) php ./bin/console d:f:l -n
+	@$(APP) php ./bin/console app:myid-location:import --file=data/myid_locations.csv
 
 .PHONY: deploy
