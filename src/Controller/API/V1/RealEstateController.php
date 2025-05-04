@@ -95,38 +95,4 @@ class RealEstateController extends AbstractController
 
         return $this->successResponse($this->realEstateManager->show($id, $this->getUser()));
     }
-
-    #[Route(path: "/fetch", methods: ["POST"])]
-    #[OA\Get(
-        summary: 'Synchronize real estate',
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: 'Successfully.',
-                content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'data',
-                            type: 'array',
-                            items: new OA\Items(
-                                ref: new Model(type: RealEstateDto::class),
-                            )
-                        )
-                    ]
-                )
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function fetch(): JsonResponse
-    {
-        return $this->successResponse($this->realEstateManager->fetch($this->getUser()));
-    }
 }

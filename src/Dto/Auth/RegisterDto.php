@@ -11,7 +11,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[UniqueEntity(fields: ['username'], message: 'Bunday foydalanuvchi mavjud', entityClass: User::class)]
+// #[UniqueEntity(fields: ['username'], message: 'Bunday foydalanuvchi mavjud', entityClass: User::class)]
 #[UniqueEntity(fields: ['phone'], message: 'Bunday foydalanuvchi mavjud', entityClass: User::class)]
 final readonly class RegisterDto
 {
@@ -21,14 +21,22 @@ final readonly class RegisterDto
         #[Exists(UserDevice::class, field: 'deviceToken', groups: ['client'])]
         public ?string $deviceToken = 'deviceToken',
         #[Groups(['client', 'admin'])]
-        #[Assert\NotBlank(groups: ['client', 'admin'])]
+        #[Assert\NotBlank(allowNull: true,groups: ['client', 'admin'])]
         #[Assert\Length(min: 3, max: 30, groups: ['client', 'admin'])]
         #[Assert\Regex(
             pattern: '/^[a-zA-Z0-9_-]{3,20}$/',
             message: "Username kamida 3 ta belgidan iborat bo'lishi, katta-kichik harflar, raqamlar, pastki chiziq hamda tire dan iborat bo'lishi kerak.",
             groups: ['client', 'admin']
         )]
-        public string $username = 'username',
+        public ?string $username = null,
+        #[Groups(['client', 'admin'])]
+        #[Assert\NotBlank(groups: ['client', 'admin'])]
+        #[Assert\Length(min: 3, max: 60, groups: ['client', 'admin'])]
+        public string $firstName = 'firstName',
+        #[Groups(['client', 'admin'])]
+        #[Assert\NotBlank(groups: ['client', 'admin'])]
+        #[Assert\Length(min: 3, max: 60, groups: ['client', 'admin'])]
+        public string $lastName = 'lastName',
         #[Groups(['client', 'admin'])]
         #[Assert\NotBlank(groups: ['client', 'admin'])]
         #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14})$/', message: 'Telefon raqam noto‘g‘ri kiritildi', groups: ['client', 'admin'])]

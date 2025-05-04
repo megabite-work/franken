@@ -48,6 +48,8 @@ final class UserFactory extends PersistentProxyObjectFactory
         return [
             'phone' => "+998911234567",
             'username' => 'user',
+            'firstName' => self::faker()->firstName(),
+            'lastName' => self::faker()->lastName(),
             'password' => 'P@assword25',
             'pincode' => '1234',
             'role' => User::ROLE_USER,

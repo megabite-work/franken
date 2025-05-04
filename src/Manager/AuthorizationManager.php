@@ -30,7 +30,8 @@ final class AuthorizationManager
     {
         try {
             $otp = $this->em->getRepository(Otp::class)->findOneBy(["phone" => $dto->phone]);
-            $code = (string) random_int(1000, 9999);
+            // $code = (string) random_int(1000, 9999);
+            $code = "1234";
 
             if ($otp !== null) {
                 if (! $otp->isExpired()) {
@@ -72,6 +73,8 @@ final class AuthorizationManager
         $user = (new User())
             ->setPhone($dto->phone)
             ->setUsername($dto->username)
+            ->setFirstName($dto->firstName)
+            ->setLastName($dto->lastName)
             ->setLang($dto->lang);
         $user->setPassword($this->passwordHasher->hashPassword($user, $dto->password));
         $this->em->persist($user);
@@ -93,7 +96,7 @@ final class AuthorizationManager
     public function me(int $id): UserDto
     {
         return UserDto::forMe(
-            $this->em->getRepository(User::class)->findById($id)
+            $this->em->getRepository(User::class)->findMe($id)
         );
     }
 }

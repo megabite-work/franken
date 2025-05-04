@@ -81,9 +81,7 @@ final class RealEstateAnnouncementManager
         $user = $realEstateAnnouncement->getUser();
         $service = $realEstateAnnouncement->getService();
 
-        if ($dto->status === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_EXPIRED) {
-            $realEstateAnnouncement->setSendModerationAt(new \DateTimeImmutable())->setIsReposition(true);
-        } elseif (
+        if (
             $dto->status === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION &&
             \in_array($realEstateAnnouncement->getStatus(), [RealEstateAnnouncement::STATUS_CREATED, RealEstateAnnouncement::STATUS_REJECTED], true)
         ) {

@@ -77,24 +77,36 @@ final class UserCarManager
         );
     }
 
-    private function create(array $item, User $user): UserCarDto
+    public function upsert(array $items, User $user): array
     {
-        $userCar = (new UserCar())
-            ->setModel($item['MODEL'])
-            ->setColor($item['COLOR'])
-            ->setManufacturingYear($item['YEAR'])
-            ->setAutoType($item['AUTOTYPE'])
-            ->setBodyNumber($item['KUZOV'])
-            ->setEngineNumber($item['MOTOR'])
-            ->setShassiNumber($item['SHASSI'])
-            ->setRegNumber($item['GOS_NUMBER'])
-            ->setRegDate($item['REG_DATE'])
-            ->setDivision($item['DIVISION'])
-            ->setOwner($item['OWNER'])
-            ->setOwnerAddress($item['ADDRES'])
-            ->setUser($user);
-        $this->em->persist($userCar);
+        $userCars = $this->em->getRepository(UserCar::class)->findBy(['user' => $user]);
+        $result = [];
+        foreach ($items as $item) {
+            foreach ($userCars as $car) {
+                if ($car->getRegNumber() === $item['GOS_NUMBER']) {
+                    $userCar = $car;
+                    $userCar->setUpdatedAt(new \DateTime());
+                } else {
+                    $userCar = (new UserCar())
+                        ->setModel($item['MODEL'])
+                        ->setColor($item['COLOR'])
+                        ->setManufacturingYear($item['YEAR'])
+                        ->setAutoType($item['AUTOTYPE'])
+                        ->setBodyNumber($item['KUZOV'])
+                        ->setEngineNumber($item['MOTOR'])
+                        ->setShassiNumber($item['SHASSI'])
+                        ->setRegNumber($item['GOS_NUMBER'])
+                        ->setRegDate($item['REG_DATE'])
+                        ->setDivision($item['DIVISION'])
+                        ->setOwner($item['OWNER'])
+                        ->setOwnerAddress($item['ADDRES'])
+                        ->setUser($user);
+                    $this->em->persist($userCar);
+                }
+                $result[] = UserCarDto::fromEntity($userCar);
+            }
+        }
 
-        return UserCarDto::fromEntity($userCar);
+        return $result;
     }
 }

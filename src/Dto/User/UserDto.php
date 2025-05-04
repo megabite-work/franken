@@ -12,24 +12,44 @@ use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
 use App\Dto\UserCar\UserCarDto;
 use App\Dto\UserTransaction\UserTransactionDto;
 use App\Entity\User;
+use Nelmio\ApiDocBundle\Attribute\Model;
+use OpenApi\Attributes as OA;
 
 final readonly class UserDto
 {
     public function __construct(
-        public int $id = 1,
-        public ?string $username = 'username',
-        public ?string $phone = '+998901234567',
-        public ?float $balance = 10000,
-        public ?string $lang = 'uz',
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $id = null,
+        #[OA\Property(type: 'string', example: 'username')]
+        public ?string $username = null,
+        #[OA\Property(type: 'string', example: 'firstName')]
+        public ?string $firstName = null,
+        #[OA\Property(type: 'string', example: 'lastName')]
+        public ?string $lastName = null,
+        #[OA\Property(type: 'string', example: '+998901234567')]
+        public ?string $phone = null,
+        #[OA\Property(type: 'float', example: 10000)]
+        public ?float $balance = null,
+        #[OA\Property(type: 'string', example: User::LANGUAGE_UZBEK_LATIN)]
+        public ?string $lang = null,
+        #[OA\Property(type: 'integer', example: 1)]
         public ?string $role = USER::ROLE_USER,
+        #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: RealEstateDto::class)))]
         public ?array $realEstates = null,
+        #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: RealEstateAnnouncementDto::class)))]
         public ?array $realEstateAnnouncements = null,
+        #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: UserCarDto::class)))]
         public ?array $userCars = null,
+        #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: UserCarAnnouncementDto::class)))]
         public ?array $userCarAnnouncements = null,
         public ?array $services = null,
+        #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: UserTransactionDto::class)))]
         public ?array $userTransactions = null,
+        #[OA\Property(type: 'object', ref: new Model(type: IdentificationDto::class))]
         public ?object $identification = null,
+        #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isIdentified = null,
+        #[OA\Property(type: 'object', example: ['view' => 3, 'announcement' => 1])]
         public ?array $bonus = null,
     ) {}
 
@@ -39,6 +59,8 @@ final readonly class UserDto
             ? new static(
                 id: $entity->getId(),
                 username: $entity->getUsername(),
+                firstName: $entity->getFirstName(),
+                lastName: $entity->getLastName(),
                 phone: $entity->getPhone(),
                 balance: $entity->getBalance(),
                 lang: $entity->getLang(),
@@ -62,6 +84,27 @@ final readonly class UserDto
             ? new static(
                 id: $entity->getId(),
                 username: $entity->getUsername(),
+                firstName: $entity->getFirstName(),
+                lastName: $entity->getLastName(),
+                phone: $entity->getPhone(),
+                balance: $entity->getBalance(),
+                lang: $entity->getLang(),
+                role: $entity->getRole(),
+                identification: IdentificationDto::fromEntity($entity->getIdentification()),
+                isIdentified: $entity->isIdentified(),
+                bonus: $entity->getBonus(),
+            )
+            : null;
+    }
+
+    public static function forProfile(?User $entity): ?static
+    {
+        return $entity
+            ? new static(
+                id: $entity->getId(),
+                username: $entity->getUsername(),
+                firstName: $entity->getFirstName(),
+                lastName: $entity->getLastName(),
                 phone: $entity->getPhone(),
                 balance: $entity->getBalance(),
                 lang: $entity->getLang(),
@@ -85,6 +128,8 @@ final readonly class UserDto
             ? new static(
                 id: $entity->getId(),
                 username: $entity->getUsername(),
+                firstName: $entity->getFirstName(),
+                lastName: $entity->getLastName(),
                 phone: $entity->getPhone(),
                 balance: $entity->getBalance(),
                 role: $entity->getRole(),
@@ -100,6 +145,8 @@ final readonly class UserDto
             ? new static(
                 id: $entity->getId(),
                 username: $entity->getUsername(),
+                firstName: $entity->getFirstName(),
+                lastName: $entity->getLastName(),
                 role: $entity->getRole(),
                 phone: $entity->getPhone(),
             )

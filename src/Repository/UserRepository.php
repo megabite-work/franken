@@ -46,4 +46,17 @@ class UserRepository extends ServiceEntityRepository
             ->setParameter('id', $id)
             ->getOneOrNullResult();
     }
+
+    public function findMe(int $id)
+    {
+        $dql = 'SELECT u, i
+            FROM App\Entity\User u
+            LEFT JOIN u.identification i
+            WHERE u.id = :id';
+
+        return $this->getEntityManager()
+            ->createQuery($dql)
+            ->setParameter('id', $id)
+            ->getOneOrNullResult();
+    }
 }

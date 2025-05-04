@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\API\V1;
 
 use App\Controller\AbstractController;
+use App\Dto\RealEstate\RealEstateDto;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\UserAnnouncementAccess\UserAnnouncementAccessDto;
 use App\Dto\User\UserActivityRequestDto;
@@ -97,5 +98,39 @@ class UserController extends AbstractController
         $this->existsValidate($id, User::class);
         
         return $this->indexResponse($userAnnouncementAccessManager->list($id));
+    }
+
+    #[Route(path: "/fetch", methods: ["POST"])]
+    #[OA\Get(
+        summary: 'Synchronize real estate and user cars',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'array',
+                            items: new OA\Items(
+                                ref: new Model(type: RealEstateDto::class),
+                            )
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function fetch(): JsonResponse
+    {
+        return $this->successResponse($this->userManager->fetch($this->getUser()));
     }
 }

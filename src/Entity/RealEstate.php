@@ -53,7 +53,7 @@ class RealEstate
 
     public function isActive(): bool
     {
-        return (new \DateTimeImmutable())->diff($this->getCreatedAt())->days <= self::DEFAULT_ACTIVE_DATE;
+        return (new \DateTimeImmutable())->diff($this->getUpdatedAt())->days <= self::DEFAULT_ACTIVE_DATE;
     }
 
     public function getCadastreCode(): ?string
