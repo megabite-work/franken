@@ -72,28 +72,28 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $bonus = null;
 
-    #[ORM\OneToMany(targetEntity: RealEstate::class, mappedBy: 'user')]
+    #[ORM\OneToMany(targetEntity: RealEstate::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
     private Collection $realEstates;
 
-    #[ORM\OneToMany(targetEntity: UserCar::class, mappedBy: 'user')]
+    #[ORM\OneToMany(targetEntity: UserCar::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
     private Collection $userCars;
 
-    #[ORM\OneToMany(targetEntity: UserFavorite::class, mappedBy: 'user')]
+    #[ORM\OneToMany(targetEntity: UserFavorite::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
     private Collection $favorites;
     
-    #[ORM\OneToMany(targetEntity: RealEstateAnnouncement::class, mappedBy: 'user')]
+    #[ORM\OneToMany(targetEntity: RealEstateAnnouncement::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
     private Collection $realEstateAnnouncements;
 
-    #[ORM\OneToMany(targetEntity: UserCarAnnouncement::class, mappedBy: 'user')]
+    #[ORM\OneToMany(targetEntity: UserCarAnnouncement::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
     private Collection $userCarAnnouncements;
 
-    #[ORM\OneToMany(targetEntity: UserService::class, mappedBy: 'user')]
+    #[ORM\OneToMany(targetEntity: UserService::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
     private Collection $userServices;
 
-    #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: 'user')]
+    #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
     private Collection $userTransactions;
 
-    #[ORM\OneToOne(targetEntity: Identification::class)]
+    #[ORM\OneToOne(targetEntity: Identification::class, orphanRemoval: true, cascade: ['remove'])]
     private ?Identification $identification = null;
 
     public function __construct()

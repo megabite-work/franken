@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
+use App\Action\UserActivity\TrackUserActivityAction;
+use App\Action\UserAnnouncementAccess\GetUserAnnouncementAccessByUserIdAction;
+use App\Action\User\SynchronizeUserRealEstateAndCarsAction;
+use App\Action\User\UserProfileAction;
 use App\Controller\AbstractController;
 use App\Dto\RealEstate\RealEstateDto;
 use App\Dto\Response\ErrorResponse;
@@ -11,13 +15,9 @@ use App\Dto\UserAnnouncementAccess\UserAnnouncementAccessDto;
 use App\Dto\User\UserActivityRequestDto;
 use App\Dto\User\UserDto;
 use App\Entity\User;
-use App\Manager\UserActivityManager;
-use App\Manager\UserAnnouncementAccessManager;
-use App\Manager\UserManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -25,10 +25,6 @@ use Symfony\Component\Routing\Attribute\Route;
 #[OA\Tag(name: 'User')]
 class UserController extends AbstractController
 {
-    public function __construct(
-        private UserManager $userManager,
-    ) {}
-
     #[Route(path: "/profile", methods: ["GET"])]
     #[OA\Get(
         summary: 'User profile',
@@ -49,9 +45,9 @@ class UserController extends AbstractController
             ),
         ]
     )]
-    public function profile(): JsonResponse
+    public function profile(UserProfileAction $action): JsonResponse
     {
-        return $this->successResponse($this->userManager->profile($this->getUser()->getId()));
+        return $this->successResponse($action($this->getUser()->getId()));
     }
 
     #[Route(path: "/activity", methods: ["POST"])]
@@ -66,7 +62,7 @@ class UserController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 200,
+                response: 204,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -83,11 +79,11 @@ class UserController extends AbstractController
             serializationContext: ['groups' => ['admin']],
             validationGroups: ['admin'],
         )] UserActivityRequestDto $dto,
-        UserActivityManager $userActivityManager
+        TrackUserActivityAction $action
     ): JsonResponse {
-        $userActivityManager->trackActivity($this->getUser(), $dto);
+        $action($this->getUser(), $dto);
 
-        return $this->emptyResponse(Response::HTTP_OK);
+        return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}/buyed-announcements", methods: ["GET"])]
@@ -119,11 +115,11 @@ class UserController extends AbstractController
             ),
         ]
     )]
-    public function buyedAnnouncements(int $id, UserAnnouncementAccessManager $userAnnouncementAccessManager): JsonResponse
+    public function buyedAnnouncements(int $id, GetUserAnnouncementAccessByUserIdAction $action): JsonResponse
     {
         $this->existsValidate($id, User::class);
-        
-        return $this->indexResponse($userAnnouncementAccessManager->list($id));
+
+        return $this->indexResponse($action($id));
     }
 
     #[Route(path: "/fetch", methods: ["POST"])]
@@ -155,8 +151,8 @@ class UserController extends AbstractController
             ),
         ]
     )]
-    public function fetch(): JsonResponse
+    public function fetch(SynchronizeUserRealEstateAndCarsAction $action): JsonResponse
     {
-        return $this->successResponse($this->userManager->fetch($this->getUser()));
+        return $this->successResponse($action($this->getUser()));
     }
 }
