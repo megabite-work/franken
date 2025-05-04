@@ -4,30 +4,24 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
+use App\Action\ServiceEntity\GetAllServiceEntitiesAction;
+use App\Action\ServiceEntity\GetServiceEntityByIdAction;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\Service\ServiceDto;
 use App\Dto\Service\ServiceQueryDto;
-use App\Manager\ServiceManager;
+use App\Entity\Service;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/services", format: 'json')]
 #[OA\Tag(name: 'Service')]
 class ServiceController extends AbstractController
 {
-    public function __construct(
-        private ServiceManager $serviceManager,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of services',
@@ -58,9 +52,9 @@ class ServiceController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function list(#[MapQueryString] ServiceQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] ServiceQueryDto $dto, GetAllServiceEntitiesAction $action): JsonResponse
     {
-        return $this->indexResponse($this->serviceManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -91,10 +85,10 @@ class ServiceController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function show(int $id): JsonResponse
+    public function show(int $id, GetServiceEntityByIdAction $action): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Service');
+        $this->existsValidate($id, Service::class);
 
-        return $this->successResponse($this->serviceManager->show($id));
+        return $this->successResponse($action($id));
     }
 }

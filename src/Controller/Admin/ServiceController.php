@@ -4,34 +4,29 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Action\ServiceEntity\CreateServiceEntityAction;
+use App\Action\ServiceEntity\DeleteServiceEntityAction;
+use App\Action\ServiceEntity\GetAllServiceEntitiesAction;
+use App\Action\ServiceEntity\GetServiceEntityByIdAction;
+use App\Action\ServiceEntity\UpdateServiceEntityAction;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\Service\ServiceDto;
 use App\Dto\Service\ServiceQueryDto;
 use App\Dto\Service\ServiceRequestDto;
 use App\Entity\Service;
-use App\Manager\ServiceManager;
-use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/services", format: 'json')]
 #[OA\Tag(name: 'Admin Service')]
 class ServiceController extends AbstractController
 {
-    public function __construct(
-        private ServiceManager $serviceManager,
-        private EntityManagerInterface $em,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of services',
@@ -61,9 +56,9 @@ class ServiceController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] ServiceQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] ServiceQueryDto $dto, GetAllServiceEntitiesAction $action): JsonResponse
     {
-        return $this->indexResponse($this->serviceManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -93,11 +88,11 @@ class ServiceController extends AbstractController
             ),
         ]
     )]
-    public function show(int $id): JsonResponse
+    public function show(int $id, GetServiceEntityByIdAction $action): JsonResponse
     {
         $this->existsValidate($id, Service::class);
 
-        return $this->successResponse($this->serviceManager->show($id));
+        return $this->successResponse($action($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -112,8 +107,18 @@ class ServiceController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 201,
                 description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'object',
+                            ref: new Model(type: ServiceDto::class),
+                        )
+                    ]
+                )
             ),
             new OA\Response(
                 response: 400,
@@ -128,12 +133,10 @@ class ServiceController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-        )] ServiceRequestDto $dto
+        )] ServiceRequestDto $dto,
+        CreateServiceEntityAction $action
     ): JsonResponse {
-        $this->serviceManager->create($dto);
-        $this->em->flush();
-
-        return $this->emptyResponse();
+        return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
@@ -166,11 +169,11 @@ class ServiceController extends AbstractController
             validationGroups: ['update']
         )]
         ServiceRequestDto $dto,
-        int $id
+        int $id,
+        UpdateServiceEntityAction $action
     ): JsonResponse {
         $this->existsValidate($id, Service::class);
-        $this->serviceManager->update($id, $dto);
-        $this->em->flush();
+        $action($id, $dto);
 
         return $this->emptyResponse();
     }
@@ -192,70 +195,10 @@ class ServiceController extends AbstractController
             ),
         ]
     )]
-    public function delete(int $id): JsonResponse
+    public function delete(int $id, DeleteServiceEntityAction $action): JsonResponse
     {
         $this->existsValidate($id, Service::class);
-        $this->serviceManager->delete($id);
-        $this->em->flush();
-
-        return $this->emptyResponse();
-    }
-
-    #[Route(path: "/{id<\d+>}/restore", methods: ["PATCH"])]
-    #[OA\Patch(
-        summary: 'Restore soft deleted service',
-        responses: [
-            new OA\Response(
-                response: 204,
-                description: 'Successfully.',
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function restore(int $id): JsonResponse
-    {
-        $this->em->getFilters()->disable('softdeleteable');
-        $this->existsValidate($id, Service::class);
-        $this->serviceManager->restore($id);
-        $this->em->flush();
-
-        return $this->emptyResponse();
-    }
-
-    #[Route(path: "/{id<\d+>}/sync", methods: ["PATCH"])]
-    #[OA\Patch(
-        summary: 'Sync categories with service',
-        responses: [
-            new OA\Response(
-                response: 204,
-                description: 'Successfully.',
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function sync(
-        #[MapRequestPayload(
-            serializationContext: ['groups' => ['sync']],
-            validationGroups: ['sync']
-        )]
-        ServiceRequestDto $dto,
-        int $id
-    ): JsonResponse {
-        $this->existsValidate($id, Service::class);
-        $this->serviceManager->sync($id, $dto);
-        $this->em->flush();
+        $action($id);
 
         return $this->emptyResponse();
     }
