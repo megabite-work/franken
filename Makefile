@@ -31,7 +31,7 @@ dc_restart:
 	@$(DC) restart
 
 dc_up:
-	@$(DC) up -d --remove-orphans
+	@$(DC) up --build -d --remove-orphans
 
 dc_ps:
 	@$(DC) ps

@@ -4,33 +4,29 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Action\AttributeValue\CreateManyAttributeValuesAction;
+use App\Action\AttributeValue\DeleteAttributeValueAction;
+use App\Action\AttributeValue\GetAllAttributeValuesAction;
+use App\Action\AttributeValue\GetAttributeValueByIdAction;
+use App\Action\AttributeValue\UpdateAttributeValueAction;
 use App\Controller\AbstractController;
 use App\Dto\AttributeValue\AttributeValueDto;
 use App\Dto\AttributeValue\AttributeValueQueryDto;
 use App\Dto\AttributeValue\AttributeValueRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Manager\AttributeValueManager;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Entity\AttributeValue;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/attribute-values", format: 'json')]
 #[OA\Tag(name: 'Admin AttributeValue')]
 class AttributeValueController extends AbstractController
 {
-    public function __construct(
-        private AttributeValueManager $attributeValueManager,
-        private EntityManagerInterface $em,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of attribute-values',
@@ -60,9 +56,9 @@ class AttributeValueController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] AttributeValueQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] AttributeValueQueryDto $dto, GetAllAttributeValuesAction $action): JsonResponse
     {
-        return $this->indexResponse($this->attributeValueManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -92,11 +88,11 @@ class AttributeValueController extends AbstractController
             ),
         ]
     )]
-    public function show(int $id): JsonResponse
+    public function show(int $id, GetAttributeValueByIdAction $action): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\AttributeValue');
+        $this->existsValidate($id, AttributeValue::class);
 
-        return $this->successResponse($this->attributeValueManager->show($id));
+        return $this->successResponse($action($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -114,8 +110,20 @@ class AttributeValueController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 201,
                 description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'array',
+                            items: new OA\Items(
+                                ref: new Model(type: AttributeValueDto::class),
+                            )
+                        )
+                    ]
+                )
             ),
             new OA\Response(
                 response: 400,
@@ -131,11 +139,10 @@ class AttributeValueController extends AbstractController
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
             type: AttributeValueRequestDto::class
-        )] array $dtos
+        )] array $dtos,
+        CreateManyAttributeValuesAction $action
     ): JsonResponse {
-        $this->attributeValueManager->createAttributeValues($dtos);
-
-        return $this->emptyResponse();
+        return $this->successResponse($action($dtos), Response::HTTP_CREATED);
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
@@ -165,11 +172,11 @@ class AttributeValueController extends AbstractController
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
         )] AttributeValueRequestDto $dto,
-        int $id
+        int $id,
+        UpdateAttributeValueAction $action
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\AttributeValue');
-        $this->attributeValueManager->update($id, $dto);
-        $this->em->flush();
+        $this->existsValidate($id, AttributeValue::class);
+        $action($id, $dto);
 
         return $this->emptyResponse();
     }
@@ -191,11 +198,10 @@ class AttributeValueController extends AbstractController
             ),
         ]
     )]
-    public function delete(int $id): JsonResponse
+    public function delete(int $id, DeleteAttributeValueAction $action): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\AttributeValue');
-        $this->attributeValueManager->delete($id);
-        $this->em->flush();
+        $this->existsValidate($id, AttributeValue::class);
+        $action($id);
 
         return $this->emptyResponse();
     }

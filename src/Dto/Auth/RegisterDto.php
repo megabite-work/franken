@@ -52,13 +52,13 @@ final readonly class RegisterDto
         #[Exists(UserDevice::class, field: 'deviceToken', groups: ['client'])]
         #[OA\Property(type: 'string', example: 'deviceToken')]
         public ?string $deviceToken = null,
-        #[Groups(['client', 'admin'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['client', 'admin'])]
-        #[Assert\Length(min: 3, max: 30, groups: ['client', 'admin'])]
+        #[Groups(['admin'])]
+        #[Assert\NotBlank(allowNull: true, groups: ['admin'])]
+        #[Assert\Length(min: 3, max: 30, groups: ['admin'])]
         #[Assert\Regex(
             pattern: '/^[a-zA-Z0-9_-]{3,20}$/',
             message: "Username kamida 3 ta belgidan iborat bo'lishi, katta-kichik harflar, raqamlar, pastki chiziq hamda tire dan iborat bo'lishi kerak.",
-            groups: ['client', 'admin']
+            groups: ['admin']
         )]
         #[OA\Property(type: 'string', example: 'username', nullable: true)]
         public ?string $username = null,

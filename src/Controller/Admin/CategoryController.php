@@ -4,35 +4,30 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Action\Category\CreateCategoryAction;
+use App\Action\Category\DeleteCategoryAction;
+use App\Action\Category\GetAllCategoriesAction;
+use App\Action\Category\GetCategoryByIdAction;
+use App\Action\Category\UpdateCategoryAction;
 use App\Controller\AbstractController;
 use App\Dto\Category\CategoryDto;
 use App\Dto\Category\CategoryQueryDto;
 use App\Dto\Category\CategoryRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Manager\CategoryManager;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Entity\Category;
 use Nelmio\ApiDocBundle\Attribute\Model;
-use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/categories", format: 'json')]
 #[OA\Tag(name: 'Admin Category')]
 class CategoryController extends AbstractController
 {
-    public function __construct(
-        private CategoryManager $categoryManager,
-        private EntityManagerInterface $em,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of categories',
@@ -62,10 +57,9 @@ class CategoryController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
-    public function list(#[MapQueryString] CategoryQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] CategoryQueryDto $dto, GetAllCategoriesAction $action): JsonResponse
     {
-        return $this->indexResponse($this->categoryManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -95,12 +89,11 @@ class CategoryController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
-    public function show(int $id): JsonResponse
+    public function show(int $id, GetCategoryByIdAction $action): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Category');
+        $this->existsValidate($id, Category::class);
 
-        return $this->successResponse($this->categoryManager->show($id));
+        return $this->successResponse($action($id));
     }
 
     #[Route(path: "", methods: ["POST"])]
@@ -113,8 +106,18 @@ class CategoryController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 201,
                 description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'object',
+                            ref: new Model(type: CategoryDto::class),
+                        )
+                    ]
+                )
             ),
             new OA\Response(
                 response: 400,
@@ -129,12 +132,10 @@ class CategoryController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create']
-        )] CategoryRequestDto $dto
+        )] CategoryRequestDto $dto,
+        CreateCategoryAction $action
     ): JsonResponse {
-        $this->categoryManager->create($dto);
-        $this->em->flush();
-
-        return $this->emptyResponse();
+        return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
@@ -164,11 +165,11 @@ class CategoryController extends AbstractController
             serializationContext: ['groups' => ['update']],
             validationGroups: ['update']
         )] CategoryRequestDto $dto,
-        int $id
+        int $id,
+        UpdateCategoryAction $action
     ): JsonResponse {
-        $this->existsValidate($id, 'App\Entity\Category');
-        $this->categoryManager->update($id, $dto);
-        $this->em->flush();
+        $this->existsValidate($id, Category::class);
+        $action($id, $dto);
 
         return $this->emptyResponse();
     }
@@ -190,38 +191,10 @@ class CategoryController extends AbstractController
             ),
         ]
     )]
-    public function delete(int $id, #[MapQueryParameter] ?bool $force): JsonResponse
+    public function delete(DeleteCategoryAction $action, int $id, #[MapQueryParameter] ?bool $force): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Category');
-        $this->categoryManager->delete($id, $force);
-        $this->em->flush();
-
-        return $this->emptyResponse();
-    }
-
-    #[Route(path: "/{id<\d+>}/restore", methods: ["PATCH"])]
-    #[OA\Patch(
-        summary: 'Restore soft deleted category',
-        responses: [
-            new OA\Response(
-                response: 204,
-                description: 'Successfully.',
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function restore(int $id, #[MapQueryParameter(name: 'with_children')] ?bool $withChildren): JsonResponse
-    {
-        $this->em->getFilters()->disable('softdeleteable');
-        $this->existsValidate($id, 'App\Entity\Category');
-        $this->categoryManager->restore($id, $withChildren);
-        $this->em->flush();
+        $this->existsValidate($id, Category::class);
+        $action($id, $force);
 
         return $this->emptyResponse();
     }

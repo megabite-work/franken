@@ -31,24 +31,18 @@ final readonly class UserDto
         public ?float $balance = null,
         #[OA\Property(type: 'string', example: User::LANGUAGE_UZBEK_LATIN)]
         public ?string $lang = null,
-        #[OA\Property(type: 'integer', example: 1)]
-        public ?string $role = USER::ROLE_USER,
-        #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: RealEstateDto::class)))]
-        public ?array $realEstates = null,
-        #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: RealEstateAnnouncementDto::class)))]
-        public ?array $realEstateAnnouncements = null,
-        #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: UserCarDto::class)))]
-        public ?array $userCars = null,
-        #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: UserCarAnnouncementDto::class)))]
-        public ?array $userCarAnnouncements = null,
-        #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: UserTransactionDto::class)))]
-        public ?array $userTransactions = null,
-        #[OA\Property(type: 'object', ref: new Model(type: IdentificationDto::class))]
+        #[OA\Property(type: 'integer', example: USER::ROLE_USER)]
+        public ?string $role = null,
         public ?object $identification = null,
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isIdentified = null,
         #[OA\Property(type: 'object', example: ['view' => User::DEFAULT_VIEW_COUNT, 'post' => User::DEFAULT_POST_COUNT])]
         public ?array $bonus = null,
+        public ?array $realEstates = null,
+        public ?array $realEstateAnnouncements = null,
+        public ?array $userCars = null,
+        public ?array $userCarAnnouncements = null,
+        public ?array $userTransactions = null,
     ) {}
 
     public static function fromEntityFull(?User $entity): ?static

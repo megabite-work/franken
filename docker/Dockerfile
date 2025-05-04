@@ -1,4 +1,4 @@
-FROM php:8.2-fpm-alpine3.20 AS base
+FROM php:8.3-fpm-alpine3.20 AS base
 
 ARG PUID=1000
 ARG PGID=1000

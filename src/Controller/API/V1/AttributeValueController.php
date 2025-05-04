@@ -4,29 +4,23 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
+use App\Action\AttributeValue\GetAllAttributeValuesAction;
+use App\Action\AttributeValue\GetAttributeValueByIdAction;
 use App\Controller\AbstractController;
 use App\Dto\AttributeValue\AttributeValueDto;
 use App\Dto\AttributeValue\AttributeValueQueryDto;
 use App\Dto\Response\ErrorResponse;
-use App\Manager\AttributeValueManager;
+use App\Entity\AttributeValue;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/attribute-values", format: 'json')]
 #[OA\Tag(name: 'AttributeValue')]
 class AttributeValueController extends AbstractController
 {
-    public function __construct(
-        private AttributeValueManager $attributeValueManager,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of attribute-values',
@@ -56,9 +50,9 @@ class AttributeValueController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] AttributeValueQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] AttributeValueQueryDto $dto, GetAllAttributeValuesAction $action): JsonResponse
     {
-        return $this->indexResponse($this->attributeValueManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -88,10 +82,10 @@ class AttributeValueController extends AbstractController
             ),
         ]
     )]
-    public function show(int $id): JsonResponse
+    public function show(int $id, GetAttributeValueByIdAction $action): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\AttributeValue');
+        $this->existsValidate($id, AttributeValue::class);
 
-        return $this->successResponse($this->attributeValueManager->show($id));
+        return $this->successResponse($action($id));
     }
 }

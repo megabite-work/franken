@@ -4,29 +4,23 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
+use App\Action\Attribute\GetAllAttributesAction;
+use App\Action\Attribute\GetAttributeByIdAction;
 use App\Controller\AbstractController;
 use App\Dto\Attribute\AttributeDto;
 use App\Dto\Attribute\AttributeQueryDto;
 use App\Dto\Response\ErrorResponse;
-use App\Manager\AttributeManager;
+use App\Entity\Attribute;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/attributes", format: 'json')]
 #[OA\Tag(name: 'Attribute')]
 class AttributeController extends AbstractController
 {
-    public function __construct(
-        private AttributeManager $attributeManager,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of attributes',
@@ -56,9 +50,9 @@ class AttributeController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] AttributeQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] AttributeQueryDto $dto, GetAllAttributesAction $action): JsonResponse
     {
-        return $this->indexResponse($this->attributeManager->list($dto));
+        return $this->indexResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -88,10 +82,10 @@ class AttributeController extends AbstractController
             ),
         ]
     )]
-    public function show(int $id): JsonResponse
+    public function show(int $id, GetAttributeByIdAction $action): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\Attribute');
+        $this->existsValidate($id, Attribute::class);
 
-        return $this->successResponse($this->attributeManager->show($id));
+        return $this->successResponse($action($id));
     }
 }

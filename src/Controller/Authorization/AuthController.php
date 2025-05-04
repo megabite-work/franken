@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controller\Authorization;
 
+use App\Action\Authorization\CheckOtpAction;
+use App\Action\Authorization\MeAction;
+use App\Action\Authorization\RegisterAction;
+use App\Action\Authorization\ResetPasswordAction;
+use App\Action\Authorization\SendOtpAction;
+use App\Action\Authorization\SetPincodeAction;
 use App\Controller\AbstractController;
 use App\Dto\Auth\PhoneVerifyDto;
 use App\Dto\Auth\PincodeDto;
@@ -26,11 +32,6 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Tag(name: 'Authorization')]
 class AuthController extends AbstractController
 {
-    public function __construct(
-        private AuthorizationManager $authorizationManager,
-        private EntityManagerInterface $em
-    ) {}
-
     #[Route(path: "/verify-code", methods: ["POST"])]
     #[OA\Post(
         summary: 'Send verify code',
@@ -54,14 +55,14 @@ class AuthController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function verifyCode(
+    public function sendOtp(
         #[MapRequestPayload(
             serializationContext: ['groups' => ['verify']],
             validationGroups: ['verify']
-        )] PhoneVerifyDto $dto
+        )] PhoneVerifyDto $dto,
+        SendOtpAction $action
     ): JsonResponse {
-        $this->authorizationManager->sendOtp($dto);
-        $this->em->flush();
+        $action($dto);
 
         return $this->emptyResponse(Response::HTTP_OK);
     }
@@ -110,12 +111,10 @@ class AuthController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['check']],
             validationGroups: ['check']
-        )] PhoneVerifyDto $dto
+        )] PhoneVerifyDto $dto,
+        CheckOtpAction $action
     ): JsonResponse {
-        $success = $this->authorizationManager->checkOtp($dto);
-        $this->em->flush();
-
-        return $this->successResponse(compact('success'));
+        return $this->successResponse(['success' => $action($dto)]);
     }
 
     #[Route(path: "/register", methods: ["POST"])]
@@ -144,12 +143,14 @@ class AuthController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function register(#[MapRequestPayload(serializationContext: ['groups' => ['client']], validationGroups: ['client'])] RegisterDto $dto): JsonResponse
-    {
-        $data = $this->authorizationManager->register($dto);
-        $this->em->flush();
-
-        return $this->successResponse($data, Response::HTTP_CREATED);
+    public function register(
+        #[MapRequestPayload(
+            serializationContext: ['groups' => ['client']],
+            validationGroups: ['client']
+        )] RegisterDto $dto,
+        RegisterAction $action
+    ): JsonResponse {
+        return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
     #[Route(path: "/pincode", methods: ["POST"])]
@@ -162,7 +163,7 @@ class AuthController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 200,
+                response: 204,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -175,12 +176,11 @@ class AuthController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function pincode(#[MapRequestPayload] PincodeDto $dto): JsonResponse
+    public function pincode(#[MapRequestPayload] PincodeDto $dto, SetPincodeAction $action): JsonResponse
     {
-        $this->authorizationManager->setPincode($dto);
-        $this->em->flush();
+        $action($dto);
 
-        return $this->emptyResponse(Response::HTTP_OK);
+        return $this->emptyResponse();
     }
 
     #[Route(path: "/forgot", methods: ["POST"])]
@@ -193,7 +193,7 @@ class AuthController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 200,
+                response: 204,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -210,12 +210,12 @@ class AuthController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['forgot']],
             validationGroups: ['forgot']
-        )] PhoneVerifyDto $dto
+        )] PhoneVerifyDto $dto,
+        SendOtpAction $action
     ): JsonResponse {
-        $this->authorizationManager->sendOtp($dto);
-        $this->em->flush();
+        $action($dto);
 
-        return $this->emptyResponse(Response::HTTP_OK);
+        return $this->emptyResponse();
     }
 
     #[Route(path: "/reset-password", methods: ["PATCH"])]
@@ -228,7 +228,7 @@ class AuthController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 200,
+                response: 204,
                 description: 'Successfully.',
             ),
             new OA\Response(
@@ -241,12 +241,13 @@ class AuthController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function resetPassword(#[MapRequestPayload] ResetPasswordDto $dto): JsonResponse
-    {
-        $this->authorizationManager->resetPasssword($dto);
-        $this->em->flush();
+    public function resetPassword(
+        #[MapRequestPayload] ResetPasswordDto $dto,
+        ResetPasswordAction $action
+    ): JsonResponse {
+        $action($dto);
 
-        return $this->emptyResponse(Response::HTTP_OK);
+        return $this->emptyResponse();
     }
 
     #[Route(path: "/me", methods: ["POST"])]
@@ -276,11 +277,11 @@ class AuthController extends AbstractController
             ),
         ]
     )]
-    public function me(): JsonResponse
+    public function me(MeAction $action): JsonResponse
     {
         return $this->successResponse(
             $this->getUser() !== null
-                ? $this->authorizationManager->me($this->getUser()->getId())
+                ? $action($this->getUser()->getId())
                 : []
         );
     }
