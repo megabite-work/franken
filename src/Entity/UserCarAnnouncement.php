@@ -111,7 +111,7 @@ class UserCarAnnouncement
     #[ORM\JoinColumn(nullable: false)]
     private ?User $user = null;
 
-    #[ORM\ManyToOne(targetEntity: UserCar::class)]
+    #[ORM\ManyToOne(targetEntity: UserCar::class, cascade: ['remove'])]
     #[ORM\JoinColumn(nullable: false)]
     private ?UserCar $userCar = null;
 

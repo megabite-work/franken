@@ -16,7 +16,7 @@ final class DeleteUserAction
     public function __invoke(int $id): void
     {
         $user = $this->em->find(User::class, $id);
-        $this->em->remove($user);
+        $user->setDeletedAt(new \DateTime());
         $this->em->flush();
     }
 }

@@ -9,12 +9,14 @@ use App\Dto\UserDevice\UserDeviceQueryDto;
 use App\Dto\UserDevice\UserDeviceRequestDto;
 use App\Entity\User;
 use App\Entity\UserDevice;
+use App\Repository\UserDeviceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class UserDeviceManager
 {
     public function __construct(
         private EntityManagerInterface $em,
+        private UserDeviceRepository $repo
     ) {}
 
     public function create(UserDeviceRequestDto $dto): void
@@ -31,14 +33,14 @@ final class UserDeviceManager
 
     public function update(string $deviceToken): void
     {
-        $device = $this->em->getRepository(UserDevice::class)->findOneBy(['deviceToken' => $deviceToken]);
+        $device = $this->repo->findOneBy(['deviceToken' => $deviceToken]);
         $device->setLastActiveAt(new \DateTimeImmutable());
         $this->em->flush();
     }
 
     public function delete(int $id): void
     {
-        $device = $this->em->getRepository(UserDevice::class)->find($id);
+        $device = $this->repo->find($id);
         $this->em->remove($device);
         $this->em->flush();
     }
@@ -47,7 +49,7 @@ final class UserDeviceManager
     {
         return array_map(
             fn(UserDevice $userDevice) => UserDeviceDto::fromEntity($userDevice),
-            $this->em->getRepository(UserDevice::class)->findByQueryDto($dto)
+            $this->repo->findByQueryDto($dto)
         );
     }
 

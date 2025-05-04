@@ -29,8 +29,8 @@ class AttributeCategoryService
     private Service $service;
 
     #[ORM\ManyToOne(targetEntity: Attribute::class, inversedBy: "attributeCategoryServices")]
-    #[ORM\JoinColumn(nullable: true)]
-    private ?Attribute $attribute = null;
+    #[ORM\JoinColumn(nullable: false)]
+    private Attribute $attribute;
 
     public function getId(): ?int
     {
@@ -61,12 +61,12 @@ class AttributeCategoryService
         return $this;
     }
 
-    public function getAttribute(): ?Attribute
+    public function getAttribute(): Attribute
     {
         return $this->attribute;
     }
 
-    public function setAttribute(?Attribute $attribute): self
+    public function setAttribute(Attribute $attribute): self
     {
         $this->attribute = $attribute;
 

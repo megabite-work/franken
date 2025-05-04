@@ -44,15 +44,11 @@ final class UserCarManager
         $this->userServiceManager->createAndPersist($user, $service);
         // if ($user->getBonus() === null) {
         //     $user->setBonus([
-        //         'view' => User::DEFAULT_VIEW_COUNT,
         //         'post' => User::DEFAULT_POST_COUNT,
         //     ]);
         // }
 
-        $result = array_map(
-            fn($item) => $this->create($item, $user),
-            $hamkorResponse->userCars
-        );
+        $result = $this->upsert($hamkorResponse->userCars, $user);
         $this->em->flush();
 
         return $result;

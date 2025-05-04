@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Action\UserCar;
+namespace App\Action\RealEstate;
 
 use App\Dto\RealEstate\RealEstateDto;
 use App\Entity\RealEstate;
