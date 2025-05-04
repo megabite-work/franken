@@ -9,6 +9,7 @@ use App\Dto\RealEstate\RealEstateDto;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\UserAnnouncementAccess\UserAnnouncementAccessDto;
 use App\Dto\User\UserActivityRequestDto;
+use App\Dto\User\UserDto;
 use App\Entity\User;
 use App\Manager\UserActivityManager;
 use App\Manager\UserAnnouncementAccessManager;
@@ -27,6 +28,31 @@ class UserController extends AbstractController
     public function __construct(
         private UserManager $userManager,
     ) {}
+
+    #[Route(path: "/profile", methods: ["GET"])]
+    #[OA\Get(
+        summary: 'User profile',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: UserDto::class),
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function profile(): JsonResponse
+    {
+        return $this->successResponse($this->userManager->profile($this->getUser()->getId()));
+    }
 
     #[Route(path: "/activity", methods: ["POST"])]
     #[OA\Post(
@@ -96,7 +122,7 @@ class UserController extends AbstractController
     public function buyedAnnouncements(int $id, UserAnnouncementAccessManager $userAnnouncementAccessManager): JsonResponse
     {
         $this->existsValidate($id, User::class);
-        
+
         return $this->indexResponse($userAnnouncementAccessManager->list($id));
     }
 

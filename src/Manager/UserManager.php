@@ -63,6 +63,13 @@ final class UserManager
         $this->em->flush();
     }
 
+    public function profile(int $id): UserDto
+    {
+        return UserDto::forProfile(
+            $this->em->getRepository(User::class)->findById($id)
+        );
+    }
+
     public function fetch(User $user): array
     {
         $service = $this->em

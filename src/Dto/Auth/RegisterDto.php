@@ -12,8 +12,8 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// #[UniqueEntity(fields: ['username'], message: 'Bunday foydalanuvchi mavjud', entityClass: User::class)]
-#[UniqueEntity(fields: ['phone'], message: 'Bunday foydalanuvchi mavjud', entityClass: User::class)]
+// #[UniqueEntity(fields: ['username'], message: 'Bunday foydalanuvchi mavjud', entityClass: User::class, groups: ['client', 'admin'])]
+#[UniqueEntity(fields: ['phone'], message: 'Bunday foydalanuvchi mavjud', entityClass: User::class, groups: ['client', 'admin'])]
 final readonly class RegisterDto
 {
     public function __construct(
