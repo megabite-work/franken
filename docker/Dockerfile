@@ -35,19 +35,18 @@ RUN apk add --no-cache \
   groupmod -o -g ${PGID} www-data && \
   usermod -o -u ${PUID} -g www-data www-data && \
   rm -rf /tmp/pear
+  
+WORKDIR /var/www/html
 
 COPY ./docker/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY ./docker/nginx/default.conf /etc/nginx/conf.d/
 COPY ./docker/supervisor/supervisord.conf /etc/supervisord.conf
 COPY ./docker/cron/root /etc/crontabs/root
-
-RUN chown www-data:www-data /var/www/html
-
-WORKDIR /var/www/html
-
 COPY --chown=www-data:www-data ./ ./
 
-RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader
+RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader && \
+  composer jwt:generate && \
+  chown -R www-data:www-data /var/www/html
 
 ENTRYPOINT ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]
 
