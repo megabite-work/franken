@@ -88,9 +88,6 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
-        ],
-        "jwt:generate": [
-            "lexik:jwt:generate-keypair -n --skip-if-exists"
         ]
     },
     "conflict": {
