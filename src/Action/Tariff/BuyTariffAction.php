@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Action\Tariff;
 
 use App\Action\UserTariff\CreateAndPersistUserTariffAction;
+use App\Action\UserTransaction\CreateAndPersistUserTransactionAction;
 use App\Entity\User;
 use App\Exception\ErrorException;
-use App\Manager\UserTransactionManager;
 use App\Repository\TariffRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -17,7 +17,7 @@ final class BuyTariffAction
         private EntityManagerInterface $em,
         private TariffRepository $repo,
         private CreateAndPersistUserTariffAction $createAndPersistUserTariffAction,
-        private UserTransactionManager $userTransactionManager
+        private CreateAndPersistUserTransactionAction $createAndPersistUserTransactionAction,
     ) {}
 
     public function __invoke(int $id, User $user): void
@@ -31,11 +31,12 @@ final class BuyTariffAction
 
         ($this->createAndPersistUserTariffAction)($user, $tariff);
         $user->setBalance($user->getBalance() - $price);
-        $this->userTransactionManager->createAndPersistForTariff(
-            $user,
-            $price,
-            $tariff->getId()
-        );
+        $this->createAndPersistUserTransactionAction
+            ->createAndPersistForTariff(
+                $user,
+                $price,
+                $tariff->getId()
+            );
         $this->em->flush();
     }
 }

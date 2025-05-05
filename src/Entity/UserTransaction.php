@@ -35,6 +35,13 @@ class UserTransaction
     public const TYPES = [
         self::INPUT,
         self::OUTPUT,
+        self::RESERVED
+    ];
+    public const STATUSES = [
+        self::STATUS_SUCCESS,
+        self::STATUS_FAILED,
+        self::STATUS_PENDING,
+        self::STATUS_CENCELLED
     ];
 
     #[ORM\Id]

@@ -2,34 +2,26 @@
 
 namespace App\Controller\API\V1;
 
+use App\Action\UserTransaction\CreatePaymentLinkAction;
+use App\Action\UserTransaction\GetAllUserTransactionsAction;
+use App\Action\UserTransaction\GetUserTransactionByIdAction;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\UserTransaction\UserTransactionDto;
 use App\Dto\UserTransaction\UserTransactionQueryDto;
 use App\Dto\UserTransaction\UserTransactionRequestDto;
 use App\Entity\UserTransaction;
-use App\Manager\UserTransactionManager;
-use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route('/user-transactions', format: 'json')]
 #[OA\Tag(name: 'User transactions')]
 class UserTransactionController extends AbstractController
 {
-    public function __construct(
-        private UserTransactionManager $userTransactionManager,
-        private EntityManagerInterface $em,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route('', methods: ['GET'])]
     #[OA\Get(
         summary: 'Get User transactions.',
@@ -61,11 +53,9 @@ class UserTransactionController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] UserTransactionQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] UserTransactionQueryDto $dto, GetAllUserTransactionsAction $action): JsonResponse
     {
-        $userTransactions = $this->userTransactionManager->list($dto);
-
-        return $this->successResponse($userTransactions);
+        return $this->indexResponse($action($dto));
     }
 
     #[Route('/{id<\d+>}', methods: ['GET'])]
@@ -95,11 +85,11 @@ class UserTransactionController extends AbstractController
             ),
         ]
     )]
-    public function show(int $id)
+    public function show(int $id, GetUserTransactionByIdAction $action): JsonResponse 
     {
         $this->existsValidate($id, UserTransaction::class);
 
-        return $this->successResponse($this->userTransactionManager->show($id));
+        return $this->successResponse($action($id));
     }
 
     #[Route('/payment-link', methods: ['POST'])]
@@ -141,12 +131,13 @@ class UserTransactionController extends AbstractController
             ),
         ]
     )]
-    public function createPaymentLink(int $id, #[MapRequestPayload] UserTransactionRequestDto $dto): JsonResponse
-    {
+    public function createPaymentLink(
+        int $id,
+        #[MapRequestPayload] UserTransactionRequestDto $dto,
+        CreatePaymentLinkAction $action
+    ): JsonResponse {
         $this->existsValidate($id, UserTransaction::class);
-        $paymentLink = $this->userTransactionManager
-            ->createPaymentLink($id, $dto, $this->getUser());
 
-        return $this->successResponse(compact('paymentLink'));
+        return $this->successResponse(['payment_link' => $action($id, $dto, $this->getUser())]);
     }
 }

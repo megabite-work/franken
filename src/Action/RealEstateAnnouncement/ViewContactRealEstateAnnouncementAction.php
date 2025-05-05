@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Action\RealEstateAnnouncement;
 
+use App\Action\UserTransaction\CreateAndPersistUserTransactionAction;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
 use App\Entity\User;
@@ -14,7 +15,6 @@ use App\Exception\ErrorException;
 use App\Manager\UserAnnouncementAccessManager;
 use App\Manager\UserServiceManager;
 use App\Manager\UserTariffManager;
-use App\Manager\UserTransactionManager;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class ViewContactRealEstateAnnouncementAction
@@ -23,7 +23,7 @@ final class ViewContactRealEstateAnnouncementAction
         private EntityManagerInterface $em,
         private UserTariffManager $userTariffManager,
         private UserAnnouncementAccessManager $userAnnouncementAccessManager,
-        private UserTransactionManager $userTransactionManager,
+        private CreateAndPersistUserTransactionAction $createAndPersistUserTransactionAction,
         private UserServiceManager $userServiceManager
     ) {}
 
@@ -44,7 +44,7 @@ final class ViewContactRealEstateAnnouncementAction
             }
 
             $user->setBalance($user->getBalance() - $service->getPrice());
-            $this->userTransactionManager->createAndPersistForAnnouncement(
+            $this->createAndPersistUserTransactionAction->createAndPersistForAnnouncement(
                 $user,
                 $service->getPrice(),
                 UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT,

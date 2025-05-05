@@ -6,6 +6,7 @@ namespace App\Dto\Auth;
 
 use App\Entity\User;
 use App\Validator\Exists;
+use OpenApi\Attributes as OA;
 use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class PincodeDto
@@ -14,10 +15,12 @@ final readonly class PincodeDto
         #[Assert\NotBlank]
         #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14})$/')]
         #[Exists(entity: User::class, field: 'phone')]
-        public string $phone = '+998901234567',
+        #[OA\Property(type: 'string', example: '+998901234567')]
+        public string $phone,
         #[Assert\NotBlank]
         #[Assert\Regex(pattern: '/^\d{4}$/')]
         #[Assert\Length(min: 4, max: 4)]
-        public ?string $pincode = '1234',
+        #[OA\Property(type: 'string', example: '1234')]
+        public ?string $pincode,
     ) {}
 }

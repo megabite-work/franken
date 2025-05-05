@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Service\Payment\Click;
 
+use App\Action\UserTransaction\UpdateStatusUserTransactionAction;
 use App\Dto\Payment\ClickRequstDto;
 use App\Dto\Payment\ClickResponseDto;
 use App\Entity\ClickTransaction;
 use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
-use App\Manager\UserTransactionManager;
 use App\Service\Payment\PaymentInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -50,7 +50,7 @@ class ClickPayment implements PaymentInterface
     public function __construct(
         #[Autowire(param: 'click')] array $click,
         private EntityManagerInterface $em,
-        private UserTransactionManager $userTransactionManager
+        private UpdateStatusUserTransactionAction $updateStatusUserTransactionAction
     ) {
         if (
             empty($click['merchantId']) ||
@@ -134,7 +134,7 @@ class ClickPayment implements PaymentInterface
         $userTransaction = $this->em->find(UserTransaction::class, $dto->merchantPrepareId);
 
         if ($dto->error === static::SUCCESS && $response->error === static::SUCCESS) {
-            $this->userTransactionManager->updateUserTransactionStatus($userTransaction, UserTransaction::STATUS_SUCCESS);
+            ($this->updateStatusUserTransactionAction)($userTransaction, UserTransaction::STATUS_SUCCESS);
         }
 
         $this->em->flush();

@@ -4,16 +4,15 @@ declare(strict_types=1);
 
 namespace App\Service\Payment\Payme;
 
+use App\Action\UserTransaction\UpdateStatusUserTransactionAction;
 use App\Dto\Payment\PaymeRequestDto;
 use App\Dto\Payment\PaymeResponseDto;
 use App\Entity\PaymeTransaction;
 use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
-use App\Manager\UserTransactionManager;
 use App\Service\Payment\PaymentInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Throwable;
 
 class PaymePayment implements PaymentInterface
 {
@@ -62,7 +61,7 @@ class PaymePayment implements PaymentInterface
     public function __construct(
         #[Autowire(param: 'payme')] array $payme,
         private EntityManagerInterface $em,
-        private UserTransactionManager $userTransactionManager
+        private UpdateStatusUserTransactionAction $updateStatusUserTransactionAction
     ) {
         if (
             empty($payme['merchantId']) ||
@@ -97,7 +96,7 @@ class PaymePayment implements PaymentInterface
             };
         } catch (ErrorException $e) {
             return PaymeErrors::sendError(id: $dto->id, code: $e->getCode());
-        } catch (Throwable $th) {
+        } catch (\Throwable $th) {
             return PaymeErrors::sendError(id: $dto->id, code: PaymeErrors::SYSTEM_ERROR);
         }
     }
@@ -252,7 +251,7 @@ class PaymePayment implements PaymentInterface
         $paymeTransaction->setState(static::STATE_COMPLETED);
         $paymeTransaction->setPerformTime($this->microtime());
         $userTransaction = $paymeTransaction->getUserTransaction();
-        $this->userTransactionManager->updateUserTransactionStatus($userTransaction, UserTransaction::STATUS_SUCCESS);
+        ($this->updateStatusUserTransactionAction)($userTransaction, UserTransaction::STATUS_SUCCESS);
         $this->em->flush();
 
         return $this->successPerformTransaction(
@@ -297,7 +296,7 @@ class PaymePayment implements PaymentInterface
         $paymeTransaction->setCancelTime($cancelTime);
         $paymeTransaction->setReason($reason);
         $userTransaction = $paymeTransaction->getUserTransaction();
-        $this->userTransactionManager->updateUserTransactionStatus($userTransaction, UserTransaction::STATUS_CENCELLED);
+        ($this->updateStatusUserTransactionAction)($userTransaction, UserTransaction::STATUS_CENCELLED);
         $this->em->flush();
 
         return $this->successCancelTransaction($paymeTransaction->getState(), $cancelTime, $paymeTransaction->getId());

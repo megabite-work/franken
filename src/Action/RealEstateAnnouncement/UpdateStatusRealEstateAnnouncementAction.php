@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Action\RealEstateAnnouncement;
 
+use App\Action\UserTransaction\CreateAndPersistUserTransactionAction;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementUpdateStatusDto;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\User;
 use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
 use App\Manager\UserServiceManager;
-use App\Manager\UserTransactionManager;
 use App\Repository\RealEstateAnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -19,8 +19,8 @@ final class UpdateStatusRealEstateAnnouncementAction
     public function __construct(
         private EntityManagerInterface $em,
         private RealEstateAnnouncementRepository $repo,
-        private UserTransactionManager $userTransactionManager,
-        private UserServiceManager $userServiceManager
+        private UserServiceManager $userServiceManager,
+        private CreateAndPersistUserTransactionAction $createAndPersistUserTransactionAction,
     ) {}
 
     public function __invoke(int $id, RealEstateAnnouncementUpdateStatusDto $dto, ?User $operator = null): void
@@ -44,7 +44,7 @@ final class UpdateStatusRealEstateAnnouncementAction
                 }
 
                 $user->setBalance($user->getBalance() - $service->getPrice());
-                $this->userTransactionManager->createAndPersist(
+                $this->createAndPersistUserTransactionAction->createAndPersist(
                     $user,
                     UserTransaction::RESERVED,
                     $service->getPrice(),

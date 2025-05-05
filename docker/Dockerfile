@@ -34,7 +34,9 @@ RUN apk add --no-cache \
   zip && \
   groupmod -o -g ${PGID} www-data && \
   usermod -o -u ${PUID} -g www-data www-data && \
-  rm -rf /tmp/pear
+  rm -rf /tmp/pear && \
+  apk del build-base autoconf shadow openssl-dev linux-headers && \
+  rm -rf /var/cache/apk/*
   
 WORKDIR /var/www/html
 
@@ -42,7 +44,7 @@ COPY ./docker/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY ./docker/nginx/default.conf /etc/nginx/conf.d/
 COPY ./docker/supervisor/supervisord.conf /etc/supervisord.conf
 COPY ./docker/cron/root /etc/crontabs/root
-COPY --chown=www-data:www-data ./ ./
+COPY ./ ./
 
 RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader && \
   php bin/console lexik:jwt:generate-keypair --skip-if-exists && \

@@ -19,7 +19,7 @@ class UserTransactionRepository extends ServiceEntityRepository
         parent::__construct($registry, UserTransaction::class);
     }
 
-    public function findByQueryDto(UserTransactionQueryDto $dto)
+    public function findAllByQuery(UserTransactionQueryDto $dto)
     {
         $user = $this->getEntityManager()->getReference(User::class, $dto->userId);
         $qb = $this->createQueryBuilder('ut');

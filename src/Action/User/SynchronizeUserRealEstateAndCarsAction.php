@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Action\User;
 
-use App\Action\UserCar\UpsertRealEstateAction;
+use App\Action\RealEstate\UpsertRealEstateAction;
 use App\Action\UserCar\UpsertUserCarAction;
+use App\Action\UserTransaction\CreateAndPersistUserTransactionAction;
 use App\Entity\RealEstate;
 use App\Entity\Service;
 use App\Entity\User;
 use App\Exception\ErrorException;
 use App\Manager\UserServiceManager;
-use App\Manager\UserTransactionManager;
 use App\Service\Hamkor\HamkorResponse;
 use App\Service\Hamkor\HamkorService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -23,8 +23,9 @@ final class SynchronizeUserRealEstateAndCarsAction
         private HamkorService $hamkorService,
         private UpsertRealEstateAction $upsertRealEstateAction,
         private UpsertUserCarAction $upsertUserCarAction,
-        private UserTransactionManager $userTransactionManager,
         private UserServiceManager $userServiceManager,
+        private CreateAndPersistUserTransactionAction $createAndPersistUserTransactionAction,
+
     ) {}
 
     public function __invoke(User $user): array
@@ -41,7 +42,7 @@ final class SynchronizeUserRealEstateAndCarsAction
         // $hamkorResponse = $this->hamkorService->getRealEstateAndTransport($user->getIdentification()->getIdentifier());
         $hamkorResponse = $this->getMockData($user->getIdentification()->getId());
         $user->setBalance($user->getBalance() - $service->getPrice());
-        $this->userTransactionManager->createAndPersistForService($user, $service->getPrice(), $service->getId());
+        $this->createAndPersistUserTransactionAction->createAndPersistForService($user, $service->getPrice(), $service->getId());
         $this->userServiceManager->createAndPersist($user, $service);
         if (!isset($user->getBonus()['announcement'])) {
             $bonus = $user->getBonus();

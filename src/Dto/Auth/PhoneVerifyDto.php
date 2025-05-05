@@ -13,7 +13,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[UniqueEntity(
     fields: ['phone'],
-    message: 'Bunday foydalanuvchi mavjud',
     errorPath: 'phone',
     entityClass: User::class,
     groups: ['verify']
@@ -29,8 +28,8 @@ final readonly class PhoneVerifyDto
         public string $phone,
         #[Groups(["check"])]
         #[Assert\NotBlank(groups: ["check"])]
-        #[Assert\Regex(pattern: '/^\d{4}$/', groups: ["check"])]
         #[Assert\Length(min: 4, max: 4, groups: ['check'])]
+        #[Assert\Regex(pattern: '/^\d{4}$/', groups: ["check"])]
         #[OA\Property(type: 'integer', example: 1234)]
         public ?int $code = null,
     ) {}
