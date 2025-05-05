@@ -4,16 +4,17 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
+use App\Action\Identification\GetIdentificationByUserAction;
+use App\Action\Identification\InitializeIdentificationAction;
+use App\Action\Identification\UserIdentificationAction;
 use App\Controller\AbstractController;
 use App\Dto\Identification\IdentificationDto;
 use App\Dto\Identification\IdentificationRequestDto;
 use App\Dto\Response\ErrorResponse;
-use App\Manager\IdentificationManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Annotation\Route;
 
@@ -21,10 +22,6 @@ use Symfony\Component\Routing\Annotation\Route;
 #[OA\Tag(name: 'Identification')]
 class IdentificationController extends AbstractController
 {
-    public function __construct(
-        private IdentificationManager $identificationManager
-    ) {}
-
     #[Route('', methods: ['POST'])]
     #[OA\Post(
         summary: 'Initialization of identification',
@@ -46,9 +43,9 @@ class IdentificationController extends AbstractController
             ),
         ]
     )]
-    public function create(Request $request): JsonResponse
+    public function create(Request $request, InitializeIdentificationAction $action): JsonResponse
     {
-        return $this->successResponse($this->identificationManager->create($request->getClientIp()));
+        return $this->successResponse($action($request->getClientIp()));
     }
 
     #[Route(path: '/identification', methods: ['POST'])]
@@ -80,16 +77,14 @@ class IdentificationController extends AbstractController
         ]
     )]
     public function identification(
-        #[MapRequestPayload(serializationContext: ['groups' => ['identification']], validationGroups: ['identification'])] IdentificationRequestDto $dto,
+        #[MapRequestPayload(
+            serializationContext: ['groups' => ['identification']],
+            validationGroups: ['identification']
+        )] IdentificationRequestDto $dto,
+        UserIdentificationAction $action,
         Request $request
     ): JsonResponse {
-        return $this->successResponse(
-            $this->identificationManager->identification(
-                $dto,
-                $request->getClientIp(),
-                $this->getUser()
-            )
-        );
+        return $this->successResponse($action($dto, $request->getClientIp(), $this->getUser()));
     }
 
     #[Route(path: '', methods: ['GET'])]
@@ -113,8 +108,8 @@ class IdentificationController extends AbstractController
             ),
         ]
     )]
-    public function getIdentificationByUser(): JsonResponse
+    public function getIdentificationByUser(GetIdentificationByUserAction $action): JsonResponse
     {
-        return $this->successResponse($this->identificationManager->getIdentificationByUser($this->getUser()));
+        return $this->successResponse($action($this->getUser()));
     }
 }
