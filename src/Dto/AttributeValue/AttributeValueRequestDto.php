@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\AttributeValue;
 
+use App\Entity\Attribute;
 use App\Validator\Exists;
 use OpenApi\Attributes as OA;
 
@@ -14,7 +15,7 @@ final readonly class AttributeValueRequestDto
 {
     public function __construct(
         #[Groups(['create', 'update'])]
-        #[Exists('App\Entity\Attribute', groups: ['create', 'update'])]
+        #[Exists(Attribute::class, groups: ['create', 'update'])]
         public ?int $attributeId,
         #[Groups(['create', 'update'])]
         #[Assert\Collection(

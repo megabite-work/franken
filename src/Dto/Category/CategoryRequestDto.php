@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\Category;
 
+use App\Entity\Category;
 use App\Validator\Exists;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -13,7 +14,7 @@ final readonly class CategoryRequestDto
 {
     public function __construct(
         #[Groups(['create', 'update'])]
-        #[Exists('App\Entity\Category', groups: ['create', 'update'])]
+        #[Exists(Category::class, groups: ['create', 'update'])]
         public ?int $parentId,
         #[Groups(['create', 'update'])]
         #[Assert\Collection(

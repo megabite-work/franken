@@ -5,18 +5,27 @@ declare(strict_types=1);
 namespace App\Dto\Tariff;
 
 use App\Entity\Tariff;
+use OpenApi\Attributes as OA;
 
 final readonly class TariffDto
 {
     public function __construct(
-        public int $id = 1,
-        public string $title = 'Premium',
-        public ?int $limit = 1000,
-        public ?float $price = 1000,
-        public ?float $sale = 0,
-        public ?string $billingCycle = Tariff::MONTHLY,
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $id = null,
+        #[OA\Property(type: 'string', example: 'Premium')]
+        public ?string $title = null,
+        #[OA\Property(type: 'integer', example: 125)]
+        public ?int $limit = null,
+        #[OA\Property(type: 'float', example: 10000)]
+        public ?float $price = null,
+        #[OA\Property(type: 'float', example: 10)]
+        public ?float $sale = null,
+        #[OA\Property(type: 'string', example: Tariff::MONTHLY)]
+        public ?string $billingCycle = null,
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $isActive = null,
+        #[OA\Property(type: 'datetime', example: '2025-01-01 00:00:00')]
         public ?\DateTimeImmutable $expiresAt = null,
-        public ?bool $isActive = true,
     ) {}
 
     public static function fromEntityFull(?Tariff $entity): ?static

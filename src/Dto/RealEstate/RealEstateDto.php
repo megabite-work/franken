@@ -10,8 +10,11 @@ use OpenApi\Attributes as OA;
 final readonly class RealEstateDto
 {
     public function __construct(
-        public int $id = 1,
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $id = null,
+        #[OA\Property(type: 'string', example: 'cadastreCode')]
         public ?string $cadastreCode = null,
+        #[OA\Property(type: 'string', example: 'title')]
         public ?string $title = null,
         #[OA\Property(type: 'object', properties: [
             new OA\Property(property: 'region', type: 'string', example: 'Toshkent shahar'),
@@ -19,13 +22,20 @@ final readonly class RealEstateDto
             new OA\Property(property: 'street', type: 'string', example: "Yunusobod ko'chasi 45 uy"),
         ])]
         public ?array $address = null,
+        #[OA\Property(type: 'integer', example: 48)]
         public ?int $invCost = null,
+        #[OA\Property(type: 'float', example: 100.8)]
         public ?float $totalArea = null,
+        #[OA\Property(type: 'float', example: 10.8)]
         public ?float $landArea = null,
+        #[OA\Property(type: 'float', example: 110.8)]
         public ?float $extraLandArea = null,
+        #[OA\Property(type: 'float', example: 80)]
         public ?float $percentage = null,
-        public ?\DateTimeInterface $createdAt = null,
+        #[OA\Property(type: 'boolean', example: false)]
         public ?bool $isActive = null,
+        #[OA\Property(type: 'datetime', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $createdAt = null,
     ) {}
 
     public static function fromEntity(?RealEstate $entity): ?static

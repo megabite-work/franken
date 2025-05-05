@@ -5,16 +5,23 @@ declare(strict_types=1);
 namespace App\Dto\Message;
 
 use App\Entity\Message;
+use OpenApi\Attributes as OA;
 
 final readonly class MessageDto
 {
     public function __construct(
-        public int $id = 1,
-        public ?string $title = 'Premium',
-        public ?string $image = 'https://via.placeholder.com/150',
-        public ?string $body = 'Lorem ipsum dolor sit amet.',
-        public bool $isPublished = false,
-        public \DateTimeInterface|string $createdAt = '2025-01-01 00:00:00',
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $id = null,
+        #[OA\Property(type: 'string', example: 'Premium')]
+        public ?string $title = null,
+        #[OA\Property(type: 'string', format: 'uri', example: 'https://via.placeholder.com/150')]
+        public ?string $image = null,
+        #[OA\Property(type: 'string', example: 'Lorem ipsum dolor sit amet.')]
+        public ?string $body = null,
+        #[OA\Property(type: 'boolean', example: false)]
+        public ?bool $isPublished = null,
+        #[OA\Property(type: 'datetime', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $createdAt = null,
     ) {}
 
     public static function fromEntityFull(?Message $entity): ?static

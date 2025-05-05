@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\Service;
 
+use App\Entity\Category;
 use App\Validator\Exists;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -16,7 +17,7 @@ final readonly class ServiceRequestDto
         #[Assert\Count(min: 1, groups: ['sync'])]
         #[Assert\All(
             constraints: [
-                new Exists('App\Entity\Category', groups: ['sync'])
+                new Exists(Category::class, groups: ['sync'])
             ],
             groups: ['sync']
         )]

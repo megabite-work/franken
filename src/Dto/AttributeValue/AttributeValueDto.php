@@ -6,12 +6,17 @@ namespace App\Dto\AttributeValue;
 
 use App\Dto\Attribute\AttributeDto;
 use App\Entity\AttributeValue;
+use Nelmio\ApiDocBundle\Attribute\Model;
+use OpenApi\Attributes as OA;
 
 final readonly class AttributeValueDto
 {
     public function __construct(
-        public int $id = 1,
-        public array $title = ['uz' => 'qiymat', 'ru' => 'значение', 'uzc' => 'attribute-value'],
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $id = null,
+        #[OA\Property(type: 'object', example: ['uz' => 'qiymat', 'ru' => 'значение', 'uzc' => 'attribute-value'])]
+        public ?array $title = null,
+        #[OA\Property(type: 'object', ref: new Model(type: AttributeDto::class))]
         public ?object $attribute = null,
     ) {}
 

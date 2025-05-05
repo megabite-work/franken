@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Dto\Attribute;
 
+use App\Entity\Attribute;
+use App\Entity\Category;
+use App\Entity\Service;
 use App\Validator\Exists;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -14,20 +17,12 @@ final readonly class AttributeRequestDto
     public function __construct(
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create'])]
-        #[Exists('App\Entity\Category', groups: ['create', 'update'])]
+        #[Exists(Category::class, groups: ['create', 'update'])]
         public ?int $categoryId,
-        #[Groups(['update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['update'])]
-        #[Exists('App\Entity\Category', groups: ['update'])]
-        public ?int $newCategoryId,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create'])]
-        #[Exists('App\Entity\Service', groups: ['create', 'update'])]
+        #[Exists(Service::class, groups: ['create', 'update'])]
         public ?int $serviceId,
-        #[Groups(['update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['update'])]
-        #[Exists('App\Entity\Service', groups: ['update'])]
-        public ?int $newServiceId,
         #[Groups(['create', 'update'])]
         #[Assert\Collection(
             fields: [
@@ -42,7 +37,7 @@ final readonly class AttributeRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(max: 255, groups: ['create', 'update'])]
-        #[Assert\Choice(choices: ['text', 'number', 'date', 'checkbox', 'select'])]
+        #[Assert\Choice(choices: Attribute::TYPES, groups: ['create', 'update'])]
         public string $type,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]

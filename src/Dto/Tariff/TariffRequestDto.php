@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Dto\Tariff;
 
 use App\Entity\Tariff;
+use OpenApi\Attributes as OA;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;;
@@ -16,28 +17,36 @@ final readonly class TariffRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(max: 255, groups: ['create', 'update'])]
-        public string $title = 'Premium',
+        #[OA\Property(type: 'string', example: 'Premium')]
+        public string $title,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\PositiveOrZero(groups: ['create', 'update'])]
-        public int $limit = 254,
+        #[OA\Property(type: 'integer', example: 250)]
+        public int $limit,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\PositiveOrZero(groups: ['create', 'update'])]
-        public int $price = 10000,
+        #[OA\Property(type: 'float', example: 10000)]
+        public float $price,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\PositiveOrZero(groups: ['create', 'update'])]
-        public int $sale = 15,
+        #[Assert\Range(min: 0, max: 100, groups: ['create', 'update'])]
+        #[OA\Property(type: 'float', example: 15)]
+        public float $sale,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Choice(choices: Tariff::BILLING_CYCLES, groups: ['create', 'update'])]
-        public string $billingCycle = Tariff::MONTHLY,
+        #[OA\Property(type: 'string', example: Tariff::MONTHLY)]
+        public string $billingCycle,
         #[Groups(['create', 'update'])]
         #[Assert\DateTime(format: 'Y-m-d H:i:s', groups: ['create', 'update'])]
+        #[OA\Property(type: 'datetime', example: '2025-01-01 00:00:00')]
         public ?\DateTimeImmutable $expiresAt = null,
         #[Groups(['create', 'update'])]
         #[Assert\NotNull(groups: ['create', 'update'])]
-        public ?bool $isActive = true,
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $isActive = null,
     ) {}
 }

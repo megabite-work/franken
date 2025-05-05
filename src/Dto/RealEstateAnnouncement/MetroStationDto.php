@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Dto\RealEstateAnnouncement;
 
-use OpenApi\Attributes\Property;
+use OpenApi\Attributes as OA;
 
 final readonly class MetroStationDto
 {
     public function __construct(
+        #[OA\Property(type: 'integer', example: 1)]
         public ?int $key = null,
-        #[Property(type: 'object', example: ['uz' => 'Beruniy', 'uzc' => 'Беруний'])]
+        #[OA\Property(type: 'object', example: ['uz' => 'Beruniy', 'uzc' => 'Беруний'])]
         public ?array $title = null,
     ) {}
 

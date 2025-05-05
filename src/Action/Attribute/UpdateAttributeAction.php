@@ -27,25 +27,18 @@ final class UpdateAttributeAction
             ->setHasComment($dto->hasComment)
             ->setHasOther($dto->hasOther)
             ->setIsMultipleSelect($dto->isMultipleSelect);
+        $category = $this->em->getReference(Category::class, $dto->categoryId);
+        $service = $this->em->getReference(Service::class, $dto->serviceId);
+        $attributeCategoryService = $this->em
+            ->getRepository(AttributeCategoryService::class)
+            ->findOneBy(['category' => $category, 'service' => $service, 'attribute' => $attribute]);
 
-        if ($dto->newCategoryId !== null || $dto->newServiceId !== null) {
-            $category = $this->em->getReference(Category::class, $dto->categoryId);
-            $service = $this->em->getReference(Service::class, $dto->serviceId);
-            $newCategory = $dto->newCategoryId ? $this->em->getReference(Category::class, $dto->newCategoryId) : $category;
-            $newService = $dto->newServiceId ? $this->em->getReference(Service::class, $dto->newServiceId) : $service;
-            $newAttributeCategoryService = $this->em
-                ->getRepository(AttributeCategoryService::class)
-                ->findOneBy(['category' => $newCategory, 'service' => $newService, 'attribute' => $attribute]);
-            $attributeCategoryService = $this->em
-                ->getRepository(AttributeCategoryService::class)
-                ->findOneBy(['category' => $category, 'service' => $service, 'attribute' => $attribute]);
-
-            if ($newAttributeCategoryService === null) {
-                $attributeCategoryService->setCategory($newCategory)
-                    ->setService($newService);
-            } else {
-                $this->em->remove($attributeCategoryService);
-            }
+        if ($attributeCategoryService === null) {
+            $attributeCategoryService = (new AttributeCategoryService())
+                ->setCategory($category)
+                ->setAttribute($attribute)
+                ->setService($service);
+            $this->em->persist($attributeCategoryService);
         }
 
         $this->em->flush();

@@ -14,6 +14,19 @@ class Attribute
 {
     use TimestampableEntity;
 
+    public const TYPE_TEXT = 'text';
+    public const TYPE_SELECT = 'select';
+    public const TYPE_NUMBER = 'number';
+    public const TYPE_DATE = 'date';
+    public const TYPE_CHECKBOX = 'checkbox';
+    public const TYPES = [
+        self::TYPE_TEXT,
+        self::TYPE_SELECT,
+        self::TYPE_NUMBER,
+        self::TYPE_DATE,
+        self::TYPE_CHECKBOX
+    ];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
