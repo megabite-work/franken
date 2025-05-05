@@ -4,6 +4,7 @@ namespace App\EventListener;
 
 use App\Service\Payment\Payme\PaymeErrors;
 use App\Service\Payment\Payme\PaymePayment;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -13,7 +14,8 @@ use Symfony\Component\HttpKernel\KernelEvents;
 final class PaymeRequestListener
 {
     public function __construct(
-        #[Autowire(param: 'payme')] private array $payme
+        #[Autowire(param: 'payme')] private array $payme,
+        private LoggerInterface $logger
     ) {}
 
     #[AsEventListener(event: KernelEvents::REQUEST)]
@@ -62,6 +64,7 @@ final class PaymeRequestListener
 
     private function setResponse(RequestEvent $event, int $code): void
     {
+        $this->logger->error($code);
         $event->setResponse(
             new JsonResponse(
                 PaymeErrors::sendError($code)

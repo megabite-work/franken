@@ -12,6 +12,7 @@ use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
 use App\Service\Payment\PaymentInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 class ClickPayment implements PaymentInterface
@@ -50,7 +51,8 @@ class ClickPayment implements PaymentInterface
     public function __construct(
         #[Autowire(param: 'click')] array $click,
         private EntityManagerInterface $em,
-        private UpdateStatusUserTransactionAction $updateStatusUserTransactionAction
+        private UpdateStatusUserTransactionAction $updateStatusUserTransactionAction,
+        private LoggerInterface $logger
     ) {
         if (
             empty($click['merchantId']) ||
@@ -272,6 +274,10 @@ class ClickPayment implements PaymentInterface
 
     private function sendResponse(int $error, string $errorNote): ClickResponseDto
     {
+        if($error !== 0) {
+            $this->logger->error($errorNote);
+        }
+        
         $response = new ClickResponseDto(
             clickTransId: $this->clickTransId,
             merchantTransId: $this->merchantTransId,

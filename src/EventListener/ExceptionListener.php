@@ -4,6 +4,7 @@ namespace App\EventListener;
 
 use App\Dto\Response\ErrorResponse;
 use App\Exception\ErrorException;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,7 +17,8 @@ use Symfony\Component\Validator\Exception\ValidationFailedException;
 class ExceptionListener
 {
     public function __construct(
-        private KernelInterface $kernel
+        private KernelInterface $kernel,
+        private LoggerInterface $logger
     ) {}
 
     public function __invoke(ExceptionEvent $event): void
@@ -40,6 +42,7 @@ class ExceptionListener
             $response->setStatusCode(Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 
+        $this->logger->error($exception->getMessage(), [$exception]);
         $event->setResponse($response);
     }
 

@@ -12,6 +12,7 @@ use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
 use App\Service\Payment\PaymentInterface;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 class PaymePayment implements PaymentInterface
@@ -61,7 +62,8 @@ class PaymePayment implements PaymentInterface
     public function __construct(
         #[Autowire(param: 'payme')] array $payme,
         private EntityManagerInterface $em,
-        private UpdateStatusUserTransactionAction $updateStatusUserTransactionAction
+        private UpdateStatusUserTransactionAction $updateStatusUserTransactionAction,
+        private LoggerInterface $logger
     ) {
         if (
             empty($payme['merchantId']) ||
@@ -95,8 +97,10 @@ class PaymePayment implements PaymentInterface
                 static::METHOD_SETFISCALDATA => $this->setFiscalData(),
             };
         } catch (ErrorException $e) {
+            $this->logger->error($e->getMessage(), [$e]);
             return PaymeErrors::sendError(id: $dto->id, code: $e->getCode());
         } catch (\Throwable $th) {
+            $this->logger->error($th->getMessage(), [$th]);
             return PaymeErrors::sendError(id: $dto->id, code: PaymeErrors::SYSTEM_ERROR);
         }
     }

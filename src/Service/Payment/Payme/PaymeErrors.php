@@ -21,7 +21,7 @@ class PaymeErrors
     public const USER_NOT_FOUND = -31050;
     public const PENDING_PAYMENT = -31099;
 
-    private static function getErrorMessage($code): array
+    public static function getErrorMessage($code): array
     {
         $messages = [
             self::INVALID_HTTP_METHOD => [
