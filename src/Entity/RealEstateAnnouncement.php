@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\RealEstateAnnouncementRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -144,6 +146,9 @@ class RealEstateAnnouncement
     #[ORM\ManyToOne(targetEntity: User::class)]
     private ?User $operator = null;
 
+    #[ORM\OneToMany(targetEntity: AnnouncementPriceHistory::class, mappedBy: 'realEstateAnnouncement', orphanRemoval: true, cascade: ['remove'])]
+    private Collection $priceHistories;
+
     #[ORM\Column]
     private bool $isReposition = false;
 
@@ -161,6 +166,11 @@ class RealEstateAnnouncement
 
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
     private ?\DateTimeImmutable $acceptedAt = null;
+
+    public function __construct()
+    {
+        $this->priceHistories = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -647,5 +657,10 @@ class RealEstateAnnouncement
         $this->acceptedAt = $acceptedAt;
 
         return $this;
+    }
+
+    public function getPriceHistories(): Collection
+    {
+        return $this->priceHistories;
     }
 }

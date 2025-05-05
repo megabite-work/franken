@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250504134241 extends AbstractMigration
+final class Version20250505093036 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -20,7 +20,10 @@ final class Version20250504134241 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('CREATE EXTENSION IF NOT EXISTS POSTGIS');
+        $this->addSql('CREATE EXTENSION IF NOT EXISTS postgis WITH SCHEMA public');
+        $this->addSql('CREATE TABLE announcement_price_history (id SERIAL NOT NULL, real_estate_announcement_id INT DEFAULT NULL, user_car_announcement_id INT DEFAULT NULL, price DOUBLE PRECISION NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE INDEX IDX_75657A6B9CF0D874 ON announcement_price_history (real_estate_announcement_id)');
+        $this->addSql('CREATE INDEX IDX_75657A6B805ADC23 ON announcement_price_history (user_car_announcement_id)');
         $this->addSql('CREATE TABLE attribute (id SERIAL NOT NULL, title JSONB NOT NULL, key VARCHAR(255) DEFAULT NULL, type VARCHAR(255) DEFAULT NULL, position INT DEFAULT NULL, has_other BOOLEAN NOT NULL, has_comment BOOLEAN NOT NULL, is_multiple_select BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE attribute_category_service (id SERIAL NOT NULL, category_id INT NOT NULL, service_id INT NOT NULL, attribute_id INT NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_D518985612469DE2 ON attribute_category_service (category_id)');
@@ -100,6 +103,8 @@ final class Version20250504134241 extends AbstractMigration
         $this->addSql('COMMENT ON COLUMN user_tariff.expires_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('CREATE TABLE user_transaction (id SERIAL NOT NULL, user_id INT NOT NULL, type VARCHAR(255) NOT NULL, amount DOUBLE PRECISION NOT NULL, why VARCHAR(255) NOT NULL, source VARCHAR(255) DEFAULT NULL, status VARCHAR(255) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_DB2CCC44A76ED395 ON user_transaction (user_id)');
+        $this->addSql('ALTER TABLE announcement_price_history ADD CONSTRAINT FK_75657A6B9CF0D874 FOREIGN KEY (real_estate_announcement_id) REFERENCES real_estate_announcement (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
+        $this->addSql('ALTER TABLE announcement_price_history ADD CONSTRAINT FK_75657A6B805ADC23 FOREIGN KEY (user_car_announcement_id) REFERENCES user_car_announcement (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE attribute_category_service ADD CONSTRAINT FK_D518985612469DE2 FOREIGN KEY (category_id) REFERENCES category (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE attribute_category_service ADD CONSTRAINT FK_D5189856ED5CA9E6 FOREIGN KEY (service_id) REFERENCES service (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE attribute_category_service ADD CONSTRAINT FK_D5189856B6E62EFA FOREIGN KEY (attribute_id) REFERENCES attribute (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
@@ -138,6 +143,8 @@ final class Version20250504134241 extends AbstractMigration
     {
         // this down() migration is auto-generated, please modify it to your needs
         $this->addSql('CREATE SCHEMA public');
+        $this->addSql('ALTER TABLE announcement_price_history DROP CONSTRAINT FK_75657A6B9CF0D874');
+        $this->addSql('ALTER TABLE announcement_price_history DROP CONSTRAINT FK_75657A6B805ADC23');
         $this->addSql('ALTER TABLE attribute_category_service DROP CONSTRAINT FK_D518985612469DE2');
         $this->addSql('ALTER TABLE attribute_category_service DROP CONSTRAINT FK_D5189856ED5CA9E6');
         $this->addSql('ALTER TABLE attribute_category_service DROP CONSTRAINT FK_D5189856B6E62EFA');
@@ -170,6 +177,7 @@ final class Version20250504134241 extends AbstractMigration
         $this->addSql('ALTER TABLE user_tariff DROP CONSTRAINT FK_F1373B40A76ED395');
         $this->addSql('ALTER TABLE user_tariff DROP CONSTRAINT FK_F1373B4092348FD2');
         $this->addSql('ALTER TABLE user_transaction DROP CONSTRAINT FK_DB2CCC44A76ED395');
+        $this->addSql('DROP TABLE announcement_price_history');
         $this->addSql('DROP TABLE attribute');
         $this->addSql('DROP TABLE attribute_category_service');
         $this->addSql('DROP TABLE attribute_value');

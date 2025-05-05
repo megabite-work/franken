@@ -2,10 +2,13 @@
 
 namespace App\Entity;
 
+use App\Entity\AnnouncementPriceHistory;
 use App\Entity\Category;
 use App\Entity\Service;
 use App\Entity\User;
 use App\Repository\UserCarAnnouncementRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -126,6 +129,9 @@ class UserCarAnnouncement
     #[ORM\ManyToOne(targetEntity: User::class)]
     private ?User $operator = null;
 
+    #[ORM\OneToMany(targetEntity: AnnouncementPriceHistory::class, mappedBy: 'userCarAnnouncement', orphanRemoval: true, cascade: ['remove'])]
+    private Collection $priceHistories;
+
     #[ORM\Column]
     private bool $isReposition = false;
 
@@ -144,6 +150,11 @@ class UserCarAnnouncement
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
     private ?\DateTimeImmutable $acceptedAt = null;
 
+    public function __construct()
+    {
+        $this->priceHistories = new ArrayCollection();
+    }
+    
     public function getId(): ?int
     {
         return $this->id;
@@ -544,6 +555,13 @@ class UserCarAnnouncement
     public function setAcceptedAt(?\DateTimeImmutable $acceptedAt): self
     {
         $this->acceptedAt = $acceptedAt;
+
+        return $this;
+    }
+
+    public function setPriceHistories(Collection $priceHistories): self
+    {
+        $this->priceHistories = $priceHistories;
 
         return $this;
     }
