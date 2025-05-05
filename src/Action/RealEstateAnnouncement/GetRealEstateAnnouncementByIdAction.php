@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Action\RealEstateAnnouncement;
 
+use App\Action\UserAnnouncementAccess\CheckUserHasUserAnnouncementAccessAction;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\User;
-use App\Manager\UserAnnouncementAccessManager;
 use App\Repository\RealEstateAnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -15,7 +15,7 @@ final class GetRealEstateAnnouncementByIdAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private UserAnnouncementAccessManager $userAnnouncementAccessManager,
+        private CheckUserHasUserAnnouncementAccessAction $checkUserHasUserAnnouncementAccessAction,
         private RealEstateAnnouncementRepository $repo,
     ) {}
 
@@ -24,12 +24,10 @@ final class GetRealEstateAnnouncementByIdAction
         $realEstateAnnouncement = $this->repo->findById($id);
         if ($user instanceof User) {
             $this->incrementView($realEstateAnnouncement, $user);
-            $hasUserAnnouncementAccess = $this->userAnnouncementAccessManager
-                ->hasUserAnnouncementAccess($realEstateAnnouncement, $user);
+            $hasUserAnnouncementAccess = ($this->checkUserHasUserAnnouncementAccessAction)($realEstateAnnouncement, $user);
         } else if (!empty($deviceToken)) {
             $realEstateAnnouncement->setViews($realEstateAnnouncement->getViews() + 1);
-            $hasUserAnnouncementAccess = $this->userAnnouncementAccessManager
-                ->hasDeviceTokenAnnouncementAccess($realEstateAnnouncement, $deviceToken);
+            $hasUserAnnouncementAccess = ($this->checkUserHasUserAnnouncementAccessAction)($realEstateAnnouncement, $deviceToken);
         }
         $this->em->flush();
 

@@ -4,29 +4,21 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
+use App\Action\RealEstate\GetAllRealEstatesByUserAction;
+use App\Action\RealEstate\GetRealEstateByIdAction;
 use App\Controller\AbstractController;
 use App\Dto\RealEstate\RealEstateDto;
 use App\Dto\Response\ErrorResponse;
 use App\Entity\RealEstate;
-use App\Manager\RealEstateManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
-use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route(path: "/real-estates", format: 'json')]
 #[OA\Tag(name: 'Real Estate')]
 class RealEstateController extends AbstractController
 {
-    public function __construct(
-        private RealEstateManager $realEstateManager,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route(path: "", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of real estates',
@@ -56,8 +48,9 @@ class RealEstateController extends AbstractController
             ),
         ]
     )]
-    public function list(): JsonResponse {
-        return $this->indexResponse($this->realEstateManager->list($this->getUser()));
+    public function list(GetAllRealEstatesByUserAction $action): JsonResponse
+    {
+        return $this->indexResponse($action($this->getUser()));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -87,10 +80,10 @@ class RealEstateController extends AbstractController
             ),
         ]
     )]
-    public function show(int $id): JsonResponse
+    public function show(int $id, GetRealEstateByIdAction $action): JsonResponse
     {
         $this->existsValidate($id, RealEstate::class);
 
-        return $this->successResponse($this->realEstateManager->show($id, $this->getUser()));
+        return $this->successResponse($action($id, $this->getUser()));
     }
 }

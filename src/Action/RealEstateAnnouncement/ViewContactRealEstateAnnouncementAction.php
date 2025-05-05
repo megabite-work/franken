@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Action\RealEstateAnnouncement;
 
+use App\Action\UserAnnouncementAccess\CreateUserAnnouncementAccessAction;
 use App\Action\UserService\CreateAndPersistUserServiceAction;
 use App\Action\UserTariff\CheckUserTariffUsedAndDecrement;
 use App\Action\UserTransaction\CreateAndPersistUserTransactionAction;
@@ -14,7 +15,6 @@ use App\Entity\UserAnnouncementAccess;
 use App\Entity\UserDevice;
 use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
-use App\Manager\UserAnnouncementAccessManager;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class ViewContactRealEstateAnnouncementAction
@@ -22,7 +22,7 @@ final class ViewContactRealEstateAnnouncementAction
     public function __construct(
         private EntityManagerInterface $em,
         private CheckUserTariffUsedAndDecrement $checkUserTariffUsedAndDecrement,
-        private UserAnnouncementAccessManager $userAnnouncementAccessManager,
+        private CreateUserAnnouncementAccessAction $createUserAnnouncementAccessAction,
         private CreateAndPersistUserTransactionAction $createAndPersistUserTransactionAction,
         private CreateAndPersistUserServiceAction $createAndPersistUserServiceAction,
     ) {}
@@ -55,7 +55,7 @@ final class ViewContactRealEstateAnnouncementAction
         } else {
             ($this->checkUserTariffUsedAndDecrement)($user);
         }
-        $this->userAnnouncementAccessManager->create($user, $id, UserAnnouncementAccess::TYPE_REAL_ESTATE);
+        ($this->createUserAnnouncementAccessAction)($user, $id, UserAnnouncementAccess::TYPE_REAL_ESTATE);
         $this->em->flush();
     }
 
@@ -64,7 +64,7 @@ final class ViewContactRealEstateAnnouncementAction
         $deviceTokenEntity = $this->em->getRepository(UserDevice::class)->findOneBy(['deviceToken' => $deviceToken]);
         if (!empty($deviceTokenEntity->getBonus()) && $deviceTokenEntity->getBonus() > 0) {
             $deviceTokenEntity->setBonus($deviceTokenEntity->getBonus() - 1);
-            $this->userAnnouncementAccessManager->createByDeviceToken($deviceToken, $id, UserAnnouncementAccess::TYPE_REAL_ESTATE);
+            ($this->createUserAnnouncementAccessAction)($deviceToken, $id, UserAnnouncementAccess::TYPE_REAL_ESTATE);
             $this->em->flush();
         } else {
             throw new ErrorException('Announcement', 'Not enough bonus');

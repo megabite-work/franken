@@ -16,7 +16,6 @@ use App\Dto\UserAnnouncementAccess\UserAnnouncementAccessDto;
 use App\Dto\User\UserDto;
 use App\Dto\User\UserQueryDto;
 use App\Entity\User;
-use App\Manager\UserAnnouncementAccessManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
