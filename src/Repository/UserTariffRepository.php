@@ -17,7 +17,7 @@ class UserTariffRepository extends ServiceEntityRepository
         parent::__construct($registry, UserTariff::class);
     }
 
-    public function findOneByNotExpired(User $user): ?UserTariff
+    public function findOneNotExpired(User $user): ?UserTariff
     {
         return $this->createQueryBuilder('ut')
             ->select('ut')

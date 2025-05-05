@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Action\RealEstateAnnouncement;
 
+use App\Action\UserService\CreateAndPersistUserServiceAction;
+use App\Action\UserTariff\CheckUserTariffUsedAndDecrement;
 use App\Action\UserTransaction\CreateAndPersistUserTransactionAction;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
@@ -13,18 +15,16 @@ use App\Entity\UserDevice;
 use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
 use App\Manager\UserAnnouncementAccessManager;
-use App\Manager\UserServiceManager;
-use App\Manager\UserTariffManager;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class ViewContactRealEstateAnnouncementAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private UserTariffManager $userTariffManager,
+        private CheckUserTariffUsedAndDecrement $checkUserTariffUsedAndDecrement,
         private UserAnnouncementAccessManager $userAnnouncementAccessManager,
         private CreateAndPersistUserTransactionAction $createAndPersistUserTransactionAction,
-        private UserServiceManager $userServiceManager
+        private CreateAndPersistUserServiceAction $createAndPersistUserServiceAction,
     ) {}
 
     public function contact(int $id, User $user, ?bool $fromBalance = false): void
@@ -51,9 +51,9 @@ final class ViewContactRealEstateAnnouncementAction
                 $service->getId(),
                 UserTransaction::STATUS_SUCCESS
             );
-            $this->userServiceManager->createAndPersist($user, $service);
+            ($this->createAndPersistUserServiceAction)($user, $service);
         } else {
-            $this->userTariffManager->checkUserTariffUsedAndDecrement($user);
+            ($this->checkUserTariffUsedAndDecrement)($user);
         }
         $this->userAnnouncementAccessManager->create($user, $id, UserAnnouncementAccess::TYPE_REAL_ESTATE);
         $this->em->flush();

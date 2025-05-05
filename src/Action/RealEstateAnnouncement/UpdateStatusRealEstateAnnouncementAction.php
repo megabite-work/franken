@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Action\RealEstateAnnouncement;
 
+use App\Action\UserService\CreateAndPersistUserServiceAction;
 use App\Action\UserTransaction\CreateAndPersistUserTransactionAction;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementUpdateStatusDto;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\User;
 use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
-use App\Manager\UserServiceManager;
 use App\Repository\RealEstateAnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -19,7 +19,7 @@ final class UpdateStatusRealEstateAnnouncementAction
     public function __construct(
         private EntityManagerInterface $em,
         private RealEstateAnnouncementRepository $repo,
-        private UserServiceManager $userServiceManager,
+        private CreateAndPersistUserServiceAction $createAndPersistUserServiceAction,
         private CreateAndPersistUserTransactionAction $createAndPersistUserTransactionAction,
     ) {}
 
@@ -87,7 +87,7 @@ final class UpdateStatusRealEstateAnnouncementAction
                 $realEstateAnnouncement->setAcceptedAt(new \DateTimeImmutable());
                 if ($realEstateAnnouncement->getPayedAt()) {
                     $userTransaction->setStatus(UserTransaction::STATUS_SUCCESS)->setType(UserTransaction::OUTPUT);
-                    $this->userServiceManager->createAndPersist($user, $service);
+                    ($this->createAndPersistUserServiceAction)($user, $service);
                 }
             } elseif ($dto->status === RealEstateAnnouncement::STATUS_REJECTED && $realEstateAnnouncement->getStatus() === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION) {
                 if ($realEstateAnnouncement->getPayedAt()) {

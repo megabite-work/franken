@@ -6,12 +6,12 @@ namespace App\Action\User;
 
 use App\Action\RealEstate\UpsertRealEstateAction;
 use App\Action\UserCar\UpsertUserCarAction;
+use App\Action\UserService\CreateAndPersistUserServiceAction;
 use App\Action\UserTransaction\CreateAndPersistUserTransactionAction;
 use App\Entity\RealEstate;
 use App\Entity\Service;
 use App\Entity\User;
 use App\Exception\ErrorException;
-use App\Manager\UserServiceManager;
 use App\Service\Hamkor\HamkorResponse;
 use App\Service\Hamkor\HamkorService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -23,7 +23,7 @@ final class SynchronizeUserRealEstateAndCarsAction
         private HamkorService $hamkorService,
         private UpsertRealEstateAction $upsertRealEstateAction,
         private UpsertUserCarAction $upsertUserCarAction,
-        private UserServiceManager $userServiceManager,
+        private CreateAndPersistUserServiceAction $createAndPersistUserServiceAction,
         private CreateAndPersistUserTransactionAction $createAndPersistUserTransactionAction,
 
     ) {}
@@ -43,7 +43,7 @@ final class SynchronizeUserRealEstateAndCarsAction
         $hamkorResponse = $this->getMockData($user->getIdentification()->getId());
         $user->setBalance($user->getBalance() - $service->getPrice());
         $this->createAndPersistUserTransactionAction->createAndPersistForService($user, $service->getPrice(), $service->getId());
-        $this->userServiceManager->createAndPersist($user, $service);
+        ($this->createAndPersistUserServiceAction)($user, $service);
         if (!isset($user->getBonus()['announcement'])) {
             $bonus = $user->getBonus();
             $bonus['announcement'] = 1;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Manager;
 
+use App\Action\UserService\CreateAndPersistUserServiceAction;
 use App\Action\UserTransaction\CreateAndPersistUserTransactionAction;
 use App\Dto\Response\ListResponse;
 use App\Dto\UserCar\UserCarDto;
@@ -11,7 +12,6 @@ use App\Entity\Service;
 use App\Entity\User;
 use App\Entity\UserCar;
 use App\Exception\ErrorException;
-use App\Manager\UserServiceManager;
 use App\Service\Hamkor\HamkorService;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -20,8 +20,8 @@ final class UserCarManager
     public function __construct(
         private EntityManagerInterface $em,
         private HamkorService $hamkorService,
-        private UserServiceManager $userServiceManager,
         private CreateAndPersistUserTransactionAction $createAndPersistUserTransactionAction,
+        private CreateAndPersistUserServiceAction $createAndPersistUserServiceAction
     ) {}
 
     public function fetch(User $user): array
@@ -41,7 +41,7 @@ final class UserCarManager
 
         $user->setBalance($user->getBalance() - $service->getPrice());
         $this->createAndPersistUserTransactionAction->createAndPersistForService($user, $service->getPrice(), $service->getId());
-        $this->userServiceManager->createAndPersist($user, $service);
+        ($this->createAndPersistUserServiceAction)($user, $service);
         // if ($user->getBonus() === null) {
         //     $user->setBonus([
         //         'post' => User::DEFAULT_POST_COUNT,
