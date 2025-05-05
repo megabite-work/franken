@@ -2,10 +2,8 @@
 
 declare(strict_types=1);
 
-namespace App\Manager;
+namespace App\Action\CurrencyRate;
 
-use App\Dto\CurrencyRate\CurrencyRateDto;
-use App\Dto\Response\ListResponse;
 use App\Entity\CurrencyRate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserCarAnnouncement;
@@ -13,7 +11,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-final class CurrencyRateManager
+final class UpsertCurrencyRateAction
 {
     public function __construct(
         private EntityManagerInterface $em,
@@ -21,18 +19,7 @@ final class CurrencyRateManager
         private LoggerInterface $currencyLogger,
     ) {}
 
-    public function list(): ListResponse
-    {
-        $data = $this->em->getRepository(CurrencyRate::class)->findAll();
-
-        \array_walk_recursive($data, function (&$entity) {
-            $entity = CurrencyRateDto::fromEntity($entity);
-        });
-
-        return new ListResponse($data);
-    }
-
-    public function fetchAndUpsert(): void
+    public function __invoke(): void
     {
         $this->currencyLogger->info('Fetching currency rates from CBU API');
         $response = $this->httpClient->request('GET', 'https://cbu.uz/ru/arkhiv-kursov-valyut/json/');
@@ -76,24 +63,6 @@ final class CurrencyRateManager
             );
         $this->em->persist($entity);
         $this->updateAnnouncementPrices($entity->getRate());
-    }
-
-    public function convertAnnouncementPrice(array $price, string $currency = CurrencyRate::USD): array
-    {
-        $currencyRate = $this->em->getRepository(CurrencyRate::class)->findOneBy(['code' => $currency]);
-
-        if ($currencyRate === null) {
-            $this->fetchAndUpsert();
-            $currencyRate = $this->em->getRepository(CurrencyRate::class)->findOneBy(['code' => $currency]);
-        }
-
-        if ($currency === CurrencyRate::UZS) {
-            $price[CurrencyRate::USD] = round($price[CurrencyRate::UZS] / $currencyRate->getRate(), 2);
-        } elseif ($currency === CurrencyRate::USD) {
-            $price[CurrencyRate::UZS] = round($price[CurrencyRate::USD] * $currencyRate->getRate(), 2);
-        }
-
-        return $price;
     }
 
     private function updateAnnouncementPrices(float $rate)

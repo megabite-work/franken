@@ -2,13 +2,16 @@
 
 namespace App\Controller\API\V1;
 
+use App\Action\UserDevice\CreateUserDeviceAction;
+use App\Action\UserDevice\DeleteUserDeviceAction;
+use App\Action\UserDevice\GetAllUserDevicesAction;
+use App\Action\UserDevice\UpdateUserDeviceLastActiveDateAction;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\UserDevice\UserDeviceDto;
 use App\Dto\UserDevice\UserDeviceQueryDto;
 use App\Dto\UserDevice\UserDeviceRequestDto;
 use App\Entity\UserDevice;
-use App\Manager\UserDeviceManager;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -17,19 +20,11 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[Route('/devices', format: 'json')]
 #[OA\Tag(name: 'Device')]
 class UserDeviceController extends AbstractController
 {
-    public function __construct(
-        private UserDeviceManager $userDeviceManager,
-        ValidatorInterface $validator
-    ) {
-        $this->validator = $validator;
-    }
-
     #[Route('', methods: ['GET'])]
     #[OA\Get(
         summary: 'Get User devices.',
@@ -61,11 +56,9 @@ class UserDeviceController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] UserDeviceQueryDto $dto): JsonResponse
+    public function list(#[MapQueryString] UserDeviceQueryDto $dto, GetAllUserDevicesAction $action): JsonResponse
     {
-        $userDevices = $this->userDeviceManager->list($dto);
-
-        return $this->successResponse($userDevices);
+        return $this->successResponse($action($dto));
     }
 
     #[Route('', methods: ['POST'])]
@@ -80,6 +73,17 @@ class UserDeviceController extends AbstractController
             new OA\Response(
                 response: 201,
                 description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'object',
+                            ref: new Model(type: UserDeviceDto::class)
+                        )
+                    ]
+
+                )
             ),
             new OA\Response(
                 response: 400,
@@ -91,11 +95,11 @@ class UserDeviceController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function create(#[MapRequestPayload] UserDeviceRequestDto $dto)
-    {
-        $this->userDeviceManager->create($dto);
-
-        return $this->emptyResponse(Response::HTTP_CREATED);
+    public function create(
+        #[MapRequestPayload] UserDeviceRequestDto $dto,
+        CreateUserDeviceAction $action
+    ): JsonResponse {
+        return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
     #[Route('/{deviceToken}', methods: ['PATCH'])]
@@ -116,10 +120,10 @@ class UserDeviceController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function update(string $deviceToken): JsonResponse 
+    public function update(string $deviceToken, UpdateUserDeviceLastActiveDateAction $action): JsonResponse
     {
         $this->existsValidate($deviceToken, UserDevice::class, 'deviceToken');
-        $this->userDeviceManager->update($deviceToken);
+        $action($deviceToken);
 
         return $this->emptyResponse();
     }
@@ -141,10 +145,10 @@ class UserDeviceController extends AbstractController
             ),
         ]
     )]
-    public function delete(int $id)
+    public function delete(int $id, DeleteUserDeviceAction $action): JsonResponse
     {
-        $this->existsValidate($id, 'App\Entity\UserDevice');
-        $this->userDeviceManager->delete($id);
+        $this->existsValidate($id, UserDevice::class);
+        $action($id);
 
         return $this->emptyResponse();
     }

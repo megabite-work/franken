@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Action\RealEstateAnnouncement;
 
+use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
-use App\Manager\CurrencyRateManager;
 use App\Repository\RealEstateAnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -13,7 +13,7 @@ final class UpdateRealEstateAnnouncementAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private CurrencyRateManager $currencyRateManager,
+        private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction,
         private RealEstateAnnouncementRepository $repo,
     ) {}
 
@@ -21,7 +21,7 @@ final class UpdateRealEstateAnnouncementAction
     {
         $realEstateAnnouncement = $this->repo->findById($id);
         $realEstateAnnouncement
-            ->setPrice($this->currencyRateManager->convertAnnouncementPrice($dto->price, $dto->currency))
+        ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAdditionalFacility($dto->additionalFacility)
             ->setAddress($dto->address)

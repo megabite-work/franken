@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Action\RealEstateAnnouncement;
 
+use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
 use App\Entity\Category;
@@ -11,14 +12,13 @@ use App\Entity\RealEstate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
 use App\Entity\User;
-use App\Manager\CurrencyRateManager;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class CreateRealEstateAnnouncementAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private CurrencyRateManager $currencyRateManager,
+        private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction
     ) {}
 
     public function __invoke(RealEstateAnnouncementRequestDto $dto, User $user): RealEstateAnnouncementDto
@@ -27,7 +27,7 @@ final class CreateRealEstateAnnouncementAction
         $service = $this->em->getReference(Service::class, $dto->serviceId);
         $realEstate = $this->em->getReference(RealEstate::class, $dto->realEstateId);
         $realEstateAnnouncement = (new RealEstateAnnouncement())
-            ->setPrice($this->currencyRateManager->convertAnnouncementPrice($dto->price, $dto->currency))
+            ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAdditionalFacility($dto->additionalFacility)
             ->setAddress($dto->address)

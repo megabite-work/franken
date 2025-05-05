@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Action\UserCarAnnouncement;
 
+use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementRequestDto;
 use App\Entity\Category;
@@ -11,14 +12,13 @@ use App\Entity\Service;
 use App\Entity\User;
 use App\Entity\UserCar;
 use App\Entity\UserCarAnnouncement;
-use App\Manager\CurrencyRateManager;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class CreateUserCarAnnouncementAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private CurrencyRateManager $currencyRateManager,
+        private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction
     ) {}
 
     public function __invoke(UserCarAnnouncementRequestDto $dto, User $user): UserCarAnnouncementDto
@@ -27,7 +27,7 @@ final class CreateUserCarAnnouncementAction
         $service = $this->em->getReference(Service::class, $dto->serviceId);
         $userCar = $this->em->getReference(UserCar::class, $dto->userCarId);
         $userCarAnnouncement = (new UserCarAnnouncement())
-            ->setPrice($this->currencyRateManager->convertAnnouncementPrice($dto->price, $dto->currency))
+        ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAddress($dto->address)
             ->setLocation($dto->location)

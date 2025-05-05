@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Action\UserCarAnnouncement;
 
+use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementRequestDto;
-use App\Manager\CurrencyRateManager;
 use App\Repository\UserCarAnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -13,16 +13,15 @@ final class UpdateUserCarAnnouncementAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private CurrencyRateManager $currencyRateManager,
         private UserCarAnnouncementRepository $repo,
-        
+        private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction
     ) {}
 
     public function __invoke(int $id, UserCarAnnouncementRequestDto $dto): void
     {
         $userCarAnnouncement = $this->repo->findById($id);
         $userCarAnnouncement
-            ->setPrice($this->currencyRateManager->convertAnnouncementPrice($dto->price, $dto->currency))
+            ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAddress($dto->address)
             ->setLocation($dto->location)
