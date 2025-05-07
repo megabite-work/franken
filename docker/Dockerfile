@@ -37,18 +37,21 @@ RUN apk add --no-cache \
   rm -rf /tmp/pear && \
   apk del build-base autoconf shadow openssl-dev linux-headers && \
   rm -rf /var/cache/apk/*
-  
+
 WORKDIR /var/www/html
 
 COPY ./docker/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY ./docker/nginx/default.conf /etc/nginx/conf.d/
 COPY ./docker/supervisor/supervisord.conf /etc/supervisord.conf
 COPY ./docker/cron/root /etc/crontabs/root
+COPY composer.json composer.lock ./
+
+RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader
+
 COPY ./ ./
 
-RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader && \
-  php bin/console lexik:jwt:generate-keypair --skip-if-exists && \
-  chown -R www-data:www-data /var/www/html
+RUN php bin/console lexik:jwt:generate-keypair --skip-if-exists && \
+  chown -R www-data:www-data /var/www/html  
 
 ENTRYPOINT ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]
 

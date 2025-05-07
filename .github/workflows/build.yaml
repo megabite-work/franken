@@ -27,6 +27,8 @@ jobs:
           target: prod
           push: true
           tags: ghcr.io/mulklarim/mulkim:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
       - name: Deploy
         uses: appleboy/ssh-action@v1.0.3
