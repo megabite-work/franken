@@ -126,14 +126,12 @@ final readonly class UserCarAnnouncementRequestDto
                 property: 'url',
                 type: 'string',
                 format: 'uri',
-                description: 'URL of the video',
                 example: 'https://example.com/video.mp4'
             ),
             new OA\Property(
                 property: 'title',
                 type: 'string',
                 nullable: true,
-                description: 'Title of the video',
                 example: 'Main video'
             ),
         ]))]

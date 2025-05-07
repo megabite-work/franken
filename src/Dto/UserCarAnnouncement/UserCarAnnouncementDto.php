@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace App\Dto\UserCarAnnouncement;
 
 use App\Dto\Category\CategoryDto;
+use App\Dto\Service\ServiceDto;
 use App\Dto\User\UserDto;
+use App\Entity\CurrencyRate;
 use App\Entity\UserCarAnnouncement;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -14,75 +17,127 @@ final readonly class UserCarAnnouncementDto
 {
     public function __construct(
         #[Groups(['client', 'admin'])]
-        public int $id = 1,
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $id,
         #[Groups(['client', 'admin'])]
-        public string $slug = 'AI-2500001',
+        #[OA\Property(type: 'string', example: 'AI-2500001')]
+        public ?string $slug,
         #[Groups(['client', 'admin'])]
-        public ?int $userId = null,
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $userId,
         #[Groups(['client', 'admin'])]
-        public ?int $categoryId = null,
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $categoryId,
         #[Groups(['client', 'admin'])]
-        public ?int $serviceId = null,
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $serviceId,
         #[Groups(['client', 'admin'])]
-        public ?array $price = null,
+        #[OA\Property(type: 'object', properties: [
+            new OA\Property(property: CurrencyRate::UZS, type: 'float', example: 1300000),
+            new OA\Property(property: CurrencyRate::USD, type: 'float', example: 100),
+        ])]
+        public ?array $price,
         #[Groups(['client', 'admin'])]
-        public ?string $currency = null,
+        #[OA\Property(type: 'string', example: CurrencyRate::UZS)]
+        public ?string $currency,
         #[Groups(['client', 'admin'])]
-        public ?array $images = [],
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'object', properties: [
+            new OA\Property(property: 'url', type: 'string', format: 'uri', example: 'https://example.com/image.jpg'),
+            new OA\Property(property: 'title', type: 'string', nullable: true, example: 'Main Image'),
+        ]))]
+        public ?array $images,
         #[Groups(['client', 'admin'])]
-        public ?array $videos = [],
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'object', properties: [
+            new OA\Property(property: 'url', type: 'string', format: 'uri', example: 'https://example.com/video.mp4'),
+            new OA\Property(property: 'title', type: 'string', nullable: true, example: 'Main video'),
+        ]))]
+        public ?array $videos,
         #[Groups(['client', 'admin'])]
-        public ?array $address = [],
+        #[OA\Property(type: 'object', properties: [
+            new OA\Property(property: 'region', type: 'string'),
+            new OA\Property(property: 'district', type: 'string'),
+            new OA\Property(property: 'street', type: 'string'),
+            new OA\Property(property: 'home', type: 'string', nullable: true),
+        ])]
+        public ?array $address,
         #[Groups(['client', 'admin'])]
-        public ?array $location = [],
+        #[OA\Property(type: 'object', properties: [
+            new OA\Property(property: 'longitude', type: 'float', example: 69.52412),
+            new OA\Property(property: 'latitude', type: 'float', example: 41.31113),
+        ])]
+        public ?array $location,
         #[Groups(['client', 'admin'])]
-        public ?int $views = 0,
+        #[OA\Property(type: 'integer', example: 12)]
+        public ?int $views,
         #[Groups(['client', 'admin'])]
-        public ?string $status = null,
+        #[OA\Property(type: 'string', example: UserCarAnnouncement::STATUS_CREATED)]
+        public ?string $status,
         #[Groups(['client', 'admin'])]
-        public ?array $statusName = null,
+        #[OA\Property(type: 'string', example: 'Yaratildi')]
+        public ?array $statusName,
         #[Groups(['client', 'admin'])]
-        public ?array $priceOptions = [],
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Ipoteka', 'Naqd', 'Nasiya'])]
+        public ?array $priceOptions,
         #[Groups(['client', 'admin'])]
-        public ?array $details = [],
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Leather seats', 'Sunroof', 'Bluetooth'])]
+        public ?array $details,
         #[Groups(['client', 'admin'])]
-        public ?array $fuelType = [],
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Petrol', 'Electric'])]
+        public ?array $fuelType,
         #[Groups(['client', 'admin'])]
-        public ?float $engineSize = 0,
+        #[OA\Property(type: 'number', format: 'float', example: 2.0)]
+        public ?float $engineSize,
         #[Groups(['client', 'admin'])]
-        public ?string $engineType = null,
+        #[OA\Property(type: 'string', example: 'V6')]
+        public ?string $engineType,
         #[Groups(['client', 'admin'])]
-        public ?string $transmission = null,
+        #[OA\Property(type: 'string', example: 'Automatic')]
+        public ?string $transmission,
         #[Groups(['client', 'admin'])]
-        public ?string $bodyType = null,
+        #[OA\Property(type: 'string', example: 'Sedan')]
+        public ?string $bodyType,
         #[Groups(['client', 'admin'])]
-        public ?int $manufacturingYear = null,
+        #[OA\Property(type: 'integer', example: 2020)]
+        public ?int $manufacturingYear,
         #[Groups(['client', 'admin'])]
-        public ?string $color = null,
+        #[OA\Property(type: 'string', example: 'Red')]
+        public ?string $color,
         #[Groups(['client', 'admin'])]
-        public ?string $state = null,
+        #[OA\Property(type: 'string', example: 'New')]
+        public ?string $state,
         #[Groups(['client', 'admin'])]
-        public ?int $drivenKm = null,
+        #[OA\Property(type: 'integer', example: 15000)]
+        public ?int $drivenKm,
         #[Groups(['admin'])]
-        public ?bool $isReposition = null,
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $isReposition,
         #[Groups(['client', 'admin'])]
-        public ?\DateTimeInterface $createdAt = null,
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $createdAt,
         #[Groups(['admin'])]
-        public ?\DateTimeInterface $sendModerationAt = null,
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $sendModerationAt,
         #[Groups(['admin'])]
-        public ?\DateTimeInterface $expiredAt = null,
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $expiredAt,
         #[Groups(['admin'])]
-        public ?\DateTimeInterface $stoppedAt = null,
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $stoppedAt,
         #[Groups(['admin'])]
-        public ?\DateTimeInterface $deletedAt = null,
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $deletedAt,
+        #[Groups(['admin'])]
+        #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
+        public ?object $user,
         #[Groups(['client', 'admin'])]
-        public ?object $user = null,
-        #[Groups(['client', 'admin'])]
-        public ?object $category = null,
+        #[OA\Property(type: 'object', ref: new Model(type: ServiceDto::class))]
+        public ?object $category,
         #[Groups(['admin'])]
-        public ?object $operator = null,
+        #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
+        public ?object $operator,
         #[Groups(['client'])]
-        public ?bool $hasUserAnnouncementAccess = null,
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $hasUserAnnouncementAccess,
     ) {}
 
     public static function fromEntityFull(?UserCarAnnouncement $entity, bool $hasUserAnnouncementAccess = false): ?static
@@ -115,7 +170,15 @@ final readonly class UserCarAnnouncementDto
                 createdAt: $entity->getCreatedAt(),
                 user: UserDto::fromEntity($entity->getUser()),
                 category: CategoryDto::fromEntity($entity->getCategory()),
-                hasUserAnnouncementAccess: $hasUserAnnouncementAccess
+                hasUserAnnouncementAccess: $hasUserAnnouncementAccess,
+                userId: null,
+                categoryId: null,
+                isReposition: null,
+                sendModerationAt: null,
+                expiredAt: null,
+                stoppedAt: null,
+                deletedAt: null,
+                operator: null
             )
             : null;
     }
@@ -127,6 +190,7 @@ final readonly class UserCarAnnouncementDto
                 id: $entity->getId(),
                 slug: $entity->getSlug(),
                 userId: $entity->getUser()->getId(),
+                categoryId: $entity->getCategory()->getId(),
                 serviceId: $entity->getService()->getId(),
                 price: $entity->getPrice(),
                 currency: $entity->getCurrency(),
@@ -148,8 +212,16 @@ final readonly class UserCarAnnouncementDto
                 color: $entity->getColor(),
                 state: $entity->getState(),
                 drivenKm: $entity->getDrivenKm(),
+                isReposition: $entity->getIsReposition(),
                 createdAt: $entity->getCreatedAt(),
+                sendModerationAt: $entity->getSendModerationAt(),
+                expiredAt: $entity->getExpiredAt(),
+                stoppedAt: $entity->getStoppedAt(),
+                deletedAt: $entity->getDeletedAt(),
+                user: UserDto::fromEntity($entity->getUser()),
                 category: CategoryDto::fromEntity($entity->getCategory()),
+                operator: UserDto::fromEntity($entity->getOperator()),
+                hasUserAnnouncementAccess: false
             )
             : null;
     }
@@ -181,6 +253,18 @@ final readonly class UserCarAnnouncementDto
                 state: $entity->getState(),
                 drivenKm: $entity->getDrivenKm(),
                 createdAt: $entity->getCreatedAt(),
+                isReposition: null,
+                userId: null,
+                categoryId: null,
+                serviceId: null,
+                user: null,
+                category: null,
+                sendModerationAt: null,
+                expiredAt: null,
+                stoppedAt: null,
+                deletedAt: null,
+                operator: null,
+                hasUserAnnouncementAccess: null,
             )
             : null;
     }
@@ -221,6 +305,9 @@ final readonly class UserCarAnnouncementDto
                 user: UserDto::fromEntity($entity->getUser()),
                 category: CategoryDto::fromEntity($entity->getCategory()),
                 operator: UserDto::fromOperator($entity->getOperator()),
+                hasUserAnnouncementAccess: null,
+                userId: null,
+                categoryId: null,
             )
             : null;
     }
