@@ -37,6 +37,14 @@ final readonly class UserDto
         public ?array $bonus,
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isIdentified,
+        #[OA\Property(type: 'integer', example: 2)]
+        public ?int $realEstateCount = null,
+        #[OA\Property(type: 'integer', example: 2)]
+        public ?int $userCarCount = null,
+        #[OA\Property(type: 'integer', example: 2)]
+        public ?int $realEstateAnnouncementCount = null,
+        #[OA\Property(type: 'integer', example: 2)]
+        public ?int $userCarAnnouncementCount = null,
         public ?object $identification = null,
         public ?array $realEstates = null,
         public ?array $realEstateAnnouncements = null,
@@ -84,11 +92,10 @@ final readonly class UserDto
                 bonus: $entity->getBonus(),
                 isIdentified: $entity->isIdentified(),
                 identification: IdentificationDto::fromEntity($entity->getIdentification()),
-                realEstates: null,
-                realEstateAnnouncements: null,
-                userCars: null,
-                userCarAnnouncements: null,
-                userTransactions: null,
+                realEstateCount: $entity->getRealEstates()->count(),
+                userCarCount: $entity->getUserCars()->count(),
+                realEstateAnnouncementCount: $entity->getRealEstateAnnouncements()->count(),
+                userCarAnnouncementCount: $entity->getUserCarAnnouncements()->count(),
             )
             : null;
     }

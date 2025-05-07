@@ -50,6 +50,10 @@ class UserRepository extends ServiceEntityRepository
         $dql = 'SELECT u, i
             FROM App\Entity\User u
             LEFT JOIN u.identification i
+            LEFT JOIN u.realEstateAnnouncements rea
+            LEFT JOIN u.userCarAnnouncements uca
+            LEFT JOIN u.realEstates re
+            LEFT JOIN u.userCars uc
             WHERE u.id = :id';
 
         return $this->getEntityManager()

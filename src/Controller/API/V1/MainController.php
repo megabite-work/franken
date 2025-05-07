@@ -7,7 +7,7 @@ namespace App\Controller\API\V1;
 use App\Action\CategoryService\GetCategoryAndMainServicesAction;
 use App\Action\Onboarding\GetAllOnboardingsAction;
 use App\Controller\AbstractController;
-use App\Dto\CategoryServiceEntity\CategoryServiceEntityDto;
+use App\Dto\MainPage\MainPageDto;
 use App\Dto\Onboarding\OnboardingDto;
 use App\Dto\Response\ErrorResponse;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -35,7 +35,7 @@ class MainController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: CategoryServiceEntityDto::class),
+                            ref: new Model(type: MainPageDto::class),
                         )
                     ]
                 )
@@ -51,7 +51,7 @@ class MainController extends AbstractController
     )]
     public function main(GetCategoryAndMainServicesAction $action): JsonResponse
     {
-        return $this->indexResponse($action());
+        return $this->successResponse($action());
     }
 
     #[Route('/languages', methods: ['GET'])]

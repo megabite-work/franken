@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Action\CategoryService;
 
-use App\Dto\CategoryServiceEntity\CategoryServiceEntityDto;
-use App\Dto\Response\ListResponse;
-use App\Entity\CategoryServiceEntity;
+use App\Dto\MainPage\MainPageDto;
 use App\Entity\RealEstateAnnouncement;
+use App\Entity\Service;
 use App\Entity\UserCarAnnouncement;
 use App\Repository\CategoryServiceEntityRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -19,23 +18,21 @@ final class GetCategoryAndMainServicesAction
         private EntityManagerInterface $em
     ) {}
 
-    public function __invoke(): ListResponse
+    public function __invoke(): MainPageDto
     {
-        $services = $this->repo->findMainServices();
+        $services = $this->em->getRepository(Service::class)->findBy(['isMain' => true]);
+        $categories = ['realEstate' => RealEstateAnnouncement::class, 'userCar' => UserCarAnnouncement::class];
+        $data = [];
 
-        \array_walk_recursive($services, function (CategoryServiceEntity &$entity) {
-            $announcementCount = null;
-
-            if ($entity->getIsActive()) {
-                $entityName = $entity->getCategory()->getTitle()['uz'] === 'Transport' ? UserCarAnnouncement::class : RealEstateAnnouncement::class;
-                $announcementCount = $this->em
-                    ->getRepository($entityName)
-                    ->getCountByServiceId($entity->getService()->getId());
+        foreach ($categories as $key => $announcementType) {
+            foreach ($services as $service) {
+                $serviceKey = $service->getKey() === 'I' ? 'rent' : 'sale';
+                $data[$key][$serviceKey] = $this->em
+                    ->getRepository($announcementType)
+                    ->getCountByServiceId($service->getId());
             }
+        }
 
-            $entity = CategoryServiceEntityDto::fromEntity($entity, $announcementCount);
-        });
-
-        return new ListResponse($services);
+        return MainPageDto::fromArray($data);
     }
 }
