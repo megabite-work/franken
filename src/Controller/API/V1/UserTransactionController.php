@@ -19,7 +19,7 @@ use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/user-transactions', format: 'json')]
-#[OA\Tag(name: 'User transactions')]
+#[OA\Tag(name: 'User Transactions')]
 class UserTransactionController extends AbstractController
 {
     #[Route('', methods: ['GET'])]

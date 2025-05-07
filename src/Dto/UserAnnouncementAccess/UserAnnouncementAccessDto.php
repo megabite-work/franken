@@ -11,12 +11,12 @@ final readonly class UserAnnouncementAccessDto
 {
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
-        public ?int $id = null,
-        public int|object|null $announcement = null,
+        public ?int $id,
+        public int|object|null $announcement,
         #[OA\Property(type: 'string', example: UserAnnouncementAccess::TYPE_USER_CAR)]
-        public ?string $type = null,
-        #[OA\Property(type: 'datetime', example: '2025-01-01 00:00:00')]
-        public ?\DateTimeInterface $startedAt = null,
+        public ?string $type,
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $startedAt,
     ) {}
 
     public static function fromEntity(?UserAnnouncementAccess $entity, ?object $announcement = null): ?static

@@ -5,22 +5,23 @@ declare(strict_types=1);
 namespace App\Dto\Location;
 
 use App\Entity\Location;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 
 final readonly class LocationDto
 {
     public function __construct(
         #[OA\Parameter(type: 'integer', example: 2)]
-        public ?int $id = null,
+        public ?int $id,
         #[OA\Parameter(type: 'object', example: ['uz' => 'nomi', 'ru' => 'название', 'uzc' => 'номи'])]
-        public ?array $title = null,
+        public ?array $title,
         #[OA\Parameter(type: 'string', example: "11")]
-        public ?string $code = null,
+        public ?string $code,
         #[OA\Parameter(type: 'boolean', example: true)]
-        public ?bool $isActive = null,
-        #[OA\Parameter(type: 'object', example: ['id' => 1, 'name' => ['uz' => 'nomi', 'ru' => 'название', 'uzc' => 'номи']])]
+        public ?bool $isActive,
+        #[OA\Parameter(type: 'object', ref: new Model(type: LocationDto::class))]
         public ?object $parent = null,
-        #[OA\Parameter(type: 'array', items: new OA\Items(type: 'object'), example: [['id' => 3, 'name' => ['uz' => 'nomi', 'ru' => 'название', 'uzc' => 'номи']]])]
+        #[OA\Parameter(type: 'array', items: new OA\Items(ref: new Model(type: LocationDto::class)))]
         public ?array $children = null,
     ) {}
 
@@ -33,6 +34,7 @@ final readonly class LocationDto
                 code: $entity->getCode(),
                 isActive: $entity->getIsActive(),
                 parent: LocationDto::fromEntity($entity->getParent()),
+                children: null,
             )
             : null;
     }
@@ -45,6 +47,7 @@ final readonly class LocationDto
                 title: $entity->getTitle(),
                 code: $entity->getCode(),
                 isActive: $entity->getIsActive(),
+                parent: null,
                 children: LocationDto::fromEntities($entity->getChildren()->toArray()),
             )
             : null;
@@ -58,6 +61,8 @@ final readonly class LocationDto
                 title: $entity->getTitle(),
                 code: $entity->getCode(),
                 isActive: $entity->getIsActive(),
+                parent: null,
+                children: null,
             )
             : null;
     }

@@ -18,26 +18,26 @@ final readonly class UserDto
 {
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
-        public ?int $id = null,
+        public ?int $id,
         #[OA\Property(type: 'string', example: 'username')]
-        public ?string $username = null,
+        public ?string $username,
         #[OA\Property(type: 'string', example: 'firstName')]
-        public ?string $firstName = null,
+        public ?string $firstName,
         #[OA\Property(type: 'string', example: 'lastName')]
-        public ?string $lastName = null,
+        public ?string $lastName,
         #[OA\Property(type: 'string', example: '+998901234567')]
-        public ?string $phone = null,
+        public ?string $phone,
         #[OA\Property(type: 'float', example: 10000)]
-        public ?float $balance = null,
+        public ?float $balance,
         #[OA\Property(type: 'string', example: User::LANGUAGE_UZBEK_LATIN)]
-        public ?string $lang = null,
+        public ?string $lang,
         #[OA\Property(type: 'integer', example: USER::ROLE_USER)]
-        public ?string $role = null,
-        public ?object $identification = null,
-        #[OA\Property(type: 'boolean', example: true)]
-        public ?bool $isIdentified = null,
+        public ?string $role,
         #[OA\Property(type: 'object', example: ['view' => User::DEFAULT_VIEW_COUNT, 'post' => User::DEFAULT_POST_COUNT])]
-        public ?array $bonus = null,
+        public ?array $bonus,
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $isIdentified,
+        public ?object $identification = null,
         public ?array $realEstates = null,
         public ?array $realEstateAnnouncements = null,
         public ?array $userCars = null,
@@ -57,14 +57,14 @@ final readonly class UserDto
                 balance: $entity->getBalance(),
                 lang: $entity->getLang(),
                 role: $entity->getRole(),
+                bonus: $entity->getBonus(),
+                isIdentified: $entity->isIdentified(),
                 realEstates: RealEstateDto::fromEntities($entity->getRealEstates()->toArray()),
                 realEstateAnnouncements: RealEstateAnnouncementDto::fromEntities($entity->getRealEstateAnnouncements()->toArray()),
                 userCars: UserCarDto::fromEntities($entity->getUserCars()->toArray()),
                 userCarAnnouncements: UserCarAnnouncementDto::fromEntities($entity->getUserCarAnnouncements()->toArray()),
                 userTransactions: UserTransactionDto::fromEntities($entity->getUserTransactions()->toArray()),
                 identification: IdentificationDto::fromEntity($entity->getIdentification()),
-                isIdentified: $entity->isIdentified(),
-                bonus: $entity->getBonus(),
             )
             : null;
     }
@@ -81,9 +81,14 @@ final readonly class UserDto
                 balance: $entity->getBalance(),
                 lang: $entity->getLang(),
                 role: $entity->getRole(),
-                identification: IdentificationDto::fromEntity($entity->getIdentification()),
-                isIdentified: $entity->isIdentified(),
                 bonus: $entity->getBonus(),
+                isIdentified: $entity->isIdentified(),
+                identification: IdentificationDto::fromEntity($entity->getIdentification()),
+                realEstates: null,
+                realEstateAnnouncements: null,
+                userCars: null,
+                userCarAnnouncements: null,
+                userTransactions: null,
             )
             : null;
     }
@@ -100,13 +105,14 @@ final readonly class UserDto
                 balance: $entity->getBalance(),
                 lang: $entity->getLang(),
                 role: $entity->getRole(),
+                bonus: $entity->getBonus(),
+                isIdentified: $entity->isIdentified(),
                 realEstates: RealEstateDto::fromEntities($entity->getRealEstates()->toArray()),
                 realEstateAnnouncements: RealEstateAnnouncementDto::fromEntities($entity->getRealEstateAnnouncements()->toArray()),
                 userCars: UserCarDto::fromEntities($entity->getUserCars()->toArray()),
                 userCarAnnouncements: UserCarAnnouncementDto::fromEntities($entity->getUserCarAnnouncements()->toArray()),
                 identification: IdentificationDto::fromEntity($entity->getIdentification()),
-                isIdentified: $entity->isIdentified(),
-                bonus: $entity->getBonus(),
+                userTransactions: null,
             )
             : null;
     }
@@ -122,8 +128,15 @@ final readonly class UserDto
                 phone: $entity->getPhone(),
                 balance: $entity->getBalance(),
                 role: $entity->getRole(),
+                lang: $entity->getLang(),
                 bonus: $entity->getBonus(),
                 isIdentified: $entity->isIdentified(),
+                identification: null,
+                realEstates: null,
+                realEstateAnnouncements: null,
+                userCars: null,
+                userCarAnnouncements: null,
+                userTransactions: null,
             )
             : null;
     }
@@ -136,8 +149,18 @@ final readonly class UserDto
                 username: $entity->getUsername(),
                 firstName: $entity->getFirstName(),
                 lastName: $entity->getLastName(),
-                role: $entity->getRole(),
                 phone: $entity->getPhone(),
+                balance: $entity->getBalance(),
+                role: $entity->getRole(),
+                lang: $entity->getLang(),
+                bonus: $entity->getBonus(),
+                isIdentified: $entity->isIdentified(),
+                identification: null,
+                realEstates: null,
+                realEstateAnnouncements: null,
+                userCars: null,
+                userCarAnnouncements: null,
+                userTransactions: null,
             )
             : null;
     }

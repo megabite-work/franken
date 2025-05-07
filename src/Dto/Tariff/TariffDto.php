@@ -11,38 +11,22 @@ final readonly class TariffDto
 {
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
-        public ?int $id = null,
+        public ?int $id,
         #[OA\Property(type: 'string', example: 'Premium')]
-        public ?string $title = null,
+        public ?string $title,
         #[OA\Property(type: 'integer', example: 125)]
-        public ?int $limit = null,
+        public ?int $limit,
         #[OA\Property(type: 'float', example: 10000)]
-        public ?float $price = null,
+        public ?float $price,
         #[OA\Property(type: 'float', example: 10)]
-        public ?float $sale = null,
+        public ?float $sale,
         #[OA\Property(type: 'string', example: Tariff::MONTHLY)]
-        public ?string $billingCycle = null,
+        public ?string $billingCycle,
         #[OA\Property(type: 'boolean', example: true)]
-        public ?bool $isActive = null,
-        #[OA\Property(type: 'datetime', example: '2025-01-01 00:00:00')]
-        public ?\DateTimeImmutable $expiresAt = null,
+        public ?bool $isActive,
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeImmutable $expiresAt,
     ) {}
-
-    public static function fromEntityFull(?Tariff $entity): ?static
-    {
-        return $entity
-            ? new static(
-                id: $entity->getId(),
-                title: $entity->getTitle(),
-                limit: $entity->getLimit(),
-                price: $entity->getPrice(),
-                sale: $entity->getSale(),
-                billingCycle: $entity->getBillingCycle(),
-                expiresAt: $entity->getExpiresAt(),
-                isActive: $entity->getIsActive(),
-            )
-            : null;
-    }
 
     public static function fromEntity(?Tariff $entity): ?static
     {

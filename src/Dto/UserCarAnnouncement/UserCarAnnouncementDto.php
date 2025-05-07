@@ -7,6 +7,7 @@ namespace App\Dto\UserCarAnnouncement;
 use App\Dto\Category\CategoryDto;
 use App\Dto\User\UserDto;
 use App\Entity\UserCarAnnouncement;
+use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 final readonly class UserCarAnnouncementDto

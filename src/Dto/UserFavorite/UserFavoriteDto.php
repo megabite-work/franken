@@ -5,19 +5,29 @@ declare(strict_types=1);
 namespace App\Dto\UserFavorite;
 
 use App\Entity\UserFavorite;
+use OpenApi\Attributes as OA;
 
 final readonly class UserFavoriteDto
 {
     public function __construct(
-        public int $id = 1,
-        public ?int $announcementId = null,
-        public ?string $type = UserFavorite::TYPE_USER_CAR,
-        public ?string $title = 'Premium',
-        public ?array $filter = ['name' => 'Premium', 'price' => '1000'],
-        public bool $isActive = true,
-        public ?bool $autoNotify = true,
-        public ?int $recentCount = null,
-        public \DateTimeInterface|string $createdAt = '2025-01-01 00:00:00',
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $id,
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $announcementId,
+        #[OA\Property(type: 'string', example: UserFavorite::TYPE_USER_CAR)]
+        public ?string $type,
+        #[OA\Property(type: 'string', example: 'Premium')]
+        public ?string $title,
+        #[OA\Property(type: 'object', example: ['name' => 'Premium', 'price' => '1000'])]
+        public ?array $filter,
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $isActive,
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $autoNotify,
+        #[OA\Property(type: 'integer', example: 12)]
+        public ?int $recentCount,
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $createdAt,
     ) {}
 
     public static function fromEntity(?UserFavorite $entity, ?int $recentCount = null): ?static

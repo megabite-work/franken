@@ -5,23 +5,37 @@ declare(strict_types=1);
 namespace App\Dto\UserCar;
 
 use App\Entity\UserCar;
+use OpenApi\Attributes as OA;
 
 final readonly class UserCarDto
 {
     public function __construct(
-        public int $id = 1,
-        public ?string $model = null,
-        public ?string $color = null,
-        public ?int $manufacturingYear = null,
-        public ?string $autotype = null,
-        public ?string $bodyNumber = null,
-        public ?string $engineNumber = null,
-        public ?string $shassiNumber = null,
-        public ?string $regNumber = null,
-        public ?string $regDate = null,
-        public ?string $division = null,
-        public ?string $owner = null,
-        public ?string $ownerAddress = null,
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $id,
+        #[OA\Property(type: 'string', example: 'Cobalt')]
+        public ?string $model,
+        #[OA\Property(type: 'string', example: 'Oq')]
+        public ?string $color,
+        #[OA\Property(type: 'integer', example: 2020)]
+        public ?int $manufacturingYear,
+        #[OA\Property(type: 'string', example: 'Sedan')]
+        public ?string $autotype,
+        #[OA\Property(type: 'string', example: 'FGN564264FGN')]
+        public ?string $bodyNumber,
+        #[OA\Property(type: 'string', example: 'FSFG564264FGN')]
+        public ?string $engineNumber,
+        #[OA\Property(type: 'string', example: 'FGN56426FGNGN')]
+        public ?string $shassiNumber,
+        #[OA\Property(type: 'string', example: '5854266')]
+        public ?string $regNumber,
+        #[OA\Property(type: 'string', example: '10.25.25')]
+        public ?string $regDate,
+        #[OA\Property(type: 'string', example: 'Tashkent YHXB')]
+        public ?string $division,
+        #[OA\Property(type: 'string', example: 'Rahmonov Karimjon')]
+        public ?string $owner,
+        #[OA\Property(type: 'string', example: 'Toshkent shahar Yunusobod tumani Yunusobod ko\'chasi 45 uy')]
+        public ?string $ownerAddress,
 
     ) {}
 

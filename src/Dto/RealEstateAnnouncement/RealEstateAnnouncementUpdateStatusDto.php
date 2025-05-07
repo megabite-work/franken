@@ -25,7 +25,11 @@ final readonly class RealEstateAnnouncementUpdateStatusDto
             RealEstateAnnouncement::STATUS_ACCEPTED,
             RealEstateAnnouncement::STATUS_REJECTED
         ], groups: ['admin'])]
-        #[OA\Property(type: 'string', enum: RealEstateAnnouncement::STATUSES, example: RealEstateAnnouncement::STATUS_SENT_TO_MODERATION)]
+        #[OA\Property(
+            type: 'string',
+            enum: RealEstateAnnouncement::STATUSES,
+            example: RealEstateAnnouncement::STATUS_SENT_TO_MODERATION
+        )]
         public string $status,
         #[Groups(['admin'])]
         #[Assert\NotBlank(groups: ['admin'])]

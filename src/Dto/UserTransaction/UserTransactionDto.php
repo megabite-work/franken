@@ -13,29 +13,29 @@ final readonly class UserTransactionDto
 {
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
-        public ?int $id = null,
+        public ?int $id,
         #[OA\Property(type: 'string', example: UserTransaction::INPUT)]
-        public ?string $type = null,
+        public ?string $type,
         #[OA\Property(type: 'object', example: ['uz' => 'Kirim', 'ru' => 'Пополнение', 'uzc' => 'Replenishment'])]
-        public ?array $typeName = null,
+        public ?array $typeName,
         #[OA\Property(type: 'string', example: UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT)]
-        public ?string $why = null,
+        public ?string $why,
         #[OA\Property(type: 'object', example: ['uz' => 'Karta orqali', 'ru' => 'По карте', 'uzc' => 'By card'])]
-        public ?array $whyName = null,
+        public ?array $whyName,
         #[OA\Property(type: 'float', example: 10000)]
-        public ?float $amount = null,
+        public ?float $amount,
         #[OA\Property(type: 'ineteger', example: 1)]
         public ?int $source = 1,
         #[OA\Property(type: 'string', example: "/api/v1/services/1")]
-        public ?string $sourceUrl = null,
+        public ?string $sourceUrl,
         #[OA\Property(type: 'string', example: UserTransaction::STATUS_SUCCESS)]
-        public ?string $status = null,
+        public ?string $status,
         #[OA\Property(type: 'object', example: ['uz' => 'Muvaffaqiyatli', 'ru' => 'Успешно', 'uzc' => 'Successful'])]
-        public ?array $statusName = null,
+        public ?array $statusName,
         #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
-        public ?object $user = null,
-        #[OA\Property(type: 'datetime', ref: new Model(type: \DateTime::class), example: '2025-01-01 00:00:00')]
-        public ?\DateTimeInterface $createdAt = null,
+        public ?object $user,
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $createdAt,
     ) {}
 
     public static function fromEntity(?UserTransaction $entity): ?static
@@ -53,6 +53,7 @@ final readonly class UserTransactionDto
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),
                 createdAt: $entity->getCreatedAt(),
+                user: null,
             )
             : null;
     }

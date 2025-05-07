@@ -19,14 +19,17 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Groups(['create'])]
         #[Assert\NotBlank(groups: ['create'])]
         #[Exists(RealEstate::class, groups: ['create'])]
+        #[OA\Property(type: 'integer', example: 1)]
         public ?int $realEstateId,
         #[Groups(['create'])]
         #[Assert\NotBlank(groups: ['create'])]
         #[Exists(Category::class, groups: ['create'])]
+        #[OA\Property(type: 'integer', example: 1)]
         public ?int $categoryId,
         #[Groups(['create'])]
         #[Assert\NotBlank(groups: ['create'])]
         #[Exists(Service::class, groups: ['create'])]
+        #[OA\Property(type: 'integer', example: 1)]
         public ?int $serviceId,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]

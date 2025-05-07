@@ -12,19 +12,19 @@ final readonly class UserDeviceDto
 {
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
-        public ?int $id = null,
+        public ?int $id,
         #[OA\Property(type: 'string', example: 'deviceToken')]
-        public ?string $deviceToken = null,
+        public ?string $deviceToken,
         #[OA\Property(type: 'string', example: 'ios')]
-        public ?string $deviceType = null,
+        public ?string $deviceType,
         #[OA\Property(type: 'integer', example: 3, nullable: true)]
-        public ?int $bonus = null,
+        public ?int $bonus,
         #[OA\Property(type: 'string', example: User::LANGUAGE_UZBEK_LATIN, nullable: true)]
-        public ?string $lang = null,
-        #[OA\Property(type: 'datetime', example: '2025-01-01 00:00:00')]
-        public ?\DateTimeInterface $createdAt = null,
-        #[OA\Property(type: 'datetime', example: '2025-01-01 00:00:00')]
-        public ?\DateTimeInterface $lastActiveAt = null,
+        public ?string $lang,
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $createdAt,
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $lastActiveAt,
     ) {}
 
     public static function fromEntity(?UserDevice $entity): ?static

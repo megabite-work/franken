@@ -19,14 +19,17 @@ final readonly class UserCarAnnouncementRequestDto
         #[Groups(['create'])]
         #[Assert\NotBlank(groups: ['create'])]
         #[Exists(UserCar::class, groups: ['create'])]
+        #[OA\Property(type: 'integer', example: 1)]
         public ?int $userCarId,
         #[Groups(['create'])]
         #[Assert\NotBlank(groups: ['create'])]
         #[Exists(Category::class, groups: ['create'])]
+        #[OA\Property(type: 'integer', example: 1)]
         public ?int $categoryId,
         #[Groups(['create'])]
         #[Assert\NotBlank(groups: ['create'])]
         #[Exists(Service::class, groups: ['create'])]
+        #[OA\Property(type: 'integer', example: 1)]
         public ?int $serviceId,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
@@ -179,7 +182,6 @@ final readonly class UserCarAnnouncementRequestDto
         #[OA\Property(
             type: 'array',
             items: new OA\Items(type: 'string'),
-            description: 'Details',
             example: ['Leather seats', 'Sunroof', 'Bluetooth']
         )]
         public ?array $details = [],
@@ -192,85 +194,47 @@ final readonly class UserCarAnnouncementRequestDto
             ],
             groups: ['create', 'update']
         )]
-        #[OA\Property(
-            type: 'array',
-            items: new OA\Items(type: 'string'),
-            description: 'Fuel types',
-            example: ['Petrol', 'Electric']
-        )]
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Petrol', 'Electric'])]
         public ?array $fuelType = [],
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Range(min: 0, max: 1000, groups: ['create', 'update'])]
-        #[OA\Property(
-            type: 'number',
-            format: 'float',
-            description: 'Engine size in liters',
-            example: 2.0
-        )]
+        #[OA\Property(type: 'number', format: 'float', example: 2.0)]
         public ?float $engineSize = 0,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(min: 3, max: 255, groups: ['create', 'update'])]
-        #[OA\Property(
-            type: 'string',
-            description: 'Engine type',
-            example: 'V6'
-        )]
+        #[OA\Property(type: 'string', example: 'V6')]
         public ?string $engineType = null,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(min: 3, max: 255, groups: ['create', 'update'])]
-        #[OA\Property(
-            type: 'string',
-            description: 'Transmission type',
-            example: 'Automatic'
-        )]
+        #[OA\Property(type: 'string', example: 'Automatic')]
         public ?string $transmission = null,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(min: 3, max: 255, groups: ['create', 'update'])]
-        #[OA\Property(
-            type: 'string',
-            description: 'Body type',
-            example: 'Sedan'
-        )]
+        #[OA\Property(type: 'string', example: 'Sedan')]
         public ?string $bodyType = null,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Range(min: 1900, max: 2100, groups: ['create', 'update'])]
-        #[OA\Property(
-            type: 'integer',
-            description: 'Manufacturing year',
-            example: 2020
-        )]
+        #[OA\Property(type: 'integer', example: 2020)]
         public ?int $manufacturingYear = null,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(min: 3, max: 255, groups: ['create', 'update'])]
-        #[OA\Property(
-            type: 'string',
-            description: 'Color of the car',
-            example: 'Red'
-        )]
+        #[OA\Property(type: 'string', example: 'Red')]
         public ?string $color = null,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(min: 3, max: 255, groups: ['create', 'update'])]
-        #[OA\Property(
-            type: 'string',
-            description: 'State of the car',
-            example: 'New'
-        )]
+        #[OA\Property(type: 'string', example: 'New')]
         public ?string $state = null,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Range(min: 0, max: 1000000, groups: ['create', 'update'])]
-        #[OA\Property(
-            type: 'integer',
-            description: 'Driven kilometers',
-            example: 15000
-        )]
+        #[OA\Property(type: 'integer', example: 15000)]
         public ?int $drivenKm = null,
         #[Groups(['create', 'update'])]
         #[Assert\Choice(choices: CurrencyRate::CURRENCY_TYPES, groups: ['create', 'update'])]

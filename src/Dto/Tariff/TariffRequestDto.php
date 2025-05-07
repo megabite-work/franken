@@ -42,7 +42,7 @@ final readonly class TariffRequestDto
         public string $billingCycle,
         #[Groups(['create', 'update'])]
         #[Assert\DateTime(format: 'Y-m-d H:i:s', groups: ['create', 'update'])]
-        #[OA\Property(type: 'datetime', example: '2025-01-01 00:00:00')]
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeImmutable $expiresAt = null,
         #[Groups(['create', 'update'])]
         #[Assert\NotNull(groups: ['create', 'update'])]

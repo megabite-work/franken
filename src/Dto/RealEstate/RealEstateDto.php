@@ -11,31 +11,31 @@ final readonly class RealEstateDto
 {
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
-        public ?int $id = null,
+        public ?int $id,
         #[OA\Property(type: 'string', example: 'cadastreCode')]
-        public ?string $cadastreCode = null,
+        public ?string $cadastreCode,
         #[OA\Property(type: 'string', example: 'title')]
-        public ?string $title = null,
+        public ?string $title,
         #[OA\Property(type: 'object', properties: [
             new OA\Property(property: 'region', type: 'string', example: 'Toshkent shahar'),
             new OA\Property(property: 'district', type: 'string', example: 'Yunusobod tumani'),
             new OA\Property(property: 'street', type: 'string', example: "Yunusobod ko'chasi 45 uy"),
         ])]
-        public ?array $address = null,
+        public ?array $address,
         #[OA\Property(type: 'integer', example: 48)]
-        public ?int $invCost = null,
+        public ?int $invCost,
         #[OA\Property(type: 'float', example: 100.8)]
-        public ?float $totalArea = null,
+        public ?float $totalArea,
         #[OA\Property(type: 'float', example: 10.8)]
-        public ?float $landArea = null,
+        public ?float $landArea,
         #[OA\Property(type: 'float', example: 110.8)]
-        public ?float $extraLandArea = null,
+        public ?float $extraLandArea,
         #[OA\Property(type: 'float', example: 80)]
-        public ?float $percentage = null,
+        public ?float $percentage,
         #[OA\Property(type: 'boolean', example: false)]
-        public ?bool $isActive = null,
-        #[OA\Property(type: 'datetime', example: '2025-01-01 00:00:00')]
-        public ?\DateTimeInterface $createdAt = null,
+        public ?bool $isActive,
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $createdAt,
     ) {}
 
     public static function fromEntity(?RealEstate $entity): ?static
@@ -51,8 +51,8 @@ final readonly class RealEstateDto
                 landArea: $entity->getLandArea(),
                 extraLandArea: $entity->getExtraLandArea(),
                 percentage: $entity->getPercentage(),
-                createdAt: $entity->getCreatedAt(),
                 isActive: $entity->isActive(),
+                createdAt: $entity->getCreatedAt(),
             )
             : null;
     }

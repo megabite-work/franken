@@ -39,7 +39,7 @@ final readonly class IdentificationDto
         #[OA\Property(type: 'string', example: '05.10.1998')]
         public ?string $birthDate = null,
         #[Groups(['index'])]
-        #[OA\Property(type: 'string', example: 'male/female')]
+        #[OA\Property(type: 'string', example: 'male')]
         public ?string $gender = null,
         #[Groups(['index'])]
         #[OA\Property(type: 'string', example: 'permanent address')]
