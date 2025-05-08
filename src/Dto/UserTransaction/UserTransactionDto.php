@@ -25,7 +25,7 @@ final readonly class UserTransactionDto
         #[OA\Property(type: 'float', example: 10000)]
         public ?float $amount,
         #[OA\Property(type: 'ineteger', example: 1)]
-        public ?int $source = 1,
+        public ?int $source,
         #[OA\Property(type: 'string', example: "/api/v1/services/1")]
         public ?string $sourceUrl,
         #[OA\Property(type: 'string', example: UserTransaction::STATUS_SUCCESS)]

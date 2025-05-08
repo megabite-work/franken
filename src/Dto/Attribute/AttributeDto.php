@@ -17,7 +17,7 @@ final readonly class AttributeDto
         #[OA\Property(type: 'object', example: ['uz' => 'attribut', 'ru' => 'атрибут', 'uzc' => 'атрибут'])]
         public ?array $title,
         #[OA\Property(type: 'string', example: 'key_1')]
-        public ?string $key = 'unique-key',
+        public ?string $key,
         #[OA\Property(type: 'string', example: Attribute::TYPE_TEXT)]
         public ?string $type,
         #[OA\Property(type: 'integer', example: 1)]
@@ -29,7 +29,7 @@ final readonly class AttributeDto
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isMultipleSelect = false,
         #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: AttributeValueDto::class)))]
-        public ?array $attributeValues,
+        public ?array $attributeValues = [],
     ) {}
 
     public static function fromEntityFull(?Attribute $entity): ?static
