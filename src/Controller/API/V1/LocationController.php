@@ -8,6 +8,7 @@ use App\Dto\Location\LocationDto;
 use App\Dto\Location\LocationQueryDto;
 use App\Dto\Response\ErrorResponse;
 use Nelmio\ApiDocBundle\Attribute\Model;
+use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
@@ -46,6 +47,7 @@ final class LocationController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function list(#[MapQueryString] LocationQueryDto $dto, GetAllLocationsAction $action): JsonResponse
     {
         return $this->indexResponse($action($dto));

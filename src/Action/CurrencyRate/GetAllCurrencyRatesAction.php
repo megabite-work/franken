@@ -12,11 +12,17 @@ final class GetAllCurrencyRatesAction
 {
     public function __construct(
         private CurrencyRateRepository $repo,
+        private UpsertCurrencyRateAction $upsertCurrencyRateAction
     ) {}
 
     public function __invoke(): ListResponse
     {
         $data = $this->repo->findAll();
+
+        if ($data === []) {
+            ($this->upsertCurrencyRateAction)();
+            $data = $this->repo->findAll();
+        }
 
         \array_walk_recursive($data, function (&$entity) {
             $entity = CurrencyRateDto::fromEntity($entity);

@@ -9,6 +9,7 @@ use App\Controller\AbstractController;
 use App\Dto\CurrencyRate\CurrencyRateDto;
 use App\Dto\Response\ErrorResponse;
 use Nelmio\ApiDocBundle\Attribute\Model;
+use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
@@ -46,6 +47,7 @@ class CurrencyRateController extends AbstractController
             ),
         ]
     )]
+    #[Security(name: null)]
     public function list(GetAllCurrencyRatesAction $action): JsonResponse
     {
         return $this->indexResponse($action());
