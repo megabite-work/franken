@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Action\CategoryService;
 
 use App\Dto\MainPage\MainPageDto;
+use App\Entity\CategoryServiceEntity;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
 use App\Entity\UserCarAnnouncement;
@@ -20,17 +21,22 @@ final class GetCategoryAndMainServicesAction
 
     public function __invoke(): MainPageDto
     {
-        $services = $this->em->getRepository(Service::class)->findBy(['isMain' => true]);
-        $categories = ['realEstate' => RealEstateAnnouncement::class, 'userCar' => UserCarAnnouncement::class];
+        $categoryServices = $this->repo->findMainServices();
         $data = [];
 
-        foreach ($categories as $key => $announcementType) {
-            foreach ($services as $service) {
-                $serviceKey = $service->getKey() === 'I' ? 'rent' : 'sale';
-                $data[$key][$serviceKey] = $this->em
-                    ->getRepository($announcementType)
-                    ->getCountByServiceId($service->getId());
+        foreach ($categoryServices as $categoryService) {
+            $count = 0;
+            $categoryKey = $categoryService->getCategory()->getTitle()['uz'] === 'Transport' ? 'userCar' : 'realEstate';
+            $serviceKey = $categoryService->getService()->getKey() === 'I' ? 'rent' : 'sale';
+
+            if ($categoryService->isActive()) {
+                $entityName = $categoryKey === 'userCar' ? UserCarAnnouncement::class : RealEstateAnnouncement::class;
+                $count = $this->em
+                    ->getRepository($entityName)
+                    ->getCountByServiceId($categoryService->getService()->getId());
             }
+
+            $data[$categoryKey][$serviceKey] = ['count' => $count, 'isActive' => $categoryService->isActive()];
         }
 
         return MainPageDto::fromArray($data);

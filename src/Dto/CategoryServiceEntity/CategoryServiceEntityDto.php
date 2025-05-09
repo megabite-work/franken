@@ -32,7 +32,7 @@ final readonly class CategoryServiceEntityDto
                 id: $entity->getId(),
                 category: CategoryDto::fromEntity($entity->getCategory()),
                 service: ServiceDto::fromEntity($entity->getService()),
-                isActive: $entity->getIsActive(),
+                isActive: $entity->isActive(),
                 announcementCount: $announcementCount,
             )
             : null;

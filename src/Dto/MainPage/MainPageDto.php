@@ -9,9 +9,9 @@ use OpenApi\Attributes as OA;
 final readonly class MainPageDto
 {
     public function __construct(
-        #[OA\Property(type: 'object', example: ['sale' => 2, 'rent' => 3])]
+        #[OA\Property(type: 'object', example: ['sale' => ['count' => 2, 'is_active' => true], 'rent' => ['count' => 2, 'is_active' => true]])]
         public ?array $realEstate,
-        #[OA\Property(type: 'object', example: ['sale' => 2, 'rent' => 3])]
+        #[OA\Property(type: 'object', example: ['sale' => ['count' => 2, 'is_active' => true], 'rent' => ['count' => 0, 'is_active' => false]])]
         public ?array $userCar,
     ) {}
 
