@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\Authorization;
+namespace App\Controller\API\Authorization;
 
 use App\Action\Authorization\CheckOtpAction;
 use App\Action\Authorization\MeAction;
@@ -17,8 +17,6 @@ use App\Dto\Auth\RegisterDto;
 use App\Dto\Auth\ResetPasswordDto;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\User\UserDto;
-use App\Manager\AuthorizationManager;
-use Doctrine\ORM\EntityManagerInterface;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;

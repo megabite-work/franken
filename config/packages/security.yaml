@@ -17,10 +17,12 @@ security:
     dev:
       pattern: ^/(_(profiler|wdt)|css|images|js)/
       security: false
+
     api_doc:
       pattern: ^/api/doc
       http_basic: ~
       provider: api_doc_basic_auth
+
     api:
       pattern: ^/api
       stateless: true
@@ -31,7 +33,22 @@ security:
       jwt: ~
       refresh_jwt:
         check_path: api_refresh_token
+
+    main:
+      pattern: ^/
+      lazy: true
+      provider: app_user_provider
+      form_login:
+        login_path: /login
+        check_path: /login
+        form_only: true
+        post_only: true
+      logout:
+        path: /logout
+        target: /
+
   access_control:
+    - { path: ^/api/doc, roles: ROLE_API_DOC }
     - { path: ^/api/auth/.+, roles: PUBLIC_ACCESS, methods: ["POST", "PATCH"] }
     - { path: ^/api/webhooks/.+, roles: PUBLIC_ACCESS, methods: ["POST"] }
     - { path: ^/api/v1/devices$, roles: PUBLIC_ACCESS, methods: ["POST"] }
@@ -70,6 +87,9 @@ security:
     - { path: ^/api/admin($|/.+), roles: ROLE_ADMIN }
     - { path: ^/api/v1/main($|/.+), roles: PUBLIC_ACCESS, methods: ["GET"] }
     - { path: ^/api/.+, roles: IS_AUTHENTICATED_FULLY }
+    # WEB ACCESS
+    - { path: ^/login, roles: PUBLIC_ACCESS }
+    - { path: ^/, roles: IS_AUTHENTICATED_FULLY }
 
 when@test:
   security:

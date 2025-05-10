@@ -10,90 +10,77 @@ nelmio_api_doc:
                     type: http
                     scheme: bearer
                     bearerFormat: JWT
-        parameters:
-            Device-Token:
-                name: Device-Token
-                in: header
-                required: true
-                schema:
-                    type: string
-                description: Device token for the device
-        # servers:
-        #     - url: "https://api.yourdomain.com"
-        #       description: "Main API Server"
-        #     - url: "https://staging.api.yourdomain.com"
-        #       description: "Staging API Server"
         security:
             - Bearer: []
-        paths:
-            /api/auth/login:
-                post:
-                    tags:
-                        - Authorization
-                    summary: Login into the api
-                    requestBody:
-                        content:
-                            application/json:
-                                schema:
-                                    type: object
-                                    properties:
-                                        login:
-                                            type: string
-                                        password:
-                                            type: string
-                    responses:
-                        "200":
-                            description: OK
-                            content:
-                                application/json:
-                                    schema:
-                                        type: object
-                                        properties:
-                                            token:
-                                                type: string
-                                            refresh_token:
-                                                type: string
-                        "401":
-                            description: Invalid credentials
-                        "400":
-                            description: Invalid JSON.
-                    security: []
-
-            /api/auth/refresh-token:
-                post:
-                    tags:
-                        - Authorization
-                    summary: Login into the api by refresh token
-                    requestBody:
-                        content:
-                            application/json:
-                                schema:
-                                    type: object
-                                    properties:
-                                        refresh_token:
-                                            type: string
-                    responses:
-                        "200":
-                            description: OK
-                            content:
-                                application/json:
-                                    schema:
-                                        type: object
-                                        properties:
-                                            token:
-                                                type: string
-                                            refresh_token:
-                                                type: string
-                        "401":
-                            description: An authentication exception occurred.
-                    security: []
 
     areas:
         default:
             path_patterns:
                 - ^/api/v1/
                 - ^/api/auth/
+            documentation:
+                paths:
+                    /api/auth/login:
+                        post:
+                            tags:
+                                - Authorization
+                            summary: Login into the api
+                            requestBody:
+                                content:
+                                    application/json:
+                                        schema:
+                                            type: object
+                                            properties:
+                                                login:
+                                                    type: string
+                                                password:
+                                                    type: string
+                            responses:
+                                "200":
+                                    description: OK
+                                    content:
+                                        application/json:
+                                            schema:
+                                                type: object
+                                                properties:
+                                                    token:
+                                                        type: string
+                                                    refresh_token:
+                                                        type: string
+                                "401":
+                                    description: Invalid credentials
+                                "400":
+                                    description: Invalid JSON.
+                            security: []
+
+                    /api/auth/refresh-token:
+                        post:
+                            tags:
+                                - Authorization
+                            summary: Login into the api by refresh token
+                            requestBody:
+                                content:
+                                    application/json:
+                                        schema:
+                                            type: object
+                                            properties:
+                                                refresh_token:
+                                                    type: string
+                            responses:
+                                "200":
+                                    description: OK
+                                    content:
+                                        application/json:
+                                            schema:
+                                                type: object
+                                                properties:
+                                                    token:
+                                                        type: string
+                                                    refresh_token:
+                                                        type: string
+                                "401":
+                                    description: An authentication exception occurred.
+                            security: []
         admin:
             path_patterns:
                 - ^/api/admin/
-                - ^/api/auth/

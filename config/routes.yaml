@@ -9,17 +9,10 @@ api_login_check:
 api_refresh_token:
     path: /api/auth/refresh-token
 
-app_homepage:
-    path: /
-    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController::redirectAction
-    defaults:
-        route: app.swagger_ui
-        permanent: true
-
 admin_routes:
     resource: ../src/Controller/Admin/
     type: attribute
-    prefix: /api/admin
+    # prefix: /api/admin
 
 api_v1_routes:
     resource: ../src/Controller/API/V1/
