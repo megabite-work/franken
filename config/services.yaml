@@ -49,3 +49,14 @@ services:
       - { name: doctrine.event_listener, event: "loadClassMetadata" }
     calls:
       - [setAnnotationReader, ["@gedmo.mapping.driver.attribute"]]
+  api_user_provider:
+    class: App\Security\UserProvider
+    bind:
+      $allowedRoles:
+        - !php/const App\Entity\User::ROLE_USER
+  admin_user_provider:
+    class: App\Security\UserProvider
+    bind:
+      $allowedRoles:
+        - !php/const App\Entity\User::ROLE_ADMIN
+        - !php/const App\Entity\User::ROLE_OPERATOR

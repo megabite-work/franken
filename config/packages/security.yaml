@@ -5,8 +5,10 @@ security:
   password_hashers:
     Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: "auto"
   providers:
-    app_user_provider:
-      id: App\Security\UserProvider
+    api_user_provider:
+      id: api_user_provider
+    admin_user_provider:
+      id: admin_user_provider
     api_doc_basic_auth:
       memory:
         users:
@@ -26,7 +28,7 @@ security:
     api:
       pattern: ^/api
       stateless: true
-      provider: app_user_provider
+      provider: api_user_provider
       entry_point: jwt
       custom_authenticators:
         - App\Security\CustomAuthenticator
@@ -37,7 +39,7 @@ security:
     main:
       pattern: ^/
       lazy: true
-      provider: app_user_provider
+      provider: admin_user_provider
       form_login:
         login_path: /login
         check_path: /login
