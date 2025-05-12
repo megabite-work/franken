@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Action\UserActivity;
 
-use App\Dto\User\UserActivityRequestDto;
 use App\Entity\User;
 use App\Entity\UserActivity;
 use Doctrine\ORM\EntityManagerInterface;
@@ -15,26 +14,20 @@ final class TrackUserActivityAction
         private EntityManagerInterface $em,
     ) {}
 
-    public function __invoke(User $user, UserActivityRequestDto $dto): void
+    public function __invoke(User $user): void
     {
-        $timestamp = new \DateTimeImmutable();
         $repo = $this->em->getRepository(UserActivity::class);
+        $userDailyActivity = $repo->findLastStartedActivity($user);
 
-        if ($dto->type === UserActivity::TYPE_START) {
+        if ($userDailyActivity) {
+            $userDailyActivity
+                ->setEndedAt(new \DateTimeImmutable())
+                ->setDurationInSeconds($userDailyActivity->getDurationInSeconds() + UserActivity::DURATION_IN_SECONDS);
+        } else {
             $userDailyActivity = (new UserActivity())
                 ->setUser($user)
-                ->setStartedAt($timestamp);
+                ->setStartedAt(new \DateTimeImmutable());
             $this->em->persist($userDailyActivity);
-        }
-
-        if ($dto->type === UserActivity::TYPE_END) {
-            $userDailyActivity = $repo->findLastStartedActivity($user);
-
-            if ($userDailyActivity) {
-                $duration = $timestamp->getTimestamp() - $userDailyActivity->getStartedAt()->getTimestamp();
-                $userDailyActivity->setEndedAt($timestamp)
-                    ->setDurationInSeconds($duration > 0 ? $duration : 0);
-            }
         }
 
         $this->em->flush();

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Dto\Attribute;
 
 use App\Entity\Attribute;
+use App\Entity\AttributeCategoryService;
 use App\Entity\Category;
 use App\Entity\Service;
 use App\Validator\Exists;
@@ -42,7 +43,15 @@ final readonly class AttributeRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\PositiveOrZero(groups: ['create', 'update'])]
-        public ?int $order,
+        public ?int $position,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotNull(groups: ['create', 'update'])]
+        #[Assert\Type(type: 'bool', groups: ['create', 'update'])]
+        public ?bool $isActive,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Choice(choices: AttributeCategoryService::TYPES, groups: ['create', 'update'])]
+        public ?string $viewType,
         #[Groups(['create'])]
         #[Assert\All(
             constraints: [

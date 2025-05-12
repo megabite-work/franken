@@ -6,10 +6,12 @@ namespace App\Controller\API\V1;
 
 use App\Action\Identification\GetIdentificationByUserAction;
 use App\Action\Identification\InitializeIdentificationAction;
+use App\Action\Identification\UploadSignatureAction;
 use App\Action\Identification\UserIdentificationAction;
 use App\Controller\AbstractController;
 use App\Dto\Identification\IdentificationDto;
 use App\Dto\Identification\IdentificationRequestDto;
+use App\Dto\Identification\UploadSignatureDto;
 use App\Dto\Response\ErrorResponse;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -85,6 +87,36 @@ class IdentificationController extends AbstractController
         Request $request
     ): JsonResponse {
         return $this->successResponse($action($dto, $request->getClientIp(), $this->getUser()));
+    }
+
+    #[Route(path: '/signature', methods: ['POST'])]
+    #[OA\Post(
+        summary: 'Upload signature',
+        description: 'Upload signature',
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function uploadSignature(
+        #[MapRequestPayload(
+            serializationContext: ['groups' => ['signature']],
+            validationGroups: ['signature']
+        )] UploadSignatureDto $dto,
+        UploadSignatureAction $action,
+    ): JsonResponse {
+        $action($dto, $this->getUser());
+
+        return $this->emptyResponse();
     }
 
     #[Route(path: '', methods: ['GET'])]

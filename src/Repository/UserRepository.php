@@ -52,6 +52,7 @@ class UserRepository extends ServiceEntityRepository implements UserLoaderInterf
             LEFT JOIN u.userCarAnnouncements uca
             LEFT JOIN u.realEstates re
             LEFT JOIN u.userCars uc
+            LEFT JOIN u.userTariffs uc
             WHERE u.id = :id';
 
         return $this->getEntityManager()

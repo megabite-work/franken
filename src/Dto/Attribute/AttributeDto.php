@@ -20,8 +20,6 @@ final readonly class AttributeDto
         public ?string $key,
         #[OA\Property(type: 'string', example: Attribute::TYPE_TEXT)]
         public ?string $type,
-        #[OA\Property(type: 'integer', example: 1)]
-        public ?int $order,
         #[OA\Property(type: 'boolean', example: false)]
         public ?bool $hasOther,
         #[OA\Property(type: 'boolean', example: false)]
@@ -40,7 +38,6 @@ final readonly class AttributeDto
                 title: $entity->getTitle(),
                 key: $entity->getKey(),
                 type: $entity->getType(),
-                order: $entity->getOrder(),
                 hasOther: $entity->getHasOther(),
                 hasComment: $entity->getHasComment(),
                 isMultipleSelect: $entity->getIsMultipleSelect(),
@@ -57,7 +54,6 @@ final readonly class AttributeDto
                 title: $entity->getTitle(),
                 key: $entity->getKey(),
                 type: $entity->getType(),
-                order: $entity->getOrder(),
                 hasOther: $entity->getHasOther(),
                 hasComment: $entity->getHasComment(),
                 isMultipleSelect: $entity->getIsMultipleSelect(),

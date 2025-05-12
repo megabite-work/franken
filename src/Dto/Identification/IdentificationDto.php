@@ -44,6 +44,7 @@ final readonly class IdentificationDto
         #[Groups(['index'])]
         #[OA\Property(type: 'string', example: 'permanent address')]
         public ?string $permanentAddress = null,
+        public ?string $signature = null,
         public ?string $identifierCode = null,
         public ?string $passport = null,
         public ?string $passportIssuedBy = null,

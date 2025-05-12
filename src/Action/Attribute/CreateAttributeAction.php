@@ -23,7 +23,6 @@ final class CreateAttributeAction
         $attribute = (new Attribute())
             ->setTitle($dto->title)
             ->setType($dto->type)
-            ->setOrder($dto->order)
             ->setHasComment($dto->hasComment)
             ->setHasOther($dto->hasOther)
             ->setIsMultipleSelect($dto->isMultipleSelect);
@@ -34,7 +33,10 @@ final class CreateAttributeAction
         $attributeCategoryService = (new AttributeCategoryService())
             ->setCategory($category)
             ->setService($service)
-            ->setAttribute($attribute);
+            ->setAttribute($attribute)
+            ->setPosition($dto->position)
+            ->setType($dto->viewType)
+            ->setIsActive($dto->isActive);
         $this->em->persist($attributeCategoryService);
 
         if ($dto->attributeValues) {

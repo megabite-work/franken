@@ -15,7 +15,7 @@ final readonly class IdentificationRequestDto
     public function __construct(
         #[Groups(['identification'])]
         #[Assert\NotBlank(groups: ['identification'])]
-        #[Exists(Identification::class, 'requestId')]
+        #[Exists(Identification::class, 'requestId', groups: ['identification'])]
         #[OA\Property(type: 'string', example: 'requestId')]
         public string $requestId,
         #[Groups(['identification'])]

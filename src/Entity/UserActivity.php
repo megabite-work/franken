@@ -14,9 +14,7 @@ class UserActivity
 {
     use TimestampableEntity;
 
-    public const TYPE_START = 'start';
-    public const TYPE_END = 'end';
-    public const TYPES = [self::TYPE_START, self::TYPE_END];
+    public const DURATION_IN_SECONDS = 180; // 3 minutes
 
     #[ORM\Id]
     #[ORM\GeneratedValue]

@@ -32,6 +32,20 @@ class UserTariffRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
+    public function findByUser(User $user): ?array
+    {
+        return $this->createQueryBuilder('ut')
+            ->select('ut', 't')
+            ->join('ut.tariff', 't')
+            ->where('ut.expiresAt > :now')
+            ->andWhere('ut.user = :user')
+            ->setParameter('now', new \DateTimeImmutable())
+            ->setParameter('user', $user)
+            ->orderBy('ut.expiresAt', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
     public function resetUserTariffLimit(): void
     {
         $this->getEntityManager()->createQueryBuilder()

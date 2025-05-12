@@ -33,6 +33,9 @@ class Identification
     #[ORM\Column(length: 32, nullable: true)]
     private ?string $identifier = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $signature = null;
+
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private array $userData = [];
 
@@ -279,5 +282,17 @@ class Identification
         }
 
         return $ttl;
+    }
+
+    public function getSignature(): ?string
+    {
+        return $this->signature;
+    }
+
+    public function setSignature(?string $signature): self
+    {
+        $this->signature = $signature;
+
+        return $this;
     }
 }

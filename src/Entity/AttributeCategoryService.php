@@ -15,6 +15,12 @@ use Doctrine\ORM\Mapping as ORM;
 )]
 class AttributeCategoryService
 {
+    public const TYPE_MAIN = 'main';
+    public const TYPE_ADDITIONAL = 'additional';
+    public const TYPE_LOCATION = 'location';
+    public const TYPE_PRICE = 'price';
+    public const TYPES = [self::TYPE_MAIN, self::TYPE_ADDITIONAL, self::TYPE_LOCATION, self::TYPE_PRICE];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -31,6 +37,15 @@ class AttributeCategoryService
     #[ORM\ManyToOne(targetEntity: Attribute::class, inversedBy: "attributeCategoryServices")]
     #[ORM\JoinColumn(nullable: false)]
     private Attribute $attribute;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $position = null;
+
+    #[ORM\Column(name: '`type`', nullable: true)]
+    private ?string $type = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?bool $isActive = false;
 
     public function getId(): ?int
     {
@@ -69,6 +84,42 @@ class AttributeCategoryService
     public function setAttribute(Attribute $attribute): self
     {
         $this->attribute = $attribute;
+
+        return $this;
+    }
+
+    public function getPosition(): ?int
+    {
+        return $this->position;
+    }
+
+    public function setPosition(?int $position): self
+    {
+        $this->position = $position;
+
+        return $this;
+    }
+
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+
+    public function setType(?string $type): self
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    public function getIsActive(): ?bool
+    {
+        return $this->isActive;
+    }
+
+    public function setIsActive(?bool $isActive): self
+    {
+        $this->isActive = $isActive;
 
         return $this;
     }

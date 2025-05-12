@@ -6,12 +6,13 @@ namespace App\Controller\API\V1;
 
 use App\Action\UserActivity\TrackUserActivityAction;
 use App\Action\UserAnnouncementAccess\GetUserAnnouncementAccessByUserIdAction;
+use App\Action\User\GetUserTariffsAction;
 use App\Action\User\SynchronizeUserRealEstateAndCarsAction;
 use App\Controller\AbstractController;
 use App\Dto\RealEstate\RealEstateDto;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\UserAnnouncementAccess\UserAnnouncementAccessDto;
-use App\Dto\User\UserActivityRequestDto;
+use App\Dto\UserTariff\UserTariffDto;
 use App\Entity\User;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -26,13 +27,6 @@ class UserController extends AbstractController
     #[Route(path: "/activity", methods: ["POST"])]
     #[OA\Post(
         summary: 'User activity',
-        requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(
-                ref: new Model(type: UserActivityRequestDto::class)
-            ),
-            description: "User activity data.",
-            required: true
-        ),
         responses: [
             new OA\Response(
                 response: 204,
@@ -47,14 +41,9 @@ class UserController extends AbstractController
             ),
         ]
     )]
-    public function activity(
-        #[MapRequestPayload(
-            serializationContext: ['groups' => ['admin']],
-            validationGroups: ['admin'],
-        )] UserActivityRequestDto $dto,
-        TrackUserActivityAction $action
-    ): JsonResponse {
-        $action($this->getUser(), $dto);
+    public function activity(TrackUserActivityAction $action): JsonResponse
+    {
+        $action($this->getUser());
 
         return $this->emptyResponse();
     }
@@ -93,6 +82,40 @@ class UserController extends AbstractController
         $this->existsValidate($id, User::class);
 
         return $this->indexResponse($action($id));
+    }
+
+    #[Route(path: "/tariffs", methods: ["GET"])]
+    #[OA\Get(
+        summary: 'List of buyed tariffs for user',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'array',
+                            items: new OA\Items(
+                                ref: new Model(type: UserTariffDto::class),
+                            )
+                        )
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function userTariffs(GetUserTariffsAction $action): JsonResponse
+    {
+        return $this->successResponse($action($this->getUser()));
     }
 
     #[Route(path: "/fetch", methods: ["POST"])]

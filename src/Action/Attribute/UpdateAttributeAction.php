@@ -23,7 +23,6 @@ final class UpdateAttributeAction
         $attribute = $this->repo->findByIdWithAttributeCategoryServices($id);
         $attribute->setTitle($dto->title)
             ->setType($dto->type)
-            ->setOrder($dto->order)
             ->setHasComment($dto->hasComment)
             ->setHasOther($dto->hasOther)
             ->setIsMultipleSelect($dto->isMultipleSelect);
@@ -37,8 +36,15 @@ final class UpdateAttributeAction
             $attributeCategoryService = (new AttributeCategoryService())
                 ->setCategory($category)
                 ->setAttribute($attribute)
-                ->setService($service);
+                ->setService($service)
+                ->setPosition($dto->position)
+                ->setType($dto->viewType)
+                ->setIsActive($dto->isActive);
             $this->em->persist($attributeCategoryService);
+        } else {
+            $attributeCategoryService
+                ->setPosition($dto->position)
+                ->setIsActive($dto->isActive);
         }
 
         $this->em->flush();

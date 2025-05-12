@@ -9,7 +9,7 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 final class SecurityController extends AbstractController
 {
-    #[Route(path: '/login', name: 'login', methods: ['GET', 'POST'])]
+    #[Route(path: '/login', methods: ['GET', 'POST'])]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         if ($this->getUser()) {
@@ -22,7 +22,7 @@ final class SecurityController extends AbstractController
         ]);
     }
 
-    #[Route(path: '/logout', name: 'logout', methods: ['GET'])]
+    #[Route(path: '/logout', methods: ['GET'])]
     public function logout()
     {
         throw new \Exception('This should never be reached!');

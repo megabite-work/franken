@@ -19,12 +19,15 @@ class UserActivityRepository extends ServiceEntityRepository
 
     public function findLastStartedActivity(User $user): ?UserActivity
     {
+        $start = (new \DateTimeImmutable())->setTime(0, 0, 0);
+        $end = (new \DateTimeImmutable())->setTime(23, 59, 59);
+        
         return $this->createQueryBuilder('uda')
             ->where('uda.user = :user')
-            ->andWhere('uda.endedAt IS NULL')
-            ->orderBy('uda.startedAt', 'DESC')
-            ->setMaxResults(1)
+            ->andWhere('uda.createdAt BETWEEN :start AND :end')
             ->setParameter('user', $user)
+            ->setParameter('start', $start)
+            ->setParameter('end', $end)
             ->getQuery()
             ->getOneOrNullResult();
     }

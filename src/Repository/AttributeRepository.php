@@ -4,6 +4,8 @@ namespace App\Repository;
 
 use App\Dto\Attribute\AttributeQueryDto;
 use App\Entity\Attribute;
+use App\Entity\Category;
+use App\Entity\Service;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -67,12 +69,12 @@ class AttributeRepository extends ServiceEntityRepository
                 ->setParameter('type', $dto->type);
         }
         if ($dto->categoryId) {
-            $category = $this->getEntityManager()->getReference('App\Entity\Category', $dto->categoryId);
+            $category = $this->getEntityManager()->getReference(Category::class, $dto->categoryId);
             $qb->andWhere('acs.category = :category')
                 ->setParameter('category', $category);
         }
         if ($dto->serviceId) {
-            $service = $this->getEntityManager()->getReference('App\Entity\Service', $dto->serviceId);
+            $service = $this->getEntityManager()->getReference(Service::class, $dto->serviceId);
             $qb->andWhere('acs.service = :service')
                 ->setParameter('service', $service);
         }

@@ -41,9 +41,6 @@ class Attribute
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $type = null;
 
-    #[ORM\Column(name: 'position', nullable: true)]
-    private ?int $order = null;
-
     #[ORM\Column]
     private bool $hasOther = false;
 
@@ -102,18 +99,6 @@ class Attribute
     public function setType(?string $type): self
     {
         $this->type = $type;
-
-        return $this;
-    }
-
-    public function getOrder(): ?int
-    {
-        return $this->order;
-    }
-
-    public function setOrder(?int $order): self
-    {
-        $this->order = $order;
 
         return $this;
     }
