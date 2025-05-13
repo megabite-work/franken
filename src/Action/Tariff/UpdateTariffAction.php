@@ -22,6 +22,7 @@ final class UpdateTariffAction
             ->setPrice($dto->price)
             ->setSale($dto->sale)
             ->setBillingCycle($dto->billingCycle)
+            ->setType($dto->type)
             ->setExpiresAt($dto->expiresAt)
             ->setIsActive($dto->isActive);
         $this->em->flush();

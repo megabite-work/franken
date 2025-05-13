@@ -60,14 +60,6 @@ class AttributeRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, AttributeQueryDto $dto): QueryBuilder
     {
-        if ($dto->withAttributeValues) {
-            $qb->addSelect('av')
-                ->leftJoin('a.attributeValues', 'av');
-        }
-        if ($dto->type) {
-            $qb->andWhere('a.type = :type')
-                ->setParameter('type', $dto->type);
-        }
         if ($dto->categoryId) {
             $category = $this->getEntityManager()->getReference(Category::class, $dto->categoryId);
             $qb->andWhere('acs.category = :category')

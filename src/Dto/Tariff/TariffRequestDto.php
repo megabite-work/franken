@@ -41,6 +41,11 @@ final readonly class TariffRequestDto
         #[OA\Property(type: 'string', example: Tariff::MONTHLY)]
         public string $billingCycle,
         #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Choice(choices: Tariff::TYPES, groups: ['create', 'update'])]
+        #[OA\Property(type: 'string', example: Tariff::TYPE_VIEW)]
+        public string $type,
+        #[Groups(['create', 'update'])]
         #[Assert\DateTime(format: 'Y-m-d H:i:s', groups: ['create', 'update'])]
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeImmutable $expiresAt = null,

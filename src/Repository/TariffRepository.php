@@ -37,6 +37,15 @@ class TariffRepository extends ServiceEntityRepository
             $qb->andWhere('t.billingCycle = :billingCycle')
                 ->setParameter('billingCycle', $dto->billingCycle);
         }
+        if ($dto->type) {
+            if (\in_array($dto->type,[Tariff::TYPE_POST, Tariff::TYPE_TOP], true)) {
+                $qb->andWhere('t.type IN (:type)')
+                    ->setParameter('type', [Tariff::TYPE_POST, Tariff::TYPE_TOP]);
+            } else {
+                $qb->andWhere('t.type = :type')
+                    ->setParameter('type', $dto->type);
+            }
+        }
 
         return $qb;
     }

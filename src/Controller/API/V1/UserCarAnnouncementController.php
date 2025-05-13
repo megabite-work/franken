@@ -250,7 +250,6 @@ class UserCarAnnouncementController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function contact(int $id, ViewContactUserCarAnnouncementAction $action, Request $request, #[MapQueryParameter] ?bool $fromBalance = false): JsonResponse
     {
         $this->existsValidate($id, UserCarAnnouncement::class);

@@ -14,19 +14,14 @@ final readonly class AttributeQueryDto
 {
     public function __construct(
         #[Exists(Category::class)]
-        public ?int $categoryId = null,
+        public int $categoryId,
         #[Exists(Service::class)]
         public ?int $serviceId = null,
         #[Assert\Type(type: ['string', 'null'])]
         public ?string $title = null,
-        #[Assert\Choice(choices: ['text', 'number', 'date', 'checkbox', 'select'])]
-        #[Assert\Type(type: ['string', 'null'])]
-        public ?string $type = null,
         #[Assert\Choice(choices: AttributeCategoryService::TYPES)]
         #[Assert\Type(type: ['string', 'null'])]
         public ?string $viewType = null,
-        #[Assert\Type(type: ['bool'])]
-        public bool $withAttributeValues = false,
         #[Assert\Type(type: ['bool', 'null'])]
         public ?bool $isActive = null,
     ) {}

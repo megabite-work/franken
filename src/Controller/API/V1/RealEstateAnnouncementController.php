@@ -293,7 +293,6 @@ class RealEstateAnnouncementController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function contact(int $id, Request $request, ViewContactRealEstateAnnouncementAction $action, #[MapQueryParameter] ?bool $fromBalance = false): JsonResponse
     {
         $this->existsValidate($id, RealEstateAnnouncement::class);

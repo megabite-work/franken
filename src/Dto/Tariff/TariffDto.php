@@ -22,6 +22,8 @@ final readonly class TariffDto
         public ?float $sale,
         #[OA\Property(type: 'string', example: Tariff::MONTHLY)]
         public ?string $billingCycle,
+        #[OA\Property(type: 'string', example: Tariff::TYPE_POST)]
+        public ?string $type,
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
@@ -38,6 +40,7 @@ final readonly class TariffDto
                 price: $entity->getPrice(),
                 sale: $entity->getSale(),
                 billingCycle: $entity->getBillingCycle(),
+                type: $entity->getType(),
                 expiresAt: $entity->getExpiresAt(),
                 isActive: $entity->getIsActive(),
             )

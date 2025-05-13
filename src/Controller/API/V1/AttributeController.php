@@ -7,6 +7,7 @@ namespace App\Controller\API\V1;
 use App\Action\Attribute\GetAllAttributesAction;
 use App\Action\Attribute\GetAttributeByIdAction;
 use App\Controller\AbstractController;
+use App\Dto\Attribute\AttributeCategoryServiceDto;
 use App\Dto\Attribute\AttributeDto;
 use App\Dto\Attribute\AttributeQueryDto;
 use App\Dto\Response\ErrorResponse;
@@ -35,7 +36,7 @@ class AttributeController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: AttributeDto::class),
+                                ref: new Model(type: AttributeCategoryServiceDto::class),
                             )
                         )
                     ]

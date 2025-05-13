@@ -24,7 +24,9 @@ class AttributeCategoryServiceRepository extends ServiceEntityRepository
             ->select('acs', 'a', 'c', 's')
             ->leftJoin('acs.attribute', 'a')
             ->leftJoin('acs.category', 'c')
-            ->leftJoin('acs.service', 's');
+            ->leftJoin('acs.service', 's')
+            ->where('c.id = :cid')
+            ->setParameter('cid', $dto->categoryId);
         $qb = $this->filter($qb, $dto);
 
         return $qb->getQuery()->getResult();
@@ -32,18 +34,6 @@ class AttributeCategoryServiceRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, AttributeQueryDto $dto): QueryBuilder
     {
-        if ($dto->withAttributeValues) {
-            $qb->addSelect('av')
-                ->leftJoin('a.attributeValues', 'av');
-        }
-        if ($dto->type) {
-            $qb->andWhere('a.type = :type')
-                ->setParameter('type', $dto->type);
-        }
-        if ($dto->categoryId) {
-            $qb->andWhere('c.id = :cid')
-                ->setParameter('cid', $dto->categoryId);
-        }
         if ($dto->serviceId) {
             $qb->andWhere('s.id = :sid')
                 ->setParameter('sid', $dto->serviceId);

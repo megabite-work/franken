@@ -14,5 +14,7 @@ final readonly class TariffQueryDto
         public ?string $title = null,
         #[Assert\Choice(choices: Tariff::BILLING_CYCLES)]
         public ?string $billingCycle = null,
+        #[Assert\Choice(choices: Tariff::TYPES)]
+        public ?string $type = null,
     ) {}
 }

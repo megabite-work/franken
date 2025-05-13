@@ -20,11 +20,11 @@ class UserTariff
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: "userTariffs")]
+    #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(nullable: false, onDelete: "CASCADE")]
     private ?User $user = null;
 
-    #[ORM\ManyToOne(targetEntity: Tariff::class, inversedBy: "userTariffs")]
+    #[ORM\ManyToOne(targetEntity: Tariff::class)]
     private ?Tariff $tariff = null;
 
     #[ORM\Column]
@@ -33,7 +33,7 @@ class UserTariff
     #[ORM\Column]
     private int $dailyUsed = 0;
 
-    #[ORM\Column]
+    #[ORM\Column(name: '`limit`')]
     private int $limit = 0;
 
     #[ORM\Column(type: "datetime_immutable")]

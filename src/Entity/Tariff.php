@@ -17,7 +17,12 @@ class Tariff
 
     public const MONTHLY = 'month';
     public const YEARLY = 'year';
-    public const BILLING_CYCLES = [self::MONTHLY, self::YEARLY];
+    public const DAILY = 'day';
+    public const BILLING_CYCLES = [self::MONTHLY, self::YEARLY, self::DAILY];
+    public const TYPE_VIEW = 'view';
+    public const TYPE_POST = 'post';
+    public const TYPE_TOP = 'top';
+    public const TYPES = [self::TYPE_VIEW, self::TYPE_POST, self::TYPE_TOP];
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -35,6 +40,9 @@ class Tariff
 
     #[ORM\Column]
     private ?float $sale = 0;
+
+    #[ORM\Column(name: '`type`')]
+    private ?string $type = null;
 
     #[ORM\Column]
     private ?string $billingCycle = self::MONTHLY;
@@ -130,6 +138,18 @@ class Tariff
     public function setExpiresAt(?\DateTimeImmutable $expiresAt): self
     {
         $this->expiresAt = $expiresAt;
+
+        return $this;
+    }
+
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+
+    public function setType(?string $type): self
+    {
+        $this->type = $type;
 
         return $this;
     }
