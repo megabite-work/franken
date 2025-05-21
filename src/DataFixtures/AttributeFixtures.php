@@ -6,6 +6,7 @@ use App\DataFixtures\CategoryFixtures;
 use App\DataFixtures\ServiceFixtures;
 use App\Entity\Attribute;
 use App\Entity\AttributeCategoryService;
+use App\Entity\AttributeValue;
 use App\Entity\Category;
 use App\Entity\Service;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -31,6 +32,13 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 ->setKey($key)
                 ->setType($attribute['type']);
             $manager->persist($attributeEntity);
+            
+            foreach ($attribute['values'] as $value) {
+                $attributeValue = (new AttributeValue())
+                    ->setTitle($value)
+                    ->setAttribute($attributeEntity);
+                $manager->persist($attributeValue);
+            }
 
             foreach ($serviceIds as $serviceId) {
                 $service = $this->em->getReference(Service::class, $serviceId);
@@ -53,72 +61,144 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
             [
                 'title' => ['uz' => "Qurilish materiallari", 'ru' => "Материалы строительства", 'uzc' => "Construction materials"],
                 'type' => 'checkbox',
-                'category_ids' => [2, 3, 4]
+                'category_ids' => [2, 3, 4],
+                'values' => [
+                    ['uz' => "Beton", 'ru' => "Бетон", 'uzc' => "Concrete"],
+                    ['uz' => "G'isht", 'ru' => "Кирпич", 'uzc' => "Brick"],
+                    ['uz' => "Gazoblok", 'ru' => "Газоблок", 'uzc' => "Gas block"],
+                    ['uz' => "Boshqa", 'ru' => "Другое", 'uzc' => "Other"]
+                ]
             ],
             [
                 'title' => ['uz' => "Honadon tafsilotlari", 'ru' => "Основные характеристики", 'uzc' => "Main characteristics"],
                 'type' => 'checkbox',
-                'category_ids' => [2, 3, 4]
+                'category_ids' => [2, 3, 4],
+                'values' => [
+                    ['uz' => "Torets", 'ru' => "Торец", 'uzc' => "End"],
+                    ['uz' => "Burchak", 'ru' => "Угол", 'uzc' => "Corner"],
+                    ['uz' => "Podval", 'ru' => "Подвал", 'uzc' => "Basement"],
+                    ['uz' => "Oshxona", 'ru' => "Кухня", 'uzc' => "Kitchen"],
+                    ['uz' => "Yotoqxona", 'ru' => "Спальня", 'uzc' => "Bedroom"],
+                    ['uz' => "Bolalar xonasi", 'ru' => "Детская комната", 'uzc' => "Children's room"],
+                    ['uz' => "Zal", 'ru' => "Гостиная", 'uzc' => "Living room"],
+                    ['uz' => "Kirish xonasi", 'ru' => "Прихожая", 'uzc' => "Hallway"],
+                    ['uz' => "Boshqa", 'ru' => "Другое", 'uzc' => "Other"]
+                ]
             ],
             [
                 'title' => ['uz' => "Atrofdagi obyektlar", 'ru' => "Объекты на территории", 'uzc' => "Objects on the territory"],
                 'type' => 'checkbox',
-                'category_ids' => [2, 3, 4, 5, 6]
+                'category_ids' => [2, 3, 4, 5, 6],
+                'values' => [
+                    ['uz' => "Avtoturargoh", 'ru' => "Автостоянка", 'uzc' => "Parking"],
+                    ['uz' => "Suv qudug'i", 'ru' => "Скважина", 'uzc' => "Well"],
+                    ['uz' => "Yashil maydon", 'ru' => "Зеленая зона", 'uzc' => "Green area"],
+                    ['uz' => "Bozor", 'ru' => "Рынок", 'uzc' => "Market"],
+                    ['uz' => "Bolalar maydoni", 'ru' => "Детская площадка", 'uzc' => "Children's playground"],
+                    ['uz' => "Sport maydoni", 'ru' => "Спортивная площадка", 'uzc' => "Sports ground"],
+                    ['uz' => "Boshqa", 'ru' => "Другое", 'uzc' => "Other"]
+                ]
             ],
             [
                 'title' => ['uz' => "Narx ma'lumotlari", 'ru' => "Цены", 'uzc' => "Prices"],
                 'type' => 'checkbox',
-                'category_ids' => [2, 3, 4, 5, 6]
+                'category_ids' => [2, 3, 4, 5, 6],
+                'values' => [
+                    ['uz' => "Narxi kelishiladi", 'ru' => "Цена договорная", 'uzc' => "Price negotiable"],
+                    ['uz' => "Ayirboshlash mumkin", 'ru' => "Возможен обмен", 'uzc' => "Exchange possible"],
+                    ['uz' => "Nasiya savdo orqali", 'ru' => "Возможна рассрочка", 'uzc' => "Installment possible"],
+                    ['uz' => "Ipoteka", 'ru' => "Ипотека", 'uzc' => "Mortgage"]
+                ]
             ],
             [
                 'title' => ['uz' => "Infratuzilma", 'ru' => "Инфраструктура", 'uzc' => "Infrastructure"],
                 'type' => 'checkbox',
-                'category_ids' => [2, 3, 4, 5, 6]
+                'category_ids' => [2, 3, 4, 5, 6],
+                'values' => [
+                    ['uz' => "Elektr energiyasi", 'ru' => "Электричество", 'uzc' => "Electricity"],
+                    ['uz' => "Gaz", 'ru' => "Газ", 'uzc' => "Gas"],
+                    ['uz' => "Suv", 'ru' => "Вода", 'uzc' => "Water"],
+                    ['uz' => "Kanalizatsiya", 'ru' => "Канализация", 'uzc' => "Sewage"],
+                    ['uz' => "Internet", 'ru' => "Интернет", 'uzc' => "Internet"],
+                    ['uz' => "Telefon aloqa", 'ru' => "Телефонная связь", 'uzc' => "Telephone communication"]
+                ]
             ],
             [
                 'title' => ['uz' => "Necha qavatli", 'ru' => "Количество этажей", 'uzc' => "Number of floors"],
                 'type' => 'number',
-                'category_ids' => [2, 3, 4]
+                'category_ids' => [2, 3, 4],
+                'values' => [
+                ]
             ],
             [
                 'title' => ['uz' => "Xonalar soni", 'ru' => "Количество комнат", 'uzc' => "Number of rooms"],
                 'type' => 'number',
-                'category_ids' => [2, 3, 4]
+                'category_ids' => [2, 3, 4],
+                'values' => [
+                ]
             ],
             [
                 'title' => ['uz' => "Nechanchi qavat", 'ru' => "Номер этажа", 'uzc' => "Floor number"],
                 'type' => 'number',
-                'category_ids' => [2, 3, 4]
+                'category_ids' => [2, 3, 4],
+                'values' => [
+                ]
             ],
             [
                 'title' => ['uz' => "Ta'miri va jihozlari", 'ru' => "Ремонт и оборудование", 'uzc' => "Repair and equipment"],
                 'type' => 'checkbox',
-                'category_ids' => [2, 3, 4]
+                'category_ids' => [2, 3, 4],
+                'values' => [
+                    ['uz' => "Yaqinda ta'mirlangan", 'ru' => "Недавно отремонтирован", 'uzc' => "Recently renovated"],
+                    ['uz' => "Yashash uchun tayyor", 'ru' => "Готов к проживанию", 'uzc' => "Ready to live"],
+                    ['uz' => "Mebel bilan", 'ru' => "С мебелью", 'uzc' => "With furniture"],
+                    ['uz' => "Boshqa", 'ru' => "Другое", 'uzc' => "Other"]
+                ]
             ],
             [
                 'title' => ['uz' => "Qo'shimcha qulayliklar", 'ru' => "Дополнительные удобства", 'uzc' => "Additional comforts"],
                 'type' => 'checkbox',
-                'category_ids' => [2, 3, 4]
+                'category_ids' => [2, 3, 4],
+                'values' => [
+                    ['uz' => "Balkon", 'ru' => "Балкон", 'uzc' => "Balcony"],
+                    ['uz' => "Lifti bor", 'ru' => "Есть лифт", 'uzc' => "There is an elevator"],
+                    ['uz' => "Konditsioner", 'ru' => "Кондиционер", 'uzc' => "Air conditioner"],
+                    ['uz' => "Mebelli", 'ru' => "С мебелью", 'uzc' => "With furniture"],
+                    ['uz' => "Yopiq hovli", 'ru' => "Закрытый двор", 'uzc' => "Closed yard"]
+                ]
             ],
             [
                 'title' => ['uz' => "Darvozalar soni", 'ru' => "Количество ворот", 'uzc' => "Number of gates"],
                 'type' => 'number',
-                'category_ids' => [3, 4]
+                'category_ids' => [3, 4],
+                'values' => [
+                ]
             ],
             [
                 'title' => ['uz' => "Qurilish uslubi", 'ru' => "Стиль строительства", 'uzc' => "Construction style"],
                 'type' => 'checkbox',
-                'category_ids' => [2, 3, 4]
+                'category_ids' => [2, 3, 4],
+                'values' => [
+                    ['uz' => "Klassik", 'ru' => "Классический", 'uzc' => "Classic"],
+                    ['uz' => "Zamonaviy", 'ru' => "Современный", 'uzc' => "Modern"],
+                    ['uz' => "Minimalizm", 'ru' => "Минимализм", 'uzc' => "Minimalism"],
+                    ['uz' => "Boshqa", 'ru' => "Другое", 'uzc' => "Other"]
+                ]
             ],
             [
                 'title' => ['uz' => "Uy planirovkasi", 'ru' => "Планировка дома", 'uzc' => "House planning"],
                 'type' => 'checkbox',
-                'category_ids' => [2, 3, 4]
+                'category_ids' => [2, 3, 4],
+                'values' => [
+                ]
             ],
             [
                 'title' => ['uz' => "Turi", 'ru' => "Тип", 'uzc' => "Type"],
                 'type' => 'checkbox',
-                'category_ids' => [4]
+                'category_ids' => [4],
+                'values' => [
+                    
+                ]
             ],
         ];
     }
