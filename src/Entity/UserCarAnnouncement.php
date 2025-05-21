@@ -46,13 +46,13 @@ class UserCarAnnouncement
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
-    
+
     #[ORM\Column(length: 255)]
     private ?string $slug = null;
 
     #[ORM\Column(type: 'json_unicode', options: ['jsonb' => true])]
     private ?array $price = null;
-    
+
     #[ORM\Column(length: 10)]
     private ?string $currency = null;
 
@@ -106,7 +106,7 @@ class UserCarAnnouncement
 
     #[ORM\Column(nullable: true)]
     private ?int $drivenKm = null;
-    
+
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $message = null;
 
@@ -125,7 +125,7 @@ class UserCarAnnouncement
     #[ORM\ManyToOne(targetEntity: Service::class, inversedBy: 'userCarAnnouncements')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Service $service = null;
-    
+
     #[ORM\ManyToOne(targetEntity: User::class)]
     private ?User $operator = null;
 
@@ -150,11 +150,14 @@ class UserCarAnnouncement
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
     private ?\DateTimeImmutable $acceptedAt = null;
 
+    private bool $isFavorite = false;
+    private bool $hasUserAnnouncementAccess = false;
+
     public function __construct()
     {
         $this->priceHistories = new ArrayCollection();
     }
-    
+
     public function getId(): ?int
     {
         return $this->id;
@@ -562,6 +565,30 @@ class UserCarAnnouncement
     public function setPriceHistories(Collection $priceHistories): self
     {
         $this->priceHistories = $priceHistories;
+
+        return $this;
+    }
+
+    public function isFavorite(): bool
+    {
+        return $this->isFavorite;
+    }
+
+    public function setIsFavorite(bool $isFavorite): self
+    {
+        $this->isFavorite = $isFavorite;
+
+        return $this;
+    }
+
+    public function hasUserAnnouncementAccess(): bool
+    {
+        return $this->hasUserAnnouncementAccess;
+    }
+
+    public function setHasUserAnnouncementAccess(bool $hasUserAnnouncementAccess): self
+    {
+        $this->hasUserAnnouncementAccess = $hasUserAnnouncementAccess;
 
         return $this;
     }

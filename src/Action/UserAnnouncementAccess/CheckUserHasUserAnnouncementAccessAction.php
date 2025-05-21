@@ -16,13 +16,13 @@ final class CheckUserHasUserAnnouncementAccessAction
         private UserAnnouncementAccessRepository $repo,
     ) {}
 
-    public function __invoke(RealEstateAnnouncement|UserCarAnnouncement $announcement, User|string $source)
+    public function __invoke(RealEstateAnnouncement|UserCarAnnouncement $announcement, User|string $source): bool
     {
         if ($source instanceof User) {
-            $this->hasUserAnnouncementAccess($announcement, $source);
-        } else {
-            $this->hasDeviceTokenAnnouncementAccess($announcement, $source);
+            return $this->hasUserAnnouncementAccess($announcement, $source);
         }
+        
+        return $this->hasDeviceTokenAnnouncementAccess($announcement, $source);
     }
 
     private function hasUserAnnouncementAccess(RealEstateAnnouncement|UserCarAnnouncement $announcement, User $user): bool

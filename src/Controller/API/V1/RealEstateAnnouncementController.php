@@ -74,7 +74,7 @@ class RealEstateAnnouncementController extends AbstractController
         )] RealEstateAnnouncementQueryDto $dto,
         GetAllRealEstateAnnouncementsAction $action
     ): JsonResponse {
-        return $this->indexResponse($action($dto));
+        return $this->indexResponse($action($dto, $this->getUser()));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
@@ -113,7 +113,6 @@ class RealEstateAnnouncementController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function show(int $id, Request $request, GetRealEstateAnnouncementByIdAction $action): JsonResponse
     {
         $this->existsValidate($id, RealEstateAnnouncement::class);

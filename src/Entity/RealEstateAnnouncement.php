@@ -167,6 +167,9 @@ class RealEstateAnnouncement
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
     private ?\DateTimeImmutable $acceptedAt = null;
 
+    private bool $isFavorite = false;
+    private bool $hasUserAnnouncementAccess = false;
+
     public function __construct()
     {
         $this->priceHistories = new ArrayCollection();
@@ -662,5 +665,29 @@ class RealEstateAnnouncement
     public function getPriceHistories(): Collection
     {
         return $this->priceHistories;
+    }
+
+    public function isFavorite(): bool
+    {
+        return $this->isFavorite;
+    }
+
+    public function setIsFavorite(bool $isFavorite): self
+    {
+        $this->isFavorite = $isFavorite;
+
+        return $this;
+    }
+
+    public function hasUserAnnouncementAccess(): bool
+    {
+        return $this->hasUserAnnouncementAccess;
+    }
+
+    public function setHasUserAnnouncementAccess(bool $hasUserAnnouncementAccess): self
+    {
+        $this->hasUserAnnouncementAccess = $hasUserAnnouncementAccess;
+
+        return $this;
     }
 }

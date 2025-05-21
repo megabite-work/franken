@@ -27,7 +27,7 @@ class UserFavorite
     private ?array $filter = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $announcement_id = null;
+    private ?int $announcementId = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $type = null;
@@ -99,12 +99,12 @@ class UserFavorite
 
     public function getAnnouncementId(): ?int
     {
-        return $this->announcement_id;
+        return $this->announcementId;
     }
 
-    public function setAnnouncementId(?int $announcement_id): self
+    public function setAnnouncementId(?int $announcementId): self
     {
-        $this->announcement_id = $announcement_id;
+        $this->announcementId = $announcementId;
 
         return $this;
     }

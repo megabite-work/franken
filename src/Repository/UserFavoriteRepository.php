@@ -32,6 +32,19 @@ class UserFavoriteRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
+    public function findAnnouncementIdsByUserAndType(string $type, ?User $user = null): array
+    {
+        return $this->createQueryBuilder('uf')
+            ->select('uf.id')
+            ->where('uf.user = :user')
+            ->andWhere('uf.type = :type')
+            ->andWhere('uf.announcementId IS NOT NULL')
+            ->setParameter('user', $user)
+            ->setParameter('type', $type)
+            ->getQuery()
+            ->getResult();
+    }
+
     private function filter(QueryBuilder $qb, UserFavoriteQueryDto $dto): QueryBuilder
     {
         if ($dto->title) {

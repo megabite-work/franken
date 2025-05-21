@@ -172,9 +172,12 @@ final readonly class RealEstateAnnouncementDto
         #[Groups(['client'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $hasUserAnnouncementAccess,
+        #[Groups(['client'])]
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $isFavorite,
     ) {}
 
-    public static function fromEntityFull(?RealEstateAnnouncement $entity, bool $hasUserAnnouncementAccess = false): ?static
+    public static function fromEntityFull(?RealEstateAnnouncement $entity): ?static
     {
         return $entity
             ? new static(
@@ -211,7 +214,8 @@ final readonly class RealEstateAnnouncementDto
                 createdAt: $entity->getCreatedAt(),
                 user: UserDto::fromEntity($entity->getUser()),
                 category: CategoryDto::fromEntity($entity->getCategory()),
-                hasUserAnnouncementAccess: $hasUserAnnouncementAccess,
+                hasUserAnnouncementAccess: $entity->hasUserAnnouncementAccess(),
+                isFavorite: $entity->isFavorite(),
                 userId: null,
                 operator: null,
                 categoryId: null,
@@ -266,8 +270,9 @@ final readonly class RealEstateAnnouncementDto
                 stoppedAt: null,
                 deletedAt: null,
                 hasUserAnnouncementAccess: null,
+                isFavorite: $entity->isFavorite(),
                 user: null,
-                category: null,
+                category: CategoryDto::fromEntity($entity->getCategory()),
                 serviceId: null,
                 userId: null,
             )
@@ -319,6 +324,7 @@ final readonly class RealEstateAnnouncementDto
                 operator: UserDto::fromOperator($entity->getOperator()),
                 categoryId: null,
                 hasUserAnnouncementAccess: null,
+                isFavorite: null,
                 userId: null,
             )
             : null;

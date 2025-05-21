@@ -138,9 +138,12 @@ final readonly class UserCarAnnouncementDto
         #[Groups(['client'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $hasUserAnnouncementAccess,
+        #[Groups(['client'])]
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $isFavorite,
     ) {}
 
-    public static function fromEntityFull(?UserCarAnnouncement $entity, bool $hasUserAnnouncementAccess = false): ?static
+    public static function fromEntityFull(?UserCarAnnouncement $entity): ?static
     {
         return $entity
             ? new static(
@@ -170,7 +173,8 @@ final readonly class UserCarAnnouncementDto
                 createdAt: $entity->getCreatedAt(),
                 user: UserDto::fromEntity($entity->getUser()),
                 category: CategoryDto::fromEntity($entity->getCategory()),
-                hasUserAnnouncementAccess: $hasUserAnnouncementAccess,
+                hasUserAnnouncementAccess: $entity->hasUserAnnouncementAccess(),
+                isFavorite: $entity->isFavorite(),
                 userId: null,
                 categoryId: null,
                 isReposition: null,
@@ -179,49 +183,6 @@ final readonly class UserCarAnnouncementDto
                 stoppedAt: null,
                 deletedAt: null,
                 operator: null
-            )
-            : null;
-    }
-
-    public static function fromEntityWithCategory(?UserCarAnnouncement $entity): ?static
-    {
-        return $entity
-            ? new static(
-                id: $entity->getId(),
-                slug: $entity->getSlug(),
-                userId: $entity->getUser()->getId(),
-                categoryId: $entity->getCategory()->getId(),
-                serviceId: $entity->getService()->getId(),
-                price: $entity->getPrice(),
-                currency: $entity->getCurrency(),
-                images: $entity->getImages(),
-                videos: $entity->getVideos(),
-                address: $entity->getAddress(),
-                location: $entity->getLocation(),
-                views: $entity->getViews(),
-                status: $entity->getStatus(),
-                statusName: $entity->getStatusName(),
-                priceOptions: $entity->getPriceOptions(),
-                details: $entity->getDetails(),
-                fuelType: $entity->getFuelType(),
-                engineSize: $entity->getEngineSize(),
-                engineType: $entity->getEngineType(),
-                transmission: $entity->getTransmission(),
-                bodyType: $entity->getBodyType(),
-                manufacturingYear: $entity->getManufacturingYear(),
-                color: $entity->getColor(),
-                state: $entity->getState(),
-                drivenKm: $entity->getDrivenKm(),
-                isReposition: $entity->getIsReposition(),
-                createdAt: $entity->getCreatedAt(),
-                sendModerationAt: $entity->getSendModerationAt(),
-                expiredAt: $entity->getExpiredAt(),
-                stoppedAt: $entity->getStoppedAt(),
-                deletedAt: $entity->getDeletedAt(),
-                user: UserDto::fromEntity($entity->getUser()),
-                category: CategoryDto::fromEntity($entity->getCategory()),
-                operator: UserDto::fromEntity($entity->getOperator()),
-                hasUserAnnouncementAccess: false
             )
             : null;
     }
@@ -258,13 +219,14 @@ final readonly class UserCarAnnouncementDto
                 categoryId: null,
                 serviceId: null,
                 user: null,
-                category: null,
+                category: CategoryDto::fromEntity($entity->getCategory()),
                 sendModerationAt: null,
                 expiredAt: null,
                 stoppedAt: null,
                 deletedAt: null,
                 operator: null,
                 hasUserAnnouncementAccess: null,
+                isFavorite: $entity->isFavorite(),
             )
             : null;
     }
@@ -306,6 +268,7 @@ final readonly class UserCarAnnouncementDto
                 category: CategoryDto::fromEntity($entity->getCategory()),
                 operator: UserDto::fromOperator($entity->getOperator()),
                 hasUserAnnouncementAccess: null,
+                isFavorite: null,
                 userId: null,
                 categoryId: null,
             )
