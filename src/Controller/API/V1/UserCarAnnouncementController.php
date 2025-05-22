@@ -70,7 +70,7 @@ class UserCarAnnouncementController extends AbstractController
         )] UserCarAnnouncementQueryDto $dto,
         GetAllUserCarAnnouncementsAction $action
     ): JsonResponse {
-        return $this->indexResponse($action($dto));
+        return $this->indexResponse($action($dto, $this->getUser()));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]
