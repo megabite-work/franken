@@ -49,11 +49,12 @@ class CategoryServiceEntityRepository extends ServiceEntityRepository
             FROM App\Entity\CategoryServiceEntity cse
             JOIN cse.category c
             JOIN cse.service s
-            WHERE s.isMain = true
+            WHERE s.type = :typeOf
             ORDER BY c.id ASC';
 
         return $this->getEntityManager()
             ->createQuery($dql)
+            ->setParameter('typeOf', Service::TYPE_MAIN)
             ->getResult();
     }
 

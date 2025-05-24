@@ -20,6 +20,11 @@ class Service
     use TimestampableEntity;
     use SoftDeleteableEntity;
 
+    public const TYPE_MAIN = 'main';
+    public const TYPE_MANAGEMENT = 'management';
+    public const TYPE_SALE = 'sale';
+    public const TYPE_INTERNAL = 'internal';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -28,8 +33,11 @@ class Service
     #[ORM\Column(type: 'json_unicode', options: ['jsonb' => true])]
     protected ?array $title = null;
 
-    #[ORM\Column]
+    #[ORM\Column(nullable: true)]
     protected ?float $price = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    protected ?string $priceOption = null;
 
     #[ORM\Column(nullable: true)]
     protected ?string $image = null;
@@ -37,14 +45,17 @@ class Service
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     protected ?array $description = null;
 
-    #[ORM\Column]
-    protected ?bool $isMain = false;
+    #[ORM\Column(length: 255)]
+    protected ?string $type = null;
 
     #[ORM\Column]
     protected ?bool $isActive = false;
 
     #[ORM\Column(length: 255, nullable: true)]
     protected ?string $key = null;
+
+    #[ORM\Column(nullable: true, name: '`sort`')]
+    protected ?int $sort = null;
 
     #[ORM\ManyToMany(targetEntity: UserService::class, mappedBy: 'service')]
     private Collection $userServices;
@@ -92,6 +103,18 @@ class Service
         return $this->price;
     }
 
+    public function getPriceOption(): ?string
+    {
+        return $this->priceOption;
+    }
+
+    public function setPriceOption(?string $priceOption): self
+    {
+        $this->priceOption = $priceOption;
+
+        return $this;
+    }
+
     public function setPrice(?float $price): self
     {
         $this->price = $price;
@@ -133,14 +156,25 @@ class Service
         return $this->attributeCategoryServices;
     }
 
-    public function getIsMain(): ?bool
+    public function getType(): ?string
     {
-        return $this->isMain;
+        return $this->type;
     }
 
-    public function setIsMain(?bool $isMain): self
+    public function getTypeName(): ?string
     {
-        $this->isMain = $isMain;
+        return match ($this->type) {
+            self::TYPE_MAIN => 'Asosiy xizmatlar',
+            self::TYPE_MANAGEMENT => 'Boshqarish va saqlash',
+            self::TYPE_SALE => 'Sotuvga tayyorlash',
+            self::TYPE_INTERNAL => 'Ichki xizmatlar',
+            default => null,
+        };
+    }
+
+    public function setType(?string $type): self
+    {
+        $this->type = $type;
 
         return $this;
     }
@@ -182,5 +216,17 @@ class Service
     public function getCategoryServiceEntities(): Collection
     {
         return $this->categoryServiceEntities;
+    }
+
+    public function getSort(): ?int
+    {
+        return $this->sort;
+    }
+
+    public function setSort(?int $sort): self
+    {
+        $this->sort = $sort;
+
+        return $this;
     }
 }

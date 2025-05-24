@@ -29,7 +29,7 @@ final readonly class AttributeCategoryServiceDto
         return $entity
             ? new static(
                 id: $entity->getId(),
-                attribute: AttributeDto::fromEntity($entity->getAttribute()),
+                attribute: AttributeDto::fromEntityFull($entity->getAttribute()),
                 position: $entity->getPosition(),
                 type: $entity->getType(),
                 isActive: $entity->isActive()

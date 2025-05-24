@@ -11,17 +11,23 @@ final readonly class ServiceDto
 {
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
-        public ?int $id = 1,
+        public ?int $id,
         #[OA\Property(type: 'object', example: ['uz' => 'xizmat', 'ru' => 'сервис', 'uzc' => 'хизмат'])]
-        public ?array $title = null,
+        public ?array $title,
         #[OA\Property(type: 'string', format: 'uri', example: 'https://via.placeholder.com/150')]
-        public ?string $image = null,
+        public ?string $image,
         #[OA\Property(type: 'object', example: ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'])]
-        public ?array $description = null,
+        public ?array $description,
         #[OA\Property(type: 'float', example: 10000)]
-        public ?float $price = null,
-        #[OA\Property(type: 'boolean', example: true)]
-        public ?bool $isMain = false,
+        public ?float $price,
+        #[OA\Property(type: 'string', example: 'Kelishiladi', nullable: true)]
+        public ?string $priceOption,
+        #[OA\Property(type: 'string', example: Service::TYPE_MANAGEMENT, enum: [Service::TYPE_MAIN, Service::TYPE_MANAGEMENT, Service::TYPE_SALE, Service::TYPE_INTERNAL])]
+        public ?string $type,
+        #[OA\Property(type: 'string', example: 'Boshqarish va saqlash', nullable: true)]
+        public ?string $typeName,
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $sort,
     ) {}
 
     public static function fromEntity(?Service $entity): ?static
@@ -33,7 +39,10 @@ final readonly class ServiceDto
                 image: $entity->getImage(),
                 description: $entity->getDescription(),
                 price: $entity->getPrice(),
-                isMain: $entity->getIsMain(),
+                priceOption: $entity->getPriceOption(),
+                type: $entity->getType(),
+                typeName: $entity->getTypeName(),
+                sort: $entity->getSort()
             )
             : null;
     }

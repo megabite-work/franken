@@ -57,6 +57,7 @@ security:
     - { path: ^/api/v1/currency-rates$, roles: PUBLIC_ACCESS, methods: ["GET"] }
     - { path: ^/api/v1/locations$, roles: PUBLIC_ACCESS, methods: ["GET"] }
     - { path: ^/api/v1/messages($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - { path: ^/api/v1/banners$, roles: PUBLIC_ACCESS, methods: ["GET"] }
     - {
         path: ^/api/v1/categories($|/\d+$),
         roles: PUBLIC_ACCESS,

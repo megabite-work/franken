@@ -4,6 +4,8 @@ namespace App\Repository;
 
 use App\Dto\Attribute\AttributeQueryDto;
 use App\Entity\AttributeCategoryService;
+use App\Entity\Category;
+use App\Entity\Service;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -30,6 +32,22 @@ class AttributeCategoryServiceRepository extends ServiceEntityRepository
         $qb = $this->filter($qb, $dto);
 
         return $qb->getQuery()->getResult();
+    }
+
+    public function getLastPositionByType(Category $category, Service $service, string $type): ?int
+    {
+        $result = $this->createQueryBuilder('acs')
+            ->select('MAX(acs.position) as maxPosition')
+            ->where('acs.type = :type')
+            ->setParameter('type', $type)
+            ->andWhere('acs.category = :category')
+            ->setParameter('category', $category)
+            ->andWhere('acs.service = :service')
+            ->setParameter('service', $service)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return $result ? (int) $result + 1 : 1;
     }
 
     private function filter(QueryBuilder $qb, AttributeQueryDto $dto): QueryBuilder

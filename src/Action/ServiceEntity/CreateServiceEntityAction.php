@@ -6,6 +6,8 @@ namespace App\Action\ServiceEntity;
 
 use App\Dto\Service\ServiceDto;
 use App\Dto\Service\ServiceRequestDto;
+use App\Entity\Category;
+use App\Entity\CategoryServiceEntity;
 use App\Entity\Service as ServiceEntity;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -17,16 +19,25 @@ final class CreateServiceEntityAction
 
     public function __invoke(ServiceRequestDto $dto): ServiceDto
     {
-        $key = $dto->isMain ? substr($dto->title['uz'], 0, 1) : null;
         $service = (new ServiceEntity())
             ->setTitle($dto->title)
             ->setImage($dto->image)
             ->setDescription($dto->description)
-            ->setPrice($dto->price)
-            ->setIsMain($dto->isMain)
+            ->setType($dto->type)
             ->setIsActive($dto->isActive)
-            ->setKey($key);
+            ->setSort($dto->sort);
+
+        if (is_numeric($dto->price)) {
+            $service->setPrice((float) $dto->price);
+        } else {
+            $service->setPriceOption($dto->price);
+        }
         $this->em->persist($service);
+        $categoryService = (new CategoryServiceEntity())
+            ->setCategory($this->em->getReference(Category::class, $dto->categoryId))
+            ->setService($service)
+            ->setIsActive($dto->isActive);
+        $this->em->persist($categoryService);
         $this->em->flush();
 
         return ServiceDto::fromEntity($service);

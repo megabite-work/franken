@@ -30,11 +30,14 @@ final class CreateAttributeAction
 
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
+        $lastPosition = $this->em
+            ->getRepository(AttributeCategoryService::class)
+            ->getLastPosition($category, $service, $dto->viewType);
         $attributeCategoryService = (new AttributeCategoryService())
             ->setCategory($category)
             ->setService($service)
             ->setAttribute($attribute)
-            ->setPosition($dto->position)
+            ->setPosition($lastPosition)
             ->setType($dto->viewType)
             ->setIsActive($dto->isActive);
         $this->em->persist($attributeCategoryService);

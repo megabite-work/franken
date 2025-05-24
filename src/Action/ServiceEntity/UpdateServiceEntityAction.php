@@ -21,9 +21,9 @@ final class UpdateServiceEntityAction
             ->setImage($dto->image)
             ->setDescription($dto->description)
             ->setPrice($dto->price)
-            ->setIsMain($dto->isMain)
+            ->setType($dto->type)
             ->setIsActive($dto->isActive)
-            ->setKey($dto->isMain ? substr($dto->title['uz'], 0, 1) : null);
+            ->setSort($dto->sort);
         $this->em->flush();
     }
 }

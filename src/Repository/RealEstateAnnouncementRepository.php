@@ -104,10 +104,10 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
                 ->setParameter('serviceId', $dto->serviceId);
         }
         if ($dto->from) {
-            $qb->andWhere('rea.createdAt >= :from')->setParameter('from', $dto->from);
+            $qb->andWhere('rea.createdAt >= :from')->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
         }
         if ($dto->to) {
-            $qb->andWhere('rea.createdAt <= :to')->setParameter('to', $dto->to);
+            $qb->andWhere('rea.createdAt <= :to')->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
         }
         if ($dto->priceFrom) {
             $qb->andWhere('JSONB_NUMERIC(rea.price, :key) >= :priceFrom')

@@ -44,48 +44,14 @@ class ServiceRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
-    public function sync(int $serviceId, array $categoryIds): array
-    {
-        $idsToDelete = $this->getEntityManager()->createQuery(
-            'SELECT a.id FROM App\Entity\AttributeCategoryService a
-                JOIN a.category c
-                JOIN a.service s
-                WHERE s.id = :serviceId 
-                AND a.attribute IS NULL 
-                AND c.id NOT IN (:categoryIds)'
-        )
-            ->setParameter('serviceId', $serviceId)
-            ->setParameter('categoryIds', $categoryIds)
-            ->getResult();
-
-        if (!empty($idsToDelete)) {
-            $this->getEntityManager()
-                ->createQuery(
-                    'DELETE FROM App\Entity\AttributeCategoryService a WHERE a.id IN (:ids)'
-                )
-                ->setParameter('ids', \array_column($idsToDelete, 'id'))
-                ->execute();
-        }
-
-        return \array_column($this->getEntityManager()->createQuery(
-            'SELECT c.id 
-            FROM App\Entity\AttributeCategoryService a
-            JOIN a.category c
-            JOIN a.service s
-            WHERE s.id = :serviceId AND a.attribute IS NULL'
-        )
-            ->setParameter('serviceId', $serviceId)
-            ->getResult(), 'id');
-    }
-
     private function filter(QueryBuilder $qb, ServiceQueryDto $dto): QueryBuilder
     {
         if ($dto->withTrashed) {
             $this->getEntityManager()->getFilters()->disable('softdeleteable');
         }
-        if ($dto->isMain !== null) {
-            $qb->andWhere('s.isMain = :isMain')
-                ->setParameter('isMain', $dto->isMain);
+        if ($dto->type) {
+            $qb->andWhere('s.type = :type')
+                ->setParameter('type', $dto->type);
         }
         if ($dto->isActive !== null) {
             $qb->andWhere('s.isActive = :isActive')
