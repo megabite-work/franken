@@ -35,7 +35,6 @@ RUN apk add --no-cache \
   groupmod -o -g ${PGID} www-data && \
   usermod -o -u ${PUID} -g www-data www-data && \
   rm -rf /tmp/pear && \
-  apk del build-base autoconf shadow openssl-dev linux-headers && \
   rm -rf /var/cache/apk/*
 
 WORKDIR /var/www/html

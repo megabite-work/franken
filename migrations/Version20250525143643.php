@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250513001225 extends AbstractMigration
+final class Version20250525143643 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -24,7 +24,7 @@ final class Version20250513001225 extends AbstractMigration
         $this->addSql('CREATE TABLE announcement_price_history (id SERIAL NOT NULL, real_estate_announcement_id INT DEFAULT NULL, user_car_announcement_id INT DEFAULT NULL, price DOUBLE PRECISION NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_75657A6B9CF0D874 ON announcement_price_history (real_estate_announcement_id)');
         $this->addSql('CREATE INDEX IDX_75657A6B805ADC23 ON announcement_price_history (user_car_announcement_id)');
-        $this->addSql('CREATE TABLE attribute (id SERIAL NOT NULL, title JSONB NOT NULL, key VARCHAR(255) DEFAULT NULL, "type" VARCHAR(255) DEFAULT NULL, has_other BOOLEAN NOT NULL, has_comment BOOLEAN NOT NULL, is_multiple_select BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE attribute (id SERIAL NOT NULL, title JSONB NOT NULL, key VARCHAR(255) DEFAULT NULL, type VARCHAR(255) DEFAULT NULL, has_other BOOLEAN NOT NULL, has_comment BOOLEAN NOT NULL, is_multiple_select BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE attribute_category_service (id SERIAL NOT NULL, category_id INT NOT NULL, service_id INT NOT NULL, attribute_id INT NOT NULL, position INT DEFAULT NULL, "type" VARCHAR(255) DEFAULT NULL, is_active BOOLEAN DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_D518985612469DE2 ON attribute_category_service (category_id)');
         $this->addSql('CREATE INDEX IDX_D5189856ED5CA9E6 ON attribute_category_service (service_id)');
@@ -32,6 +32,7 @@ final class Version20250513001225 extends AbstractMigration
         $this->addSql('CREATE UNIQUE INDEX unique_attribute_category_service ON attribute_category_service (category_id, service_id, attribute_id)');
         $this->addSql('CREATE TABLE attribute_value (id SERIAL NOT NULL, attribute_id INT DEFAULT NULL, title JSONB NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_FE4FBB82B6E62EFA ON attribute_value (attribute_id)');
+        $this->addSql('CREATE TABLE banner (id SERIAL NOT NULL, title VARCHAR(255) NOT NULL, "sort" INT NOT NULL, image VARCHAR(255) DEFAULT NULL, link VARCHAR(255) DEFAULT NULL, is_active BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE category (id SERIAL NOT NULL, parent_id INT DEFAULT NULL, title JSONB NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_64C19C1727ACA70 ON category (parent_id)');
         $this->addSql('CREATE TABLE category_service (id SERIAL NOT NULL, category_id INT NOT NULL, service_id INT NOT NULL, is_active BOOLEAN NOT NULL, PRIMARY KEY(id))');
@@ -64,8 +65,8 @@ final class Version20250513001225 extends AbstractMigration
         $this->addSql('COMMENT ON COLUMN real_estate_announcement.accepted_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('CREATE TABLE refresh_tokens (id SERIAL NOT NULL, refresh_token VARCHAR(128) NOT NULL, username VARCHAR(255) NOT NULL, valid TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_9BACE7E1C74F2195 ON refresh_tokens (refresh_token)');
-        $this->addSql('CREATE TABLE service (id SERIAL NOT NULL, title JSONB NOT NULL, price DOUBLE PRECISION NOT NULL, image VARCHAR(255) DEFAULT NULL, description JSONB DEFAULT NULL, is_main BOOLEAN NOT NULL, is_active BOOLEAN NOT NULL, key VARCHAR(255) DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
-        $this->addSql('CREATE TABLE tariff (id SERIAL NOT NULL, title VARCHAR(255) NOT NULL, "limit" INT NOT NULL, price DOUBLE PRECISION NOT NULL, sale DOUBLE PRECISION NOT NULL, billing_cycle VARCHAR(255) NOT NULL, "type" VARCHAR(255) NOT NULL, expires_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, is_active BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE service (id SERIAL NOT NULL, title JSONB NOT NULL, price DOUBLE PRECISION DEFAULT NULL, price_option VARCHAR(255) DEFAULT NULL, image VARCHAR(255) DEFAULT NULL, description JSONB DEFAULT NULL, type VARCHAR(255) NOT NULL, is_active BOOLEAN NOT NULL, key VARCHAR(255) DEFAULT NULL, "sort" INT DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE tariff (id SERIAL NOT NULL, title VARCHAR(255) NOT NULL, "limit" INT NOT NULL, price DOUBLE PRECISION NOT NULL, sale DOUBLE PRECISION NOT NULL, "type" VARCHAR(255) NOT NULL, billing_cycle VARCHAR(255) NOT NULL, expires_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, is_active BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('COMMENT ON COLUMN tariff.expires_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('CREATE TABLE "user" (id SERIAL NOT NULL, identification_id INT DEFAULT NULL, phone VARCHAR(255) NOT NULL, password VARCHAR(255) NOT NULL, username VARCHAR(255) DEFAULT NULL, first_name VARCHAR(255) DEFAULT NULL, last_name VARCHAR(255) DEFAULT NULL, pincode VARCHAR(255) DEFAULT NULL, balance DOUBLE PRECISION NOT NULL, lang VARCHAR(30) DEFAULT NULL, role VARCHAR(30) NOT NULL, bonus JSONB DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_8D93D6494DFE3A85 ON "user" (identification_id)');
@@ -181,6 +182,7 @@ final class Version20250513001225 extends AbstractMigration
         $this->addSql('DROP TABLE attribute');
         $this->addSql('DROP TABLE attribute_category_service');
         $this->addSql('DROP TABLE attribute_value');
+        $this->addSql('DROP TABLE banner');
         $this->addSql('DROP TABLE category');
         $this->addSql('DROP TABLE category_service');
         $this->addSql('DROP TABLE click_transaction');

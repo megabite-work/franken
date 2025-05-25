@@ -34,13 +34,8 @@ services:
       TZ: Asia/Tashkent
     volumes:
       - "db_data:/var/lib/postgresql/data"
-      # - "./docker/db/postgresql.conf:/etc/postgresql.conf:ro"
     ports:
       - "127.0.0.1:${DB_PORT}:5432"
-    # command:
-      # - "postgres"
-      # - "-c"
-      # - "config_file=/etc/postgresql.conf"
 
   minio:
     image: minio/minio
