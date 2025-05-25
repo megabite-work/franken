@@ -26,6 +26,7 @@ services:
   db:
     container_name: ${COMPOSE_PROJECT_NAME}-pgsql
     image: "postgis/postgis:17-3.5"
+    platform: linux/amd64
     restart: unless-stopped
     environment:
       POSTGRES_USER: "${DB_USER:-postgres}"
