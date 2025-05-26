@@ -16,9 +16,8 @@ final readonly class ServiceQueryDto
         public ?int $categoryId = null,
         #[Assert\Length(max: 255)]
         public ?string $title = null,
-        #[Assert\Choice(choices: [Service::TYPE_MAIN, Service::TYPE_MANAGEMENT, Service::TYPE_SALE, Service::TYPE_INTERNAL])]
+        #[Assert\Choice(choices: [Service::TYPE_MANAGEMENT, Service::TYPE_SALE])]
         public ?string $type = null,
         public ?bool $isActive = null,
-        public ?bool $withTrashed = null,
     ) {}
 }

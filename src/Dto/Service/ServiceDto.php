@@ -28,6 +28,8 @@ final readonly class ServiceDto
         public ?string $typeName,
         #[OA\Property(type: 'integer', example: 1)]
         public ?int $sort,
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $isActive,
     ) {}
 
     public static function fromEntity(?Service $entity): ?static
@@ -42,7 +44,8 @@ final readonly class ServiceDto
                 priceOption: $entity->getPriceOption(),
                 type: $entity->getType(),
                 typeName: $entity->getTypeName(),
-                sort: $entity->getSort()
+                sort: $entity->getSort(),
+                isActive: $entity->isActive(),
             )
             : null;
     }

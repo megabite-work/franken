@@ -46,9 +46,8 @@ class ServiceRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, ServiceQueryDto $dto): QueryBuilder
     {
-        if ($dto->withTrashed) {
-            $this->getEntityManager()->getFilters()->disable('softdeleteable');
-        }
+        $qb->andWhere('s.type IN (:types)')
+            ->setParameter('types', [Service::TYPE_MANAGEMENT, Service::TYPE_SALE]);
         if ($dto->type) {
             $qb->andWhere('s.type = :type')
                 ->setParameter('type', $dto->type);
@@ -59,8 +58,8 @@ class ServiceRepository extends ServiceEntityRepository
         }
         if ($dto->categoryId) {
             $category = $this->getEntityManager()->getReference(Category::class, $dto->categoryId);
-            $qb->join('s.attributeCategoryServices', 'acs')
-                ->andWhere('acs.category = :category')
+            $qb->join('s.categoryServiceEntities', 'cse')
+                ->andWhere('cse.category = :category')
                 ->setParameter('category', $category);
         }
         if ($dto->title) {
