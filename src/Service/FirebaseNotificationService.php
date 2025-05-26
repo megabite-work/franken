@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Service;
 
+use App\Entity\Message;
 use App\Exception\ErrorException;
 use Kreait\Firebase\Contract\Messaging;
 use Kreait\Firebase\Messaging\CloudMessage;
@@ -15,14 +16,18 @@ final class FirebaseNotificationService
         private Messaging $messaging,
     ) {}
 
-    public function sendNotification(array $deviceTokens, string $title, string $body): void
+    public function sendNotification(array $deviceTokens, Message $message): void
     {
         if (empty($deviceTokens)) {
             throw new ErrorException('User Device', 'No active devices');
         }
 
         $message = CloudMessage::new()
-            ->withNotification(Notification::create($title, $body))
+            ->withNotification(Notification::create(
+                $message->getTitle(),
+                $message->getBody(),
+                $message->getImage()
+            ))
             ->withData(['click_action' => 'FLUTTER_NOTIFICATION_CLICK']);
 
         try {

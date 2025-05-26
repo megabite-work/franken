@@ -28,6 +28,12 @@ class Message
     #[ORM\Column]
     private ?bool $isPublished = false;
 
+    #[ORM\Column]
+    private ?int $deviceCount = 0;
+
+    #[ORM\Column]
+    private ?int $clickCount = 0;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -79,5 +85,34 @@ class Message
         $this->isPublished = $isPublished;
 
         return $this;
+    }
+
+    public function getDeviceCount(): ?int
+    {
+        return $this->deviceCount;
+    }
+
+    public function setDeviceCount(?int $deviceCount): self
+    {
+        $this->deviceCount = $deviceCount;
+
+        return $this;
+    }
+
+    public function getClickCount(): ?int
+    {
+        return $this->clickCount;
+    }
+
+    public function setClickCount(?int $clickCount): self
+    {
+        $this->clickCount = $clickCount;
+
+        return $this;
+    }
+
+    public function getPercentage(): string
+    {
+        return round($this->getClickCount() / $this->getDeviceCount()) . '%';
     }
 }

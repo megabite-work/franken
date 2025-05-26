@@ -11,32 +11,24 @@ final readonly class MessageDto
 {
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
-        public ?int $id = null,
+        public ?int $id,
         #[OA\Property(type: 'string', example: 'Premium')]
-        public ?string $title = null,
+        public ?string $title,
         #[OA\Property(type: 'string', format: 'uri', example: 'https://via.placeholder.com/150')]
-        public ?string $image = null,
+        public ?string $image,
         #[OA\Property(type: 'string', example: 'Lorem ipsum dolor sit amet.')]
-        public ?string $body = null,
+        public ?string $body,
         #[OA\Property(type: 'boolean', example: false)]
-        public ?bool $isPublished = null,
+        public ?bool $isPublished,
+        #[OA\Property(type: 'integer', example: 10)]
+        public ?int $deviceCount,
+        #[OA\Property(type: 'integer', example: 5)]
+        public ?int $clickCount,
+        #[OA\Property(type: 'string', example: '50%')]
+        public ?string $percentage,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
-        public ?\DateTimeInterface $createdAt = null,
+        public ?\DateTimeInterface $createdAt,
     ) {}
-
-    public static function fromEntityFull(?Message $entity): ?static
-    {
-        return $entity
-            ? new static(
-                id: $entity->getId(),
-                title: $entity->getTitle(),
-                image: $entity->getImage(),
-                body: $entity->getBody(),
-                isPublished: $entity->getIsPublished(),
-                createdAt: $entity->getCreatedAt(),
-            )
-            : null;
-    }
 
     public static function fromEntity(?Message $entity): ?static
     {
@@ -47,6 +39,9 @@ final readonly class MessageDto
                 image: $entity->getImage(),
                 body: $entity->getBody(),
                 isPublished: $entity->getIsPublished(),
+                deviceCount: $entity->getDeviceCount(),
+                clickCount: $entity->getClickCount(),
+                percentage: $entity->getPercentage(),
                 createdAt: $entity->getCreatedAt(),
             )
             : null;
