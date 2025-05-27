@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250526130750 extends AbstractMigration
+final class Version20250527043040 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -66,7 +66,7 @@ final class Version20250526130750 extends AbstractMigration
         $this->addSql('CREATE TABLE refresh_tokens (id SERIAL NOT NULL, refresh_token VARCHAR(128) NOT NULL, username VARCHAR(255) NOT NULL, valid TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_9BACE7E1C74F2195 ON refresh_tokens (refresh_token)');
         $this->addSql('CREATE TABLE service (id SERIAL NOT NULL, title JSONB NOT NULL, price DOUBLE PRECISION DEFAULT NULL, price_option VARCHAR(255) DEFAULT NULL, image VARCHAR(255) DEFAULT NULL, description JSONB DEFAULT NULL, type VARCHAR(255) NOT NULL, is_active BOOLEAN NOT NULL, key VARCHAR(255) DEFAULT NULL, "sort" INT DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
-        $this->addSql('CREATE TABLE tariff (id SERIAL NOT NULL, title VARCHAR(255) NOT NULL, "limit" INT NOT NULL, price DOUBLE PRECISION NOT NULL, sale DOUBLE PRECISION NOT NULL, "type" VARCHAR(255) NOT NULL, billing_cycle VARCHAR(255) NOT NULL, expires_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, is_active BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE tariff (id SERIAL NOT NULL, title VARCHAR(255) DEFAULT NULL, "limit" INT NOT NULL, price DOUBLE PRECISION NOT NULL, sale DOUBLE PRECISION NOT NULL, "type" VARCHAR(255) NOT NULL, billing_cycle VARCHAR(255) DEFAULT NULL, expires_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, is_active BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('COMMENT ON COLUMN tariff.expires_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('CREATE TABLE "user" (id SERIAL NOT NULL, identification_id INT DEFAULT NULL, phone VARCHAR(255) NOT NULL, password VARCHAR(255) NOT NULL, username VARCHAR(255) DEFAULT NULL, first_name VARCHAR(255) DEFAULT NULL, last_name VARCHAR(255) DEFAULT NULL, pincode VARCHAR(255) DEFAULT NULL, balance DOUBLE PRECISION NOT NULL, lang VARCHAR(30) DEFAULT NULL, role VARCHAR(30) NOT NULL, bonus JSONB DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_8D93D6494DFE3A85 ON "user" (identification_id)');

@@ -34,7 +34,7 @@ class TariffFixtures extends Fixture
                 'price' => 50_000,
                 'sale' => 0,
                 'billingCycle' => Tariff::MONTHLY,
-                'type' => Tariff::TYPE_VIEW,
+                'type' => Tariff::TYPE_BASE,
             ],
             [
                 'title' => 'Profesional',
@@ -42,7 +42,7 @@ class TariffFixtures extends Fixture
                 'price' => 100_000,
                 'sale' => 0,
                 'billingCycle' => Tariff::MONTHLY,
-                'type' => Tariff::TYPE_VIEW,
+                'type' => Tariff::TYPE_BASE,
             ],
             [
                 'title' => 'Premium',
@@ -50,10 +50,18 @@ class TariffFixtures extends Fixture
                 'price' => 300_000,
                 'sale' => 0,
                 'billingCycle' => Tariff::MONTHLY,
+                'type' => Tariff::TYPE_BASE,
+            ],
+            [
+                'title' => null,
+                'limit' => 0,
+                'price' => 1000,
+                'sale' => 0,
+                'billingCycle' => null,
                 'type' => Tariff::TYPE_VIEW,
             ],
             [
-                'title' => "E'lon joylashtirish",
+                'title' => null,
                 'limit' => 3,
                 'price' => 50_000,
                 'sale' => 0,
@@ -61,7 +69,7 @@ class TariffFixtures extends Fixture
                 'type' => Tariff::TYPE_POST,
             ],
             [
-                'title' => "E'lon joylashtirish",
+                'title' => null,
                 'limit' => 5,
                 'price' => 70_000,
                 'sale' => 0,
@@ -69,7 +77,7 @@ class TariffFixtures extends Fixture
                 'type' => Tariff::TYPE_POST,
             ],
             [
-                'title' => "E'lon joylashtirish",
+                'title' => null,
                 'limit' => 10,
                 'price' => 100_000,
                 'sale' => 0,
@@ -77,7 +85,7 @@ class TariffFixtures extends Fixture
                 'type' => Tariff::TYPE_POST,
             ],
             [
-                'title' => "Topga ko'tarish",
+                'title' => null,
                 'limit' => 3,
                 'price' => 25_000,
                 'sale' => 0,
@@ -85,7 +93,7 @@ class TariffFixtures extends Fixture
                 'type' => Tariff::TYPE_TOP,
             ],
             [
-                'title' => "Topga ko'tarish",
+                'title' => null,
                 'limit' => 5,
                 'price' => 35_000,
                 'sale' => 0,
@@ -93,7 +101,7 @@ class TariffFixtures extends Fixture
                 'type' => Tariff::TYPE_TOP,
             ],
             [
-                'title' => "Topga ko'tarish",
+                'title' => null,
                 'limit' => 10,
                 'price' => 50_000,
                 'sale' => 0,

@@ -19,17 +19,18 @@ class Tariff
     public const YEARLY = 'year';
     public const DAILY = 'day';
     public const BILLING_CYCLES = [self::MONTHLY, self::YEARLY, self::DAILY];
+    public const TYPE_BASE = 'base';
     public const TYPE_VIEW = 'view';
     public const TYPE_POST = 'post';
     public const TYPE_TOP = 'top';
-    public const TYPES = [self::TYPE_VIEW, self::TYPE_POST, self::TYPE_TOP];
+    public const TYPES = [self::TYPE_VIEW, self::TYPE_POST, self::TYPE_TOP, self::TYPE_BASE];
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, nullable: true)]
     private ?string $title = null;
 
     #[ORM\Column(name: '`limit`')]
@@ -44,11 +45,11 @@ class Tariff
     #[ORM\Column(name: '`type`')]
     private ?string $type = null;
 
-    #[ORM\Column]
-    private ?string $billingCycle = self::MONTHLY;
+    #[ORM\Column(nullable: true)]
+    private ?string $billingCycle = null;
 
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
-    private ?\DateTimeImmutable $expiresAt;
+    private ?\DateTimeImmutable $expiresAt = null;
 
     #[ORM\Column]
     private ?bool $isActive = true;
@@ -135,9 +136,9 @@ class Tariff
         return $this->expiresAt;
     }
 
-    public function setExpiresAt(?\DateTimeImmutable $expiresAt): self
+    public function setExpiresAt(?string $expiresAt): self
     {
-        $this->expiresAt = $expiresAt;
+        $this->expiresAt = (new \DateTimeImmutable($expiresAt))->setTime(23, 59, 59);
 
         return $this;
     }
