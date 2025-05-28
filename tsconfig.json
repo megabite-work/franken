@@ -1,43 +1,19 @@
 {
-    "compilerOptions": {
-      "target": "es5",
-      "module": "es6",
-      "strict": true,
-      "resolveJsonModule": true,
-      "esModuleInterop": true,
-      "jsx": "react",
-      "allowJs": true,
-      "outDir": "./public",
-      "moduleResolution": "node",
-      "baseUrl": "assets",
-      "paths": {
-        "admin/utils/*": ["js/apps/admin/react/utils/*"],
-        "admin/helper/*": ["js/apps/admin/react/helper/*"],
-        "admin/types/*": ["js/apps/admin/react/types/*"],
-        "admin/lib/*": ["js/apps/admin/react/lib/*"],
-        "admin/hooks/*": ["js/apps/admin/react/hooks/*"],
-        "admin/components/*": ["js/apps/admin/react/components/*"],
-        "admin/features/*": ["js/apps/admin/react/features/*"],
-        "admin/constants/*": ["js/apps/admin/react/constants/*"],
-  
-        "images/*": ["images/*"],
-        "animations/*": ["animations/*"],
-        "helper/*": ["js/helper/*"],
-        "utils/*": ["js/utils/*"],
-        "constants/*": ["js/constants/*"],
-        "hooks/*": ["js/hooks/*"],
-        "types/*": ["js/types/*"],
-        "lib/*": ["js/lib/*"],
-        "components/*": ["js/components/*"],
-        "plugins/*": ["js/plugins/*"]
-      }
-    },
-    "include": [
-      "**/*.ts",
-      "index.d.ts",
-      "**/*.tsx",
-      "assets"
-    ],
-    "exclude": ["node_modules"]
-  }
-  
+  "compilerOptions": {
+    "target": "es5",
+    "module": "es6",
+    "strict": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "jsx": "react",
+    "allowJs": true,
+    "outDir": "./public",
+    "moduleResolution": "node",
+    "baseUrl": "assets/src",
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": ["**/*.ts", "index.d.ts", "**/*.tsx", "assets/src"],
+  "exclude": ["node_modules"]
+}
