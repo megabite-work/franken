@@ -7,6 +7,8 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 COPY ./docker/php/php.ini /usr/local/etc/php/php.ini
 
 RUN apk add --no-cache \
+  nodejs \
+  npm \
   nginx \
   curl \
   git \
@@ -43,14 +45,17 @@ COPY ./docker/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY ./docker/nginx/default.conf /etc/nginx/conf.d/
 COPY ./docker/supervisor/supervisord.conf /etc/supervisord.conf
 COPY ./docker/cron/root /etc/crontabs/root
-COPY ./composer.* ./
+COPY ./composer.* ./package*.json ./
 
-RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader
+RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader && \
+  npm install
 
 COPY ./ ./
 
 RUN php bin/console lexik:jwt:generate-keypair --skip-if-exists && \
-  chown -R www-data:www-data /var/www/html  
+  chown -R www-data:www-data /var/www/html && \
+  npm run build && \
+  rm -rf /var/www/html/node_modules
 
 ENTRYPOINT ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]
 
