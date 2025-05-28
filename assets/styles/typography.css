@@ -1,0 +1,7 @@
+.hero-medium {
+    @apply text-[40px] leading-14 font-semibold tracking-[-2%];
+}
+
+.body-large {
+    @apply text-[16px] leading-7 font-normal tracking-[2%];
+}
