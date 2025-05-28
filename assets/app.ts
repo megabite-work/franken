@@ -8,6 +8,6 @@ import './bootstrap.ts';
  */
 
 // any CSS you import will output into a single css file (app.css in this case)
-import '../../../styles/app.css';
+import './styles/app.css';
 
-registerReactControllerComponents(require.context('./react', true, /\.(j|t)sx?$/));
+registerReactControllerComponents(require.context('./src', true, /\.(jsx|tsx)$/));
