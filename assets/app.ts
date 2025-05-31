@@ -1,5 +1,6 @@
 import { registerReactControllerComponents } from '@symfony/ux-react';
 import './bootstrap.ts';
+import './src/apps/admin/utils/sidebar-dropdown.ts';
 /*
  * Welcome to your app's main JavaScript file!
  *
