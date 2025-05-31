@@ -65,7 +65,7 @@
   --secondary-foreground: oklch(0.205 0 0);
   --muted: #6E7375;
   --muted-foreground: #898D8F;
-  --accent: oklch(0.97 0 0);
+  --accent: #F4F6F7;
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
@@ -89,6 +89,8 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --color-scrollbar-track: #f3f4f6;
+  --color-scrollbar-thumb: #d1d5db;
 }
 
 .dark {
@@ -130,6 +132,18 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-white text-foreground font-sans antialiased;
+    @apply bg-white text-foreground font-sans;
+  }
+
+  .link-transition {
+    @apply transition-colors duration-300 ease-[cubic-bezier(0.12,0.23,0.5,1)];
+  }
+}
+
+@layer utilities {
+  .shadow-card {
+    box-shadow: 
+      0px 1px 8px 0px #14141414, 
+      0px 0px 1px 0px #1414141F;
   }
 }

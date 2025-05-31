@@ -9,3 +9,11 @@
 .heading-1 {
     @apply text-[32px] leading-[120%] font-bold text-foreground;
 }
+
+.heading-4 {
+    @apply text-[16px] leading-[120%] font-bold text-foreground;
+}
+
+.label-sm-regular {
+    @apply text-[14px] leading-[100%] text-foreground
+}

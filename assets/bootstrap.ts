@@ -8,3 +8,6 @@ export const app = startStimulusApp(require.context(
 ));
 // register any custom, 3rd party controllers here
 // app.register('some_controller_name', SomeImportedController);
+
+// Disable debugging logs
+app.debug = false;

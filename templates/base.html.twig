@@ -1,3 +1,127 @@
+{% set menus = [
+	{
+		label: 'Dashboard',
+		icon: 'home',
+		route: path('home')
+	},
+	{
+		category: "Boshqarish",
+		items: [
+			{
+				label: "E’lonlar",
+				icon: 'cube',
+				items: [
+					{
+						label: "Barcha e’lonlar",
+						route: path('home')
+					},
+					{
+						label: "Ko'chmas mulk sotuvi",
+						route: path('home')
+					},
+					{
+						label: "Transport sotuvi",
+						route: path('home')
+					},
+					{
+						label: "Ko'chmas mulk ijarasi",
+						route: path('home')
+					},
+					{
+						label: "Transport sotuvi",
+						route: path('home')
+					},
+				]
+			},
+			{
+				label: "Ko'chmas mulk parametrlari",
+				icon: 'apartment',
+				route: path('home')
+			},
+			{
+				label: "Transport parametrlari",
+				icon: 'car',
+			},
+			{
+				label: "Qo'shimcha xizmatlar",
+				icon: 'money-paper',
+				route: path('home')
+			},
+			{
+				label: "Tariflar",
+				icon: 'wallet',
+				route: path('home')
+			},
+			{
+				label: "Xabarlar",
+				icon: 'address-book',
+				route: path('home')
+			},
+			{
+				label: "Moderatorlar",
+				icon: 'user-check',
+				route: path('home')
+			},
+			{
+				label: "Hamkorlar",
+				icon: 'bag',
+				route: path('home')
+			},
+			{
+				label: "Ilova bannerlari",
+				icon: 'banner',
+				route: path('home')
+			},
+		]
+	},
+	{
+		category: "Monitoring",
+		items: [
+			{
+				label: "Mijozlar",
+				icon: 'shopping-bag',
+				route: path('home')
+			},
+			{
+				label: "Arizalar",
+				icon: 'mail',
+				route: path('home')
+			},
+			{
+				label: "Arzon uylar",
+				icon: 'home-fire',
+				route: path('home')
+			},
+			{
+				label: "Tranzaksiyalar",
+				icon: 'stock-market',
+				route: path('home')
+			},
+			{
+				label: "Bozorni o'rganish",
+				icon: 'search',
+				items: [
+					{
+						label: "Bozor",
+						icon: 'stock-market',
+						route: path('home')
+					},
+				]
+			},
+			{
+				label: "Statistika",
+				icon: 'statistics',
+				route: path('home')
+			}
+		]
+	},
+	{
+		label: 'Sozlamalar',
+		icon: 'settings',
+		route: path('home')
+	},
+] %}
+
 <!DOCTYPE html>
 <html>
 	<head>
@@ -6,7 +130,7 @@
 			{% block title %}Mulkiy
 			{% endblock %}
 		</title>
-		<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+		<link rel="icon" href="{{ asset('favicon.ico') }}">
 		{% block stylesheets %}
 			{{ encore_entry_link_tags('admin') }}
 		{% endblock %}
@@ -15,7 +139,70 @@
 			{{ encore_entry_script_tags('admin') }}
 		{% endblock %}
 	</head>
-	<body>
-		{% block body %}{% endblock %}
+	<body class="flex min-h-screen">
+		<aside class="w-[364px] p-8 bg-accent max-h-screen overflow-y-auto fixed top-0 left-0">
+			<div class="flex items-center justify-between">
+				<p class="font-serif text-[28px] leading-[120%] font-bold text-primary">Mulkiy</p>
+				<button type="button" {{ react_component('components/Icons', { name: 'arrow-narrow-left', className: "size-4" } ) }} class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center cursor-pointer"></button>
+			</div>
+			<nav class="mt-8">
+				<ul class="space-y-8">
+					{% for menu in menus %}
+						{% if menu.category is defined %}
+							<li>
+								<h4 class="heading-4 mb-4">{{ menu.category }}</h4>
+								{% for item in menu.items %}
+									{% if item.items is defined %}
+										{% set isOpen = false %}
+										<div class="bg-white rounded-md px-4 shadow-card">
+											<button data-dropdown-toggle data-dropdown-id="dropdown-{{ loop.index }}" type="button" class="flex items-center justify-between gap-3 py-3 w-full cursor-pointer">
+												<div class="flex items-center gap-3">
+													<span {{ react_component('components/Icons', { name: item.icon, className: "size-6 link-transition group-hover:text-primary" } ) }} class="size-6"></span>
+													<span class="label-sm-regular">{{ item.label }}</span>
+												</div>
+												<span {{ react_component('components/Icons', { name: 'chevron-down', className: "size-5" } ) }} class="size-5 transition-transform duration-300 ease-in-out" data-chevron data-chevron-id="chevron-{{ loop.index }}"></span>
+											</button>
+											<div id="dropdown-{{ loop.index }}" data-dropdown-panel class="grid grid-rows-[0fr] opacity-0 overflow-hidden transition-all duration-300 ease-in-out">
+												<div class="overflow-hidden">
+													<ul class="flex flex-col gap-4 pl-9 pt-1 pb-6">
+														{% for item in item.items %}
+															<a href="{{ item.route }}" class="label-sm-regular link-transition group-hover:!text-primary">{{ item.label }}</a>
+														{% endfor %}
+													</ul>
+												</div>
+											</div>
+										</div>
+									{% else %}
+										<div class="pl-4">
+											<a href="#" class="flex items-center gap-3 py-3 group">
+												<span {{ react_component('components/Icons', { name: item.icon, className: "size-6 link-transition group-hover:text-primary" } ) }} class="size-6"></span>
+												<span class="label-sm-regular link-transition group-hover:!text-primary">{{ item.label }}</span>
+											</a>
+										</div>
+									{% endif %}
+								{% endfor %}
+							</li>
+						{% else %}
+							<li>
+								<a href="#" class="flex items-center gap-3 py-3 group">
+									<span {{ react_component('components/Icons', { name: menu.icon, className: "size-6 link-transition group-hover:text-primary" } ) }} class="size-6"></span>
+									<span class="label-sm-regular link-transition group-hover:!text-primary">{{ menu.label }}</span>
+								</a>
+							</li>
+						{% endif %}
+					{% endfor %}
+				</ul>
+			</nav>
+		</aside>
+		<main class="flex-1 px-[30px] py-8 ml-[364px]">
+			<header class="border-b border-border bg-background">
+				<div class="flex items-center">
+					<p>Breadcrumbs</p>
+				</div>
+			</header>
+			<div>
+				{% block body %}{% endblock %}
+			</div>
+		</main>
 	</body>
 </html>
