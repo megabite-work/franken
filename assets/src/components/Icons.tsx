@@ -407,6 +407,27 @@ export const ChevronDownIcon = (props: IconProps) => {
   );
 };
 
+export const XIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M6 6L12 12M12 12L18 18M12 12L18 6M12 12L6 18"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+};
+
 type Icons =
   | "arrow-narrow-left"
   | "home"
@@ -426,7 +447,8 @@ type Icons =
   | "search"
   | "statistics"
   | "settings"
-  | "chevron-down";
+  | "chevron-down"
+  | "x";
 
 const icons: Record<Icons, React.FC<IconProps>> = {
   "arrow-narrow-left": (props) => <ArrowNarrowLeftIcon {...props} />,
@@ -448,6 +470,7 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   statistics: (props) => <StatisticsIcon {...props} />,
   settings: (props) => <SettingsIcon {...props} />,
   "chevron-down": (props) => <ChevronDownIcon {...props} />,
+  x: (props) => <XIcon {...props} />,
 };
 
 type GetIconProps = IconProps & {

@@ -166,7 +166,7 @@
 												<div class="overflow-hidden">
 													<ul class="flex flex-col gap-4 pl-9 pt-1 pb-6">
 														{% for item in item.items %}
-															<a href="{{ item.route }}" class="label-sm-regular link-transition group-hover:!text-primary">{{ item.label }}</a>
+															<a href="{{ item.route }}" class="label-sm-regular link-transition hover:!text-primary">{{ item.label }}</a>
 														{% endfor %}
 													</ul>
 												</div>
@@ -195,12 +195,10 @@
 			</nav>
 		</aside>
 		<main class="flex-1 px-[30px] py-8 ml-[364px]">
-			<header class="border-b border-border bg-background">
-				<div class="flex items-center">
-					<p>Breadcrumbs</p>
-				</div>
+			<header>
+				{% block breadcrumbs %}{% endblock %}
 			</header>
-			<div>
+			<div class="mt-8">
 				{% block body %}{% endblock %}
 			</div>
 		</main>

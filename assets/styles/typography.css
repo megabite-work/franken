@@ -10,10 +10,26 @@
     @apply text-[32px] leading-[120%] font-bold text-foreground;
 }
 
+.heading-2 {
+    @apply text-[24px] leading-[120%] font-bold text-foreground;
+}
+
+.heading-3 {
+    @apply text-[18px] leading-[120%] font-bold text-foreground;
+}
+
 .heading-4 {
     @apply text-[16px] leading-[120%] font-bold text-foreground;
 }
 
+.label-xs-regular {
+    @apply text-[12px] leading-[100%] text-foreground
+}
+
 .label-sm-regular {
     @apply text-[14px] leading-[100%] text-foreground
+}
+
+.label-md-regular {
+    @apply text-[16px] leading-[100%] text-foreground
 }

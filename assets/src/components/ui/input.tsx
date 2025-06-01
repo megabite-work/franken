@@ -19,21 +19,24 @@ function Input({ className, type, label, error, ...props }: Props) {
           {
             "bg-bg-error border-border-error": error,
             "bg-input-disabled border-input-border-disabled": props.disabled,
-          }
+          },
+          className
         )}
         placeholder=" "
       />
-      <label
-        htmlFor={props.name}
-        className={cn(
-          "absolute text-[16px] leading-4 text-muted-foreground duration-300 transform scale-75 top-2 z-10 origin-[0] start-4 peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:scale-75 peer-focus:top-2 peer-focus:-translate-y-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto cursor-text pointer-events-auto",
-          {
-            "text-error": error,
-          }
-        )}
-      >
-        {label}
-      </label>
+      {label && (
+        <label
+          htmlFor={props.name}
+          className={cn(
+            "absolute text-[16px] leading-4 text-muted-foreground duration-300 transform scale-75 top-2 z-10 origin-[0] start-4 peer-placeholder-shown:scale-100 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:scale-75 peer-focus:top-2 peer-focus:-translate-y-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto cursor-text pointer-events-auto",
+            {
+              "text-error": error,
+            }
+          )}
+        >
+          {label}
+        </label>
+      )}
     </div>
   );
 }

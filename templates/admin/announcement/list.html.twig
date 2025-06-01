@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+{% set activeTab = app.request.query.get('status')|default('') %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'E’lonlar', 'url': path('home')}] } %}
+{% endblock %}
+
+{% block body %}
+	<div>
+		<h2 class="heading-2 mb-4">
+			Barcha e’lonlar
+		</h2>
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Jami ( 1234 ta)', 'url': path('home'), 'active': activeTab == ''}, {'title': 'Aktiv (956 ta)', 'url': path('home', {'status': 'active'}), 'active': activeTab == 'active'}, {'title': 'Moderatsiyada (456 ta)', 'url': path('home', {'status': 'moderation'}), 'active': activeTab == 'moderation'}, {'title': 'Noaktiv (223 ta)', 'url': path('home', {'status': 'inactive'}), 'active': activeTab == 'inactive'}, {'title': 'O’chirilgan (323 ta)', 'url': path('home', {'status': 'deleted'}), 'active': activeTab == 'deleted'}] } %}
+		<div class="mt-6 mb-4 flex items-center justify-between">
+			<div class="flex flex-col gap-2">
+				<h3 class="heading-3">Jami: 2 340 000</h3>
+				<div class="flex items-center gap-12">
+					<p class="label-xs-regular !text-muted">E’lonlar: <b class="!text-foreground">1 340 000</b></p>
+					<p class="label-xs-regular !text-muted">Toplar: <b class="!text-foreground">1 000 000   (564 ta)</b></p>
+				</div>
+			</div>
+			<div class="flex items-center gap-2">
+				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'}) }}></div>
+				<div {{ react_component('apps/admin/features/announcement/components/FilterButton') }}></div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

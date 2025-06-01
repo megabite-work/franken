@@ -60,7 +60,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
   --primary: #7F0E45;
-  --primary-foreground: #FFFFFF;
+  --primary-foreground: #F2E7EC;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: #6E7375;
@@ -132,7 +132,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-white text-foreground font-sans;
+    @apply bg-white text-foreground font-sans antialiased;
   }
 
   .link-transition {
