@@ -4,6 +4,7 @@ import { ChevronUpIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { ChevronDownIcon, CheckIcon } from "../Icons";
+import { useState } from "react";
 
 function Select({
   ...props
