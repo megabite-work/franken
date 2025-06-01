@@ -450,6 +450,28 @@ export const FilterIcon = (props: IconProps) => {
   );
 };
 
+export const CheckIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M20 6.95001L10.4142 16.5358C9.63317 17.3168 8.36683 17.3168 7.58579 16.5358L4 12.95"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
 type Icons =
   | "arrow-narrow-left"
   | "home"
@@ -471,7 +493,8 @@ type Icons =
   | "settings"
   | "chevron-down"
   | "x"
-  | "filter";
+  | "filter"
+  | "check";
 
 const icons: Record<Icons, React.FC<IconProps>> = {
   "arrow-narrow-left": (props) => <ArrowNarrowLeftIcon {...props} />,
@@ -495,6 +518,7 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   "chevron-down": (props) => <ChevronDownIcon {...props} />,
   x: (props) => <XIcon {...props} />,
   filter: (props) => <FilterIcon {...props} />,
+  check: (props) => <CheckIcon {...props} />,
 };
 
 type GetIconProps = IconProps & {

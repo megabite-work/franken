@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
+import { SelectField } from "@/components/ui/select";
 
 const FilterButton = () => {
 
@@ -23,8 +24,10 @@ const FilterButton = () => {
           <FilterIcon className="size-6 text-primary" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <div className="flex gap-2">
+      <DropdownMenuContent align="end" className="flex flex-col gap-2">
+        <SelectField placeholder="Status" options={[{ label: "Light", value: "light" }, { label: "Dark", value: "dark" }, { label: "System", value: "system" }]} />
+        <SelectField placeholder="Status" options={[{ label: "Light", value: "light" }, { label: "Dark", value: "dark" }, { label: "System", value: "system" }]} />
+        <div className="flex gap-2 mt-4">
           <Button size="lg" variant="secondary" className="w-max" onClick={() => handleOpenChange(false)}>
             Bekor qilish
           </Button>
