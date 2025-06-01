@@ -2,6 +2,7 @@ import Input from "@/components/ui/input";
 import { SearchIcon, XIcon } from "@/components/Icons";
 import React, { useCallback, useState } from "react";
 import { debounce } from "lodash";
+import { redirectWithQuery } from "@/utils/redirect";
 
 type Props = {
   name: string;
@@ -15,9 +16,7 @@ const SearchInput = ({ name }: Props) => {
 
   const debouncedSearch = useCallback(
     debounce((value: string) => {
-      const url = new URL(window.location.href);
-      url.searchParams.set(name, value);
-      window.history.pushState({}, "", url);
+      redirectWithQuery(window.location.pathname, { [name]: value });
     }, 500),
     []
   );
@@ -49,9 +48,7 @@ const SearchInput = ({ name }: Props) => {
           <XIcon className="size-6 text-primary" />
         </span>
       ) : (
-        <span
-          className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
-        >
+        <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">
           <SearchIcon className="size-6 text-primary" />
         </span>
       )}

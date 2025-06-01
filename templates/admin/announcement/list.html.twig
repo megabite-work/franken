@@ -1,5 +1,6 @@
 {% extends 'base.html.twig' %}
 {% set activeTab = app.request.query.get('status')|default('') %}
+{% set sort = app.request.query.get('sort')|default(null) %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'E’lonlar', 'url': path('home')}] } %}
@@ -22,6 +23,7 @@
 			<div class="flex items-center gap-2">
 				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'}) }}></div>
 				<div {{ react_component('apps/admin/features/announcement/components/FilterButton') }}></div>
+				<div {{ react_component('apps/admin/features/announcement/components/SortButton', {'options': [{'value': '1', 'label': 'Avval yangilari'}, {'value': '2', 'label': 'Avval eskilari'}, {'value': '3', 'label': 'Ko’p daromadli e’lonlar'}], 'defaultValue': sort}) }}></div>
 			</div>
 		</div>
 	</div>

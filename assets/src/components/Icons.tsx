@@ -472,6 +472,28 @@ export const CheckIcon = (props: IconProps) => {
   );
 };
 
+export const SortIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M13 12H21M13 8H21M13 16H21M6 7V17M6 17L3 14M6 17L9 14"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
 type Icons =
   | "arrow-narrow-left"
   | "home"
@@ -494,7 +516,8 @@ type Icons =
   | "chevron-down"
   | "x"
   | "filter"
-  | "check";
+  | "check"
+  | "sort";
 
 const icons: Record<Icons, React.FC<IconProps>> = {
   "arrow-narrow-left": (props) => <ArrowNarrowLeftIcon {...props} />,
@@ -519,6 +542,7 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   x: (props) => <XIcon {...props} />,
   filter: (props) => <FilterIcon {...props} />,
   check: (props) => <CheckIcon {...props} />,
+  sort: (props) => <SortIcon {...props} />,
 };
 
 type GetIconProps = IconProps & {
