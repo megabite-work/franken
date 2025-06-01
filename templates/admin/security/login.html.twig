@@ -32,9 +32,9 @@
 				<form action="{{ path('login') }}" method="post" class="flex flex-col w-full gap-8 max-w-[330px]">
 					<h2 class="heading-1">Kirish</h2>
 					<div class="flex flex-col gap-4">
-						<div {{ react_component('components/ui/input', { id: 'username', type: 'text', name: '_username', label: 'Login', defaultValue: last_username, } ) }}></div>
+						<div {{ react_component('components/ui/input', { id: 'username', type: 'text', name: '_username', label: 'Login', defaultValue: last_username, floatLabel: true, } ) }}></div>
 						<div>
-							<div {{ react_component('components/ui/input', { id: 'password', type: 'password', name: '_password', label: 'Parol', } ) }}></div>
+							<div {{ react_component('components/ui/input', { id: 'password', type: 'password', name: '_password', label: 'Parol', floatLabel: true, } ) }}></div>
 							{% if error %}
 								<p class="text-error pt-1 text-sm pl-4">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
 							{% endif %}

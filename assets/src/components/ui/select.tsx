@@ -1,10 +1,10 @@
-import * as React from "react";
+import React, { useState } from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { ChevronUpIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { ChevronDownIcon, CheckIcon } from "../Icons";
-import { useState } from "react";
+import { ChevronDownIcon, CheckIcon, SearchIcon } from "../Icons";
+import Input from "./input";
 
 function Select({
   ...props
@@ -61,7 +61,7 @@ function SelectContent({
       <SelectPrimitive.Content
         data-slot="select-content"
         className={cn(
-          "bg-white text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 relative z-50 max-h-(--radix-select-content-available-height) min-w-[8rem] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg border-none shadow-md",
+          "bg-white border-input text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 relative z-50 max-h-(--radix-select-content-available-height) min-w-[8rem] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-xl border shadow-md",
           position === "popper" &&
             "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
           className
@@ -175,21 +175,41 @@ type SelectFieldProps = React.ComponentProps<typeof SelectPrimitive.Root> & {
   options: { label: string; value: string }[];
   placeholder?: string;
   triggerClassName?: string;
+  searchable?: boolean;
 };
 
 function SelectField({
   options,
   placeholder,
   triggerClassName,
+  searchable = false,
   ...props
 }: SelectFieldProps) {
+  const [search, setSearch] = useState<string>("");
+
+  const filteredOptions = options.filter((option) =>
+    option.label.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <Select {...props}>
       <SelectTrigger className={cn("w-full", triggerClassName)}>
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>
-        {options.map((option) => (
+        {searchable && (
+          <div className="px-2 pt-4 pb-2">
+            <Input
+              placeholder="Qidiruv"
+              className="rounded-full bg-accent border-accent"
+              leftIcon={<SearchIcon className="size-5" />}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => e.stopPropagation()}
+            />
+          </div>
+        )}
+        {filteredOptions.map((option) => (
           <SelectItem key={option.value} value={option.value}>
             {option.label}
           </SelectItem>

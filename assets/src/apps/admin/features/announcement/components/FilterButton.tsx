@@ -31,7 +31,7 @@ const FilterButton = () => {
         <SelectField placeholder="Mulk kategoriyasi" options={PROPERTY_CATEGORIES} />
         <SelectField placeholder="E’lon turi" options={ANNOUNCEMENT_TYPES} />
         <SelectField placeholder="Hudud" options={REGIONS} />
-        <SelectField placeholder="Tuman/Shaxar" options={REGIONS} />
+        <SelectField placeholder="Tuman/Shaxar" options={REGIONS} searchable={true} />
         <div className="flex gap-2 mt-4">
           <Button size="lg" variant="secondary" className="w-max" onClick={() => handleOpenChange(false)}>
             Bekor qilish
