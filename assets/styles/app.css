@@ -50,6 +50,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-success: var(--success);
   --color-dark: var(--dark);
+  --color-warning: var(--warning);
   --font-sans: 'Inter', sans-serif;
   --font-serif: 'NTSomic', serif;
 }
@@ -97,6 +98,7 @@
   --color-scrollbar-thumb: #d1d5db;
   --success: #008557;
   --dark: #363636;
+  --warning: #FFD84D;
 }
 
 .dark {
@@ -134,6 +136,7 @@
   --sidebar-ring: oklch(0.556 0 0);
   --success: #008557;
   --dark: #363636;
+  --warning: #FFD84D;
 }
 
 @layer base {

@@ -34,9 +34,15 @@ class AnnouncementController extends AbstractController
 {
 
     #[Route(path: "", methods: ["GET"], name: 'list', format: 'html')]
-    public function list(): Response
+    public function viewList(): Response
     {
         return $this->render('admin/announcement/list.html.twig');
+    }
+
+    #[Route(path: "/real-estates", methods: ["GET"], name: 'real_estates', format: 'html')]
+    public function viewRealEstatesList(): Response
+    {
+        return $this->render('admin/announcement/real-estates.html.twig');
     }
     
     #[Route(path: "/real-estates", methods: ["GET"])]
