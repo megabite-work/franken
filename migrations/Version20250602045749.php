@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250527043040 extends AbstractMigration
+final class Version20250602045749 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -21,9 +21,11 @@ final class Version20250527043040 extends AbstractMigration
     {
         // this up() migration is auto-generated, please modify it to your needs
         $this->addSql('CREATE EXTENSION IF NOT EXISTS postgis WITH SCHEMA public');
-        $this->addSql('CREATE TABLE announcement_price_history (id SERIAL NOT NULL, real_estate_announcement_id INT DEFAULT NULL, user_car_announcement_id INT DEFAULT NULL, price DOUBLE PRECISION NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE announcement_price_history (id SERIAL NOT NULL, real_estate_announcement_id INT DEFAULT NULL, user_car_announcement_id INT DEFAULT NULL, price DOUBLE PRECISION NOT NULL, "type" VARCHAR(255) NOT NULL, is_reserved BOOLEAN NOT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, ended_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_75657A6B9CF0D874 ON announcement_price_history (real_estate_announcement_id)');
         $this->addSql('CREATE INDEX IDX_75657A6B805ADC23 ON announcement_price_history (user_car_announcement_id)');
+        $this->addSql('COMMENT ON COLUMN announcement_price_history.started_at IS \'(DC2Type:datetime_immutable)\'');
+        $this->addSql('COMMENT ON COLUMN announcement_price_history.ended_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('CREATE TABLE attribute (id SERIAL NOT NULL, title JSONB NOT NULL, key VARCHAR(255) DEFAULT NULL, type VARCHAR(255) DEFAULT NULL, has_other BOOLEAN NOT NULL, has_comment BOOLEAN NOT NULL, is_multiple_select BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE attribute_category_service (id SERIAL NOT NULL, category_id INT NOT NULL, service_id INT NOT NULL, attribute_id INT NOT NULL, position INT DEFAULT NULL, "type" VARCHAR(255) DEFAULT NULL, is_active BOOLEAN DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_D518985612469DE2 ON attribute_category_service (category_id)');
