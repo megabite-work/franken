@@ -65,6 +65,18 @@ composer: ## Run composer, pass the parameter "c=" to run a given command, examp
 	@$(eval c ?=)
 	@$(APP) composer $(c)
 
+npm-install:
+	@echo "====================="
+	@echo "NPM install"
+	@echo "====================="
+	@$(APP) npm install
+
+npm-build:
+	@echo "====================="
+	@echo "NPM build"
+	@echo "====================="
+	@$(APP) npm run build
+
 app_refresh:
 	@$(APP) $(CIP)
 	@$(APP) php bin/console d:m:m -n
