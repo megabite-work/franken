@@ -37,3 +37,7 @@
 .table-link {
     @apply w-max font-bold text-[14px] leading-[120%] underline
 }
+
+.paragraph-sm {
+    @apply text-[14px] leading-[150%] text-foreground
+}
