@@ -23,10 +23,10 @@ use App\Entity\UserCarAnnouncement;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\HttpFoundation\Response;
 
 #[Route(path: "/announcements", format: 'json', name: 'announcements_')]
 #[OA\Tag(name: 'Admin Announcements')]
@@ -38,7 +38,7 @@ class AnnouncementController extends AbstractController
     {
         return $this->render('admin/announcement/list.html.twig');
     }
-
+    
     #[Route(path: "/real-estates", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of real estate announcements',

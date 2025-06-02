@@ -44,9 +44,9 @@ final class SynchronizeUserRealEstateAndCarsAction
         $user->setBalance($user->getBalance() - $service->getPrice());
         $this->createAndPersistUserTransactionAction->createAndPersistForService($user, $service->getPrice(), $service->getId());
         ($this->createAndPersistUserServiceAction)($user, $service);
-        if (!isset($user->getBonus()['announcement'])) {
+        if (!isset($user->getBonus()['post'])) {
             $bonus = $user->getBonus();
-            $bonus['announcement'] = 1;
+            $bonus['post'] = 1;
             $user->setBonus($bonus);
         }
 

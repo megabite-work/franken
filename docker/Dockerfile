@@ -48,7 +48,7 @@ COPY ./docker/cron/root /etc/crontabs/root
 COPY ./composer.* ./package*.json ./
 
 RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader && \
-  npm install
+  npm ci
 
 COPY ./ ./
 
