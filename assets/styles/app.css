@@ -25,6 +25,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-cyan: var(--accent-cyan);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
@@ -48,13 +49,14 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-success: var(--success);
+  --color-dark: var(--dark);
   --font-sans: 'Inter', sans-serif;
   --font-serif: 'NTSomic', serif;
 }
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
+  --background: #ffffff;
   --foreground: #131214;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -68,6 +70,7 @@
   --muted-foreground: #898D8F;
   --accent: #F4F6F7;
   --accent-foreground: oklch(0.205 0 0);
+  --accent-cyan: #58EBFF;
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: #E6E9EB;
@@ -93,6 +96,7 @@
   --color-scrollbar-track: #f3f4f6;
   --color-scrollbar-thumb: #d1d5db;
   --success: #008557;
+  --dark: #363636;
 }
 
 .dark {
@@ -110,6 +114,7 @@
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
+  --accent-cyan: #58EBFF;
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
@@ -128,6 +133,7 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
   --success: #008557;
+  --dark: #363636;
 }
 
 @layer base {
@@ -140,6 +146,10 @@
 
   .link-transition {
     @apply transition-colors duration-300 ease-[cubic-bezier(0.12,0.23,0.5,1)];
+  }
+
+  .divider {
+    @apply border-b border-input;
   }
 }
 

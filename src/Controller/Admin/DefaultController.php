@@ -11,6 +11,6 @@ class DefaultController extends AbstractController
     #[Route('/', name: 'home', methods: ['GET'])]
     public function index(): Response
     {
-        return $this->render('admin/announcement/list.html.twig');
+        return $this->render('admin/dashboard/index.html.twig');
     }
 }

@@ -33,3 +33,7 @@
 .label-md-regular {
     @apply text-[16px] leading-[100%] text-foreground
 }
+
+.table-link {
+    @apply w-max font-bold text-[14px] leading-[120%] underline
+}

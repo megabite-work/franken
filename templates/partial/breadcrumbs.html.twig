@@ -4,7 +4,7 @@
 			<a href="/" class="flex items-center label-sm-regular group hover:!text-primary whitespace-nowrap">
 				Bosh sahifa
 			</a>
-			<span class="text-[#EAEDF0] px-2">/</span>
+			<span class="text-input-disabled px-2">/</span>
 		</li>
 		{% for page in items %}
 			{% if loop.index == items|length %}
@@ -16,7 +16,7 @@
 					<a href="{{ page.url }}" class="label-sm-regular hover:!text-primary whitespace-nowrap">
 						{{ page.title }}
 					</a>
-					<span class="text-[#EAEDF0] px-2">/</span>
+					<span class="text-input-disabled px-2">/</span>
 				</li>
 			{% endif %}
 		{% endfor %}

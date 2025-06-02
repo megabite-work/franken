@@ -3,7 +3,7 @@
 {% set sort = app.request.query.get('sort')|default(null) %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'E’lonlar', 'url': path('home')}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'E’lonlar', 'url': path('announcements_list')}] } %}
 {% endblock %}
 
 {% block body %}
@@ -11,7 +11,7 @@
 		<h2 class="heading-2 mb-4">
 			Barcha e’lonlar
 		</h2>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Jami ( 1234 ta)', 'url': path('home'), 'active': activeTab == ''}, {'title': 'Aktiv (956 ta)', 'url': path('home', {'status': 'active'}), 'active': activeTab == 'active'}, {'title': 'Moderatsiyada (456 ta)', 'url': path('home', {'status': 'moderation'}), 'active': activeTab == 'moderation'}, {'title': 'Noaktiv (223 ta)', 'url': path('home', {'status': 'inactive'}), 'active': activeTab == 'inactive'}, {'title': 'O’chirilgan (323 ta)', 'url': path('home', {'status': 'deleted'}), 'active': activeTab == 'deleted'}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Jami ( 1234 ta)', 'url': path('announcements_list'), 'active': activeTab == ''}, {'title': 'Aktiv (956 ta)', 'url': path('announcements_list', {'status': 'active'}), 'active': activeTab == 'active'}, {'title': 'Moderatsiyada (456 ta)', 'url': path('announcements_list', {'status': 'moderation'}), 'active': activeTab == 'moderation'}, {'title': 'Noaktiv (223 ta)', 'url': path('announcements_list', {'status': 'inactive'}), 'active': activeTab == 'inactive'}, {'title': 'O’chirilgan (323 ta)', 'url': path('announcements_list', {'status': 'deleted'}), 'active': activeTab == 'deleted'}] } %}
 		<div class="mt-6 mb-4 flex items-center justify-between">
 			<div class="flex flex-col gap-2">
 				<h3 class="heading-3">Jami: 2 340 000</h3>
@@ -25,6 +25,91 @@
 				<div {{ react_component('apps/admin/features/announcement/components/FilterButton') }}></div>
 				<div {{ react_component('apps/admin/features/announcement/components/SortButton', {'options': [{'value': '1', 'label': 'Avval yangilari'}, {'value': '2', 'label': 'Avval eskilari'}, {'value': '3', 'label': 'Ko’p daromadli e’lonlar'}], 'defaultValue': sort}) }}></div>
 			</div>
+		</div>
+		<div class="mt-4">
+			<table class="w-full">
+				<thead class="bg-dark text-white text-left">
+					<tr>
+						<th class="heading-5 py-3 px-3 pl-6 rounded-l">
+							<p>ID</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Mijoz</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Mulk va E’lon turi</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Status</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Summa(so'm) - Davr</p>
+						</th>
+						<th class="heading-5 py-3 px-3 pr-6 rounded-r">
+							<p>Hudud</p>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for items in [1, 2, 3, 4] %}
+						<tr class="border-b border-input last:border-transparent">
+							<td class="py-6 px-3 pl-6 align-top">
+								<div class="flex flex-col gap-2">
+									<a href="#" class="table-link">KMS6776542</a>
+									<p class="label-xs-regular !text-muted-foreground">11.02.25, 12:23</p>
+								</div>
+							</td>
+							<td class="py-6 px-3 align-top">
+								<div class="flex">
+									<a href="#" class="table-link">Rashidov H.</a>
+								</div>
+							</td>
+							<td class="py-6 px-3 align-top">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">Ko’chmas mulk</p>
+									<p class="label-sm-regular">Ko’p qavatli turar joy</p>
+									<p class="label-sm-regular">Sotuv</p>
+								</div>
+							</td>
+							<td class="py-6 px-3 align-top">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">Aktiv</p>
+									<div {{ react_component('apps/admin/features/announcement/components/Switch', {'checked': true}) }}></div>
+								</div>
+							</td>
+							<td class="py-6 px-3 align-top">
+								<div class="flex flex-col gap-3">
+									<div class="flex flex-col gap-2">
+										<p class="label-sm-regular">50 000</p>
+										<p class="label-xs-regular !text-muted-foreground">11.02.25, 12:23</p>
+										<div class="flex items-center gap-2">
+											<p class="label-sm-regular">20 000</p>
+											<span class="text-[11px] leading-[100%] font-bold py-[3px] px-2 rounded-full bg-accent-cyan">TOP</span>
+										</div>
+										<p class="label-xs-regular !text-muted-foreground">11.02.25 - 21.02.25</p>
+									</div>
+									<div class="divider"></div>
+									<div class="flex flex-col gap-2">
+										<p class="label-sm-regular">20 000</p>
+										<p class="label-xs-regular !text-muted-foreground">16.01.25-21.01.25</p>
+									</div>
+									<div class="divider"></div>
+									<div class="flex flex-col gap-2">
+										<p class="label-sm-regular">0</p>
+										<p class="label-xs-regular !text-muted-foreground">01.01.24-11.01.24</p>
+									</div>
+								</div>
+							</td>
+							<td class="py-6 px-3 pr-6 align-top">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">Toshkent shaxri</p>
+									<p class="label-sm-regular">M.Ulug’bek tumani</p>
+								</div>
+							</td>
+						</tr>
+					{% endfor %}
+				</tbody>
+			</table>
 		</div>
 	</div>
 {% endblock %}
