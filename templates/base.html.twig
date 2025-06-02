@@ -23,8 +23,8 @@
 					},
 					{
 						label: "Ko'chmas mulk sotuvi",
-						route: path('home'),
-						active: currentRoute == 'announcements_list_real_estates',
+						route: path('announcements_real_estates'),
+						active: currentRoute == 'announcements_real_estates',
 					},
 					{
 						label: "Transport sotuvi",
@@ -100,7 +100,8 @@
 			{
 				label: "Arzon uylar",
 				icon: 'home-fire',
-				route: path('home')
+				route: path('home'),
+				count: 2
 			},
 			{
 				label: "Tranzaksiyalar",
@@ -186,6 +187,9 @@
 											<a href="{{ item.route | default('#') }}" class="flex items-center gap-3 py-3 group text-muted-foreground {% if item.active is defined and item.active %}!text-primary{% endif %}">
 												<span {{ react_component('components/Icons', { name: item.icon, className: "size-6 link-transition text-inherit group-hover:text-primary" } ) }} class="size-6"></span>
 												<span class="label-sm-regular link-transition text-inherit group-hover:!text-primary {% if item.active is defined and item.active %}!text-primary{% endif %}">{{ item.label }}</span>
+												{% if item.count is defined %}
+													<span class="w-6 h-6 rounded-full flex items-center justify-center bg-warning text-[14px] leading-[100%] font-semibold text-foreground">{{ item.count }}</span>
+												{% endif %}
 											</a>
 										</div>
 									{% endif %}
