@@ -1,0 +1,30 @@
+<ul class="flex items-center">
+	{% if items is defined and items|length > 0 %}
+		<li class="flex items-center">
+			<a href="/" class="flex items-center label-sm-regular group hover:!text-primary whitespace-nowrap">
+				Bosh sahifa
+			</a>
+			<span class="text-input-disabled px-2">/</span>
+		</li>
+		{% for page in items %}
+			{% if loop.index == items|length %}
+				<li class="label-sm-regular !text-muted-foreground whitespace-nowrap">
+					{{ page.title }}
+				</li>
+			{% else %}
+				<li class="flex items-center">
+					<a href="{{ page.url }}" class="label-sm-regular hover:!text-primary whitespace-nowrap">
+						{{ page.title }}
+					</a>
+					<span class="text-input-disabled px-2">/</span>
+				</li>
+			{% endif %}
+		{% endfor %}
+	{% else %}
+		<li class="flex items-center">
+			<p class="flex items-center label-sm-regular whitespace-nowrap">
+				Bosh sahifa
+			</p>
+		</li>
+	{% endif %}
+</ul>

@@ -32,7 +32,8 @@ use Symfony\Component\Routing\Attribute\Route;
 #[OA\Tag(name: 'Admin Announcements')]
 class AnnouncementController extends AbstractController
 {
-    #[Route(path: "/lists", methods: ["GET"], name: 'lists', format: 'html')]
+
+    #[Route(path: "", methods: ["GET"], name: 'list', format: 'html')]
     public function list(): Response
     {
         return $this->render('admin/announcement/list.html.twig');

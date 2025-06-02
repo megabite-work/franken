@@ -9,6 +9,7 @@
         "@symfony/ux-react": "file:vendor/symfony/ux-react/assets",
         "@symfony/ux-turbo": "file:vendor/symfony/ux-turbo/assets",
         "@symfony/webpack-encore": "^5.0.0",
+        "@types/lodash": "^4.17.17",
         "core-js": "^3.38.0",
         "file-loader": "^6.2.0",
         "react": "^18.0",
@@ -30,13 +31,20 @@
     },
     "dependencies": {
         "@radix-ui/react-accordion": "^1.2.11",
+        "@radix-ui/react-dropdown-menu": "^2.1.15",
+        "@radix-ui/react-popover": "^1.1.14",
+        "@radix-ui/react-select": "^2.2.5",
         "@radix-ui/react-slot": "^1.2.3",
+        "@radix-ui/react-switch": "^1.2.5",
         "@tailwindcss/postcss": "^4.1.7",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
+        "date-fns": "^3.6.0",
+        "lodash": "^4.17.21",
         "lucide-react": "^0.511.0",
         "postcss": "^8.5.3",
         "postcss-loader": "^8.1.1",
+        "react-day-picker": "^8.10.1",
         "tailwind-merge": "^3.3.0",
         "tailwindcss": "^4.1.7"
     }
