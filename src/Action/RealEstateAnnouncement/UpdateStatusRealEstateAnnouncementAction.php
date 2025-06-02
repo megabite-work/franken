@@ -8,6 +8,7 @@ use App\Action\UserService\CreateAndPersistUserServiceAction;
 use App\Action\UserTransaction\CreateAndPersistUserTransactionAction;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementUpdateStatusDto;
 use App\Entity\RealEstateAnnouncement;
+use App\Entity\Tariff;
 use App\Entity\User;
 use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
@@ -33,24 +34,45 @@ final class UpdateStatusRealEstateAnnouncementAction
             $dto->status === RealEstateAnnouncement::STATUS_SENT_TO_MODERATION &&
             \in_array($realEstateAnnouncement->getStatus(), [RealEstateAnnouncement::STATUS_CREATED, RealEstateAnnouncement::STATUS_REJECTED], true)
         ) {
-            if (!empty($user->getBonus()) && !empty($user->getBonus()['announcement'])) {
+            if (!empty($user->getBonus()) && !empty($user->getBonus()['post'])) {
                 $bonus = $user->getBonus();
-                $limit = (int) $bonus['announcement'] - 1;
-                $bonus['announcement'] = $limit > 0 ? $limit : 0;
+                $limit = (int) $bonus['post'] - 1;
+                $bonus['post'] = $limit > 0 ? $limit : 0;
                 $user->setBonus($bonus);
             } else {
-                if ($user->getBalance() < $service->getPrice()) {
+                $postPrice = 0;
+                $topPrice = count($dto->tariffIds) > 1 ? 0 : null;
+                $tariffs = $this->em->getRepository(Tariff::class)->findBy(['id' => $dto->tariffIds]);
+
+                foreach ($tariffs as $tariff) {
+                    if ($tariff->getType() === Tariff::TYPE_POST) {
+                        $postPrice = $tariff->getPrice();
+                    } else if ($tariff->getType() === Tariff::TYPE_TOP) {
+                        $topPrice = $tariff->getPrice();
+                    }
+                }
+
+                if ($user->getBalance() < ($postPrice + $topPrice)) {
                     throw new ErrorException('Announcement', 'Not enough balance');
                 }
 
-                $user->setBalance($user->getBalance() - $service->getPrice());
+                $user->setBalance($user->getBalance() - ($postPrice + $topPrice));
                 $this->createAndPersistUserTransactionAction->createAndPersist(
                     $user,
                     UserTransaction::RESERVED,
-                    $service->getPrice(),
+                    $postPrice,
                     UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT,
                     $realEstateAnnouncement->getId(),
                 );
+                if ($topPrice !== null && $topPrice > 0) {
+                    $this->createAndPersistUserTransactionAction->createAndPersist(
+                        $user,
+                        UserTransaction::RESERVED,
+                        $topPrice,
+                        UserTransaction::FOR_TOP,
+                        $realEstateAnnouncement->getId(),
+                    );
+                }
                 $realEstateAnnouncement->setPayedAt(new \DateTimeImmutable());
             }
             $realEstateAnnouncement->setSendModerationAt(new \DateTimeImmutable())->setPayedAt(new \DateTimeImmutable());
@@ -62,6 +84,14 @@ final class UpdateStatusRealEstateAnnouncementAction
                     'source' => $realEstateAnnouncement->getId(),
                     'user' => $user,
                     'why' => UserTransaction::FOR_REAL_ESTATE_ANNOUNCEMENT,
+                ]);
+            $userTransactionTop = $this->em
+                ->getRepository(UserTransaction::class)
+                ->findOneBy([
+                    'type' => UserTransaction::RESERVED,
+                    'source' => $realEstateAnnouncement->getId(),
+                    'user' => $user,
+                    'why' => UserTransaction::FOR_TOP,
                 ]);
             $realEstateAnnouncement->setSendModerationAt(null)->setPayedAt(null);
             $userTransaction->setStatus(UserTransaction::STATUS_CENCELLED);
@@ -93,9 +123,9 @@ final class UpdateStatusRealEstateAnnouncementAction
                 if ($realEstateAnnouncement->getPayedAt()) {
                     $userTransaction->setStatus(UserTransaction::STATUS_CENCELLED)->setType(UserTransaction::RESERVED);
                     $user->setBalance($user->getBalance() + $userTransaction->getAmount());
-                } elseif (!empty($user->getBonus()) && isset($user->getBonus()['announcement'])) {
+                } elseif (!empty($user->getBonus()) && isset($user->getBonus()['post'])) {
                     $bonus = $user->getBonus();
-                    $bonus['announcement'] += 1;
+                    $bonus['post'] += 1;
                     $user->setBonus($bonus);
                 }
             }

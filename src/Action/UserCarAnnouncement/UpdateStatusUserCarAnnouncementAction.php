@@ -34,10 +34,10 @@ final class UpdateStatusUserCarAnnouncementAction
             $dto->status === UserCarAnnouncement::STATUS_SENT_TO_MODERATION &&
             \in_array($realEstateAnnouncement->getStatus(), [UserCarAnnouncement::STATUS_CREATED, UserCarAnnouncement::STATUS_REJECTED], true)
         ) {
-            if (!empty($user->getBonus()) && !empty($user->getBonus()['announcement'])) {
+            if (!empty($user->getBonus()) && !empty($user->getBonus()['post'])) {
                 $bonus = $user->getBonus();
-                $limit = (int) $bonus['announcement'] - 1;
-                $bonus['announcement'] = $limit > 0 ? $limit : 0;
+                $limit = (int) $bonus['post'] - 1;
+                $bonus['post'] = $limit > 0 ? $limit : 0;
                 $user->setBonus($bonus);
             } else {
                 if ($user->getBalance() < $service->getPrice()) {
@@ -94,9 +94,9 @@ final class UpdateStatusUserCarAnnouncementAction
                 if ($realEstateAnnouncement->getPayedAt()) {
                     $userTransaction->setStatus(UserTransaction::STATUS_CENCELLED)->setType(UserTransaction::RESERVED);
                     $user->setBalance($user->getBalance() + $userTransaction->getAmount());
-                } elseif (!empty($user->getBonus()) && isset($user->getBonus()['announcement'])) {
+                } elseif (!empty($user->getBonus()) && isset($user->getBonus()['post'])) {
                     $bonus = $user->getBonus();
-                    $bonus['announcement'] += 1;
+                    $bonus['post'] += 1;
                     $user->setBonus($bonus);
                 }
             }

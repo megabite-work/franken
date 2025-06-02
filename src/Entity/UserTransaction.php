@@ -19,6 +19,7 @@ class UserTransaction
     public const WITH_CARD = 'card';
     public const FOR_TARIFF = 'tariff';
     public const FOR_REAL_ESTATE_ANNOUNCEMENT = 'realestate';
+    public const FOR_TOP = 'top';
     public const FOR_USER_CAR_ANNOUNCEMENT = 'usercar';
     public const FOR_SERVICE = 'service';
     public const STATUS_SUCCESS = 'success';
