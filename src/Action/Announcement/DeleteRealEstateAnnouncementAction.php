@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Action\RealEstateAnnouncement;
+namespace App\Action\Announcement;
 
 use App\Entity\Announcement;
 use Doctrine\ORM\EntityManagerInterface;

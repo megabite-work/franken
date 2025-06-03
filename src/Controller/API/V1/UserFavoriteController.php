@@ -8,12 +8,14 @@ use App\Action\UserFavorite\CreateUserFavoriteAction;
 use App\Action\UserFavorite\DeleteUserFavoriteAction;
 use App\Action\UserFavorite\GetAllUserFavoritesByUserAction;
 use App\Action\UserFavorite\GetUserFavoriteByIdAction;
+use App\Action\UserFavorite\ToggleUserFavoriteAnnouncementAction;
 use App\Action\UserFavorite\UpdateUserFavoriteAction;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\UserFavorite\UserFavoriteDto;
 use App\Dto\UserFavorite\UserFavoriteQueryDto;
 use App\Dto\UserFavorite\UserFavoriteRequestDto;
+use App\Entity\Announcement;
 use App\Entity\UserFavorite;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -199,6 +201,31 @@ class UserFavoriteController extends AbstractController
     {
         $this->existsValidate($id, UserFavorite::class);
         $action($id);
+
+        return $this->emptyResponse();
+    }
+
+    #[Route(path: "/{announcement_id<\d+>}/toggle", methods: ["POST"])]
+    #[OA\Delete(
+        summary: 'Toggle UserFavorite',
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function toggle(int $id, ToggleUserFavoriteAnnouncementAction $action): JsonResponse
+    {
+        $this->existsValidate($id, Announcement::class);
+        $action($id, $this->getUser());
 
         return $this->emptyResponse();
     }

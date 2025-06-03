@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Doctrine\Paginator\Paginator;
+use App\Dto\Announcement\AnnouncementQueryDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
 use App\Entity\Announcement;
 use App\Entity\CurrencyRate;
@@ -50,12 +51,14 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     public function findById(int $id): ?Announcement
     {
-        $dql = 'SELECT a, c, s, u, o
+        $dql = 'SELECT a, c, s, u, o, f, ac
             FROM App\Entity\Announcement a
             JOIN a.category c
             JOIN a.service s
             JOIN a.user u
             LEFT JOIN a.operator o
+            LEFT JOIN a.favorites f
+            LEFT JOIN a.announcementAccesses ac
             WHERE a.id = :id';
 
         return $this->getEntityManager()
@@ -89,7 +92,7 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->getSingleScalarResult();
     }
 
-    private function filter(QueryBuilder $qb, RealEstateAnnouncementQueryDto $dto): QueryBuilder
+    private function filter(QueryBuilder $qb, AnnouncementQueryDto|RealEstateAnnouncementQueryDto $dto): QueryBuilder
     {
         if ($dto->userId) {
             $qb->andWhere('u.id = :userId')
@@ -199,7 +202,7 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->leftJoin('rea.operator', 'o')
             ->where('rea.createdAt >= :createdAt')
             ->setParameter('createdAt', $userFavorite->getUpdatedAt());
-        $dto = RealEstateAnnouncementQueryDto::fromArray($userFavorite->getFilter());
+        $dto = AnnouncementQueryDto::fromArray($userFavorite->getFilter());
 
         return (int) $this->filter($qb, $dto)->getQuery()->getSingleScalarResult();
     }

@@ -4,27 +4,14 @@ declare(strict_types=1);
 
 namespace App\Dto\UserFavorite;
 
-use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
-use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
-use App\Entity\UserFavorite;
+use App\Dto\Announcement\AnnouncementQueryDto;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
-
 final readonly class UserFavoriteRequestDto
 {
     public function __construct(
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Choice(choices: UserFavorite::TYPES, groups: ['create', 'update'])]
-        #[OA\Property(type: 'string', example: UserFavorite::TYPE_USER_CAR)]
-        public string $type,
-        #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
-        #[Assert\PositiveOrZero(groups: ['create', 'update'])]
-        #[OA\Property(type: 'integer', example: 1, nullable: true)]
-        public ?int $announcementId,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\Length(max: 255, groups: ['create', 'update'])]
@@ -33,11 +20,8 @@ final readonly class UserFavoriteRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\Valid(groups: ['create', 'update'])]
-        #[OA\Property(type: 'object', nullable: true, oneOf: [
-            new OA\Schema(ref: RealEstateAnnouncementQueryDto::class),
-            new OA\Schema(ref: UserCarAnnouncementQueryDto::class),
-        ])]
-        public ?UserFavoriteFilterInterface $filter,
+        #[OA\Property(type: 'object', nullable: true)]
+        public ?AnnouncementQueryDto $filter,
         #[Groups(['update'])]
         #[Assert\NotBlank(groups: ['update'])]
         #[Assert\Type(type: ['bool'], groups: ['update'])]

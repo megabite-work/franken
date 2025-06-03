@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Dto\Announcement;
 
 use App\Doctrine\Paginator\Paginator;
-use App\Dto\UserFavorite\UserFavoriteFilterInterface;
 use App\Entity\Category;
 use App\Entity\CurrencyRate;
 use App\Entity\RealEstateAnnouncement;
@@ -15,7 +14,7 @@ use App\Validator\Exists;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
-final readonly class RealEstateAnnouncementQueryDto implements UserFavoriteFilterInterface
+final readonly class AnnouncementQueryDto
 {
     public function __construct(
         #[Groups(['client', 'admin', 'create', 'update'])]

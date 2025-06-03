@@ -12,10 +12,6 @@ final readonly class UserFavoriteDto
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
         public ?int $id,
-        #[OA\Property(type: 'integer', example: 1)]
-        public ?int $announcementId,
-        #[OA\Property(type: 'string', example: UserFavorite::TYPE_USER_CAR)]
-        public ?string $type,
         #[OA\Property(type: 'string', example: 'Premium')]
         public ?string $title,
         #[OA\Property(type: 'object', example: ['name' => 'Premium', 'price' => '1000'])]
@@ -30,28 +26,18 @@ final readonly class UserFavoriteDto
         public ?\DateTimeInterface $createdAt,
     ) {}
 
-    public static function fromEntity(?UserFavorite $entity, ?int $recentCount = null): ?static
+    public static function forSearch(?UserFavorite $entity, ?int $recentCount = null): ?static
     {
         return $entity
             ? new static(
                 id: $entity->getId(),
-                announcementId: $entity->getAnnouncementId(),
                 title: $entity->getTitle(),
-                type: $entity->getType(),
                 filter: $entity->getFilter(),
-                isActive: $entity->getIsActive(),
+                isActive: $entity->isActive(),
                 autoNotify: $entity->getAutoNotify(),
                 recentCount: $recentCount,
                 createdAt: $entity->getCreatedAt(),
             )
             : null;
-    }
-
-    public static function fromEntities(array $entities = []): array
-    {
-        return array_map(
-            fn(UserFavorite $entity) => static::fromEntity($entity),
-            $entities
-        );
     }
 }

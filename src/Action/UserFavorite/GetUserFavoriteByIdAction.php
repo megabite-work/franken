@@ -15,7 +15,7 @@ final class GetUserFavoriteByIdAction
 
     public function __invoke(int $id): UserFavoriteDto
     {
-        return UserFavoriteDto::fromEntity(
+        return UserFavoriteDto::forSearch(
             $this->repo->find($id)
         );
     }

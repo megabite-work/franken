@@ -19,47 +19,33 @@ class UserFavoriteRepository extends ServiceEntityRepository
         parent::__construct($registry, UserFavorite::class);
     }
 
-    public function findAllSearchByQuery(UserFavoriteQueryDto $dto, User $user): array
+    public function findAllFavoritesByUser(User $user, bool $isSearch = false): array
     {
         $qb = $this->createQueryBuilder('uf')
-            ->select('uf')
-            ->where('uf.type = :type')
-            ->andWhere('uf.user = :user')
-            ->setParameter('user', $user)
-            ->setParameter('type', $dto->type);
-        $qb = $this->filter($qb, $dto);
+            ->select('uf');
 
-        return $qb->getQuery()->getResult();
-    }
+        if ($isSearch) {
+            $qb->where('uf.announcement IS NULL');
+        } else {
+            $qb->addSelect('a')
+                ->join('uf.announcement', 'a')
+                ->where('uf.announcement IS NOT NULL');
+        }
 
-    public function findAnnouncementIdsByUserAndType(string $type, ?User $user = null): array
-    {
-        return $this->createQueryBuilder('uf')
-            ->select('uf.id')
-            ->where('uf.user = :user')
-            ->andWhere('uf.type = :type')
-            ->andWhere('uf.announcementId IS NOT NULL')
+        return $qb->andWhere('uf.user = :user')
             ->setParameter('user', $user)
-            ->setParameter('type', $type)
             ->getQuery()
             ->getResult();
     }
 
-    private function filter(QueryBuilder $qb, UserFavoriteQueryDto $dto): QueryBuilder
+    public function findAnnouncementIdsByUserAndType(User $user): array
     {
-        if ($dto->title) {
-            $qb->andWhere('uf.title LIKE :title')
-                ->setParameter('title', "%{$dto->title}%");
-        }
-        if ($dto->isActive) {
-            $qb->andWhere('uf.isActive = :isActive')
-                ->setParameter('isActive', $dto->isActive);
-        }
-        if ($dto->autoNotify) {
-            $qb->andWhere('uf.autoNotify = :autoNotify')
-                ->setParameter('autoNotify', $dto->autoNotify);
-        }
-
-        return $qb;
+        return $this->createQueryBuilder('uf')
+            ->select('uf.id')
+            ->where('uf.announcement IS NOT NULL')
+            ->andWhere('uf.user = :user')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getResult();
     }
 }

@@ -427,9 +427,11 @@ abstract class Announcement
         return $this->isFavorite;
     }
 
-    public function setFavorite(bool $isFavorite): self
+    public function setFavorite(string|null|User $user): self
     {
-        $this->isFavorite = $isFavorite;
+        $this->isFavorite = $this->favorites->exists(function ($key, Userfavorite $favorite) use ($user) {
+            return $user instanceof User && $favorite->getUser()->getId() === $user->getId();
+        });
 
         return $this;
     }

@@ -6,14 +6,14 @@ namespace App\Dto\UserFavorite;
 
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
 use App\Dto\UserCarAnnouncement\UserCarAnnouncementQueryDto;
-use App\Entity\UserFavorite;
+use App\Enum\AnnouncementType;
 use Symfony\Component\Serializer\Attribute\DiscriminatorMap;
 
 #[DiscriminatorMap(
     typeProperty: 'type',
     mapping: [
-        UserFavorite::TYPE_REAL_ESTATE => RealEstateAnnouncementQueryDto::class,
-        UserFavorite::TYPE_USER_CAR => UserCarAnnouncementQueryDto::class,
+        AnnouncementType::ESTATE->value => RealEstateAnnouncementQueryDto::class,
+        AnnouncementType::CAR->value => UserCarAnnouncementQueryDto::class,
     ],
 )]
 interface UserFavoriteFilterInterface

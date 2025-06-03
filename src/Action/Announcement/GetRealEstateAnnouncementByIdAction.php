@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Action\RealEstateAnnouncement;
+namespace App\Action\Announcement;
 
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
+use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
 use App\Entity\AnnouncementAccess;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\User;
-use App\Entity\UserFavorite;
 use App\Repository\AnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -19,16 +19,13 @@ final class GetRealEstateAnnouncementByIdAction
         private AnnouncementRepository $repo,
     ) {}
 
-    public function __invoke(int $id, string|null|User $user = null): RealEstateAnnouncementDto
+    public function __invoke(int $id, string|null|User $user = null): RealEstateAnnouncementDto|UserCarAnnouncementDto
     {
         $hasAnnouncementAccess = false;
         $announcement = $this->repo->findById($id);
 
         if ($user) {
-            $isFavorite = $user instanceof User && $this->em
-                ->getRepository(UserFavorite::class)
-                ->findOneBy(['user' => $user, 'announcementId' => $id, 'type' => UserFavorite::TYPE_REAL_ESTATE]) ? true : false;
-            $announcement->setFavorite($isFavorite);
+            $announcement->setFavorite($user);
             $announcement->incrementView($user);
             $hasAnnouncementAccess = $this->em
                 ->getRepository(AnnouncementAccess::class)
@@ -38,20 +35,8 @@ final class GetRealEstateAnnouncementByIdAction
         $announcement->setHasUserAnnouncementAccess($hasAnnouncementAccess);
         $this->em->flush();
 
-        return RealEstateAnnouncementDto::fromEntityFull(
-            $realEstateAnnouncement
-        );
-    }
-
-    private function incrementView(RealEstateAnnouncement $announcement, User $user): void
-    {
-        if (
-            $user->getId() === $announcement->getUser()->getId() ||
-            \in_array("ROLE_ADMIN", $user->getRoles(), true)
-        ) {
-            return;
-        }
-
-        $announcement->setViews($announcement->getViews() + 1);
+        return $announcement instanceof RealEstateAnnouncement 
+            ? RealEstateAnnouncementDto::fromEntityFull($announcement)
+            : UserCarAnnouncementDto::fromEntityFull($announcement);
     }
 }

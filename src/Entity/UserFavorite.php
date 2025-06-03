@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Entity\Announcement;
 use App\Repository\UserFavoriteRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
@@ -11,13 +12,6 @@ class UserFavorite
 {
     use TimestampableEntity;
 
-    public const TYPE_USER_CAR = 'usercar';
-    public const TYPE_REAL_ESTATE = 'realestate';
-    public const TYPES = [
-        self::TYPE_USER_CAR,
-        self::TYPE_REAL_ESTATE,
-    ];
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -26,11 +20,8 @@ class UserFavorite
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $filter = null;
 
-    #[ORM\Column(nullable: true)]
-    private ?int $announcementId = null;
-
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $type = null;
+    #[ORM\ManyToOne(targetEntity: Announcement::class, inversedBy: 'favorites')]
+    private ?Announcement $announcement = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $title = null;
@@ -73,12 +64,12 @@ class UserFavorite
         return $this;
     }
 
-    public function getIsActive(): ?bool
+    public function isActive(): ?bool
     {
         return $this->isActive;
     }
 
-    public function setIsActive(?bool $isActive): self
+    public function setActive(?bool $isActive): self
     {
         $this->isActive = $isActive;
 
@@ -97,30 +88,6 @@ class UserFavorite
         return $this;
     }
 
-    public function getAnnouncementId(): ?int
-    {
-        return $this->announcementId;
-    }
-
-    public function setAnnouncementId(?int $announcementId): self
-    {
-        $this->announcementId = $announcementId;
-
-        return $this;
-    }
-
-    public function getType(): ?string
-    {
-        return $this->type;
-    }
-
-    public function setType(?string $type): self
-    {
-        $this->type = $type;
-
-        return $this;
-    }
-
     public function getAutoNotify(): ?bool
     {
         return $this->autoNotify;
@@ -129,6 +96,18 @@ class UserFavorite
     public function setAutoNotify(?bool $autoNotify): self
     {
         $this->autoNotify = $autoNotify;
+
+        return $this;
+    }
+
+    public function getAnnouncement(): ?Announcement
+    {
+        return $this->announcement;
+    }
+
+    public function setAnnouncement(?Announcement $announcement): self
+    {
+        $this->announcement = $announcement;
 
         return $this;
     }

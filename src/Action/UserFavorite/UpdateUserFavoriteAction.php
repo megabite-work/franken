@@ -12,7 +12,6 @@ final class UpdateUserFavoriteAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-
     ) {}
 
     public function __invoke(int $id, UserFavoriteRequestDto $dto): void
@@ -20,9 +19,8 @@ final class UpdateUserFavoriteAction
         $userFavorite = $this->em->find(UserFavorite::class, $id);
         $userFavorite->setTitle($dto->title)
             ->setFilter($dto->filter?->toArray())
-            ->setType($dto->type)
-            ->setAnnouncementId($dto->announcementId)
-            ->setIsActive($dto->isActive);
+            ->setActive($dto->isActive)
+            ->setAutoNotify($dto->autoNotify);
         $this->em->flush();
     }
 }
