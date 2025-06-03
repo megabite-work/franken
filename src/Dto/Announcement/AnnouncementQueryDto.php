@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Dto\Announcement;
 
 use App\Doctrine\Paginator\Paginator;
+use App\Entity\Announcement;
 use App\Entity\Category;
 use App\Entity\CurrencyRate;
-use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
 use App\Entity\User;
 use App\Validator\Exists;
@@ -46,7 +46,7 @@ final readonly class AnnouncementQueryDto
         #[Assert\Date(groups: ['client', 'admin', 'create', 'update'])]
         public ?string $to = null,
         #[Groups(['client', 'admin', 'create', 'update'])]
-        #[Assert\Choice(choices: RealEstateAnnouncement::STATUSES, groups: ['client', 'admin', 'create', 'update'])]
+        #[Assert\Choice(choices: Announcement::STATUSES, groups: ['client', 'admin', 'create', 'update'])]
         public ?string $status = null,
         #[Groups(['client', 'admin', 'create', 'update'])]
         #[Assert\All(

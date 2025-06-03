@@ -219,11 +219,20 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     public function markExpired()
     {
+        $this->getEntityManager()->createQuery(
+            'SELECT ah
+                FROM App\Entity\AnnouncementHistory ah
+                JOIN ah.announcement a
+                WHERE ah.type = :type 
+                    AND ah.endedAt IS NOT NULL
+                    AND a.expiredAt IS NULL'
+        )->setParameter('now',new \DateTimeImmutable());
+        
         $this->getEntityManager()->createQueryBuilder()
-            ->update('App\Entity\RealEstateAnnouncement', 'rea')
-            ->set('rea.expiredAt', ':expiredAt')
-            ->where('rea.acceptedAt < :now')
-            ->andWhere('rea.expiredAt IS NULL')
+            ->update('App\Entity\Announcement', 'a')
+            ->set('a.expiredAt', ':expiredAt')
+            ->where('a.acceptedAt < :now')
+            ->andWhere('a.expiredAt IS NULL')
             ->setParameter('expiredAt', new \DateTimeImmutable())
             ->setParameter('now', new \DateTimeImmutable('-' . Announcement::DEFAULT_EXPIRED_DAYS . ' days'))
             ->getQuery()

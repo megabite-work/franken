@@ -4,39 +4,39 @@ declare(strict_types=1);
 
 namespace App\Dto\Announcement;
 
-use App\Entity\RealEstateAnnouncement;
+use App\Entity\Announcement;
 use App\Entity\Tariff;
 use App\Validator\Exists;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
-final readonly class RealEstateAnnouncementUpdateStatusDto
+final readonly class AnnouncementUpdateStatusDto
 {
     public function __construct(
         #[Groups(['admin', 'client'])]
         #[Assert\NotBlank(groups: ['admin', 'client'])]
         #[Assert\Choice(choices: [
-            RealEstateAnnouncement::STATUS_CREATED,
-            RealEstateAnnouncement::STATUS_SENT_TO_MODERATION,
-            RealEstateAnnouncement::STATUS_ACTIVE,
-            RealEstateAnnouncement::STATUS_NOT_ACTIVE,
-            RealEstateAnnouncement::STATUS_DELETED
+            Announcement::STATUS_CREATED,
+            Announcement::STATUS_SENT_TO_MODERATION,
+            Announcement::STATUS_ACTIVE,
+            Announcement::STATUS_NOT_ACTIVE,
+            Announcement::STATUS_DELETED
         ], groups: ['client'])]
         #[Assert\Choice(choices: [
-            RealEstateAnnouncement::STATUS_ACCEPTED,
-            RealEstateAnnouncement::STATUS_REJECTED
+            Announcement::STATUS_ACCEPTED,
+            Announcement::STATUS_REJECTED
         ], groups: ['admin'])]
         #[OA\Property(
             type: 'string',
-            enum: RealEstateAnnouncement::STATUSES,
-            example: RealEstateAnnouncement::STATUS_SENT_TO_MODERATION
+            enum: Announcement::STATUSES,
+            example: Announcement::STATUS_SENT_TO_MODERATION
         )]
         public string $status,
         #[Groups(['client'])]
         #[Assert\NotBlank(allowNull: true, groups: ['client'])]
         #[Assert\When(
-            expression: 'this.status === ' . RealEstateAnnouncement::STATUS_SENT_TO_MODERATION,
+            expression: 'this.status === ' . Announcement::STATUS_SENT_TO_MODERATION,
             constraints: [
                 new Assert\All(new Exists(Tariff::class, groups: ['client']), groups: ['client'])
             ],
