@@ -4,31 +4,33 @@ namespace App\Repository;
 
 use App\Doctrine\Paginator\Paginator;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
+use App\Entity\Announcement;
 use App\Entity\CurrencyRate;
-use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserFavorite;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<RealEstateAnnouncement>
+ * @extends ServiceEntityRepository<Announcement>
  */
 class RealEstateAnnouncementRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, RealEstateAnnouncement::class);
+        parent::__construct($registry, Announcement::class);
     }
 
     public function findAllByQuery(RealEstateAnnouncementQueryDto $dto): Paginator
     {
-        $qb = $this->createQueryBuilder('rea')
-            ->select('rea', 'c', 's', 'u', 'o')
-            ->join('rea.category', 'c')
-            ->join('rea.service', 's')
-            ->join('rea.user', 'u')
-            ->leftJoin('rea.operator', 'o');
+        $qb = $this->createQueryBuilder('a')
+            ->select('a', 'c', 's', 'u', 'o', 'f')
+            ->join('a.category', 'c')
+            ->join('a.service', 's')
+            ->join('a.user', 'u')
+            ->leftJoin('a.operator', 'o')
+            ->leftJoin('a.favorites', 'f')
+            ->where('a INSTANCE OF App\Entity\RealEstateAnnouncement');
         $qb = $this->filter($qb, $dto);
 
         return new Paginator($qb, $dto->page, $dto->perPage);
@@ -48,7 +50,7 @@ class RealEstateAnnouncementRepository extends ServiceEntityRepository
             ->getSingleScalarResult();
     }
 
-    public function findById(int $id): ?RealEstateAnnouncement
+    public function findById(int $id): ?Announcement
     {
         $dql = 'SELECT rea, c, s, u, o
             FROM App\Entity\RealEstateAnnouncement rea

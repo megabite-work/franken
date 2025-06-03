@@ -55,15 +55,10 @@ final class CreateRealEstateAnnouncementAction
             ->setService($service)
             ->setUser($user)
             ->setRealEstate($realEstate)
-            ->setSlug($this->generateSlug($service->getKey()));
+            ->setSlug($service->getKey());
         $this->em->persist($realEstateAnnouncement);
         $this->em->flush();
 
         return RealEstateAnnouncementDto::fromEntity($realEstateAnnouncement);
-    }
-
-    private function generateSlug(string $key = 'I'): string
-    {
-        return 'M' . $key . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
     }
 }

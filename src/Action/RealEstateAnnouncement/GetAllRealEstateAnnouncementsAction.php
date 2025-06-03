@@ -8,7 +8,6 @@ use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
 use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementQueryDto;
 use App\Dto\Response\ListResponse;
 use App\Entity\User;
-use App\Entity\UserFavorite;
 use App\Repository\RealEstateAnnouncementRepository;
 use App\Repository\UserFavoriteRepository;
 
@@ -29,12 +28,10 @@ final class GetAllRealEstateAnnouncementsAction
             $paginator = $this->repo->findAllByQuery($dto);
             $data = $paginator->getData();
             $pagination = $paginator->getPagination();
-            $favorites = $this->userFavoriteRepo->findAnnouncementIdsByUserAndType(UserFavorite::TYPE_REAL_ESTATE,$user);
             
-            \array_walk_recursive($data, function (&$entity) use ($favorites, $user) {
+            \array_walk_recursive($data, function (&$entity) use ($user) {
                 if ($user instanceof User) {
-                    $isFavorite = \in_array($entity->getId(), $favorites, true);
-                    $entity->setIsFavorite($isFavorite);
+                    $entity->setIsFavorite($user);
                 }
                 $entity = RealEstateAnnouncementDto::fromEntity($entity);
             });
