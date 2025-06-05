@@ -7,7 +7,7 @@ namespace App\Action\Announcement;
 use App\Entity\Announcement;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class DeleteRealEstateAnnouncementAction
+final class DeleteAnnouncementAction
 {
     public function __construct(
         private EntityManagerInterface $em,

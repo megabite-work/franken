@@ -12,8 +12,8 @@ final readonly class TariffDto
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
         public ?int $id,
-        #[OA\Property(type: 'string', example: 'Premium')]
-        public ?string $title,
+        #[OA\Property(type: 'object', example: ['uz' => 'Tarif', 'ru' => 'Тариф', 'uzc' => 'Тариф'])]
+        public ?array $title,
         #[OA\Property(type: 'integer', example: 125)]
         public ?int $limit,
         #[OA\Property(type: 'float', example: 10000)]

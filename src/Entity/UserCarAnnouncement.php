@@ -150,7 +150,7 @@ class UserCarAnnouncement extends Announcement
         return $this;
     }
 
-    public function setSlug(?string $key): Announcement
+    public function setSlug(?string $key): self
     {
         $this->slug = self::SLUG_KEY . $key . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
 

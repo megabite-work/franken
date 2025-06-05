@@ -3,7 +3,6 @@
 namespace App\Repository;
 
 use App\Dto\UserTransaction\UserTransactionQueryDto;
-use App\Entity\User;
 use App\Entity\UserTransaction;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
@@ -19,15 +18,35 @@ class UserTransactionRepository extends ServiceEntityRepository
         parent::__construct($registry, UserTransaction::class);
     }
 
-    public function findAllByQuery(UserTransactionQueryDto $dto)
+    public function findAllByQuery(UserTransactionQueryDto $dto): array
     {
-        $user = $this->getEntityManager()->getReference(User::class, $dto->userId);
-        $qb = $this->createQueryBuilder('ut');
-        $qb->where('ut.user = :user')
-            ->setParameter('user', $user);
-        $qb = $this->filter($qb, $dto);
+        $qb = $this->createQueryBuilder('ut')
+            ->select('ut', 't', 'a')
+            ->leftJoin('ut.tariff', 't')
+            ->leftJoin('ut.announcement', 'a')
+            ->join('ut.user', 'u')
+            ->where('u.id = :userId')
+            ->setParameter('userId', $dto->userId);
 
-        return $qb->getQuery()->getResult();
+        return $this
+            ->filter($qb, $dto)
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findById(int $id): ?UserTransaction
+    {
+        return $this
+            ->getEntityManager()
+            ->createQuery(
+                'SELECT ut, t, a
+                FROM App\Entity\UserTransaction ut
+                LEFT JOIN ut.tariff t
+                LEFT JOIN ut.announcement a
+                WHERE ut.id = :id'
+            )
+            ->setParameter('id', $id)
+            ->getOneOrNullResult();
     }
 
     private function filter(QueryBuilder $qb, UserTransactionQueryDto $dto): QueryBuilder
@@ -35,10 +54,6 @@ class UserTransactionRepository extends ServiceEntityRepository
         if ($dto->type) {
             $qb->andWhere('ut.type = :type')
                 ->setParameter('type', $dto->type);
-        }
-        if ($dto->why) {
-            $qb->andWhere('ut.why = :why')
-                ->setParameter('why', $dto->why);
         }
         if ($dto->status) {
             $qb->andWhere('ut.status = :status')

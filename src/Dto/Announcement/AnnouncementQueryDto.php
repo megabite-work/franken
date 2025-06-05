@@ -17,125 +17,125 @@ use Symfony\Component\Validator\Constraints as Assert;
 final readonly class AnnouncementQueryDto
 {
     public function __construct(
-        #[Groups(['client', 'admin', 'create', 'update'])]
+        #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\All(
             constraints: [
-                new Exists(Category::class, groups: ['client', 'admin', 'create', 'update']),
+                new Exists(Category::class, groups: ['estate', 'car', 'client', 'admin', 'create', 'update']),
             ],
-            groups: ['client', 'admin', 'create', 'update']
+            groups: ['estate', 'car', 'client', 'admin', 'create', 'update']
         )]
         public ?array $categoryIds = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
+        #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Exists(Service::class)]
         public ?int $serviceId = null,
-        #[Groups(['client', 'admin'])]
+        #[Groups(['estate', 'car', 'client', 'admin'])]
         #[Exists(User::class)]
         public ?int $userId = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
-        #[Assert\Length(min: 3, max: 4, groups: ['client', 'admin', 'create', 'update'])]
-        #[Assert\Choice(choices: ['ASC', 'DESC'], groups: ['client', 'admin', 'create', 'update'])]
+        #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
+        #[Assert\Length(min: 3, max: 4, groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
+        #[Assert\Choice(choices: ['ASC', 'DESC'], groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
         public ?string $order = 'ASC',
-        #[Groups(['client', 'admin', 'create', 'update'])]
-        #[Assert\Length(min: 3, max: 4, groups: ['client', 'admin', 'create', 'update'])]
-        #[Assert\Choice(choices: ['ASC', 'DESC'], groups: ['client', 'admin', 'create', 'update'])]
+        #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
+        #[Assert\Length(min: 3, max: 4, groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
+        #[Assert\Choice(choices: ['ASC', 'DESC'], groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
         public ?string $priceOrder = 'ASC',
-        #[Groups(['client', 'admin', 'create', 'update'])]
-        #[Assert\Date(groups: ['client', 'admin', 'create', 'update'])]
+        #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
+        #[Assert\Date(groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
         public ?string $from = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
-        #[Assert\Date(groups: ['client', 'admin', 'create', 'update'])]
+        #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
+        #[Assert\Date(groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
         public ?string $to = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
-        #[Assert\Choice(choices: Announcement::STATUSES, groups: ['client', 'admin', 'create', 'update'])]
+        #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
+        #[Assert\Choice(choices: Announcement::STATUSES, groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
         public ?string $status = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
+        #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\All(
             constraints: [
-                new Assert\Length(max: 255, groups: ['client', 'admin', 'create', 'update']),
+                new Assert\Length(max: 255, groups: ['estate', 'car', 'client', 'admin', 'create', 'update']),
             ],
-            groups: ['client', 'admin', 'create', 'update']
+            groups: ['estate', 'car', 'client', 'admin', 'create', 'update']
         )]
         public ?array $regions = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
+        #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\All(
             constraints: [
-                new Assert\Length(max: 255, groups: ['client', 'admin', 'create', 'update']),
+                new Assert\Length(max: 255, groups: ['estate', 'car', 'client', 'admin', 'create', 'update']),
             ],
-            groups: ['client', 'admin', 'create', 'update']
+            groups: ['estate', 'car', 'client', 'admin', 'create', 'update']
         )]
         public ?array $districts = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
-        #[Assert\All(
-            constraints: [
-                new Assert\NotBlank(groups: ['client', 'admin', 'create', 'update']),
-                new Assert\Length(max: 255, groups: ['client', 'admin', 'create', 'update']),
-                new Assert\Type('string', groups: ['client', 'admin', 'create', 'update'])
-            ],
-            groups: ['client', 'admin', 'create', 'update']
-        )]
-        public ?array $infrastructures = null,
         #[Groups(['admin', 'client'])]
         public ?float $priceFrom = null,
         #[Groups(['admin', 'client'])]
         public ?float $priceTo = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
-        #[Assert\Choice(choices: CurrencyRate::CURRENCY_TYPES, groups: ['client', 'admin', 'create', 'update'])]
+        #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
+        #[Assert\Choice(choices: CurrencyRate::CURRENCY_TYPES, groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
         public ?string $currency = CurrencyRate::UZS,
-        #[Groups(['client', 'admin', 'create', 'update'])]
-        #[Assert\Choice(choices: ['latest', 'cheaper_than_avg', 'expensive_than_avg', 'price_asc', 'price_desc'], groups: ['client', 'admin', 'create', 'update'])]
+        #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
+        #[Assert\Choice(choices: ['latest', 'cheaper_than_avg', 'expensive_than_avg', 'price_asc', 'price_desc'], groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
         public ?string $sort = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
-        public ?int $roomCount = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
-        public ?int $floorCount = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
-        public ?int $floor = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
+        #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\All(
             constraints: [
-                new Assert\Length(max: 255, groups: ['client', 'admin', 'create', 'update']),
-                new Assert\Type('string', groups: ['client', 'admin', 'create', 'update'])
+                new Assert\Length(max: 255, groups: ['estate', 'car', 'client', 'admin', 'create', 'update']),
+                new Assert\Type('string', groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])
             ],
-            groups: ['client', 'admin', 'create', 'update']
+            groups: ['estate', 'car', 'client', 'admin', 'create', 'update']
+            )]
+        public ?array $priceOptions = null,
+        #[Groups(['estate', 'car', 'client', 'admin'])]
+        #[Assert\Type(type: 'numeric', groups: ['estate', 'car', 'client', 'admin'])]
+        #[Assert\Range(min: -180, max: 180, groups: ['estate', 'car', 'client', 'admin'])]
+        public ?float $longitude = null,
+        #[Groups(['estate', 'car', 'client', 'admin'])]
+        #[Assert\Type(type: 'numeric', groups: ['estate', 'car', 'client', 'admin'])]
+        #[Assert\Range(min: -90, max: 90, groups: ['estate', 'car', 'client', 'admin'])]
+        public ?float $latitude = null,
+        #[Groups(['estate', 'car', 'client', 'admin'])]
+        #[Assert\Type(type: 'numeric', groups: ['estate', 'car', 'client', 'admin'])]
+        #[Assert\Positive(groups: ['estate', 'car', 'client', 'admin'])]
+        public ?int $radius = null,
+        #[Groups(['estate', 'client', 'admin', 'create', 'update'])]
+        #[Assert\All(
+            constraints: [
+                new Assert\NotBlank(groups: ['estate', 'client', 'admin', 'create', 'update']),
+                new Assert\Length(max: 255, groups: ['estate', 'client', 'admin', 'create', 'update']),
+                new Assert\Type('string', groups: ['estate', 'client', 'admin', 'create', 'update'])
+            ],
+            groups: ['estate', 'client', 'admin', 'create', 'update']
+        )]
+        public ?array $infrastructures = null,
+        #[Groups(['estate', 'client', 'admin', 'create', 'update'])]
+        public ?int $roomCount = null,
+        #[Groups(['estate', 'client', 'admin', 'create', 'update'])]
+        public ?int $floorCount = null,
+        #[Groups(['estate', 'client', 'admin', 'create', 'update'])]
+        public ?int $floor = null,
+        #[Groups(['estate', 'client', 'admin', 'create', 'update'])]
+        #[Assert\All(
+            constraints: [
+                new Assert\Length(max: 255, groups: ['estate', 'client', 'admin', 'create', 'update']),
+                new Assert\Type('string', groups: ['estate', 'client', 'admin', 'create', 'update'])
+            ],
+            groups: ['estate', 'client', 'admin', 'create', 'update']
         )]
         public ?array $homeDetails = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
+        #[Groups(['estate', 'client', 'admin', 'create', 'update'])]
         #[Assert\All(
             constraints: [
-                new Assert\Length(max: 255, groups: ['client', 'admin', 'create', 'update']),
-                new Assert\Type('string', groups: ['client', 'admin', 'create', 'update'])
+                new Assert\Length(max: 255, groups: ['estate', 'client', 'admin', 'create', 'update']),
+                new Assert\Type('string', groups: ['estate', 'client', 'admin', 'create', 'update'])
             ],
-            groups: ['client', 'admin', 'create', 'update']
+            groups: ['estate', 'client', 'admin', 'create', 'update']
         )]
         public ?array $buildingMaterials = null,
-        #[Groups(['client', 'admin', 'create', 'update'])]
-        #[Assert\All(
-            constraints: [
-                new Assert\Length(max: 255, groups: ['client', 'admin', 'create', 'update']),
-                new Assert\Type('string', groups: ['client', 'admin', 'create', 'update'])
-            ],
-            groups: ['client', 'admin', 'create', 'update']
-        )]
-        public ?array $priceOptions = null,
-        #[Groups(['client', 'admin'])]
-        #[Assert\Type(type: 'numeric', groups: ['client', 'admin'])]
-        #[Assert\Range(min: -180, max: 180, groups: ['client', 'admin'])]
-        public ?float $longitude = null,
-        #[Groups(['client', 'admin'])]
-        #[Assert\Type(type: 'numeric', groups: ['client', 'admin'])]
-        #[Assert\Range(min: -90, max: 90, groups: ['client', 'admin'])]
-        public ?float $latitude = null,
-        #[Groups(['client', 'admin'])]
-        #[Assert\Type(type: 'numeric', groups: ['client', 'admin'])]
-        #[Assert\Positive(groups: ['client', 'admin'])]
-        public ?int $radius = null,
-        #[Groups(['client', 'admin'])]
+        #[Groups(['estate', 'car', 'client', 'admin'])]
         public bool $count = false,
-        #[Groups(['client', 'admin'])]
-        #[Assert\Positive(groups: ['client', 'admin'])]
+        #[Groups(['estate', 'car', 'client', 'admin'])]
+        #[Assert\Positive(groups: ['estate', 'car', 'client', 'admin'])]
         public int $page = 1,
-        #[Groups(['client', 'admin'])]
-        #[Assert\Positive(groups: ['client', 'admin'])]
+        #[Groups(['estate', 'car', 'client', 'admin'])]
+        #[Assert\Positive(groups: ['estate', 'car', 'client', 'admin'])]
         public int $perPage = Paginator::ITEMS_PER_PAGE
     ) {}
 

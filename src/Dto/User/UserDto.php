@@ -148,6 +148,30 @@ final readonly class UserDto
             : null;
     }
 
+    public static function forShowContact(?User $entity): ?static
+    {
+        return $entity
+            ? new static(
+                id: $entity->getId(),
+                firstName: $entity->getFirstName(),
+                lastName: $entity->getLastName(),
+                phone: $entity->getPhone(),
+                username: null,
+                balance: null,
+                role: null,
+                lang: null,
+                bonus: null,
+                isIdentified: null,
+                identification: null,
+                realEstates: null,
+                realEstateAnnouncements: null,
+                userCars: null,
+                userCarAnnouncements: null,
+                userTransactions: null,
+            )
+            : null;
+    }
+
     public static function fromOperator(?User $entity): ?static
     {
         return $entity
@@ -156,12 +180,12 @@ final readonly class UserDto
                 username: $entity->getUsername(),
                 firstName: $entity->getFirstName(),
                 lastName: $entity->getLastName(),
-                phone: $entity->getPhone(),
-                balance: $entity->getBalance(),
-                role: $entity->getRole(),
-                lang: $entity->getLang(),
-                bonus: $entity->getBonus(),
-                isIdentified: $entity->isIdentified(),
+                phone: null,
+                balance: null,
+                role: null,
+                lang: null,
+                bonus: null,
+                isIdentified: null,
                 identification: null,
                 realEstates: null,
                 realEstateAnnouncements: null,

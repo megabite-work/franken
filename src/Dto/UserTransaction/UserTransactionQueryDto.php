@@ -18,8 +18,6 @@ final readonly class UserTransactionQueryDto
         public int $userId,
         #[Assert\Choice(choices: UserTransaction::TYPES)]
         public ?string $type = null,
-        #[Assert\Choice(choices: UserTransaction::FORS)]
-        public ?string $why = null,
         #[Assert\Choice(choices: UserTransaction::STATUSES)]
         public ?string $status = null,
     ) {}

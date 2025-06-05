@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
-use App\Action\UserAnnouncementAccess\GetUserAnnouncementAccessByUserIdAction;
+use App\Action\Announcement\GetAnnouncementAccessByUserIdAction;
 use App\Action\User\CreateAdministrativePersonalAction;
 use App\Action\User\DeleteUserAction;
 use App\Action\User\GetAllUsersAction;
 use App\Action\User\GetUserByIdAction;
 use App\Controller\AbstractController;
+use App\Dto\Announcement\AnnouncementAccessDto;
 use App\Dto\Auth\RegisterDto;
 use App\Dto\Response\ErrorResponse;
-use App\Dto\UserAnnouncementAccess\UserAnnouncementAccessDto;
 use App\Dto\User\UserDto;
 use App\Dto\User\UserQueryDto;
 use App\Entity\User;
@@ -68,7 +68,7 @@ class UserController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "{id<\d+>}/buyed-announcements", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}/buyed-announcements", methods: ["GET"])]
     #[OA\Get(
         summary: 'List of buyed announcements for user',
         responses: [
@@ -82,7 +82,7 @@ class UserController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: UserAnnouncementAccessDto::class),
+                                ref: new Model(type: AnnouncementAccessDto::class),
                             )
                         )
                     ]
@@ -97,11 +97,11 @@ class UserController extends AbstractController
             ),
         ]
     )]
-    public function buyedAnnouncements(int $id, GetUserAnnouncementAccessByUserIdAction $action): JsonResponse
+    public function buyedAnnouncements(int $id, GetAnnouncementAccessByUserIdAction $action): JsonResponse
     {
         $this->existsValidate($id, User::class);
 
-        return $this->indexResponse($action($id));
+        return $this->successResponse($action($id));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ["GET"])]

@@ -150,7 +150,7 @@ class AnnouncementHistory
         Announcement $announcement,
         float $price,
         string $type,
-        bool $isReserved = false,
+        bool $isReserved = true,
         ?\DateTimeImmutable $endedAt = null
     ): self {
         return (new static())

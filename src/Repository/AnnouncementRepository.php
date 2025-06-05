@@ -35,6 +35,21 @@ class AnnouncementRepository extends ServiceEntityRepository
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
+    public function findAllRealEstateAnnouncementsByQuery(RealEstateAnnouncementQueryDto $dto): Paginator
+    {
+        $qb = $this->createQueryBuilder('a')
+            ->select('a', 'c', 's', 'u', 'o', 'f')
+            ->join('a.category', 'c')
+            ->join('a.service', 's')
+            ->join('a.user', 'u')
+            ->leftJoin('a.operator', 'o')
+            ->leftJoin('a.favorites', 'f')
+            ->where('a INSTANCE OF App\Entity\RealEstateAnnouncement');
+        $qb = $this->filter($qb, $dto);
+
+        return new Paginator($qb, $dto->page, $dto->perPage);
+    }
+
     public function countByFilter(RealEstateAnnouncementQueryDto $dto): int
     {
         $qb = $this->createQueryBuilder('rea')
@@ -58,6 +73,19 @@ class AnnouncementRepository extends ServiceEntityRepository
             JOIN a.user u
             LEFT JOIN a.operator o
             LEFT JOIN a.favorites f
+            LEFT JOIN a.announcementAccesses ac
+            WHERE a.id = :id';
+
+        return $this->getEntityManager()
+            ->createQuery($dql)
+            ->setParameter('id', $id)
+            ->getOneOrNullResult();
+    }
+
+    public function findByIdWithAccesses(int $id): ?Announcement
+    {
+        $dql = 'SELECT a, ac
+            FROM App\Entity\Announcement a
             LEFT JOIN a.announcementAccesses ac
             WHERE a.id = :id';
 
@@ -219,22 +247,17 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     public function markExpired()
     {
-        $this->getEntityManager()->createQuery(
-            'SELECT ah
-                FROM App\Entity\AnnouncementHistory ah
-                JOIN ah.announcement a
-                WHERE ah.type = :type 
-                    AND ah.endedAt IS NOT NULL
-                    AND a.expiredAt IS NULL'
-        )->setParameter('now',new \DateTimeImmutable());
-        
+        $yesterdayStart = (new \DateTimeImmutable('yesterday'))->setTime(0, 0, 0);
+        $todayStart = (new \DateTimeImmutable('today'))->setTime(0, 0, 0);
+
         $this->getEntityManager()->createQueryBuilder()
             ->update('App\Entity\Announcement', 'a')
-            ->set('a.expiredAt', ':expiredAt')
-            ->where('a.acceptedAt < :now')
-            ->andWhere('a.expiredAt IS NULL')
-            ->setParameter('expiredAt', new \DateTimeImmutable())
-            ->setParameter('now', new \DateTimeImmutable('-' . Announcement::DEFAULT_EXPIRED_DAYS . ' days'))
+            ->set('a.status', ':status')
+            ->where('a.expiredAt >= :yesterdayStart')
+            ->andWhere('a.expiredAt < :todayStart')
+            ->setParameter('yesterdayStart', $yesterdayStart)
+            ->setParameter('todayStart', $todayStart)
+            ->setParameter('status', Announcement::STATUS_EXPIRED)
             ->getQuery()
             ->execute();
     }

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Action\RealEstateAnnouncement;
+namespace App\Action\Announcement;
 
 use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
-use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
-use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
+use App\Dto\Announcement\AnnouncementDto;
+use App\Dto\Announcement\RealEstateAnnouncementRequestDto;
 use App\Entity\Category;
 use App\Entity\RealEstate;
 use App\Entity\RealEstateAnnouncement;
@@ -21,7 +21,7 @@ final class CreateRealEstateAnnouncementAction
         private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction
     ) {}
 
-    public function __invoke(RealEstateAnnouncementRequestDto $dto, User $user): RealEstateAnnouncementDto
+    public function __invoke(RealEstateAnnouncementRequestDto $dto, User $user): AnnouncementDto
     {
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
@@ -59,6 +59,6 @@ final class CreateRealEstateAnnouncementAction
         $this->em->persist($realEstateAnnouncement);
         $this->em->flush();
 
-        return RealEstateAnnouncementDto::fromEntity($realEstateAnnouncement);
+        return AnnouncementDto::forShowAction($realEstateAnnouncement);
     }
 }

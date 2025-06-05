@@ -16,7 +16,7 @@ final class GetUserTransactionByIdAction
     public function __invoke(int $id): UserTransactionDto
     {
         return UserTransactionDto::fromEntity(
-            $this->repo->find($id)
+            $this->repo->findById($id)
         );
     }
 }

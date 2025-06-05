@@ -16,23 +16,10 @@ class UserTransaction
     public const INPUT = 'input';
     public const OUTPUT = 'output';
     public const RESERVED = 'reserved';
-    public const WITH_CARD = 'card';
-    public const FOR_TARIFF = 'tariff';
-    public const FOR_REAL_ESTATE_ANNOUNCEMENT = 'realestate';
-    public const FOR_TOP = 'top';
-    public const FOR_USER_CAR_ANNOUNCEMENT = 'usercar';
-    public const FOR_SERVICE = 'service';
     public const STATUS_SUCCESS = 'success';
     public const STATUS_FAILED = 'failed';
     public const STATUS_PENDING = 'pending';
-    public const STATUS_CENCELLED = 'cenceled';
-    public const FORS = [
-        self::FOR_TARIFF,
-        self::FOR_REAL_ESTATE_ANNOUNCEMENT,
-        self::FOR_USER_CAR_ANNOUNCEMENT,
-        self::FOR_SERVICE,
-        self::WITH_CARD
-    ];
+    public const STATUS_CENCELLED = 'cencelled';
     public const TYPES = [
         self::INPUT,
         self::OUTPUT,
@@ -61,28 +48,22 @@ class UserTransaction
     private ?float $amount = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $why = null;
-
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $source = null;
-
-    #[ORM\Column(length: 255)]
     private ?string $status = null;
 
-    #[ORM\OneToMany(targetEntity: ClickTransaction::class, mappedBy: "userTransaction")]
+    #[ORM\ManyToOne(targetEntity: Tariff::class, inversedBy: 'transactions')]
+    private ?Tariff $tariff = null;
+
+    #[ORM\ManyToOne(targetEntity: Announcement::class, inversedBy: 'transactions')]
+    private ?Announcement $announcement = null;
+
+    #[ORM\OneToMany(targetEntity: ClickTransaction::class, mappedBy: "this")]
     private Collection $clickTransactions;
 
-    #[ORM\OneToMany(targetEntity: PaymeTransaction::class, mappedBy: "userTransaction")]
+    #[ORM\OneToMany(targetEntity: PaymeTransaction::class, mappedBy: "this")]
     private Collection $paymeTransactions;
 
-    public function __construct(User $user, string $type, float $amount, string $why, ?string $source = null, ?string $status = null)
+    public function __construct()
     {
-        $this->user = $user;
-        $this->type = $type;
-        $this->amount = $amount;
-        $this->why = $why;
-        $this->source = $source;
-        $this->status = $status ?? self::STATUS_PENDING;
         $this->clickTransactions = new ArrayCollection();
         $this->paymeTransactions = new ArrayCollection();
     }
@@ -137,49 +118,13 @@ class UserTransaction
         return $this;
     }
 
-    public function getWhy(): ?string
+    public function getWhy(): ?array
     {
-        return $this->why;
-    }
-
-    public function getWhyName(): ?array
-    {
-        return match ($this->why) {
-            self::WITH_CARD => ['uz' => 'Karta orqali', 'ru' => 'По карте', 'uzc' => 'By card'],
-            self::FOR_TARIFF => ['uz' => 'Tarif', 'ru' => 'Тариф', 'uzc' => 'Tariff'],
-            self::FOR_USER_CAR_ANNOUNCEMENT, self::FOR_REAL_ESTATE_ANNOUNCEMENT => ['uz' => 'E\'lon', 'ru' => 'Объявление', 'uzc' => 'Announcement'],
-            self::FOR_SERVICE => ['uz' => 'Xizmat', 'ru' => 'Услуга', 'uzc' => 'Service'],
+        return match (true) {
+            $this->type === self::INPUT => ['uz' => 'Karta orqali', 'ru' => 'По карте', 'uzc' => 'By card'],
+            $this->type === self::OUTPUT && $this->announcement === null => ['uz' => 'Tarif', 'ru' => 'Тариф', 'uzc' => 'Tariff'],
+            $this->announcement !== null => $this->tariff->getTitle(),
         };
-    }
-
-    public function setWhy(string $why): static
-    {
-        $this->why = $why;
-
-        return $this;
-    }
-
-    public function getSource(): ?string
-    {
-        return $this->source;
-    }
-
-    public function getSourceUrl(): ?string
-    {
-        return match ($this->why) {
-            self::FOR_TARIFF => "/api/v1/tariffs/{$this->source}",
-            self::FOR_USER_CAR_ANNOUNCEMENT => "/api/v1/user-car-announcements/{$this->source}",
-            self::FOR_REAL_ESTATE_ANNOUNCEMENT => "/api/v1/real-estate-announcements/{$this->source}",
-            self::FOR_SERVICE => "/api/v1/services/{$this->source}",
-            default => '#',
-        };
-    }
-
-    public function setSource(?string $source): static
-    {
-        $this->source = $source;
-
-        return $this;
     }
 
     public function getStatus(): ?string
@@ -212,5 +157,82 @@ class UserTransaction
     public function getPaymeTransactions(): Collection
     {
         return $this->paymeTransactions;
+    }
+
+    public function getTariff(): ?Tariff
+    {
+        return $this->tariff;
+    }
+
+    public function setTariff(?Tariff $tariff): self
+    {
+        $this->tariff = $tariff;
+
+        return $this;
+    }
+
+    public function getAnnouncement(): ?Announcement
+    {
+        return $this->announcement;
+    }
+
+    public function setAnnouncement(?Announcement $announcement): self
+    {
+        $this->announcement = $announcement;
+
+        return $this;
+    }
+
+    public function updateStatusAndUserBalance(string $status)
+    {
+        $this->setStatus($status);
+        $user = $this->getUser();
+
+        if ($this->getType() === UserTransaction::INPUT && $status === UserTransaction::STATUS_SUCCESS) {
+            $user->setBalance($user->getBalance() + $this->getAmount());
+        } else if ($this->getType() === UserTransaction::OUTPUT && $status === UserTransaction::STATUS_SUCCESS) {
+            $user->setBalance($user->getBalance() - $this->getAmount());
+        } else if ($this->getType() === UserTransaction::RESERVED) {
+            if ($status === UserTransaction::STATUS_SUCCESS) {
+                $this->setType(UserTransaction::OUTPUT);
+            } else if ($status === UserTransaction::STATUS_CENCELLED) {
+                $user->setBalance($user->getBalance() + $this->getAmount());
+            }
+        }
+    }
+
+    public static function createInput(User $user, float $amount): static
+    {
+        return (new static())
+            ->setUser($user)
+            ->setType(self::INPUT)
+            ->setAmount($amount)
+            ->setStatus(self::STATUS_PENDING);
+    }
+
+    public static function createOutput(User $user, Tariff $tariff, ?Announcement $announcement = null): static
+    {
+        $user->setBalance($user->getBalance() - $tariff->getTotalPrice());
+        
+        return (new static())
+            ->setUser($user)
+            ->setType(self::OUTPUT)
+            ->setAmount($tariff->getTotalPrice())
+            ->setTariff($tariff)
+            ->setAnnouncement($announcement)
+            ->setStatus(self::STATUS_SUCCESS);
+    }
+
+    public static function createReserved(User $user, Tariff $tariff, Announcement $announcement): static
+    {
+        $user->setBalance($user->getBalance() - $tariff->getTotalPrice());
+        
+        return (new static())
+            ->setUser($user)
+            ->setType(self::RESERVED)
+            ->setAmount($tariff->getTotalPrice())
+            ->setTariff($tariff)
+            ->setAnnouncement($announcement)
+            ->setStatus(self::STATUS_PENDING);
     }
 }

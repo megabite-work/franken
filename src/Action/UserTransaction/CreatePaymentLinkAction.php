@@ -6,6 +6,7 @@ namespace App\Action\UserTransaction;
 
 use App\Dto\UserTransaction\UserTransactionRequestDto;
 use App\Entity\User;
+use App\Entity\UserTransaction;
 use App\Service\Payment\PaymentFactory;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -14,13 +15,12 @@ final class CreatePaymentLinkAction
     public function __construct(
         private EntityManagerInterface $em,
         private PaymentFactory $paymentFactory,
-        private CreateAndPersistUserTransactionAction $createAndPersistUserTransactionAction
     ) {}
 
-    public function __invoke(int $id, UserTransactionRequestDto $dto, User $user): string
+    public function __invoke(UserTransactionRequestDto $dto, User $user): string
     {
-        $userTransaction = $this->createAndPersistUserTransactionAction
-            ->createAndPersistForProvider($user, $dto->amount);
+        $userTransaction = UserTransaction::createInput($user, $dto->amount);
+        $this->em->persist($userTransaction);
         $this->em->flush();
 
         return $this->paymentFactory

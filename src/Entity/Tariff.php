@@ -2,7 +2,10 @@
 
 namespace App\Entity;
 
+use App\Entity\UserTransaction;
 use App\Repository\TariffRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -23,6 +26,8 @@ class Tariff
     public const TYPE_VIEW = 'view';
     public const TYPE_POST = 'post';
     public const TYPE_TOP = 'top';
+    public const TYPE_FETCH_ESTATES = 'fetch_estates';
+    public const TYPE_FETCH_CARS = 'fetch_cars';
     public const TYPES = [self::TYPE_VIEW, self::TYPE_POST, self::TYPE_TOP, self::TYPE_BASE];
 
     #[ORM\Id]
@@ -30,8 +35,8 @@ class Tariff
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $title = null;
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
+    private ?array $title = null;
 
     #[ORM\Column(name: '`limit`')]
     private ?int $limit = 0;
@@ -54,19 +59,27 @@ class Tariff
     #[ORM\Column]
     private ?bool $isActive = true;
 
+    #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: "tariff")]
+    private Collection $transactions;
+
+    public function __construct()
+    {
+        $this->transactions = new ArrayCollection();
+    }
+
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getTitle(): ?string
+    public function getTitle(): ?array
     {
         return $this->title;
     }
 
     public function setTitle(?string $title): self
     {
-        $this->title = $title;
+        $this->title = ['uz' => $title, 'ru' => $title, 'uzc' => $title];
 
         return $this;
     }
@@ -86,6 +99,11 @@ class Tariff
     public function getPrice(): ?float
     {
         return $this->price;
+    }
+
+    public function getTotalPrice(): float
+    {
+        return round($this->getPrice() * (100 - $this->getSale() / 100), 2);
     }
 
     public function setPrice(?float $price): self
@@ -153,5 +171,10 @@ class Tariff
         $this->type = $type;
 
         return $this;
+    }
+
+    public function getTransactions(): Collection
+    {
+        return $this->transactions;
     }
 }

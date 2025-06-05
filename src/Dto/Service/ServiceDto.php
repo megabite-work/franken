@@ -50,6 +50,24 @@ final readonly class ServiceDto
             : null;
     }
 
+    public static function forAnnouncementDashboard(?Service $entity): ?static
+    {
+        return $entity
+            ? new static(
+                id: $entity->getId(),
+                title: $entity->getTitle(),
+                image: null,
+                description: null,
+                price: null,
+                priceOption: null,
+                type: null,
+                typeName: null,
+                sort: null,
+                isActive: null,
+            )
+            : null;
+    }
+
     public static function fromEntities(?array $entities): ?array
     {
         return $entities

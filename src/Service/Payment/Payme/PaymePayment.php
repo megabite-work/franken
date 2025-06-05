@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Service\Payment\Payme;
 
-use App\Action\UserTransaction\UpdateStatusUserTransactionAction;
 use App\Dto\Payment\PaymeRequestDto;
 use App\Dto\Payment\PaymeResponseDto;
 use App\Entity\PaymeTransaction;
@@ -62,7 +61,6 @@ class PaymePayment implements PaymentInterface
     public function __construct(
         #[Autowire(param: 'payme')] array $payme,
         private EntityManagerInterface $em,
-        private UpdateStatusUserTransactionAction $updateStatusUserTransactionAction,
         private LoggerInterface $logger
     ) {
         if (
@@ -255,7 +253,7 @@ class PaymePayment implements PaymentInterface
         $paymeTransaction->setState(static::STATE_COMPLETED);
         $paymeTransaction->setPerformTime($this->microtime());
         $userTransaction = $paymeTransaction->getUserTransaction();
-        ($this->updateStatusUserTransactionAction)($userTransaction, UserTransaction::STATUS_SUCCESS);
+        $userTransaction->updateStatusAndUserBalance(UserTransaction::STATUS_SUCCESS);
         $this->em->flush();
 
         return $this->successPerformTransaction(
@@ -300,7 +298,7 @@ class PaymePayment implements PaymentInterface
         $paymeTransaction->setCancelTime($cancelTime);
         $paymeTransaction->setReason($reason);
         $userTransaction = $paymeTransaction->getUserTransaction();
-        ($this->updateStatusUserTransactionAction)($userTransaction, UserTransaction::STATUS_CENCELLED);
+        $userTransaction->updateStatusAndUserBalance(UserTransaction::STATUS_CENCELLED);
         $this->em->flush();
 
         return $this->successCancelTransaction($paymeTransaction->getState(), $cancelTime, $paymeTransaction->getId());

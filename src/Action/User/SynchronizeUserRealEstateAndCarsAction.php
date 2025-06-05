@@ -6,11 +6,9 @@ namespace App\Action\User;
 
 use App\Action\RealEstate\UpsertRealEstateAction;
 use App\Action\UserCar\UpsertUserCarAction;
-use App\Action\UserService\CreateAndPersistUserServiceAction;
-use App\Action\UserTransaction\CreateAndPersistUserTransactionAction;
-use App\Entity\RealEstate;
-use App\Entity\Service;
+use App\Entity\Tariff;
 use App\Entity\User;
+use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
 use App\Service\Hamkor\HamkorResponse;
 use App\Service\Hamkor\HamkorService;
@@ -23,27 +21,25 @@ final class SynchronizeUserRealEstateAndCarsAction
         private HamkorService $hamkorService,
         private UpsertRealEstateAction $upsertRealEstateAction,
         private UpsertUserCarAction $upsertUserCarAction,
-        private CreateAndPersistUserServiceAction $createAndPersistUserServiceAction,
-        private CreateAndPersistUserTransactionAction $createAndPersistUserTransactionAction,
 
     ) {}
 
     public function __invoke(User $user): array
     {
-        $service = $this->em
-            ->getRepository(Service::class)
-            ->findOneBy(['key' => RealEstate::FETCH_SERVICE_KEY]);
+        $tariff = $this->em
+            ->getRepository(Tariff::class)
+            ->findOneBy(['type' => Tariff::TYPE_FETCH_ESTATES]);
         $identifier = $user->getIdentification()?->getIdentifier();
 
-        if (! $identifier || $user->getBalance() < $service->getPrice()) {
+        if (! $identifier || $user->getBalance() < $tariff->getTotalPrice()) {
             throw new ErrorException('RealEstate', 'User not identified or not enough balance');
         }
 
         // $hamkorResponse = $this->hamkorService->getRealEstateAndTransport($user->getIdentification()->getIdentifier());
         $hamkorResponse = $this->getMockData($user->getIdentification()->getId());
-        $user->setBalance($user->getBalance() - $service->getPrice());
-        $this->createAndPersistUserTransactionAction->createAndPersistForService($user, $service->getPrice(), $service->getId());
-        ($this->createAndPersistUserServiceAction)($user, $service);
+        $userTransaction = UserTransaction::createOutput($user, $tariff);
+        $this->em->persist($userTransaction);
+        
         if (!isset($user->getBonus()['post'])) {
             $bonus = $user->getBonus();
             $bonus['post'] = 1;

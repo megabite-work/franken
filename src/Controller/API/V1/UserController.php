@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
+use App\Action\Announcement\GetAnnouncementAccessByUserIdAction;
 use App\Action\UserActivity\TrackUserActivityAction;
-use App\Action\UserAnnouncementAccess\GetUserAnnouncementAccessByUserIdAction;
 use App\Action\User\GetUserTariffsAction;
 use App\Action\User\SynchronizeUserRealEstateAndCarsAction;
 use App\Controller\AbstractController;
+use App\Dto\Announcement\AnnouncementAccessDto;
 use App\Dto\RealEstate\RealEstateDto;
 use App\Dto\Response\ErrorResponse;
-use App\Dto\UserAnnouncementAccess\UserAnnouncementAccessDto;
 use App\Dto\UserTariff\UserTariffDto;
 use App\Entity\User;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -62,7 +62,7 @@ class UserController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: UserAnnouncementAccessDto::class),
+                                ref: new Model(type: AnnouncementAccessDto::class),
                             )
                         )
                     ]
@@ -77,11 +77,11 @@ class UserController extends AbstractController
             ),
         ]
     )]
-    public function buyedAnnouncements(int $id, GetUserAnnouncementAccessByUserIdAction $action): JsonResponse
+    public function buyedAnnouncements(int $id, GetAnnouncementAccessByUserIdAction $action): JsonResponse
     {
         $this->existsValidate($id, User::class);
 
-        return $this->indexResponse($action($id));
+        return $this->successResponse($action($id));
     }
 
     #[Route(path: "/tariffs", methods: ["GET"])]

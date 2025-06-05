@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserCarAnnouncement;
+use App\Entity\UserTransaction;
 use App\Repository\AnnouncementRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -97,6 +98,9 @@ abstract class Announcement
     protected ?\DateTimeImmutable $expiredAt = null;
 
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    protected ?\DateTimeImmutable $topExpiredAt = null;
+
+    #[ORM\Column(type: "datetime_immutable", nullable: true)]
     protected ?\DateTimeImmutable $stoppedAt = null;
 
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
@@ -129,6 +133,9 @@ abstract class Announcement
     #[ORM\OneToMany(targetEntity: UserFavorite::class, mappedBy: 'announcement', orphanRemoval: true, cascade: ['remove'])]
     private Collection $favorites;
 
+    #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: "announcement")]
+    private Collection $transactions;
+
     protected bool $isFavorite = false;
     protected bool $hasUserAnnouncementAccess = false;
 
@@ -137,6 +144,7 @@ abstract class Announcement
         $this->histories = new ArrayCollection();
         $this->announcementAccesses = new ArrayCollection();
         $this->favorites = new ArrayCollection();
+        $this->transactions = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -149,7 +157,7 @@ abstract class Announcement
         return $this->price;
     }
 
-    public function setPrice(?array $price): self
+    public function setPrice(?array $price): static
     {
         $this->price = $price;
 
@@ -161,7 +169,7 @@ abstract class Announcement
         return $this->images;
     }
 
-    public function setImages(?array $images): self
+    public function setImages(?array $images): static
     {
         $this->images = $images;
 
@@ -173,7 +181,7 @@ abstract class Announcement
         return $this->videos;
     }
 
-    public function setVideos(?array $videos): self
+    public function setVideos(?array $videos): static
     {
         $this->videos = $videos;
 
@@ -185,7 +193,7 @@ abstract class Announcement
         return $this->address;
     }
 
-    public function setAddress(?array $address): self
+    public function setAddress(?array $address): static
     {
         $this->address = $address;
 
@@ -197,7 +205,7 @@ abstract class Announcement
         return $this->views;
     }
 
-    public function setViews(?int $views): self
+    public function setViews(?int $views): static
     {
         $this->views = $views;
 
@@ -212,20 +220,22 @@ abstract class Announcement
     public function getStatusName(): ?array
     {
         return match ($this->status) {
-            self::STATUS_CREATED => ['uz' => 'Yaratildi', 'ru' => 'Создано', 'uzc' => 'Created'],
-            self::STATUS_ACCEPTED => ['uz' => 'Qabul qilindi', 'ru' => 'Принято', 'uzc' => 'Accepted'],
-            self::STATUS_REJECTED => ['uz' => 'Qabul qilinmadi', 'ru' => 'Не принято', 'uzc' => 'Rejected'],
-            self::STATUS_DELETED => ['uz' => 'O\'chirilgan', 'ru' => 'Удалено', 'uzc' => 'Deleted'],
-            self::STATUS_SENT_TO_MODERATION => ['uz' => 'Moderatsiyaga yuborildi', 'ru' => 'Отправлено на модерацию', 'uzc' => 'Sent to moderation'],
-            self::STATUS_ACTIVE => ['uz' => 'Faol', 'ru' => 'Активно', 'uzc' => 'Active'],
-            self::STATUS_NOT_ACTIVE => ['uz' => 'Nofaol', 'ru' => 'Не активно', 'uzc' => 'Not active'],
-            self::STATUS_EXPIRED => ['uz' => 'Muddati tugagan', 'ru' => 'Срок действия истек', 'uzc' => 'Expired'],
+            static::STATUS_CREATED => ['uz' => 'Yaratildi', 'ru' => 'Создано', 'uzc' => 'Created'],
+            static::STATUS_ACCEPTED => ['uz' => 'Qabul qilindi', 'ru' => 'Принято', 'uzc' => 'Accepted'],
+            static::STATUS_REJECTED => ['uz' => 'Qabul qilinmadi', 'ru' => 'Не принято', 'uzc' => 'Rejected'],
+            static::STATUS_DELETED => ['uz' => 'O\'chirilgan', 'ru' => 'Удалено', 'uzc' => 'Deleted'],
+            static::STATUS_SENT_TO_MODERATION => ['uz' => 'Moderatsiyaga yuborildi', 'ru' => 'Отправлено на модерацию', 'uzc' => 'Sent to moderation'],
+            static::STATUS_ACTIVE => ['uz' => 'Faol', 'ru' => 'Активно', 'uzc' => 'Active'],
+            static::STATUS_NOT_ACTIVE => ['uz' => 'Nofaol', 'ru' => 'Не активно', 'uzc' => 'Not active'],
+            static::STATUS_EXPIRED => ['uz' => 'Muddati tugagan', 'ru' => 'Срок действия истек', 'uzc' => 'Expired'],
         };
     }
 
-    public function setStatus(?string $status): self
+    public function setStatus(?string $status): static
     {
-        $this->status = $status;
+        $this->status = $status === self::STATUS_ACCEPTED && $this->acceptedAt !== null
+            ? self::STATUS_ACTIVE
+            : $status;
 
         return $this;
     }
@@ -235,7 +245,7 @@ abstract class Announcement
         return $this->priceOptions;
     }
 
-    public function setPriceOptions(?array $priceOptions): self
+    public function setPriceOptions(?array $priceOptions): static
     {
         $this->priceOptions = $priceOptions;
 
@@ -247,7 +257,7 @@ abstract class Announcement
         return $this->details;
     }
 
-    public function setDetails(?array $details): self
+    public function setDetails(?array $details): static
     {
         $this->details = $details;
 
@@ -259,7 +269,7 @@ abstract class Announcement
         return $this->user;
     }
 
-    public function setUser(?User $user): self
+    public function setUser(?User $user): static
     {
         $this->user = $user;
 
@@ -271,7 +281,7 @@ abstract class Announcement
         return $this->category;
     }
 
-    public function setCategory(?Category $category): self
+    public function setCategory(?Category $category): static
     {
         $this->category = $category;
 
@@ -283,7 +293,7 @@ abstract class Announcement
         return $this->service;
     }
 
-    public function setService(?Service $service): self
+    public function setService(?Service $service): static
     {
         $this->service = $service;
 
@@ -295,14 +305,14 @@ abstract class Announcement
         return $this->slug;
     }
 
-    abstract public function setSlug(?string $slug): self;
+    abstract public function setSlug(?string $key): static;
 
     public function getOperator(): ?User
     {
         return $this->operator;
     }
 
-    public function setOperator(?User $operator): self
+    public function setOperator(?User $operator): static
     {
         $this->operator = $operator;
 
@@ -314,7 +324,7 @@ abstract class Announcement
         return $this->isReposition;
     }
 
-    public function setIsReposition(bool $isReposition): self
+    public function setIsReposition(bool $isReposition): static
     {
         $this->isReposition = $isReposition;
 
@@ -326,7 +336,7 @@ abstract class Announcement
         return $this->sendModerationAt;
     }
 
-    public function setSendModerationAt(?\DateTimeImmutable $sendModerationAt): self
+    public function setSendModerationAt(?\DateTimeImmutable $sendModerationAt): static
     {
         $this->sendModerationAt = $sendModerationAt;
 
@@ -338,7 +348,7 @@ abstract class Announcement
         return $this->expiredAt;
     }
 
-    public function setExpiredAt(?\DateTimeImmutable $expiredAt): self
+    public function setExpiredAt(?\DateTimeImmutable $expiredAt): static
     {
         $this->expiredAt = $expiredAt;
 
@@ -350,7 +360,7 @@ abstract class Announcement
         return $this->stoppedAt;
     }
 
-    public function setStoppedAt(?\DateTimeImmutable $stoppedAt): self
+    public function setStoppedAt(?\DateTimeImmutable $stoppedAt): static
     {
         $this->stoppedAt = $stoppedAt;
 
@@ -362,7 +372,7 @@ abstract class Announcement
         return $this->message;
     }
 
-    public function setMessage(?string $message): self
+    public function setMessage(?string $message): static
     {
         $this->message = $message;
 
@@ -374,7 +384,7 @@ abstract class Announcement
         return $this->currency;
     }
 
-    public function setCurrency(?string $currency): self
+    public function setCurrency(?string $currency): static
     {
         $this->currency = $currency;
 
@@ -386,7 +396,7 @@ abstract class Announcement
         return $this->location;
     }
 
-    public function setLocation(?array $location): self
+    public function setLocation(?array $location): static
     {
         $this->location = $location;
 
@@ -398,7 +408,7 @@ abstract class Announcement
         return $this->payedAt;
     }
 
-    public function setPayedAt(?\DateTimeImmutable $payedAt): self
+    public function setPayedAt(?\DateTimeImmutable $payedAt): static
     {
         $this->payedAt = $payedAt;
 
@@ -410,7 +420,7 @@ abstract class Announcement
         return $this->acceptedAt;
     }
 
-    public function setAcceptedAt(?\DateTimeImmutable $acceptedAt): self
+    public function setAcceptedAt(?\DateTimeImmutable $acceptedAt): static
     {
         $this->acceptedAt = $acceptedAt;
 
@@ -427,7 +437,7 @@ abstract class Announcement
         return $this->isFavorite;
     }
 
-    public function setFavorite(string|null|User $user): self
+    public function setFavorite(string|User $user): static
     {
         $this->isFavorite = $this->favorites->exists(function ($key, Userfavorite $favorite) use ($user) {
             return $user instanceof User && $favorite->getUser()->getId() === $user->getId();
@@ -441,24 +451,41 @@ abstract class Announcement
         return $this->hasUserAnnouncementAccess;
     }
 
-    public function setHasUserAnnouncementAccess(bool $hasUserAnnouncementAccess): self
+    public function setHasUserAnnouncementAccess(string|User $user): static
     {
-        $this->hasUserAnnouncementAccess = $hasUserAnnouncementAccess;
+        $this->hasUserAnnouncementAccess = $this->announcementAccesses->exists(function ($key, AnnouncementAccess $announcementAccess) use ($user) {
+            return $user instanceof User
+                ? $announcementAccess->getUser()->getId() === $user->getId()
+                : $announcementAccess->getDeviceToken() === $user;
+        });
 
         return $this;
     }
 
-    public function incrementView(?User $user = null): void
+    public function getUserAnnouncementAccess(string|User $user): ?AnnouncementAccess
+    {
+        return $this->announcementAccesses
+            ->filter(function (AnnouncementAccess $access) use ($user) {
+                return $user instanceof User
+                    ? $access->getUser()?->getId() === $user->getId()
+                    : $access->getDeviceToken() === $user;
+            })
+            ->first() ?: null;
+    }
+
+    public function incrementView(?User $user = null): static
     {
         if (
             $user instanceof User &&
             ($user->getId() === $this->getUser()->getId() ||
                 \in_array("ROLE_ADMIN", $user->getRoles(), true))
         ) {
-            return;
+            return $this;
         }
 
         $this->views += 1;
+
+        return $this;
     }
 
     public function getAnnouncementAccesses(): Collection
@@ -478,5 +505,17 @@ abstract class Announcement
     public function getFavorites(): Collection
     {
         return $this->favorites;
+    }
+
+    public function getTopExpiredAt(): ?\DateTimeImmutable
+    {
+        return $this->topExpiredAt;
+    }
+
+    public function setTopExpiredAt(?\DateTimeImmutable $topExpiredAt): self
+    {
+        $this->topExpiredAt = $topExpiredAt;
+
+        return $this;
     }
 }

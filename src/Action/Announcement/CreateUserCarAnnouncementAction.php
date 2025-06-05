@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Action\UserCarAnnouncement;
+namespace App\Action\Announcement;
 
 use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
-use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
-use App\Dto\UserCarAnnouncement\UserCarAnnouncementRequestDto;
+use App\Dto\Announcement\AnnouncementDto;
+use App\Dto\Announcement\UserCarAnnouncementRequestDto;
 use App\Entity\Category;
 use App\Entity\Service;
 use App\Entity\User;
@@ -21,7 +21,7 @@ final class CreateUserCarAnnouncementAction
         private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction
     ) {}
 
-    public function __invoke(UserCarAnnouncementRequestDto $dto, User $user): UserCarAnnouncementDto
+    public function __invoke(UserCarAnnouncementRequestDto $dto, User $user): AnnouncementDto
     {
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
@@ -48,14 +48,9 @@ final class CreateUserCarAnnouncementAction
             ->setService($service)
             ->setUser($user)
             ->setUserCar($userCar)
-            ->setSlug($this->generateSlug($service->getKey()));
+            ->setSlug($service->getKey());
         $this->em->persist($userCarAnnouncement);
 
-        return UserCarAnnouncementDto::fromEntity($userCarAnnouncement);
-    }
-
-    private function generateSlug(string $key = 'I'): string
-    {
-        return 'A' . $key . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
+        return AnnouncementDto::forShowAction($userCarAnnouncement);
     }
 }

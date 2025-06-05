@@ -53,7 +53,7 @@ class TariffFixtures extends Fixture
                 'type' => Tariff::TYPE_BASE,
             ],
             [
-                'title' => null,
+                'title' => 'Paketsiz',
                 'limit' => 0,
                 'price' => 1000,
                 'sale' => 0,
@@ -61,7 +61,7 @@ class TariffFixtures extends Fixture
                 'type' => Tariff::TYPE_VIEW,
             ],
             [
-                'title' => null,
+                'title' => "E'lon joylashtirish",
                 'limit' => 3,
                 'price' => 50_000,
                 'sale' => 0,
@@ -69,7 +69,7 @@ class TariffFixtures extends Fixture
                 'type' => Tariff::TYPE_POST,
             ],
             [
-                'title' => null,
+                'title' => "E'lon joylashtirish",
                 'limit' => 5,
                 'price' => 70_000,
                 'sale' => 0,
@@ -77,7 +77,7 @@ class TariffFixtures extends Fixture
                 'type' => Tariff::TYPE_POST,
             ],
             [
-                'title' => null,
+                'title' => "E'lon joylashtirish",
                 'limit' => 10,
                 'price' => 100_000,
                 'sale' => 0,
@@ -85,7 +85,7 @@ class TariffFixtures extends Fixture
                 'type' => Tariff::TYPE_POST,
             ],
             [
-                'title' => null,
+                'title' => "TOP ko'tarish",
                 'limit' => 3,
                 'price' => 25_000,
                 'sale' => 0,
@@ -93,7 +93,7 @@ class TariffFixtures extends Fixture
                 'type' => Tariff::TYPE_TOP,
             ],
             [
-                'title' => null,
+                'title' => "TOP ko'tarish",
                 'limit' => 5,
                 'price' => 35_000,
                 'sale' => 0,
@@ -101,12 +101,28 @@ class TariffFixtures extends Fixture
                 'type' => Tariff::TYPE_TOP,
             ],
             [
-                'title' => null,
+                'title' => "TOP ko'tarish",
                 'limit' => 10,
                 'price' => 50_000,
                 'sale' => 0,
                 'billingCycle' => Tariff::DAILY,
                 'type' => Tariff::TYPE_TOP,
+            ],
+            [
+                'title' => "Ko'chmas mulkni davlat bazasidan yangilash",
+                'limit' => 0,
+                'price' => 50_000,
+                'sale' => 0,
+                'billingCycle' => null,
+                'type' => Tariff::TYPE_FETCH_ESTATES,
+            ],
+            [
+                'title' => "Transport vositasini davlat bazasidan yangilash",
+                'limit' => 0,
+                'price' => 50_000,
+                'sale' => 0,
+                'billingCycle' => null,
+                'type' => Tariff::TYPE_FETCH_CARS,
             ],
         ];
     }

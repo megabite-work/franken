@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace App\Action\RealEstateAnnouncement;
+namespace App\Action\Announcement;
 
 use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
-use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementRequestDto;
+use App\Dto\Announcement\RealEstateAnnouncementRequestDto;
 use App\Entity\AnnouncementHistory;
-use App\Repository\RealEstateAnnouncementRepository;
+use App\Repository\AnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class UpdateRealEstateAnnouncementAction
 {
     public function __construct(
         private EntityManagerInterface $em,
+        private AnnouncementRepository $repo,
         private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction,
-        private RealEstateAnnouncementRepository $repo,
     ) {}
 
     public function __invoke(int $id, RealEstateAnnouncementRequestDto $dto): void
     {
-        $realEstateAnnouncement = $this->repo->findById($id);
-        $realEstateAnnouncement
+        $announcement = $this->repo->findById($id);
+        $announcement
             ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAdditionalFacility($dto->additionalFacility)
@@ -47,11 +47,11 @@ final class UpdateRealEstateAnnouncementAction
             ->setHomePlan($dto->homePlan)
             ->setLandArea($dto->landArea);
 
-        if ($realEstateAnnouncement->getPrice()[$realEstateAnnouncement->getCurrency()] !== $dto->price[$realEstateAnnouncement->getCurrency()]) {
+        if ($announcement->getPrice()[$announcement->getCurrency()] !== $dto->price[$announcement->getCurrency()]) {
             $this->em->persist(AnnouncementHistory::createPriceHistory(
-                $realEstateAnnouncement,
-                $dto->price[$realEstateAnnouncement->getCurrency()],
-                $realEstateAnnouncement->getPrice()[$realEstateAnnouncement->getCurrency()]
+                $announcement,
+                $dto->price[$announcement->getCurrency()],
+                $announcement->getPrice()[$announcement->getCurrency()]
             ));
         }
 

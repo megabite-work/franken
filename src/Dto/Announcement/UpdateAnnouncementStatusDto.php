@@ -11,7 +11,7 @@ use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
-final readonly class AnnouncementUpdateStatusDto
+final readonly class UpdateAnnouncementStatusDto
 {
     public function __construct(
         #[Groups(['admin', 'client'])]

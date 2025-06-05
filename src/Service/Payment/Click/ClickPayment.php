@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Service\Payment\Click;
 
-use App\Action\UserTransaction\UpdateStatusUserTransactionAction;
 use App\Dto\Payment\ClickRequstDto;
 use App\Dto\Payment\ClickResponseDto;
 use App\Entity\ClickTransaction;
@@ -51,7 +50,6 @@ class ClickPayment implements PaymentInterface
     public function __construct(
         #[Autowire(param: 'click')] array $click,
         private EntityManagerInterface $em,
-        private UpdateStatusUserTransactionAction $updateStatusUserTransactionAction,
         private LoggerInterface $logger
     ) {
         if (
@@ -136,7 +134,7 @@ class ClickPayment implements PaymentInterface
         $userTransaction = $this->em->find(UserTransaction::class, $dto->merchantPrepareId);
 
         if ($dto->error === static::SUCCESS && $response->error === static::SUCCESS) {
-            ($this->updateStatusUserTransactionAction)($userTransaction, UserTransaction::STATUS_SUCCESS);
+            $userTransaction->updateStatusAndUserBalance(UserTransaction::STATUS_SUCCESS);
         }
 
         $this->em->flush();

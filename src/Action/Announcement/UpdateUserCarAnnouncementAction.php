@@ -2,36 +2,26 @@
 
 declare(strict_types=1);
 
-namespace App\Action\UserCarAnnouncement;
+namespace App\Action\Announcement;
 
-use App\Action\AnnouncementPriceHistory\CreateAnnouncementPriceHistoryAction;
 use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
-use App\Dto\UserCarAnnouncement\UserCarAnnouncementRequestDto;
-use App\Entity\CurrencyRate;
-use App\Repository\UserCarAnnouncementRepository;
+use App\Dto\Announcement\UserCarAnnouncementRequestDto;
+use App\Entity\AnnouncementHistory;
+use App\Repository\AnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class UpdateUserCarAnnouncementAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private UserCarAnnouncementRepository $repo,
+        private AnnouncementRepository $repo,
         private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction,
-        private CreateAnnouncementPriceHistoryAction $createAnnouncementPriceHistoryAction
     ) {}
 
     public function __invoke(int $id, UserCarAnnouncementRequestDto $dto): void
     {
-        $userCarAnnouncement = $this->repo->findById($id);
-
-        if (
-            $userCarAnnouncement->getPrice()[CurrencyRate::USD] !== $dto->price[CurrencyRate::USD] ||
-            $userCarAnnouncement->getPrice()[CurrencyRate::UZS] !== $dto->price[CurrencyRate::UZS]
-        ) {
-            ($this->createAnnouncementPriceHistoryAction)($userCarAnnouncement, $dto->price);
-        }
-        
-        $userCarAnnouncement
+        $announcement = $this->repo->findById($id);
+        $announcement
             ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAddress($dto->address)
@@ -49,6 +39,15 @@ final class UpdateUserCarAnnouncementAction
             ->setColor($dto->color)
             ->setState($dto->state)
             ->setDrivenKm($dto->drivenKm);
+
+        if ($announcement->getPrice()[$announcement->getCurrency()] !== $dto->price[$announcement->getCurrency()]) {
+            $this->em->persist(AnnouncementHistory::createPriceHistory(
+                $announcement,
+                $dto->price[$announcement->getCurrency()],
+                $announcement->getPrice()[$announcement->getCurrency()]
+            ));
+        }
+
         $this->em->flush();
     }
 }

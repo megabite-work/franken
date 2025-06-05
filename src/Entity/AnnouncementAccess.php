@@ -90,4 +90,13 @@ class AnnouncementAccess
 
         return $this;
     }
+
+    public static function checkExistsAndCreate(User|string $user, Announcement $announcement): self
+    {
+        return $announcement->getUserAnnouncementAccess($user)
+            ?? (new AnnouncementAccess())
+            ->setUser($user instanceof User ? $user : null)
+            ->setDeviceToken($user instanceof User ? null : $user)
+            ->setAnnouncement($announcement);
+    }
 }
