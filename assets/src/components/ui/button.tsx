@@ -34,6 +34,11 @@ const buttonVariants = cva(
   }
 );
 
+const SlotWrapper = React.forwardRef<HTMLElement, React.ComponentPropsWithoutRef<typeof Slot>>(
+  (props, ref) => <Slot ref={ref} {...props} />
+);
+SlotWrapper.displayName = "SlotWrapper";
+
 const Button = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<"button"> &
@@ -42,7 +47,7 @@ const Button = React.forwardRef<
       content?: React.ReactNode;
     }
 >(({ className, variant, size, asChild = false, content, ...props }, ref) => {
-  const Comp = asChild ? Slot : "button";
+  const Comp = asChild ? SlotWrapper : "button";
 
   return (
     <Comp

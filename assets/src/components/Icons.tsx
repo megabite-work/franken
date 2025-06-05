@@ -579,6 +579,50 @@ export const TrashIcon = (props: IconProps) => {
   );
 };
 
+export const PauseIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M5.33301 3.3335V12.6668M10.6663 3.3335V12.6668"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const CloseIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M4 4L8 8M8 8L12 12M8 8L12 4M8 8L4 12"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
 type Icons =
   | "arrow-narrow-left"
   | "home"
@@ -606,7 +650,9 @@ type Icons =
   | "download"
   | "plus"
   | "pencil"
-  | "trash";
+  | "trash"
+  | "pause"
+  | "close";
 
 const icons: Record<Icons, React.FC<IconProps>> = {
   "arrow-narrow-left": (props) => <ArrowNarrowLeftIcon {...props} />,
@@ -636,6 +682,8 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   plus: (props) => <PlusIcon {...props} />,
   pencil: (props) => <PencilIcon {...props} />,
   trash: (props) => <TrashIcon {...props} />,
+  pause: (props) => <PauseIcon {...props} />,
+  close: (props) => <CloseIcon {...props} />,
 };
 
 type GetIconProps = IconProps & {
