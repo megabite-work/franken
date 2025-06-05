@@ -39,7 +39,6 @@ class UserCarAnnouncement extends Announcement
     private ?int $drivenKm = null;
 
     #[ORM\ManyToOne(targetEntity: UserCar::class, cascade: ['remove'])]
-    #[ORM\JoinColumn(nullable: false)]
     private ?UserCar $userCar = null;
 
     public function getFuelType(): ?array
@@ -150,7 +149,7 @@ class UserCarAnnouncement extends Announcement
         return $this;
     }
 
-    public function setSlug(?string $key): self
+    public function setSlug(?string $key): static
     {
         $this->slug = self::SLUG_KEY . $key . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
 

@@ -108,15 +108,15 @@ final class UpdateAnnouncementStatusAction
                     foreach ($userTransactions as $userTransaction) {
                         $expiredDay = $userTransaction->getTariff()->getLimit();
                         if ($userTransaction->getTariff()->getType() === Tariff::TYPE_POST) {
-                            $announcement->setExpiredAt(new \DateTimeImmutable("+{$expiredDay} day")->setTime(23, 59, 59));
+                            $announcement->setExpiredAt((new \DateTimeImmutable("+{$expiredDay} day"))->setTime(23, 59, 59));
                         } else if ($userTransaction->getTariff()->getType() === Tariff::TYPE_TOP) {
-                            $announcement->setTopExpiredAt(new \DateTimeImmutable("+{$expiredDay} day")->setTime(23, 59, 59));
+                            $announcement->setTopExpiredAt((new \DateTimeImmutable("+{$expiredDay} day"))->setTime(23, 59, 59));
                         }
                         $userTransaction->updateStatusAndUserBalance(UserTransaction::STATUS_SUCCESS);
 
                         foreach ($announcementHistories as $announcementHistory) {
                             if ($userTransaction->getTariff()->getType() ===  $announcementHistory->getType()) {
-                                $announcementHistory->setEndedAt(new \DateTimeImmutable("+{$expiredDay} day")->setTime(23, 59, 59));
+                                $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$expiredDay} day"))->setTime(23, 59, 59));
                             }
                         }
                     }
@@ -130,8 +130,8 @@ final class UpdateAnnouncementStatusAction
                                 'price' => 0
                             ]);
                         $defaultExpiredDays = Announcement::DEFAULT_EXPIRED_DAYS;
-                        $announcementHistory->setEndedAt(new \DateTimeImmutable("+{$defaultExpiredDays} day")->setTime(23, 59, 59));
-                        $announcement->setExpiredAt(new \DateTimeImmutable("+{$defaultExpiredDays} day")->setTime(23, 59, 59));
+                        $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
+                        $announcement->setExpiredAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
                     }
                 }
             } elseif ($dto->status === Announcement::STATUS_REJECTED && $announcement->getStatus() === Announcement::STATUS_SENT_TO_MODERATION) {

@@ -60,10 +60,9 @@ class RealEstateAnnouncement extends Announcement
     private ?array $equipment = null;
 
     #[ORM\ManyToOne(targetEntity: RealEstate::class)]
-    #[ORM\JoinColumn(nullable: false)]
     private ?RealEstate $realEstate = null;
 
-    public function setSlug(?string $key): self
+    public function setSlug(?string $key): static
     {
         $this->slug = self::SLUG_KEY . $key . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
 
