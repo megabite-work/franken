@@ -21,9 +21,9 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-12 px-4 py-4 has-[>svg]:px-3 text-[16px] leading-[16px]",
+        default: "h-12 px-6 py-4 has-[>svg]:px-6 text-[16px] leading-[16px]",
         sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5 text-[14px] leading-[14px]",
-        lg: "h-10 rounded-md px-6 has-[>svg]:px-4 text-[16px] leading-[16px]",
+        lg: "h-10 rounded-md px-6 has-[>svg]:px-6 text-[16px] leading-[16px]",
         icon: "size-10",
       },
     },
@@ -34,6 +34,11 @@ const buttonVariants = cva(
   }
 );
 
+const SlotWrapper = React.forwardRef<HTMLElement, React.ComponentPropsWithoutRef<typeof Slot>>(
+  (props, ref) => <Slot ref={ref} {...props} />
+);
+SlotWrapper.displayName = "SlotWrapper";
+
 const Button = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<"button"> &
@@ -42,7 +47,7 @@ const Button = React.forwardRef<
       content?: React.ReactNode;
     }
 >(({ className, variant, size, asChild = false, content, ...props }, ref) => {
-  const Comp = asChild ? Slot : "button";
+  const Comp = asChild ? SlotWrapper : "button";
 
   return (
     <Comp

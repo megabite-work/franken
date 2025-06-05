@@ -516,6 +516,113 @@ export const DownloadIcon = (props: IconProps) => {
   );
 };
 
+export const PlusIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M12 4L12 20M20 12L4 12"
+        stroke="white"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+};
+
+export const PencilIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M10.6882 3.1204C10.6882 3.1204 11.0029 2.86235 11.1909 2.78447C11.3789 2.70659 11.5805 2.6665 11.784 2.6665C11.9875 2.6665 12.189 2.70659 12.377 2.78447C12.565 2.86235 12.7359 2.9765 12.8798 3.1204C13.0237 3.2643 13.1378 3.43514 13.2157 3.62315C13.2936 3.81117 13.3337 4.01268 13.3337 4.21619C13.3337 4.4197 13.2936 4.62122 13.2157 4.80923C13.1378 4.99725 12.8798 5.31199 12.8798 5.31199C12.8798 5.31199 7.90168 11.7332 5.48315 12.7086C4.88635 12.9493 4.08056 13.1648 3.45239 13.3146C2.98424 13.4263 2.57384 13.0159 2.68553 12.5478C2.83539 11.9196 3.05086 11.1138 3.29156 10.517C4.26699 8.09848 10.6882 3.1204 10.6882 3.1204Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const TrashIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M6.6661 7.6665L6.96238 10.7776M9.33274 7.6665L9.03646 10.7776M2.89941 5.28286H4.10693M4.10693 5.28286C7.25077 5.28286 13.0886 5.28286 13.0886 5.28286M4.10693 5.28286L4.5368 11.4718C4.60962 12.52 5.48121 13.3332 6.532 13.3332H9.48162C10.5263 13.3332 11.395 12.5291 11.4757 11.4875L11.956 5.28286C11.956 5.28286 6.85779 5.28286 4.10693 5.28286ZM5.91828 5.28286V3.99984C5.91828 3.26346 6.51524 2.6665 7.25162 2.6665H8.81137C9.54774 2.6665 10.1447 3.26346 10.1447 3.99984V5.28286"
+        stroke="white"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const PauseIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M5.33301 3.3335V12.6668M10.6663 3.3335V12.6668"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const CloseIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M4 4L8 8M8 8L12 12M8 8L12 4M8 8L4 12"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
 type Icons =
   | "arrow-narrow-left"
   | "home"
@@ -540,7 +647,12 @@ type Icons =
   | "filter"
   | "check"
   | "sort"
-  | "download";
+  | "download"
+  | "plus"
+  | "pencil"
+  | "trash"
+  | "pause"
+  | "close";
 
 const icons: Record<Icons, React.FC<IconProps>> = {
   "arrow-narrow-left": (props) => <ArrowNarrowLeftIcon {...props} />,
@@ -567,6 +679,11 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   check: (props) => <CheckIcon {...props} />,
   sort: (props) => <SortIcon {...props} />,
   download: (props) => <DownloadIcon {...props} />,
+  plus: (props) => <PlusIcon {...props} />,
+  pencil: (props) => <PencilIcon {...props} />,
+  trash: (props) => <TrashIcon {...props} />,
+  pause: (props) => <PauseIcon {...props} />,
+  close: (props) => <CloseIcon {...props} />,
 };
 
 type GetIconProps = IconProps & {
