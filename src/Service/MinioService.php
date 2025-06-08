@@ -60,6 +60,16 @@ class MinioService
         return $this->endpoint . '/' . $this->bucketName . '/' . $fileName;
     }
 
+    public function download(string $fileName): string
+    {
+        $result = $this->s3Client->getObject([
+            'Bucket' => $this->bucketName,
+            'Key'    => $fileName,
+        ]);
+
+        return (string) $result['Body'];
+    }
+
     public function deleteFile(string $fileName): bool
     {
         try {
@@ -71,6 +81,17 @@ class MinioService
         } catch (AwsException $e) {
             return false;
         }
+    }
+
+    public function generateUrl(string $fileName)
+    {
+        return $this->s3Client->createPresignedRequest(
+            $this->s3Client->getCommand('GetObject', [
+                'Bucket' => $this->bucketName,
+                'Key' => $fileName,
+            ]),
+            '+10 minutes'
+        )->getUri();
     }
 
     public function upload($files): array

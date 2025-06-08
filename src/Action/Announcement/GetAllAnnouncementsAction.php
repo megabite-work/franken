@@ -9,13 +9,11 @@ use App\Dto\Announcement\AnnouncementQueryDto;
 use App\Dto\Response\ListResponse;
 use App\Entity\User;
 use App\Repository\AnnouncementRepository;
-use App\Repository\UserFavoriteRepository;
 
 final class GetAllAnnouncementsAction
 {
     public function __construct(
         private AnnouncementRepository $repo,
-        private UserFavoriteRepository $userFavoriteRepo,
     ) {}
 
     public function __invoke(AnnouncementQueryDto $dto, ?User $user = null): ListResponse
@@ -33,7 +31,7 @@ final class GetAllAnnouncementsAction
                 if ($user instanceof User) {
                     $entity->setIsFavorite($user);
                 }
-                $entity = AnnouncementDto::forDashboard($entity);
+                $entity = AnnouncementDto::forListAction($entity);
             });
         }
 

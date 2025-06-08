@@ -56,7 +56,11 @@ security:
     - { path: ^/api/v1/devices$, roles: PUBLIC_ACCESS, methods: ["POST"] }
     - { path: ^/api/v1/currency-rates$, roles: PUBLIC_ACCESS, methods: ["GET"] }
     - { path: ^/api/v1/locations$, roles: PUBLIC_ACCESS, methods: ["GET"] }
-    - { path: ^/api/v1/messages($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - {
+        path: ^/api/v1/messages($|/\d+$),
+        roles: PUBLIC_ACCESS,
+        methods: ["GET"],
+      }
     - { path: ^/api/v1/banners$, roles: PUBLIC_ACCESS, methods: ["GET"] }
     - {
         path: ^/api/v1/categories($|/\d+$),
@@ -64,19 +68,14 @@ security:
         methods: ["GET"],
       }
     - {
-        path: ^/api/v1/real-estate-announcements($|/\d+$),
+        path: ^/api/v1/announcements($|/\d+$),
         roles: PUBLIC_ACCESS,
         methods: ["GET"],
       }
     - {
-        path: ^/api/v1/real-estate-announcements/\d+/contact$,
+        path: ^/api/v1/announcements/\d+/contact$,
         roles: PUBLIC_ACCESS,
         methods: ["POST"],
-      }
-    - {
-        path: ^/api/v1/user-car-announcements($|/\d+$),
-        roles: PUBLIC_ACCESS,
-        methods: ["GET"],
       }
     - {
         path: ^/api/v1/services($|/\d+$),

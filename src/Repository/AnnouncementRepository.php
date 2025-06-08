@@ -34,21 +34,6 @@ class AnnouncementRepository extends ServiceEntityRepository
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
-    public function findAllRealEstateAnnouncementsByQuery(AnnouncementQueryDto $dto): Paginator
-    {
-        $qb = $this->createQueryBuilder('a')
-            ->select('a', 'c', 's', 'u', 'o', 'f')
-            ->join('a.category', 'c')
-            ->join('a.service', 's')
-            ->join('a.user', 'u')
-            ->leftJoin('a.operator', 'o')
-            ->leftJoin('a.favorites', 'f')
-            ->where('a INSTANCE OF App\Entity\RealEstateAnnouncement');
-        $qb = $this->filter($qb, $dto);
-
-        return new Paginator($qb, $dto->page, $dto->perPage);
-    }
-
     public function countByFilter(AnnouncementQueryDto $dto): int
     {
         $qb = $this->createQueryBuilder('a')

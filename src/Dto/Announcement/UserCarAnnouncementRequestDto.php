@@ -119,7 +119,7 @@ final readonly class UserCarAnnouncementRequestDto
             new OA\Property(property: 'url', type: 'string', format: 'uri', description: 'URL of the image', example: 'https://example.com/image.jpg'),
             new OA\Property(property: 'title', type: 'string', nullable: true, description: 'Title of the image', example: 'Main Image'),
         ]))]
-        public ?array $images = [],
+        public ?array $images,
         #[Groups(['create', 'update'])]
         #[OA\Property(type: 'array', items: new OA\Items(type: 'object', properties: [
             new OA\Property(
@@ -151,7 +151,7 @@ final readonly class UserCarAnnouncementRequestDto
                 ),
             ]
         )]
-        public ?array $videos = [],
+        public ?array $videos,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
@@ -167,7 +167,7 @@ final readonly class UserCarAnnouncementRequestDto
             description: 'Price options',
             example: ['Ipoteka', 'Naqd', 'Nasiya']
         )]
-        public ?array $priceOptions = [],
+        public ?array $priceOptions,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
@@ -182,7 +182,7 @@ final readonly class UserCarAnnouncementRequestDto
             items: new OA\Items(type: 'string'),
             example: ['Leather seats', 'Sunroof', 'Bluetooth']
         )]
-        public ?array $details = [],
+        public ?array $details,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\All(
@@ -193,47 +193,47 @@ final readonly class UserCarAnnouncementRequestDto
             groups: ['create', 'update']
         )]
         #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Petrol', 'Electric'])]
-        public ?array $fuelType = [],
+        public ?array $fuelType,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Range(min: 0, max: 1000, groups: ['create', 'update'])]
         #[OA\Property(type: 'number', format: 'float', example: 2.0)]
-        public ?float $engineSize = 0,
+        public ?float $engineSize,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(min: 3, max: 255, groups: ['create', 'update'])]
         #[OA\Property(type: 'string', example: 'V6')]
-        public ?string $engineType = null,
+        public ?string $engineType,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(min: 3, max: 255, groups: ['create', 'update'])]
         #[OA\Property(type: 'string', example: 'Automatic')]
-        public ?string $transmission = null,
+        public ?string $transmission,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(min: 3, max: 255, groups: ['create', 'update'])]
         #[OA\Property(type: 'string', example: 'Sedan')]
-        public ?string $bodyType = null,
+        public ?string $bodyType,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Range(min: 1900, max: 2100, groups: ['create', 'update'])]
         #[OA\Property(type: 'integer', example: 2020)]
-        public ?int $manufacturingYear = null,
+        public ?int $manufacturingYear,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(min: 3, max: 255, groups: ['create', 'update'])]
         #[OA\Property(type: 'string', example: 'Red')]
-        public ?string $color = null,
+        public ?string $color,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(min: 3, max: 255, groups: ['create', 'update'])]
         #[OA\Property(type: 'string', example: 'New')]
-        public ?string $state = null,
+        public ?string $state,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Range(min: 0, max: 1000000, groups: ['create', 'update'])]
         #[OA\Property(type: 'integer', example: 15000)]
-        public ?int $drivenKm = null,
+        public ?int $drivenKm,
         #[Groups(['create', 'update'])]
         #[Assert\Choice(choices: CurrencyRate::CURRENCY_TYPES, groups: ['create', 'update'])]
         public ?string $currency = CurrencyRate::UZS,

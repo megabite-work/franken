@@ -80,4 +80,23 @@ class FileController extends AbstractController
 
         return $this->successResponse($uploadedFiles);
     }
+
+    #[Route('/{fileName}', methods: ['GET'])]
+    public function download(string $fileName): Response
+    {
+        $content = $this->minioService->download($fileName);
+
+        return new Response($content, 200, [
+            'Content-Type' => 'application/octet-stream',
+            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+        ]);
+    }
+
+    #[Route('/{fileName}', methods: ['DELETE'])]
+    public function delete(string $fileName): Response
+    {
+        $this->minioService->deleteFile($fileName);
+
+        return $this->emptyResponse();
+    }
 }

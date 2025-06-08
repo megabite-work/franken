@@ -84,5 +84,7 @@ nelmio_api_doc:
                                     description: An authentication exception occurred.
                             security: []
         admin:
+            path_patterns:
+                - ^/api/admin/
             name_patterns:
                 - ^app_admin_
