@@ -19,7 +19,7 @@ final class GetAllCategoryServicesAction
     {
         $data = $this->repo->findAllByQuery($dto);
 
-        \array_walk_recursive($data, function (&$entity) use ($dto) {
+        \array_walk_recursive($data, function (&$entity) {
             $entity = CategoryServiceEntityDto::fromEntity($entity);
         });
 

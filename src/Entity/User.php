@@ -2,7 +2,6 @@
 
 namespace App\Entity;
 
-use App\Entity\UserCarAnnouncement;
 use App\Entity\UserService;
 use App\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -80,12 +79,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\OneToMany(targetEntity: UserFavorite::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
     private Collection $favorites;
-    
-    #[ORM\OneToMany(targetEntity: RealEstateAnnouncement::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
-    private Collection $realEstateAnnouncements;
 
-    #[ORM\OneToMany(targetEntity: UserCarAnnouncement::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
-    private Collection $userCarAnnouncements;
+    #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
+    private Collection $announcements;
+
+    #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'operator', orphanRemoval: true, cascade: ['remove'])]
+    private Collection $checkedAnnouncements;
 
     #[ORM\OneToMany(targetEntity: UserService::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
     private Collection $userServices;
@@ -102,8 +101,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->userCars = new ArrayCollection();
         $this->realEstates = new ArrayCollection();
         $this->userTransactions = new ArrayCollection();
-        $this->userCarAnnouncements = new ArrayCollection();
-        $this->realEstateAnnouncements = new ArrayCollection();
+        $this->announcements = new ArrayCollection();
+        $this->checkedAnnouncements = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -196,9 +195,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->favorites;
     }
 
-    public function getRealEstateAnnouncements(): Collection
+    public function getAnnouncements(): Collection
     {
-        return $this->realEstateAnnouncements;
+        return $this->announcements;
     }
 
     public function getUserTransactions(): Collection
@@ -216,11 +215,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->balance = $balance;
 
         return $this;
-    }
-
-    public function getUserCarAnnouncements(): Collection
-    {
-        return $this->userCarAnnouncements;
     }
 
     public function getIdentification(): ?Identification
@@ -298,5 +292,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->lastName = $lastName;
 
         return $this;
+    }
+
+    public function getCheckedAnnouncements(): Collection
+    {
+        return $this->checkedAnnouncements;
     }
 }

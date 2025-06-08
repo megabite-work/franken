@@ -35,7 +35,6 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 ->setService($this->em->getReference(Service::class, $item['service']))
                 ->setDetails($item['details'])
                 ->setPriceOptions($item['priceOptions'])
-                ->setSlug($this->generateSlug('I'))
                 ->setFuelType($item['fuelType'])
                 ->setEngineSize($item['engineSize'])
                 ->setEngineType($item['engineType'])
@@ -45,10 +44,11 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 ->setColor($item['color'])
                 ->setState($item['state'])
                 ->setDrivenKm($item['drivenKm'])
-                ->setSendModerationAt(new \DateTimeImmutable());
+                ->setSendModerationAt(new \DateTimeImmutable())
+                ->setSlug('I');
             $clonedEntity = clone $entity;
             $clonedEntity->setService($this->em->getReference(Service::class, 2))
-                ->setSlug($this->generateSlug('S'));
+                ->setSlug('S');
             $manager->persist($entity);
             $manager->persist($clonedEntity);
         }
@@ -260,11 +260,6 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 'drivenKm' => 50_000,
             ],
         ];
-    }
-
-    private function generateSlug(string $key = 'I'): string
-    {
-        return 'A' . $key . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
     }
 
     public function getDependencies(): array

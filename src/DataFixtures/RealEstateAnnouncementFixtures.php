@@ -50,11 +50,11 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 ->setSurroundingObjects($item['surroundingObjects'])
                 ->setPriceOptions($item['priceOptions'])
                 ->setAdditionalFacility($item['additionalFacility'])
-                ->setSlug($this->generateSlug('I'))
+                ->setSlug('I')
                 ->setSendModerationAt(new \DateTimeImmutable());
             $clonedEntity = clone $entity;
             $clonedEntity->setService($this->em->getReference(Service::class, 2))
-                ->setSlug($this->generateSlug('S'));
+                ->setSlug('S');
             $manager->persist($entity);
             $manager->persist($clonedEntity);
         }
@@ -339,11 +339,6 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 'priceOptions' => ['Narxi kelishiladi', 'Boshqa', 'Nasiya savdo', 'Ayirboshlash mumkin'],
             ],
         ];
-    }
-
-    private function generateSlug(string $key = 'I'): string
-    {
-        return 'M' . $key . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
     }
 
     public function getDependencies(): array

@@ -5,13 +5,7 @@ declare(strict_types=1);
 namespace App\Dto\User;
 
 use App\Dto\Identification\IdentificationDto;
-use App\Dto\RealEstateAnnouncement\RealEstateAnnouncementDto;
-use App\Dto\RealEstate\RealEstateDto;
-use App\Dto\UserCarAnnouncement\UserCarAnnouncementDto;
-use App\Dto\UserCar\UserCarDto;
-use App\Dto\UserTransaction\UserTransactionDto;
 use App\Entity\User;
-use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 
 final readonly class UserDto
@@ -41,16 +35,7 @@ final readonly class UserDto
         public ?int $realEstateCount = null,
         #[OA\Property(type: 'integer', example: 2)]
         public ?int $userCarCount = null,
-        #[OA\Property(type: 'integer', example: 2)]
-        public ?int $realEstateAnnouncementCount = null,
-        #[OA\Property(type: 'integer', example: 2)]
-        public ?int $userCarAnnouncementCount = null,
         public ?object $identification = null,
-        public ?array $realEstates = null,
-        public ?array $realEstateAnnouncements = null,
-        public ?array $userCars = null,
-        public ?array $userCarAnnouncements = null,
-        public ?array $userTransactions = null,
     ) {}
 
     public static function fromEntityFull(?User $entity): ?static
@@ -67,11 +52,6 @@ final readonly class UserDto
                 role: $entity->getRole(),
                 bonus: $entity->getBonus(),
                 isIdentified: $entity->isIdentified(),
-                realEstates: RealEstateDto::fromEntities($entity->getRealEstates()->toArray()),
-                realEstateAnnouncements: RealEstateAnnouncementDto::fromEntities($entity->getRealEstateAnnouncements()->toArray()),
-                userCars: UserCarDto::fromEntities($entity->getUserCars()->toArray()),
-                userCarAnnouncements: UserCarAnnouncementDto::fromEntities($entity->getUserCarAnnouncements()->toArray()),
-                userTransactions: UserTransactionDto::fromEntities($entity->getUserTransactions()->toArray()),
                 identification: IdentificationDto::fromEntity($entity->getIdentification()),
             )
             : null;
@@ -94,8 +74,6 @@ final readonly class UserDto
                 identification: IdentificationDto::fromEntity($entity->getIdentification()),
                 realEstateCount: $entity->getRealEstates()->count(),
                 userCarCount: $entity->getUserCars()->count(),
-                realEstateAnnouncementCount: $entity->getRealEstateAnnouncements()->count(),
-                userCarAnnouncementCount: $entity->getUserCarAnnouncements()->count(),
             )
             : null;
     }
@@ -114,12 +92,7 @@ final readonly class UserDto
                 role: $entity->getRole(),
                 bonus: $entity->getBonus(),
                 isIdentified: $entity->isIdentified(),
-                realEstates: RealEstateDto::fromEntities($entity->getRealEstates()->toArray()),
-                realEstateAnnouncements: RealEstateAnnouncementDto::fromEntities($entity->getRealEstateAnnouncements()->toArray()),
-                userCars: UserCarDto::fromEntities($entity->getUserCars()->toArray()),
-                userCarAnnouncements: UserCarAnnouncementDto::fromEntities($entity->getUserCarAnnouncements()->toArray()),
                 identification: IdentificationDto::fromEntity($entity->getIdentification()),
-                userTransactions: null,
             )
             : null;
     }
@@ -139,11 +112,6 @@ final readonly class UserDto
                 bonus: $entity->getBonus(),
                 isIdentified: $entity->isIdentified(),
                 identification: null,
-                realEstates: null,
-                realEstateAnnouncements: null,
-                userCars: null,
-                userCarAnnouncements: null,
-                userTransactions: null,
             )
             : null;
     }
@@ -163,11 +131,6 @@ final readonly class UserDto
                 bonus: null,
                 isIdentified: null,
                 identification: null,
-                realEstates: null,
-                realEstateAnnouncements: null,
-                userCars: null,
-                userCarAnnouncements: null,
-                userTransactions: null,
             )
             : null;
     }
@@ -187,11 +150,6 @@ final readonly class UserDto
                 bonus: null,
                 isIdentified: null,
                 identification: null,
-                realEstates: null,
-                realEstateAnnouncements: null,
-                userCars: null,
-                userCarAnnouncements: null,
-                userTransactions: null,
             )
             : null;
     }
