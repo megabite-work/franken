@@ -27,7 +27,6 @@ parameters:
     clientId: "%env(MYID_CLIENT_ID)%"
     hashId: "%env(MYID_CLIENT_SDK_HASH_ID)%"
     hash: "%env(MYID_CLIENT_SDK_HASH)%"
-    
 
 services:
   _defaults:
@@ -54,6 +53,8 @@ services:
     bind:
       $allowedRoles:
         - !php/const App\Entity\User::ROLE_USER
+        - !php/const App\Entity\User::ROLE_ADMIN
+        - !php/const App\Entity\User::ROLE_OPERATOR
   admin_user_provider:
     class: App\Security\UserProvider
     bind:

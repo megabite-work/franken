@@ -88,3 +88,66 @@ nelmio_api_doc:
                 - ^/api/admin/
             name_patterns:
                 - ^app_admin_
+            documentation:
+                paths:
+                    /api/auth/login:
+                        post:
+                            tags:
+                                - Authorization
+                            summary: Login into the api
+                            requestBody:
+                                content:
+                                    application/json:
+                                        schema:
+                                            type: object
+                                            properties:
+                                                login:
+                                                    type: string
+                                                password:
+                                                    type: string
+                            responses:
+                                "200":
+                                    description: OK
+                                    content:
+                                        application/json:
+                                            schema:
+                                                type: object
+                                                properties:
+                                                    token:
+                                                        type: string
+                                                    refresh_token:
+                                                        type: string
+                                "401":
+                                    description: Invalid credentials
+                                "400":
+                                    description: Invalid JSON.
+                            security: []
+
+                    /api/auth/refresh-token:
+                        post:
+                            tags:
+                                - Authorization
+                            summary: Login into the api by refresh token
+                            requestBody:
+                                content:
+                                    application/json:
+                                        schema:
+                                            type: object
+                                            properties:
+                                                refresh_token:
+                                                    type: string
+                            responses:
+                                "200":
+                                    description: OK
+                                    content:
+                                        application/json:
+                                            schema:
+                                                type: object
+                                                properties:
+                                                    token:
+                                                        type: string
+                                                    refresh_token:
+                                                        type: string
+                                "401":
+                                    description: An authentication exception occurred.
+                            security: []
