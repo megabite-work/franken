@@ -13,10 +13,14 @@ use App\Entity\User;
 use App\Validator\Exists;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 final readonly class AnnouncementQueryDto
 {
     public function __construct(
+        #[Groups(['admin'])]
+        #[Assert\Choice(choices: Announcement::TYPES, groups: ['admin'])]
+        public ?string $type = null,
         #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\All(
             constraints: [
@@ -81,7 +85,7 @@ final readonly class AnnouncementQueryDto
                 new Assert\Type('string', groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])
             ],
             groups: ['estate', 'car', 'client', 'admin', 'create', 'update']
-            )]
+        )]
         public ?array $priceOptions = null,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[Assert\Type(type: 'numeric', groups: ['estate', 'car', 'client', 'admin'])]
@@ -131,6 +135,9 @@ final readonly class AnnouncementQueryDto
         public ?array $buildingMaterials = null,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         public bool $count = false,
+        #[Groups(['car', 'client', 'admin', 'create', 'update'])]
+        #[Assert\Positive(groups: ['car', 'client', 'admin', 'create', 'update'])]
+        public ?int $manufacturingYear = null,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[Assert\Positive(groups: ['estate', 'car', 'client', 'admin'])]
         public int $page = 1,
@@ -155,5 +162,20 @@ final readonly class AnnouncementQueryDto
         }
 
         return $dto;
+    }
+
+    #[Assert\Callback(groups: ['car', 'client', 'admin', 'create', 'update'])]
+    public function validateManufacturingYear(ExecutionContextInterface $context): void
+    {
+        if ($this->manufacturingYear === null) {
+            return;
+        }
+
+        $currentYear = (int) date('Y');
+        if ($this->manufacturingYear < 1900 || $this->manufacturingYear > $currentYear) {
+            $context->buildViolation("Manufacturing year must be between 1900 and $currentYear.")
+                ->atPath('manufacturingYear')
+                ->addViolation();
+        }
     }
 }

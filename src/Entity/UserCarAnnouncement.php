@@ -10,6 +10,22 @@ use Doctrine\ORM\Mapping as ORM;
 class UserCarAnnouncement extends Announcement
 {
     public const SLUG_KEY = 'A';
+    public const FUEL_TYPE_GBASPG = 'ГБАСПГ';
+    public const FUEL_TYPE_GBASNG = 'ГБАСНГ';
+    public const FUEL_TYPE_DIESEL = 'Дизель';
+    public const FUEL_TYPE_BENZIN = 'Бензин';
+    public const FUEL_TYPE_ELECTRIC = 'Электро';
+    public const AUTO_TYPE_BUS = 1;
+    public const AUTO_TYPE_CAR = 2;
+    public const AUTO_TYPE_TRAILER = 3;
+    public const AUTO_TYPE_MOTORCYCLE = 4;
+    public const AUTO_TYPE_ELECTRIC = 5;
+    public const AUTO_TYPE_TRUCK = 6;
+    public const AUTO_TYPE_MINIBUS = 7;
+    public const AUTO_TYPE_SPECIAL = 8;
+    public const AUTO_TYPE_OTHER = 9;
+    public const AUTO_TYPE_CARGO_AND_PASSENGER = 10;
+    public const AUTO_TYPE_SEMITRAILER = 11;
     
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $fuelType = null;

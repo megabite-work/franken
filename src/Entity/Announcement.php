@@ -17,8 +17,8 @@ use Gedmo\Timestampable\Traits\TimestampableEntity;
 #[ORM\InheritanceType('SINGLE_TABLE')]
 #[ORM\DiscriminatorColumn(name: 'discriminator', type: 'string')]
 #[ORM\DiscriminatorMap([
-    'estate' => RealEstateAnnouncement::class,
-    'car' => UserCarAnnouncement::class,
+    Announcement::TYPE_ESTATE => RealEstateAnnouncement::class,
+    Announcement::TYPE_CAR => UserCarAnnouncement::class,
 ])]
 #[Gedmo\SoftDeleteable]
 abstract class Announcement
@@ -46,6 +46,9 @@ abstract class Announcement
     ];
     public const VIEW_CONTACT_SERVICE_KEY = 'ACV';
     public const DEFAULT_EXPIRED_DAYS = 10;
+    public const TYPE_ESTATE = 'estate';
+    public const TYPE_CAR = 'car';
+    public const TYPES = [self::TYPE_ESTATE, self::TYPE_CAR];
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -496,8 +499,8 @@ abstract class Announcement
     public function getType(): string
     {
         return match (true) {
-            $this instanceof RealEstateAnnouncement => 'estate',
-            $this instanceof UserCarAnnouncement => 'car',
+            $this instanceof RealEstateAnnouncement => Announcement::TYPE_ESTATE,
+            $this instanceof UserCarAnnouncement => Announcement::TYPE_CAR,
             default => 'unknown',
         };
     }
