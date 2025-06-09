@@ -132,6 +132,12 @@ final readonly class AnnouncementDto
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[OA\Property(type: 'array', items: new OA\Items(type: 'object', ref: new Model(type: AnnouncementHistoryDto::class)))]
         public ?array $histories,
+        #[Groups(['estate', 'car', 'client', 'admin'])]
+        #[OA\Property(type: 'integer', example: 100)]
+        public ?int $accessCount,
+        #[Groups(['estate', 'car', 'client', 'admin'])]
+        #[OA\Property(type: 'integer', example: 100)]
+        public ?int $percentage,
         #[Groups(['client', 'admin'])]
         #[OA\Property(type: 'float', example: 100.5)]
         public ?float $area,
@@ -247,6 +253,8 @@ final readonly class AnnouncementDto
                 floor: $entity->getFloor(),
                 roomCount: $entity->getRoomCount(),
                 category: CategoryDto::fromEntity($entity->getCategory()),
+                percentage: $entity->getHistories()->last()->getPercentage(),
+                accessCount: $entity->getAnnouncementAccesses()->count(),
                 service: null,
                 status: null,
                 statusName: null,
@@ -313,6 +321,8 @@ final readonly class AnnouncementDto
                 state: $entity->getState(),
                 drivenKm: $entity->getDrivenKm(),
                 category: CategoryDto::fromEntity($entity->getCategory()),
+                percentage: $entity->getHistories()->last()->getPercentage(),
+                accessCount: $entity->getAnnouncementAccesses()->count(),
                 area: null,
                 floorCount: null,
                 floor: null,
@@ -385,6 +395,8 @@ final readonly class AnnouncementDto
                 equipment: $entity->getEquipment(),
                 category: CategoryDto::fromEntity($entity->getCategory()),
                 user: UserDto::forShowContact($entity->getUser()),
+                percentage: $entity->getHistories()->last()->getPercentage(),
+                accessCount: $entity->getAnnouncementAccesses()->count(),
                 status: null,
                 statusName: null,
                 createdAt: null,
@@ -439,6 +451,8 @@ final readonly class AnnouncementDto
                 drivenKm: $entity->getDrivenKm(),
                 category: CategoryDto::fromEntity($entity->getCategory()),
                 user: UserDto::forShowContact($entity->getUser()),
+                percentage: $entity->getHistories()->last()->getPercentage(),
+                accessCount: $entity->getAnnouncementAccesses()->count(),
                 area: null,
                 surroundingObjects: null,
                 infrastructures: null,
@@ -490,6 +504,8 @@ final readonly class AnnouncementDto
                 service: ServiceDto::forAnnouncementDashboard($entity->getService()),
                 operator: UserDto::fromOperator($entity->getOperator()),
                 histories: AnnouncementHistoryDto::fromEntities($entity->getHistories()->toArray()),
+                percentage: $entity->getHistories()->last()->getPercentage(),
+                accessCount: $entity->getAnnouncementAccesses()->count(),
                 price: null,
                 currency: null,
                 images: null,
@@ -528,6 +544,141 @@ final readonly class AnnouncementDto
                 color: null,
                 state: null,
                 drivenKm: null,
+            )
+            : null;
+    }
+
+    public static function forDashboardShowdAction(?Announcement $entity): ?static
+    {
+        return match (true) {
+            $entity instanceof RealEstateAnnouncement => self::forEstateDashboardShowAction($entity),
+            $entity instanceof UserCarAnnouncement => self::forCarDashboardShowAction($entity),
+            default => null,
+        };
+    }
+
+    public static function forEstateDashboardShowAction(?RealEstateAnnouncement $entity): ?static
+    {
+        return $entity
+            ? new static(
+                id: $entity->getId(),
+                slug: $entity->getSlug(),
+                price: $entity->getPrice(),
+                currency: $entity->getCurrency(),
+                images: $entity->getImages(),
+                videos: $entity->getVideos(),
+                address: $entity->getAddress(),
+                location: $entity->getLocation(),
+                views: $entity->getViews(),
+                acceptedAt: $entity->getAcceptedAt(),
+                isFavorite: $entity->isFavorite(),
+                hasUserAnnouncementAccess: $entity->hasUserAnnouncementAccess(),
+                priceOptions: $entity->getPriceOptions(),
+                details: $entity->getDetails(),
+                area: $entity->getArea(),
+                surroundingObjects: $entity->getSurroundingObjects(),
+                infrastructures: $entity->getInfrastructures(),
+                additionalFacility: $entity->getAdditionalFacility(),
+                planningImage: $entity->getPlanningImage(),
+                floorCount: $entity->getFloorCount(),
+                floor: $entity->getFloor(),
+                roomCount: $entity->getRoomCount(),
+                gateCount: $entity->getGateCount(),
+                landArea: $entity->getLandArea(),
+                bussinessType: $entity->getBussinessType(),
+                buildingMaterials: $entity->getBuildingMaterials(),
+                buildingStyle: $entity->getBuildingStyle(),
+                homeDetails: $entity->getHomeDetails(),
+                homePlan: $entity->getHomePlan(),
+                equipment: $entity->getEquipment(),
+                category: CategoryDto::fromEntity($entity->getCategory()),
+                user: UserDto::forShowContact($entity->getUser()),
+                status: $entity->getStatus(),
+                statusName: $entity->getStatusName(),
+                createdAt: $entity->getCreatedAt(),
+                service: null,
+                operator: null,
+                isReposition: $entity->isReposition(),
+                sendModerationAt: $entity->getSendModerationAt(),
+                expiredAt: $entity->getExpiredAt(),
+                topExpiredAt: $entity->getTopExpiredAt(),
+                stoppedAt: $entity->getStoppedAt(),
+                deletedAt: $entity->getDeletedAt(),
+                histories: AnnouncementHistoryDto::fromEntities($entity->getHistories()->toArray()),
+                percentage: $entity->getHistories()->last()->getPercentage(),
+                accessCount: $entity->getAnnouncementAccesses()->count(),
+                fuelType: null,
+                engineSize: null,
+                engineType: null,
+                transmission: null,
+                bodyType: null,
+                manufacturingYear: null,
+                color: null,
+                state: null,
+                drivenKm: null,
+            )
+            : null;
+    }
+
+    public static function forCarDashboardShowAction(?UserCarAnnouncement $entity): ?static
+    {
+        return $entity
+            ? new static(
+                id: $entity->getId(),
+                slug: $entity->getSlug(),
+                price: $entity->getPrice(),
+                currency: $entity->getCurrency(),
+                images: $entity->getImages(),
+                videos: $entity->getVideos(),
+                address: $entity->getAddress(),
+                location: $entity->getLocation(),
+                views: $entity->getViews(),
+                acceptedAt: $entity->getAcceptedAt(),
+                isFavorite: $entity->isFavorite(),
+                hasUserAnnouncementAccess: $entity->hasUserAnnouncementAccess(),
+                priceOptions: $entity->getPriceOptions(),
+                details: $entity->getDetails(),
+                fuelType: $entity->getFuelType(),
+                engineSize: $entity->getEngineSize(),
+                engineType: $entity->getEngineType(),
+                transmission: $entity->getTransmission(),
+                bodyType: $entity->getBodyType(),
+                manufacturingYear: $entity->getManufacturingYear(),
+                color: $entity->getColor(),
+                state: $entity->getState(),
+                drivenKm: $entity->getDrivenKm(),
+                category: CategoryDto::fromEntity($entity->getCategory()),
+                user: UserDto::forShowContact($entity->getUser()),
+                status: $entity->getStatus(),
+                statusName: $entity->getStatusName(),
+                createdAt: $entity->getCreatedAt(),
+                isReposition: $entity->isReposition(),
+                sendModerationAt: $entity->getSendModerationAt(),
+                expiredAt: $entity->getExpiredAt(),
+                topExpiredAt: $entity->getTopExpiredAt(),
+                stoppedAt: $entity->getStoppedAt(),
+                deletedAt: $entity->getDeletedAt(),
+                histories: AnnouncementHistoryDto::fromEntities($entity->getHistories()->toArray()),
+                percentage: $entity->getHistories()->last()->getPercentage(),
+                accessCount: $entity->getAnnouncementAccesses()->count(),
+                area: null,
+                surroundingObjects: null,
+                infrastructures: null,
+                additionalFacility: null,
+                planningImage: null,
+                floorCount: null,
+                floor: null,
+                roomCount: null,
+                gateCount: null,
+                landArea: null,
+                bussinessType: null,
+                buildingMaterials: null,
+                buildingStyle: null,
+                homeDetails: null,
+                homePlan: null,
+                equipment: null,
+                service: null,
+                operator: null,
             )
             : null;
     }

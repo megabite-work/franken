@@ -24,10 +24,13 @@ class AnnouncementRepository extends ServiceEntityRepository
     public function findAllByQuery(AnnouncementQueryDto $dto): Paginator
     {
         $qb = $this->createQueryBuilder('a')
-            ->select('a', 'c', 's', 'u', 'o')
+            ->select('a', 'c', 's', 'u', 'o', 'f', 'ac', 'h')
             ->join('a.category', 'c')
             ->join('a.service', 's')
             ->join('a.user', 'u')
+            ->leftJoin('a.favorites', 'f')
+            ->leftJoin('a.announcementAccesses', 'ac')
+            ->leftJoin('a.histories', 'h')
             ->leftJoin('a.operator', 'o');
         $qb = $this->filter($qb, $dto);
 
@@ -56,7 +59,7 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     public function findById(int $id): ?Announcement
     {
-        $dql = 'SELECT a, c, s, u, o, f, ac
+        $dql = 'SELECT a, c, s, u, o, f, ac, h
             FROM App\Entity\Announcement a
             JOIN a.category c
             JOIN a.service s
@@ -64,6 +67,7 @@ class AnnouncementRepository extends ServiceEntityRepository
             LEFT JOIN a.operator o
             LEFT JOIN a.favorites f
             LEFT JOIN a.announcementAccesses ac
+            LEFT JOIN a.histories h
             WHERE a.id = :id';
 
         return $this->getEntityManager()

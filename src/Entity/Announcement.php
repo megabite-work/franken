@@ -322,12 +322,12 @@ abstract class Announcement
         return $this;
     }
 
-    public function getIsReposition(): bool
+    public function isReposition(): bool
     {
         return $this->isReposition;
     }
 
-    public function setIsReposition(bool $isReposition): static
+    public function setReposition(bool $isReposition): static
     {
         $this->isReposition = $isReposition;
 
