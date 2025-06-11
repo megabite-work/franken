@@ -18,9 +18,9 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
 final readonly class AnnouncementQueryDto
 {
     public function __construct(
-        #[Groups(['admin'])]
+        #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\Choice(choices: Announcement::TYPES, groups: ['admin'])]
-        public ?string $type = null,
+        public ?string $discriminator = null,
         #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\All(
             constraints: [

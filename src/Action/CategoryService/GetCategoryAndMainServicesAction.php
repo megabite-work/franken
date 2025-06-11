@@ -23,19 +23,21 @@ final class GetCategoryAndMainServicesAction
         $categoryServices = $this->repo->findMainServices();
         $data = [];
 
-        foreach ($categoryServices as $categoryService) {
+        foreach ($categoryServices as $key => $categoryService) {
             $count = 0;
             $categoryKey = $categoryService->getCategory()->getTitle()['uz'] === 'Transport' ? Announcement::TYPE_CAR : Announcement::TYPE_ESTATE;
             $serviceKey = $categoryService->getService()->getKey() === 'I' ? 'rent' : 'sale';
 
             if ($categoryService->isActive()) {
-                $entityName = $categoryKey === Announcement::TYPE_CAR ? UserCarAnnouncement::class : RealEstateAnnouncement::class;
+                $discriminator = $categoryKey === Announcement::TYPE_CAR ? UserCarAnnouncement::class : RealEstateAnnouncement::class;
                 $count = $this->em
-                    ->getRepository($entityName)
-                    ->getCountByServiceId($categoryService->getService()->getId());
+                    ->getRepository(Announcement::class)
+                    ->getCountByServiceId($categoryService->getService()->getId(), $discriminator);
             }
-
-            $data[$categoryKey][$serviceKey] = ['count' => $count, 'isActive' => $categoryService->isActive()];
+            if (!isset($data[$categoryKey])) {
+                $data[$categoryKey] = ['category_id' => $categoryService->getCategory()->getId()];
+            }
+            $data[$categoryKey][$serviceKey] = ['service_id' => $categoryService->getService()->getId(), 'count' => $count, 'isActive' => $categoryService->isActive()];
         }
 
         return MainPageDto::fromArray($data);

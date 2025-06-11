@@ -521,4 +521,11 @@ abstract class Announcement
 
         return $this;
     }
+
+    public function getPercentage()
+    {
+        return $this->getHistories()->count()
+            ? $this->getHistories()->last()?->getPercentage()
+            : 0;
+    }
 }

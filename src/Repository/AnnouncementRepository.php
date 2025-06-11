@@ -7,6 +7,7 @@ use App\Dto\Announcement\AnnouncementQueryDto;
 use App\Entity\Announcement;
 use App\Entity\CurrencyRate;
 use App\Entity\UserFavorite;
+use App\Exception\ErrorException;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -46,9 +47,9 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->join('a.user', 'u')
             ->leftJoin('a.operator', 'o');
 
-        if ($dto->type && $dto->type === Announcement::TYPE_ESTATE) {
+        if ($dto->discriminator && $dto->discriminator === Announcement::TYPE_ESTATE) {
             $qb->andWhere('a INSTANCE OF App\Entity\RealEstateAnnouncement');
-        } else if ($dto->type && $dto->type === Announcement::TYPE_CAR) {
+        } else if ($dto->discriminator && $dto->discriminator === Announcement::TYPE_CAR) {
             $qb->andWhere('a INSTANCE OF App\Entity\UserCarAnnouncement');
         }
 
@@ -101,12 +102,12 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    public function getCountByServiceId(int $serviceId): int
+    public function getCountByServiceId(int $serviceId, $discriminator): int
     {
         $dql = 'SELECT COUNT(a.id)
             FROM App\Entity\Announcement a
             JOIN a.service s
-            WHERE s.id = :serviceId';
+            WHERE s.id = :serviceId AND a INSTANCE OF ' . $discriminator;
 
         return $this->getEntityManager()
             ->createQuery($dql)
@@ -116,9 +117,9 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, AnnouncementQueryDto $dto): QueryBuilder
     {
-        if ($dto->type && $dto->type === Announcement::TYPE_ESTATE) {
+        if ($dto->discriminator && $dto->discriminator === Announcement::TYPE_ESTATE) {
             $qb->andWhere('a INSTANCE OF App\Entity\RealEstateAnnouncement');
-        } else if ($dto->type && $dto->type === Announcement::TYPE_CAR) {
+        } else if ($dto->discriminator && $dto->discriminator === Announcement::TYPE_CAR) {
             $qb->andWhere('a INSTANCE OF App\Entity\UserCarAnnouncement');
         }
         if ($dto->userId) {
