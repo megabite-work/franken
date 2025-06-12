@@ -7,7 +7,6 @@ use App\Dto\Announcement\AnnouncementQueryDto;
 use App\Entity\Announcement;
 use App\Entity\CurrencyRate;
 use App\Entity\UserFavorite;
-use App\Exception\ErrorException;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -25,14 +24,14 @@ class AnnouncementRepository extends ServiceEntityRepository
     public function findAllByQuery(AnnouncementQueryDto $dto): Paginator
     {
         $qb = $this->createQueryBuilder('a')
-            ->select('a', 'c', 's', 'u', 'o', 'f', 'ac', 'h')
+            ->select('a', 'c', 's', 'u', 'm', 'f', 'ac', 'h')
             ->join('a.category', 'c')
             ->join('a.service', 's')
             ->join('a.user', 'u')
             ->leftJoin('a.favorites', 'f')
             ->leftJoin('a.announcementAccesses', 'ac')
             ->leftJoin('a.histories', 'h')
-            ->leftJoin('a.operator', 'o');
+            ->leftJoin('a.moderator', 'm');
         $qb = $this->filter($qb, $dto);
 
         return new Paginator($qb, $dto->page, $dto->perPage);
@@ -45,7 +44,7 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->join('a.category', 'c')
             ->join('a.service', 's')
             ->join('a.user', 'u')
-            ->leftJoin('a.operator', 'o');
+            ->leftJoin('a.moderator', 'm');
 
         if ($dto->discriminator && $dto->discriminator === Announcement::TYPE_ESTATE) {
             $qb->andWhere('a INSTANCE OF App\Entity\RealEstateAnnouncement');
@@ -60,12 +59,12 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     public function findById(int $id): ?Announcement
     {
-        $dql = 'SELECT a, c, s, u, o, f, ac, h
+        $dql = 'SELECT a, c, s, u, m, f, ac, h
             FROM App\Entity\Announcement a
             JOIN a.category c
             JOIN a.service s
             JOIN a.user u
-            LEFT JOIN a.operator o
+            LEFT JOIN a.moderator m
             LEFT JOIN a.favorites f
             LEFT JOIN a.announcementAccesses ac
             LEFT JOIN a.histories h
@@ -125,6 +124,10 @@ class AnnouncementRepository extends ServiceEntityRepository
         if ($dto->userId) {
             $qb->andWhere('u.id = :userId')
                 ->setParameter('userId', $dto->userId);
+        }
+        if ($dto->moderatorId) {
+            $qb->andWhere('m.id = :moderatorId')
+                ->setParameter('moderatorId', $dto->moderatorId);
         }
         if ($dto->categoryIds) {
             $qb->andWhere('c.id IN (:categoryIds)')
@@ -227,7 +230,7 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->join('a.category', 'c')
             ->join('a.service', 's')
             ->join('a.user', 'u')
-            ->leftJoin('a.operator', 'o')
+            ->leftJoin('a.moderator', 'm')
             ->where('a.createdAt >= :createdAt')
             ->setParameter('createdAt', $userFavorite->getUpdatedAt());
         $dto = AnnouncementQueryDto::fromArray($userFavorite->getFilter());

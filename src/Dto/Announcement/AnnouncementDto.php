@@ -122,7 +122,7 @@ final readonly class AnnouncementDto
         public ?object $category,
         #[Groups(['admin', 'car', 'estate'])]
         #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
-        public ?object $operator,
+        public ?object $moderator,
         #[Groups(['admin', 'car', 'estate'])]
         #[OA\Property(type: 'string', example: Announcement::TYPE_CAR)]
         public ?string $discriminator,
@@ -279,7 +279,7 @@ final readonly class AnnouncementDto
                 createdAt: null,
                 user: null,
                 hasUserAnnouncementAccess: null,
-                operator: null,
+                moderator: null,
                 isReposition: null,
                 sendModerationAt: null,
                 expiredAt: null,
@@ -352,7 +352,7 @@ final readonly class AnnouncementDto
                 isReposition: null,
                 user: null,
                 service: null,
-                operator: null,
+                moderator: null,
                 createdAt: null,
                 sendModerationAt: null,
                 expiredAt: null,
@@ -407,7 +407,7 @@ final readonly class AnnouncementDto
                 statusName: null,
                 createdAt: null,
                 service: null,
-                operator: null,
+                moderator: null,
                 isReposition: null,
                 sendModerationAt: null,
                 expiredAt: null,
@@ -480,7 +480,7 @@ final readonly class AnnouncementDto
                 statusName: null,
                 createdAt: null,
                 service: null,
-                operator: null,
+                moderator: null,
                 isReposition: null,
                 sendModerationAt: null,
                 expiredAt: null,
@@ -509,7 +509,7 @@ final readonly class AnnouncementDto
                 deletedAt: $entity->getDeletedAt(),
                 category: CategoryDto::fromEntityWithParent($entity->getCategory()),
                 service: ServiceDto::forAnnouncementDashboard($entity->getService()),
-                operator: UserDto::fromOperator($entity->getOperator()),
+                moderator: UserDto::frommoderator($entity->getModerator()),
                 histories: AnnouncementHistoryDto::fromEntities($entity->getHistories()->toArray()),
                 percentage: $entity->getPercentage(),
                 accessCount: $entity->getAnnouncementAccesses()->count(),
@@ -615,7 +615,7 @@ final readonly class AnnouncementDto
                 accessCount: $entity->getAnnouncementAccesses()->count(),
                 discriminator: Announcement::TYPE_ESTATE,
                 service: null,
-                operator: null,
+                moderator: null,
                 fuelType: null,
                 engineSize: null,
                 engineType: null,
@@ -688,7 +688,7 @@ final readonly class AnnouncementDto
                 homePlan: null,
                 equipment: null,
                 service: null,
-                operator: null,
+                moderator: null,
             )
             : null;
     }

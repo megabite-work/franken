@@ -125,7 +125,7 @@ abstract class Announcement
     protected ?Service $service = null;
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'checkedAnnouncements')]
-    protected ?User $operator = null;
+    protected ?User $moderator = null;
 
     #[ORM\OneToMany(targetEntity: AnnouncementHistory::class, mappedBy: 'announcement', orphanRemoval: true, cascade: ['remove'])]
     protected Collection $histories;
@@ -310,14 +310,14 @@ abstract class Announcement
 
     abstract public function setSlug(?string $key): static;
 
-    public function getOperator(): ?User
+    public function getModerator(): ?User
     {
-        return $this->operator;
+        return $this->moderator;
     }
 
-    public function setOperator(?User $operator): static
+    public function setModerator(?User $moderator): static
     {
-        $this->operator = $operator;
+        $this->moderator = $moderator;
 
         return $this;
     }

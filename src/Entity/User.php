@@ -22,7 +22,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     use SoftDeleteableEntity;
 
     public const ROLE_USER = 'ROLE_USER';
-    public const ROLE_OPERATOR = 'ROLE_OPERATOR';
+    public const ROLE_MODERATOR = 'ROLE_MODERATOR';
     public const ROLE_ADMIN = 'ROLE_ADMIN';
     public const LANGUAGE_UZBEK_LATIN = 'uz';
     public const LANGUAGE_UZBEK_CYRILLIC = 'uzc';
@@ -83,7 +83,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
     private Collection $announcements;
 
-    #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'operator', orphanRemoval: true, cascade: ['remove'])]
+    #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'moderator', orphanRemoval: true, cascade: ['remove'])]
     private Collection $checkedAnnouncements;
 
     #[ORM\OneToMany(targetEntity: UserService::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]

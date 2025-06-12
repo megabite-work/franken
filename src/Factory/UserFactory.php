@@ -33,11 +33,11 @@ final class UserFactory extends PersistentProxyObjectFactory
         ]);
     }
 
-    public function operator(): self
+    public function moderator(): self
     {
         return $this->with([
-            'username' => 'operator',
-            'role' => User::ROLE_OPERATOR,
+            'username' => 'moderator',
+            'role' => User::ROLE_MODERATOR,
             'phone' => "+998991234567",
             'balance' => 0,
         ]);

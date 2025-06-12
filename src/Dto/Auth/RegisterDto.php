@@ -27,9 +27,9 @@ final readonly class RegisterDto
         #[Assert\Length(min: 3, max: 60, groups: ['client', 'admin'])]
         #[OA\Property(type: 'string', example: 'lastName')]
         public string $lastName,
-        #[Groups(['client', 'admin'])]
-        #[Assert\NotBlank(groups: ['client', 'admin'])]
-        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14})$/', groups: ['client', 'admin'])]
+        #[Groups(['client'])]
+        #[Assert\NotBlank(groups: ['client'])]
+        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14})$/', groups: ['client'])]
         #[OA\Property(type: 'string', example: '+998901234567')]
         public string $phone,
         #[Groups(['client', 'admin'])]
@@ -67,8 +67,8 @@ final readonly class RegisterDto
         public ?string $lang = User::LANGUAGE_UZBEK_LATIN,
         #[Groups(['admin'])]
         #[Assert\NotBlank(groups: ['admin'])]
-        #[Assert\Choice(choices: [User::ROLE_ADMIN, User::ROLE_OPERATOR], groups: ['admin'])]
-        #[OA\Property(type: 'string', example: User::ROLE_OPERATOR)]
-        public ?string $role = User::ROLE_OPERATOR,
+        #[Assert\Choice(choices: [User::ROLE_ADMIN, User::ROLE_MODERATOR], groups: ['admin'])]
+        #[OA\Property(type: 'string', example: User::ROLE_MODERATOR)]
+        public ?string $role = User::ROLE_MODERATOR,
     ) {}
 }

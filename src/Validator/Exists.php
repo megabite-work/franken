@@ -13,8 +13,8 @@ class Exists extends Constraint
     public array $conditions = [];
 
     /*     conditions: [
-        'price' => ['operator' => '>', 'value' => 100],
-        'status' => ['operator' => '=', 'value' => 'active'],
+        'price' => ['moderator' => '>', 'value' => 100],
+        'status' => ['moderator' => '=', 'value' => 'active'],
     ], */
 
     public function __construct(

@@ -35,6 +35,9 @@ final readonly class AnnouncementQueryDto
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[Exists(User::class)]
         public ?int $userId = null,
+        #[Groups(['estate', 'car', 'admin'])]
+        #[Exists(User::class)]
+        public ?int $moderatorId = null,
         #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\Length(min: 3, max: 4, groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\Choice(choices: ['ASC', 'DESC'], groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]

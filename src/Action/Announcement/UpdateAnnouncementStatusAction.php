@@ -21,7 +21,7 @@ final class UpdateAnnouncementStatusAction
         private AnnouncementRepository $repo,
     ) {}
 
-    public function __invoke(int $id, UpdateAnnouncementStatusDto $dto, ?User $operator = null): void
+    public function __invoke(int $id, UpdateAnnouncementStatusDto $dto, ?User $moderator = null): void
     {
         $announcement = $this->repo->findById($id);
         $user = $announcement->getUser();
@@ -85,7 +85,7 @@ final class UpdateAnnouncementStatusAction
             $announcement->setDeletedAt(new \DateTime());
         } elseif ($dto->status === Announcement::STATUS_ACTIVE && $announcement->getStatus() === Announcement::STATUS_NOT_ACTIVE) {
             $announcement->setStoppedAt(null);
-        } elseif ($operator) {
+        } elseif ($moderator) {
             $userTransactions = $this->em
                 ->getRepository(UserTransaction::class)
                 ->findBy([
@@ -100,7 +100,7 @@ final class UpdateAnnouncementStatusAction
                     'announcement' => $announcement,
                     'endedAt' => null,
                 ]);
-            $announcement->setMessage($dto->message)->setOperator($operator);
+            $announcement->setMessage($dto->message)->setModerator($moderator);
 
             if ($dto->status === Announcement::STATUS_ACCEPTED && $announcement->getStatus() === Announcement::STATUS_SENT_TO_MODERATION) {
                 $announcement->setAcceptedAt(new \DateTimeImmutable());

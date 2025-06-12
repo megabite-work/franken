@@ -135,7 +135,7 @@ final readonly class UserDto
             : null;
     }
 
-    public static function fromOperator(?User $entity): ?static
+    public static function fromModerator(?User $entity): ?static
     {
         return $entity
             ? new static(

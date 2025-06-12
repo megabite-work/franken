@@ -54,10 +54,10 @@ services:
       $allowedRoles:
         - !php/const App\Entity\User::ROLE_USER
         - !php/const App\Entity\User::ROLE_ADMIN
-        - !php/const App\Entity\User::ROLE_OPERATOR
+        - !php/const App\Entity\User::ROLE_MODERATOR
   admin_user_provider:
     class: App\Security\UserProvider
     bind:
       $allowedRoles:
         - !php/const App\Entity\User::ROLE_ADMIN
-        - !php/const App\Entity\User::ROLE_OPERATOR
+        - !php/const App\Entity\User::ROLE_MODERATOR

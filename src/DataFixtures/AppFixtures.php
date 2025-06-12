@@ -13,7 +13,7 @@ class AppFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         UserFactory::new()->admin()->create();
-        UserFactory::new()->operator()->create();
+        UserFactory::new()->moderator()->create();
         UserFactory::new()->create(
             [
                 'phone' => "+998911234567",

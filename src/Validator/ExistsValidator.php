@@ -23,8 +23,8 @@ class ExistsValidator extends ConstraintValidator
             ->setParameter('value', $value);
 
         foreach ($constraint->conditions as $field => $condition) {
-            if (is_array($condition) && isset($condition['operator'], $condition['value'])) {
-                $qb->andWhere("e.$field {$condition['operator']} :$field")
+            if (is_array($condition) && isset($condition['moderator'], $condition['value'])) {
+                $qb->andWhere("e.$field {$condition['moderator']} :$field")
                     ->setParameter($field, $condition['value']);
             } else {
                 continue;

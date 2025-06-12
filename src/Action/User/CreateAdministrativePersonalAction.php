@@ -20,14 +20,15 @@ final class CreateAdministrativePersonalAction
     public function __invoke(RegisterDto $dto): UserDto
     {
         $user = (new User())
-            ->setPhone($dto->phone)
             ->setUsername($dto->username)
+            ->setFirstName($dto->firstName)
+            ->setLastName($dto->lastName)
             ->setLang($dto->lang)
             ->setRole($dto->role);
         $user->setPassword($this->passwordHasher->hashPassword($user, $dto->password));
         $this->em->persist($user);
         $this->em->flush();
 
-        return UserDto::fromOperator($user);
+        return UserDto::fromModerator($user);
     }
 }
