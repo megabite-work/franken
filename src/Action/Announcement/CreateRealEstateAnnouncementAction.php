@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Action\Announcement;
 
 use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
+use App\Action\Message\AssignFileToTargetAction;
 use App\Dto\Announcement\AnnouncementDto;
 use App\Dto\Announcement\RealEstateAnnouncementRequestDto;
+use App\Entity\Announcement;
 use App\Entity\Category;
+use App\Entity\File;
 use App\Entity\RealEstate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
@@ -18,7 +21,8 @@ final class CreateRealEstateAnnouncementAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction
+        private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction,
+        private AssignFileToTargetAction $assignFileToTargetAction
     ) {}
 
     public function __invoke(RealEstateAnnouncementRequestDto $dto, User $user): AnnouncementDto
@@ -26,7 +30,7 @@ final class CreateRealEstateAnnouncementAction
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
         $realEstate = $this->em->getReference(RealEstate::class, $dto->realEstateId);
-        $realEstateAnnouncement = (new RealEstateAnnouncement())
+        $announcement = (new RealEstateAnnouncement())
             ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAdditionalFacility($dto->additionalFacility)
@@ -56,9 +60,12 @@ final class CreateRealEstateAnnouncementAction
             ->setUser($user)
             ->setRealEstate($realEstate)
             ->setSlug($service->getKey());
-        $this->em->persist($realEstateAnnouncement);
+        $this->em->persist($announcement);
         $this->em->flush();
 
-        return AnnouncementDto::forShowAction($realEstateAnnouncement);
+        $files = array_merge($dto->images ?? [], $dto->videos ?? []);
+        ($this->assignFileToTargetAction)($files, $announcement);
+
+        return AnnouncementDto::forShowAction($announcement);
     }
 }

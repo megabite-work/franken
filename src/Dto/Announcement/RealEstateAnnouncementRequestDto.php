@@ -6,6 +6,7 @@ namespace App\Dto\Announcement;
 
 use App\Entity\Category;
 use App\Entity\CurrencyRate;
+use App\Entity\File;
 use App\Entity\RealEstate;
 use App\Entity\Service;
 use App\Validator\Exists;
@@ -45,107 +46,58 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[OA\Property(
-            type: 'object',
-            properties: [
-                new OA\Property(property: 'main', type: 'array', items: new OA\Items(type: 'object', properties: [
-                    new OA\Property(property: 'url', type: 'string', format: 'uri', description: 'URL of the image', example: 'https://example.com/image.jpg'),
-                    new OA\Property(property: 'title', type: 'string', nullable: true, description: 'Title of the image', example: 'Main Image'),
-                ])),
-                new OA\Property(property: 'main_rooms', type: 'array', items: new OA\Items(type: 'object', properties: [
-                    new OA\Property(property: 'url', type: 'string', format: 'uri', description: 'URL of the image', example: 'https://example.com/image.jpg'),
-                    new OA\Property(property: 'title', type: 'string', nullable: true, description: 'Title of the image', example: 'Room Image'),
-                ])),
-                new OA\Property(property: 'other', type: 'array', items: new OA\Items(type: 'object', properties: [
-                    new OA\Property(property: 'url', type: 'string', format: 'uri', description: 'URL of the image', example: 'https://example.com/image.jpg'),
-                    new OA\Property(property: 'title', type: 'string', nullable: true, description: 'Title of the image', example: 'Other Image'),
-                ])),
-            ]
+            type: 'array',
+            items: new OA\Items(type: 'object', properties: [
+                new OA\Property(property: 'subtype', type: 'string', nullable: false, description: 'Type of the image', example: 'main', enum: ['main', 'main_rooms', 'other']),
+                new OA\Property(property: 'url', type: 'string', format: 'uri', description: 'URL of the image', example: 'https://example.com/image.jpg'),
+                new OA\Property(property: 'title', type: 'string', nullable: true, description: 'Title of the image', example: 'Main Image'),
+            ]),
         )]
-        #[Assert\Collection(
-            fields: [
-                'main' => [
-                    new Assert\NotBlank(groups: ['create', 'update']),
-                    new Assert\All(
-                        constraints: [
-                            new Assert\Collection(
-                                fields: [
-                                    'url' => new Assert\Required([
-                                        new Assert\NotBlank(groups: ['create', 'update']),
-                                        new Assert\Url(groups: ['create', 'update'])
-                                    ], groups: ['create', 'update']),
-                                    'title' => new Assert\Optional([
-                                        new Assert\Length(max: 255, groups: ['create', 'update'])
-                                    ], groups: ['create', 'update']),
-                                ],
-                                groups: ['create', 'update']
-                            ),
-                        ]
-                    )
-                ],
-                'main_rooms' => [
-                    new Assert\All(
-                        constraints: [
-                            new Assert\Collection(
-                                fields: [
-                                    'url' => new Assert\Required([
-                                        new Assert\NotBlank(groups: ['create', 'update']),
-                                        new Assert\Url(groups: ['create', 'update'])
-                                    ], groups: ['create', 'update']),
-                                    'title' => new Assert\Required([
-                                        new Assert\Length(max: 255, groups: ['create', 'update'])
-                                    ], groups: ['create', 'update']),
-                                ],
-                                groups: ['create', 'update']
-                            ),
-                        ]
-                    )
-                ],
-                'other' => [
-                    new Assert\All(
-                        constraints: [
-                            new Assert\Collection(
-                                fields: [
-                                    'url' => new Assert\Required([
-                                        new Assert\NotBlank(groups: ['create', 'update']),
-                                        new Assert\Url(groups: ['create', 'update'])
-                                    ], groups: ['create', 'update']),
-                                    'title' => new Assert\Required([
-                                        new Assert\Length(max: 255, groups: ['create', 'update'])
-                                    ], groups: ['create', 'update']),
-                                ],
-                                groups: ['create', 'update']
-                            ),
-                        ]
-                    )
-                ]
-            ],
-            groups: ['create', 'update']
-        )]
-        public ?array $images,
-        #[Groups(['create', 'update'])]
-        #[OA\Property(type: 'array', items: new OA\Items(type: 'object', properties: [
-            new OA\Property(
-                property: 'url',
-                type: 'string',
-                format: 'uri',
-                description: 'URL of the video',
-                example: 'https://example.com/video.mp4'
-            ),
-            new OA\Property(
-                property: 'title',
-                type: 'string',
-                nullable: true,
-                description: 'Title of the video',
-                example: 'Main video'
-            ),
-        ]))]
         #[Assert\All(
             constraints: [
                 new Assert\Collection(
                     fields: [
+                        'subtype' => new Assert\Required([
+                            new Assert\NotBlank(groups: ['create', 'update']),
+                            new Assert\Length(max: 255, groups: ['create', 'update']),
+                            new Assert\Choice(choices: ['main', 'main_rooms', 'other'], groups: ['create', 'update']),
+                        ], groups: ['create', 'update']),
                         'url' => new Assert\Required([
                             new Assert\NotBlank(groups: ['create', 'update']),
-                            new Assert\Url(groups: ['create', 'update'])
+                            new Assert\Url(groups: ['create', 'update']),
+                            new Exists(File::class, field: 'path', groups: ['create', 'update'])
+                        ], groups: ['create', 'update']),
+                        'title' => new Assert\Optional([
+                            new Assert\Length(max: 255, groups: ['create', 'update'])
+                        ], groups: ['create', 'update']),
+                    ],
+                    groups: ['create', 'update']
+                ),
+            ]
+        )]
+        public ?array $images,
+        #[Groups(['create', 'update'])]
+        #[OA\Property(
+            type: 'array',
+            items: new OA\Items(type: 'object', properties: [
+                new OA\Property(property: 'subtype', type: 'string', nullable: true, description: 'Type of the video', example: 'main', enum: ['main', 'main_rooms', 'other']),
+                new OA\Property(property: 'url', type: 'string', format: 'uri', description: 'URL of the video', example: 'https://example.com/video.mp4'),
+                new OA\Property(property: 'title', type: 'string', nullable: true, description: 'Title of the video', example: 'Main video'),
+            ])
+        )]
+        #[Assert\All(
+            constraints: [
+                new Assert\Collection(
+                    fields: [
+                        'subtype' => new Assert\Optional([
+                            new Assert\NotBlank(allowNull: true, groups: ['create', 'update']),
+                            new Assert\Length(max: 255, groups: ['create', 'update']),
+                            new Assert\Choice(choices: ['main', 'main_rooms', 'other'], groups: ['create', 'update']),
+                        ], groups: ['create', 'update']),
+                        'url' => new Assert\Required([
+                            new Assert\NotBlank(groups: ['create', 'update']),
+                            new Assert\Url(groups: ['create', 'update']),
+                            new Exists(File::class, field: 'path', groups: ['create', 'update']),
                         ], groups: ['create', 'update']),
                         'title' => new Assert\Optional([
                             new Assert\Length(max: 255, groups: ['create', 'update'])
@@ -317,6 +269,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\Url(groups: ['create', 'update'])]
+        #[Exists(File::class, field: 'fileName', groups: ['create', 'update'])]
         #[OA\Property(
             type: 'string',
             format: 'uri',

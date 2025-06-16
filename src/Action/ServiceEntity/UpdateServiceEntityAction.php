@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Action\ServiceEntity;
 
 use App\Dto\Service\ServiceRequestDto;
+use App\Entity\File;
 use App\Entity\Service as ServiceEntity;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -24,6 +25,10 @@ final class UpdateServiceEntityAction
             ->setType($dto->type)
             ->setIsActive($dto->isActive)
             ->setSort($dto->sort);
+
+        $file = $this->em->getRepository(File::class)->findOneBy(['path' => $dto->image]);
+        $file->setTargetId($id)
+            ->setTargetClass('service');
         $this->em->flush();
     }
 }

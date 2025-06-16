@@ -61,16 +61,14 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
         return [
             [
                 'images' => [
-                    'main' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                    ],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
                 ],
                 'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
                 'currency' => CurrencyRate::UZS,
                 'videos' => [
-                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor', 'subtype' => 'main'],
                 ],
                 'address' => [
                     'region' => 'Toshkent shahri',
@@ -101,16 +99,14 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
             ],
             [
                 'images' => [
-                    'main' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                    ],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
                 ],
                 'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
                 'currency' => CurrencyRate::USD,
                 'videos' => [
-                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor', 'subtype' => 'main'],
                 ],
                 'address' => [
                     'region' => 'Toshkent shahri',
@@ -141,16 +137,14 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
             ],
             [
                 'images' => [
-                    'main' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                    ],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
                 ],
                 'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
                 'currency' => CurrencyRate::USD,
                 'videos' => [
-                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor', 'subtype' => 'main'],
                 ],
                 'address' => [
                     'region' => 'Toshkent shahri',
@@ -181,16 +175,14 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
             ],
             [
                 'images' => [
-                    'main' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                    ],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
                 ],
                 'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
                 'currency' => CurrencyRate::UZS,
                 'videos' => [
-                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor', 'subtype' => 'main'],
                 ],
                 'address' => [
                     'region' => 'Toshkent shahri',
@@ -221,16 +213,14 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
             ],
             [
                 'images' => [
-                    'main' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                    ],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
                 ],
                 'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
                 'currency' => CurrencyRate::USD,
                 'videos' => [
-                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor', 'subtype' => 'main'],
                 ],
                 'address' => [
                     'region' => 'Toshkent shahri',

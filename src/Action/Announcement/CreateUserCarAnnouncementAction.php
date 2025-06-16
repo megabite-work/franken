@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Action\Announcement;
 
 use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
+use App\Action\Message\AssignFileToTargetAction;
 use App\Dto\Announcement\AnnouncementDto;
 use App\Dto\Announcement\UserCarAnnouncementRequestDto;
 use App\Entity\Category;
@@ -18,7 +19,8 @@ final class CreateUserCarAnnouncementAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction
+        private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction,
+        private AssignFileToTargetAction $assignFileToTargetAction
     ) {}
 
     public function __invoke(UserCarAnnouncementRequestDto $dto, User $user): AnnouncementDto
@@ -26,8 +28,8 @@ final class CreateUserCarAnnouncementAction
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $service = $this->em->getReference(Service::class, $dto->serviceId);
         $userCar = $this->em->getReference(UserCar::class, $dto->userCarId);
-        $userCarAnnouncement = (new UserCarAnnouncement())
-        ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
+        $announcement = (new UserCarAnnouncement())
+            ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
             ->setAddress($dto->address)
             ->setLocation($dto->location)
@@ -49,8 +51,12 @@ final class CreateUserCarAnnouncementAction
             ->setUser($user)
             ->setUserCar($userCar)
             ->setSlug($service->getKey());
-        $this->em->persist($userCarAnnouncement);
+        $this->em->persist($announcement);
+        $this->em->flush();
 
-        return AnnouncementDto::forShowAction($userCarAnnouncement);
+        $files = array_merge($dto->images ?? [], $dto->videos ?? []);
+        ($this->assignFileToTargetAction)($files, $announcement);
+
+        return AnnouncementDto::forShowAction($announcement);
     }
 }

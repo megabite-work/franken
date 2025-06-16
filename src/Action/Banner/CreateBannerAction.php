@@ -7,6 +7,7 @@ namespace App\Action\Banner;
 use App\Dto\Banner\BannerDto;
 use App\Dto\Banner\BannerRequestDto;
 use App\Entity\Banner;
+use App\Entity\File;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class CreateBannerAction
@@ -24,6 +25,11 @@ final class CreateBannerAction
             ->setSort($dto->sort)
             ->setActive($dto->isActive);
         $this->em->persist($banner);
+        $this->em->flush();
+
+        $file = $this->em->getRepository(File::class)->findOneBy(['path' => $dto->image, 'targetId' => null]);
+        $file->setTargetId($banner->getId())
+            ->setTargetClass('banner');
         $this->em->flush();
 
         return BannerDto::fromEntity($banner);

@@ -8,6 +8,7 @@ use App\Dto\Service\ServiceDto;
 use App\Dto\Service\ServiceRequestDto;
 use App\Entity\Category;
 use App\Entity\CategoryServiceEntity;
+use App\Entity\File;
 use App\Entity\Service as ServiceEntity;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -38,6 +39,11 @@ final class CreateServiceEntityAction
             ->setService($service)
             ->setIsActive($dto->isActive);
         $this->em->persist($categoryService);
+        $this->em->flush();
+
+        $file = $this->em->getRepository(File::class)->findOneBy(['path' => $dto->image, 'targetId' => null]);
+        $file->setTargetId($service->getId())
+            ->setTargetClass('banner');
         $this->em->flush();
 
         return ServiceDto::fromEntity($service);

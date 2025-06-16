@@ -4,8 +4,6 @@ namespace App\DataFixtures;
 
 use App\Entity\Category;
 use App\Entity\CategoryServiceEntity;
-use App\Entity\RealEstate;
-use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -128,28 +126,6 @@ class ServiceFixtures extends Fixture
                 'key' => null,
                 'sort' => 3,
                 'category_ids' => [1 => false, 7 => false],
-            ],
-            [
-                'title' => ['uz' => "Mulklarni olish/yangilash", 'ru' => "Получение/обновление недвижимости", 'uzc' => "Real estate acquisition/update"],
-                'price' => 20_000,
-                'image' => 'https://via.placeholder.com/159',
-                'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
-                'type' => Service::TYPE_INTERNAL,
-                'isActive' => true,
-                'sort' => 1,
-                'key' => RealEstate::FETCH_SERVICE_KEY,
-                'category_ids' => [1 => true],
-            ],
-            [
-                'title' => ['uz' => "E'lon kontaktini ko'rish", 'ru' => "Просмотреть контакты объявления", 'uzc' => "View announcement contact"],
-                'price' => 10_000,
-                'image' => 'https://via.placeholder.com/159',
-                'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
-                'type' => Service::TYPE_INTERNAL,
-                'isActive' => true,
-                'sort' => 2,
-                'key' => RealEstateAnnouncement::VIEW_CONTACT_SERVICE_KEY,
-                'category_ids' => [1 => true],
             ],
         ];
     }

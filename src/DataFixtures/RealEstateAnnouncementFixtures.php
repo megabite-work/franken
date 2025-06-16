@@ -9,6 +9,7 @@ use App\Entity\RealEstate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;
 use App\Entity\User;
+use App\Factory\FileFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\ORM\EntityManagerInterface;
@@ -67,28 +68,22 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
         return [
             [
                 'images' => [
-                    'main' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                    ],
-                    'main_rooms' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Balkon'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Mexmonxona'],
-                    ],
-                    'other' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                    ],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona', 'subtype' => 'main_rooms'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Balkon', 'subtype' => 'main_rooms'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Mexmonxona', 'subtype' => 'main_rooms'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
+                ],
+                'videos' => [
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona', 'subtype' => 'main_rooms'],
                 ],
                 'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
                 'currency' => CurrencyRate::UZS,
-                'videos' => [
-                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
-                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona'],
-                ],
                 'address' => [
                     'region' => 'Toshkent shahri',
                     'district' => 'Yunusobod tumani',
@@ -124,28 +119,22 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
             ],
             [
                 'images' => [
-                    'main' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                    ],
-                    'main_rooms' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Balkon'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Mexmonxona'],
-                    ],
-                    'other' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                    ],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona', 'subtype' => 'main_rooms'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Balkon', 'subtype' => 'main_rooms'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Mexmonxona', 'subtype' => 'main_rooms'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
+                ],
+                'videos' => [
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona', 'subtype' => 'main_rooms'],
                 ],
                 'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
-                'currency' => CurrencyRate::USD,
-                'videos' => [
-                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
-                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona'],
-                ],
+                'currency' => CurrencyRate::UZS,
                 'address' => [
                     'region' => 'Toshkent shahri',
                     'district' => 'Yunusobod tumani',
@@ -182,28 +171,22 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
             ],
             [
                 'images' => [
-                    'main' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                    ],
-                    'main_rooms' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Balkon'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Mexmonxona'],
-                    ],
-                    'other' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                    ],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona', 'subtype' => 'main_rooms'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Balkon', 'subtype' => 'main_rooms'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Mexmonxona', 'subtype' => 'main_rooms'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
+                ],
+                'videos' => [
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona', 'subtype' => 'main_rooms'],
                 ],
                 'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
                 'currency' => CurrencyRate::UZS,
-                'videos' => [
-                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Obzor'],
-                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Oshxona'],
-                ],
                 'address' => [
                     'region' => 'Toshkent shahri',
                     'district' => 'Yunusobod tumani',
@@ -240,16 +223,12 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
             ],
             [
                 'images' => [
-                    'main' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                    ],
-                    'other' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                    ],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
                 ],
                 'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
                 'currency' => CurrencyRate::USD,
@@ -290,16 +269,12 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
             ],
             [
                 'images' => [
-                    'main' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => ''],
-                    ],
-                    'other' => [
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                        ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi'],
-                    ],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => '', 'subtype' => 'main'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
+                    ['url' => 'https://via.placeholder.com/150', 'title' => 'Rasm nomi', 'subtype' => 'other'],
                 ],
                 'price' => [CurrencyRate::USD => 34_000, CurrencyRate::UZS => 34_000_000],
                 'currency' => CurrencyRate::UZS,

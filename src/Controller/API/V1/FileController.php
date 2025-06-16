@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
+use App\Action\File\CreateFileAction;
+use App\Action\Message\DeleteFileAction;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Service\MinioService;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapUploadedFile;
 use Symfony\Component\Routing\Annotation\Route;
@@ -71,14 +74,13 @@ class FileController extends AbstractController
         #[MapUploadedFile(
             new Assert\File(
                 maxSize: '10M',
-                extensions: ['pdf', 'jpeg', 'jpg', 'png', 'gif', 'webp', 'svg', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx']
+                extensions: ['jpeg', 'avif', 'jpg', 'png', 'gif', 'webp', 'svg', 'mp4', 'webm', 'ogg']
             ),
             name: 'files'
-        )] array $files
-    ): Response {
-        $uploadedFiles = $this->minioService->upload($files);
-
-        return $this->successResponse($uploadedFiles);
+        )] array $files,
+        CreateFileAction $action
+    ): JsonResponse {
+        return $this->successResponse($action($files, $this->getUser()));
     }
 
     #[Route('/{fileName}', methods: ['GET'])]
@@ -93,9 +95,9 @@ class FileController extends AbstractController
     }
 
     #[Route('/{fileName}', methods: ['DELETE'])]
-    public function delete(string $fileName): Response
+    public function delete(string $fileName, DeleteFileAction $action): JsonResponse
     {
-        $this->minioService->deleteFile($fileName);
+        $action($fileName);
 
         return $this->emptyResponse();
     }

@@ -6,6 +6,7 @@ namespace App\Action\Onboarding;
 
 use App\Dto\Onboarding\OnboardingDto;
 use App\Dto\Onboarding\OnboardingRequestDto;
+use App\Entity\File;
 use App\Entity\Onboarding;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -17,15 +18,20 @@ final class CreateOnboardingAction
 
     public function __invoke(OnboardingRequestDto $dto): OnboardingDto
     {
-        $Onboarding = (new Onboarding())
+        $onboarding = (new Onboarding())
             ->setTitle($dto->title)
             ->setImage($dto->image)
             ->setDescription($dto->description)
             ->setOrder($dto->order)
             ->setIsActive($dto->isActive);
-        $this->em->persist($Onboarding);
+        $this->em->persist($onboarding);
         $this->em->flush();
 
-        return OnboardingDto::fromEntity($Onboarding);
+        $file = $this->em->getRepository(File::class)->findOneBy(['path' => $dto->image, 'targetId' => null]);
+        $file->setTargetId($onboarding->getId())
+            ->setTargetClass('onboarding');
+        $this->em->flush();
+
+        return OnboardingDto::fromEntity($onboarding);
     }
 }

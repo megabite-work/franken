@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Dto\Onboarding;
 
+use App\Entity\File;
+use App\Validator\Exists;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -35,7 +37,7 @@ final readonly class OnboardingRequestDto
         public ?array $description = null,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Length(max: 255, groups: ['create', 'update'])]
+        #[Exists(File::class, field: 'path', groups: ['create', 'update'])]
         #[OA\Property(type: 'string', format: 'url', example: 'https://via.placeholder.com/150')]
         public ?string $image = null,
         #[Groups(['create', 'update'])]

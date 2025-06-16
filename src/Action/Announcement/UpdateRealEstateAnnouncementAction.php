@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Action\Announcement;
 
 use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
+use App\Action\Message\AssignFileToTargetAction;
 use App\Dto\Announcement\RealEstateAnnouncementRequestDto;
 use App\Entity\AnnouncementHistory;
 use App\Repository\AnnouncementRepository;
@@ -16,6 +17,7 @@ final class UpdateRealEstateAnnouncementAction
         private EntityManagerInterface $em,
         private AnnouncementRepository $repo,
         private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction,
+        private AssignFileToTargetAction $assignFileToTargetAction
     ) {}
 
     public function __invoke(int $id, RealEstateAnnouncementRequestDto $dto): void
@@ -55,6 +57,7 @@ final class UpdateRealEstateAnnouncementAction
             ));
         }
 
-        $this->em->flush();
+        $files = array_merge($dto->images ?? [], $dto->videos ?? []);
+        ($this->assignFileToTargetAction)($files, $announcement);
     }
 }

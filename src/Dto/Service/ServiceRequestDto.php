@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Dto\Service;
 
 use App\Entity\Category;
+use App\Entity\File;
 use App\Entity\Service;
 use App\Validator\Exists;
 use OpenApi\Attributes as OA;
@@ -45,7 +46,7 @@ final readonly class ServiceRequestDto
         public ?array $description,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Length(max: 255, groups: ['create', 'update'])]
+        #[Exists(File::class, field: 'path', groups: ['create', 'update'])]
         #[OA\Property(type: 'string', example: 'https://via.placeholder.com/150')]
         public ?string $image,
         #[Groups(['create', 'update'])]
