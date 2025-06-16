@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Action\Announcement;
 
 use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
-use App\Action\Message\AssignFileToTargetAction;
+use App\Action\File\AssignFileToTargetAction;
 use App\Dto\Announcement\UserCarAnnouncementRequestDto;
 use App\Entity\AnnouncementHistory;
 use App\Repository\AnnouncementRepository;

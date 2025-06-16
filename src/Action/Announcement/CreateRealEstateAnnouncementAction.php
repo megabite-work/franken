@@ -5,12 +5,10 @@ declare(strict_types=1);
 namespace App\Action\Announcement;
 
 use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
-use App\Action\Message\AssignFileToTargetAction;
+use App\Action\File\AssignFileToTargetAction;
 use App\Dto\Announcement\AnnouncementDto;
 use App\Dto\Announcement\RealEstateAnnouncementRequestDto;
-use App\Entity\Announcement;
 use App\Entity\Category;
-use App\Entity\File;
 use App\Entity\RealEstate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\Service;

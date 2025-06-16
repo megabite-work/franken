@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Action\Message;
+namespace App\Action\File;
 
 use App\Entity\Announcement;
 use App\Entity\RealEstateAnnouncement;

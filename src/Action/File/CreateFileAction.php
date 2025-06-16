@@ -21,9 +21,10 @@ final class CreateFileAction
     public function __invoke(array $files, User $user): array
     {
         $data = \array_map(function (UploadedFile $uploadedFile) use ($user) {
+            $key = uniqid();
             $fileName = \sprintf(
                 '%s.%s',
-                uniqid(),
+                $key,
                 $uploadedFile->guessExtension() ?? 'jpg'
             );
             $mimeType = $uploadedFile->getMimeType();
@@ -33,6 +34,7 @@ final class CreateFileAction
                 $path = $this->minioService->getFileUrl($fileName);
 
                 $file = (new File())
+                    ->setFileKey($key)
                     ->setOriginalName($uploadedFile->getClientOriginalName())
                     ->setFileName($fileName)
                     ->setPath($path)

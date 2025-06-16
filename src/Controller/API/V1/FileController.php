@@ -5,14 +5,13 @@ declare(strict_types=1);
 namespace App\Controller\API\V1;
 
 use App\Action\File\CreateFileAction;
-use App\Action\Message\DeleteFileAction;
+use App\Action\File\DeleteFileAction;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
-use App\Service\MinioService;
+use App\Entity\File;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapUploadedFile;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -21,10 +20,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[OA\Tag(name: 'File')]
 class FileController extends AbstractController
 {
-    public function __construct(
-        private MinioService $minioService
-    ) {}
-
     #[Route('', methods: ['POST'])]
     #[OA\Post(
         summary: 'Upload a files',
@@ -83,21 +78,11 @@ class FileController extends AbstractController
         return $this->successResponse($action($files, $this->getUser()));
     }
 
-    #[Route('/{fileName}', methods: ['GET'])]
-    public function download(string $fileName): Response
+    #[Route('/{fileKey}', methods: ['DELETE'])]
+    public function delete(string $fileKey, DeleteFileAction $action): JsonResponse
     {
-        $content = $this->minioService->download($fileName);
-
-        return new Response($content, 200, [
-            'Content-Type' => 'application/octet-stream',
-            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
-        ]);
-    }
-
-    #[Route('/{fileName}', methods: ['DELETE'])]
-    public function delete(string $fileName, DeleteFileAction $action): JsonResponse
-    {
-        $action($fileName);
+        $this->existsValidate($fileKey, File::class, 'fileKey');
+        $action($fileKey);
 
         return $this->emptyResponse();
     }

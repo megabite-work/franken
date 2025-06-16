@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250616062235 extends AbstractMigration
+final class Version20250616064612 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -59,10 +59,10 @@ final class Version20250616062235 extends AbstractMigration
         $this->addSql('CREATE TABLE click_transaction (id SERIAL NOT NULL, user_transaction_id INT NOT NULL, click_trans_id INT NOT NULL, service_id INT NOT NULL, click_paydoc_id INT NOT NULL, merchant_trans_id VARCHAR(255) NOT NULL, merchant_prepare_id INT NOT NULL, amount DOUBLE PRECISION NOT NULL, action INT NOT NULL, error INT NOT NULL, error_note VARCHAR(255) NOT NULL, sign_time VARCHAR(255) NOT NULL, sign_string VARCHAR(255) NOT NULL, res_error INT NOT NULL, res_error_note VARCHAR(255) NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_D664FBB44451456 ON click_transaction (user_transaction_id)');
         $this->addSql('CREATE TABLE currency_rate (id SERIAL NOT NULL, title JSONB NOT NULL, code VARCHAR(255) NOT NULL, rate DOUBLE PRECISION NOT NULL, date VARCHAR(255) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
-        $this->addSql('CREATE TABLE file (id SERIAL NOT NULL, created_by_id INT DEFAULT NULL, original_name VARCHAR(512) NOT NULL, file_name VARCHAR(512) NOT NULL, path VARCHAR(512) NOT NULL, size INT DEFAULT NULL, mime_type VARCHAR(255) DEFAULT NULL, target_class VARCHAR(255) DEFAULT NULL, target_id INT DEFAULT NULL, title VARCHAR(255) DEFAULT NULL, subtype VARCHAR(255) DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE file (id SERIAL NOT NULL, created_by_id INT DEFAULT NULL, original_name VARCHAR(512) NOT NULL, file_name VARCHAR(512) NOT NULL, file_key VARCHAR(255) NOT NULL, path VARCHAR(512) NOT NULL, size INT DEFAULT NULL, mime_type VARCHAR(255) DEFAULT NULL, target_class VARCHAR(255) DEFAULT NULL, target_id INT DEFAULT NULL, title VARCHAR(255) DEFAULT NULL, subtype VARCHAR(255) DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_8C9F3610B03A8386 ON file (created_by_id)');
         $this->addSql('CREATE INDEX IDX_8C9F3610158E0B6651E08293 ON file (target_id, target_class)');
-        $this->addSql('CREATE UNIQUE INDEX UNIQ_8C9F3610B548B0F ON file (path) WHERE ((path IS NOT NULL))');
+        $this->addSql('CREATE UNIQUE INDEX UNIQ_8C9F3610A5D32530 ON file (file_key)');
         $this->addSql('CREATE TABLE identification (id SERIAL NOT NULL, request_id VARCHAR(64) NOT NULL, ip VARCHAR(32) NOT NULL, authorization_code VARCHAR(64) DEFAULT NULL, identifier_code VARCHAR(64) DEFAULT NULL, identifier VARCHAR(32) DEFAULT NULL, signature VARCHAR(255) DEFAULT NULL, user_data JSONB DEFAULT NULL, expired_at INT DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE location (id SERIAL NOT NULL, parent_id INT DEFAULT NULL, title JSONB NOT NULL, code VARCHAR(255) NOT NULL, is_active BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_5E9E89CB727ACA70 ON location (parent_id)');

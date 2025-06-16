@@ -9,7 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: FileRepository::class)]
-#[ORM\UniqueConstraint(fields: ["path"], options: ["where" => "((path IS NOT NULL))"])]
+#[ORM\UniqueConstraint(fields: ["fileKey"])]
 #[ORM\Index(fields: ["targetId", "targetClass"])]
 class File
 {
@@ -25,6 +25,9 @@ class File
 
     #[ORM\Column(type: Types::STRING, length: 512)]
     protected string $fileName;
+
+    #[ORM\Column]
+    protected string $fileKey;
 
     #[ORM\Column(type: Types::STRING, length: 512)]
     protected string $path;
@@ -186,6 +189,18 @@ class File
     public function setTitle(?string $title): self
     {
         $this->title = $title;
+
+        return $this;
+    }
+
+    public function getFileKey(): string
+    {
+        return $this->fileKey;
+    }
+
+    public function setFileKey(string $fileKey): self
+    {
+        $this->fileKey = $fileKey;
 
         return $this;
     }
