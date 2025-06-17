@@ -579,6 +579,28 @@ export const TrashIcon = (props: IconProps) => {
   );
 };
 
+export const Trash2Icon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M4.34961 7.92453H6.16088M6.16088 7.92453C10.8766 7.92453 19.6334 7.92453 19.6334 7.92453M6.16088 7.92453L6.80569 17.2079C6.91491 18.7803 8.2223 20 9.79848 20H14.2229C15.79 20 17.093 18.7939 17.214 17.2316L17.9345 7.92453C17.9345 7.92453 10.2872 7.92453 6.16088 7.92453ZM8.87791 7.92453V6C8.87791 4.89543 9.77334 4 10.8779 4H13.2175C14.3221 4 15.2175 4.89543 15.2175 6V7.92453"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
 export const PauseIcon = (props: IconProps) => {
   return (
     <svg
@@ -671,7 +693,8 @@ type Icons =
   | "download"
   | "plus"
   | "pencil"
-  | "trash"
+  | "trash" 
+  | "trash2"
   | "pause"
   | "close"
   | "image";
@@ -704,6 +727,7 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   plus: (props) => <PlusIcon {...props} />,
   pencil: (props) => <PencilIcon {...props} />,
   trash: (props) => <TrashIcon {...props} />,
+  trash2: (props) => <Trash2Icon {...props} />,
   pause: (props) => <PauseIcon {...props} />,
   close: (props) => <CloseIcon {...props} />,
   image: (props) => <ImageIcon {...props} />,
