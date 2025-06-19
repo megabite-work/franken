@@ -1,8 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@import './font.css';
-@import './typography.css';
+@import "./font.css";
+@import "./typography.css";
+@import "./rich-text-editor.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -52,8 +53,8 @@
   --color-success: var(--success);
   --color-dark: var(--dark);
   --color-warning: var(--warning);
-  --font-sans: 'Inter', sans-serif;
-  --font-serif: 'NTSomic', serif;
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "NTSomic", serif;
 }
 
 :root {
@@ -64,25 +65,25 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #7F0E45;
-  --primary-foreground: #F2E7EC;
+  --primary: #7f0e45;
+  --primary-foreground: #f2e7ec;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
-  --muted: #6E7375;
-  --muted-foreground: #898D8F;
-  --accent: #F4F6F7;
+  --muted: #6e7375;
+  --muted-foreground: #898d8f;
+  --accent: #f4f6f7;
   --accent-foreground: oklch(0.205 0 0);
-  --accent-cyan: #58EBFF;
+  --accent-cyan: #58ebff;
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
-  --input: #E6E9EB;
-  --input-border-disabled: #C1C4C6;
-  --input-disabled: #DADDDE;
-  --ring: #7F0E45;
-  --error: #CA244D;
-  --bg-error: #FAE9ED;
-  --border-error: #DB6C88;
-  --destructive: #D55071;
+  --input: #e6e9eb;
+  --input-border-disabled: #c1c4c6;
+  --input-disabled: #daddde;
+  --ring: #7f0e45;
+  --error: #ca244d;
+  --bg-error: #fae9ed;
+  --border-error: #db6c88;
+  --destructive: #d55071;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -100,7 +101,7 @@
   --color-scrollbar-thumb: #d1d5db;
   --success: #008557;
   --dark: #363636;
-  --warning: #FFD84D;
+  --warning: #ffd84d;
 }
 
 .dark {
@@ -118,7 +119,7 @@
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
-  --accent-cyan: #58EBFF;
+  --accent-cyan: #58ebff;
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
@@ -138,7 +139,7 @@
   --sidebar-ring: oklch(0.556 0 0);
   --success: #008557;
   --dark: #363636;
-  --warning: #FFD84D;
+  --warning: #ffd84d;
 }
 
 @layer base {
@@ -160,8 +161,7 @@
 
 @layer utilities {
   .shadow-card {
-    box-shadow: 
-      0px 1px 8px 0px #14141414, 
-      0px 0px 1px 0px #1414141F;
+    box-shadow: 0px 1px 8px 0px #14141414, 0px 0px 1px 0px #1414141f;
   }
 }
+

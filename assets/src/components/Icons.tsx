@@ -579,6 +579,28 @@ export const TrashIcon = (props: IconProps) => {
   );
 };
 
+export const Trash2Icon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M4.34961 7.92453H6.16088M6.16088 7.92453C10.8766 7.92453 19.6334 7.92453 19.6334 7.92453M6.16088 7.92453L6.80569 17.2079C6.91491 18.7803 8.2223 20 9.79848 20H14.2229C15.79 20 17.093 18.7939 17.214 17.2316L17.9345 7.92453C17.9345 7.92453 10.2872 7.92453 6.16088 7.92453ZM8.87791 7.92453V6C8.87791 4.89543 9.77334 4 10.8779 4H13.2175C14.3221 4 15.2175 4.89543 15.2175 6V7.92453"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
 export const PauseIcon = (props: IconProps) => {
   return (
     <svg
@@ -623,6 +645,27 @@ export const CloseIcon = (props: IconProps) => {
   );
 };
 
+export const ImageIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="44"
+      height="44"
+      viewBox="0 0 44 44"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M25.8431 32.2083L22.2236 28.912C20.4485 27.2953 19.5609 26.487 18.555 26.1808C17.6691 25.9112 16.723 25.9112 15.8371 26.1808C14.8313 26.487 13.9437 27.2953 12.1686 28.912L5.48092 34.9676M25.8431 32.2083L26.5803 31.537C28.3555 29.9203 29.243 29.112 30.2489 28.8058C31.1348 28.5362 32.0809 28.5362 32.9668 28.8058C33.9727 29.112 34.8602 29.9203 36.6354 31.537L39.3219 33.8758M25.8431 32.2083L33.7762 39.3899M33.6667 15C33.6667 17.5773 31.5773 19.6667 29 19.6667C26.4227 19.6667 24.3333 17.5773 24.3333 15C24.3333 12.4227 26.4227 10.3333 29 10.3333C31.5773 10.3333 33.6667 12.4227 33.6667 15ZM43 22C43 33.598 33.598 43 22 43C10.402 43 1 33.598 1 22C1 10.402 10.402 1 22 1C33.598 1 43 10.402 43 22Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
 type Icons =
   | "arrow-narrow-left"
   | "home"
@@ -650,9 +693,11 @@ type Icons =
   | "download"
   | "plus"
   | "pencil"
-  | "trash"
+  | "trash" 
+  | "trash2"
   | "pause"
-  | "close";
+  | "close"
+  | "image";
 
 const icons: Record<Icons, React.FC<IconProps>> = {
   "arrow-narrow-left": (props) => <ArrowNarrowLeftIcon {...props} />,
@@ -682,8 +727,10 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   plus: (props) => <PlusIcon {...props} />,
   pencil: (props) => <PencilIcon {...props} />,
   trash: (props) => <TrashIcon {...props} />,
+  trash2: (props) => <Trash2Icon {...props} />,
   pause: (props) => <PauseIcon {...props} />,
   close: (props) => <CloseIcon {...props} />,
+  image: (props) => <ImageIcon {...props} />,
 };
 
 type GetIconProps = IconProps & {

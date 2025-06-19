@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% set activeTab = app.request.query.get('tabIndex')|default('real-estate') %}
+{% set sort = app.request.query.get('sort')|default(null) %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_services_list')}] } %}
+{% endblock %}
+
+{% block body %}
+	<div>
+		<div class="mt-8 mb-6 flex items-center justify-between">
+			<h2 class="heading-2">
+				Qo’shimcha xizmatlar
+			</h2>
+			<div {{ react_component('apps/admin/features/real-estate/components/CreateButton', {'submitUrl': path('additional_services_list'), 'type': activeTab}) }} class="min-h-10"></div>
+		</div>
+	</div>
+{% endblock %}
