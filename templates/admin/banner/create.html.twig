@@ -1,6 +1,4 @@
 {% extends 'base.html.twig' %}
-{% set activeTab = app.request.query.get('tabIndex')|default('real-estate') %}
-{% set sort = app.request.query.get('sort')|default(null) %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Ilova bannerlar', 'url': path('banner_list')}, {'title': 'Yangi ilova banneri qo’shish', 'url': path('banner_create')}] } %}
