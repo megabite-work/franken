@@ -7,6 +7,7 @@ namespace App\Action\Category;
 use App\Dto\Category\CategoryDto;
 use App\Dto\Category\CategoryRequestDto;
 use App\Entity\Category;
+use App\Enum\AnnouncementType;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class CreateCategoryAction
@@ -17,7 +18,9 @@ final class CreateCategoryAction
 
     public function __invoke(CategoryRequestDto $dto): CategoryDto
     {
-        $category = (new Category())->setTitle($dto->title);
+        $category = (new Category())
+            ->setTitle($dto->title)
+            ->setType(AnnouncementType::from($dto->type));
 
         if ($dto->parentId !== null) {
             $parent = $this->em->getReference(Category::class, $dto->parentId);

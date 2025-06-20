@@ -8,8 +8,9 @@ use App\Doctrine\Paginator\Paginator;
 use App\Entity\Announcement;
 use App\Entity\Category;
 use App\Entity\CurrencyRate;
-use App\Entity\Service;
 use App\Entity\User;
+use App\Enum\AnnouncementType;
+use App\Enum\DealType;
 use App\Validator\Exists;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -19,8 +20,8 @@ final readonly class AnnouncementQueryDto
 {
     public function __construct(
         #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
-        #[Assert\Choice(choices: Announcement::TYPES, groups: ['admin'])]
-        public ?string $discriminator = null,
+        #[Assert\Choice(callback: [AnnouncementType::class, 'values'], groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
+        public ?string $type = null,
         #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\All(
             constraints: [
@@ -30,8 +31,8 @@ final readonly class AnnouncementQueryDto
         )]
         public ?array $categoryIds = null,
         #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
-        #[Exists(Service::class)]
-        public ?int $serviceId = null,
+        #[Assert\Choice(callback: [DealType::class, 'values'], groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
+        public ?string $dealType = null,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[Exists(User::class)]
         public ?int $userId = null,

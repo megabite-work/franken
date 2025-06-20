@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Entity\Announcement;
 use App\Entity\RealEstate;
+use App\Enum\DealType;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -61,13 +62,6 @@ class RealEstateAnnouncement extends Announcement
 
     #[ORM\ManyToOne(targetEntity: RealEstate::class)]
     private ?RealEstate $realEstate = null;
-
-    public function setSlug(?string $key): static
-    {
-        $this->slug = self::SLUG_KEY . $key . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
-
-        return $this;
-    }
 
     public function getArea(): ?float
     {

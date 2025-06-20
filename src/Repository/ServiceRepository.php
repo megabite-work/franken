@@ -3,9 +3,8 @@
 namespace App\Repository;
 
 use App\Dto\Service\ServiceQueryDto;
-use App\Dto\Service\ServiceRequestDto;
-use App\Entity\Category;
 use App\Entity\Service;
+use App\Enum\AnnouncementType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -24,18 +23,17 @@ class ServiceRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('s')
             ->select('s');
-        $qb = $this->filter($qb, $dto);
 
-        return $qb->getQuery()->getResult();
+        return $this
+            ->filter($qb, $dto)
+            ->getQuery()
+            ->getResult();
     }
 
     public function findById(int $id): ?Service
     {
-        $dql = 'SELECT s, acs, c, a
+        $dql = 'SELECT s
             FROM App\Entity\Service s
-            JOIN s.attributeCategoryServices acs
-            JOIN acs.category c
-            LEFT JOIN acs.attribute a
             WHERE s.id = :id';
 
         return $this->getEntityManager()
@@ -46,8 +44,6 @@ class ServiceRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, ServiceQueryDto $dto): QueryBuilder
     {
-        $qb->andWhere('s.type IN (:types)')
-            ->setParameter('types', [Service::TYPE_MANAGEMENT, Service::TYPE_SALE]);
         if ($dto->type) {
             $qb->andWhere('s.type = :type')
                 ->setParameter('type', $dto->type);
@@ -56,11 +52,9 @@ class ServiceRepository extends ServiceEntityRepository
             $qb->andWhere('s.isActive = :isActive')
                 ->setParameter('isActive', $dto->isActive);
         }
-        if ($dto->categoryId) {
-            $category = $this->getEntityManager()->getReference(Category::class, $dto->categoryId);
-            $qb->join('s.categoryServiceEntities', 'cse')
-                ->andWhere('cse.category = :category')
-                ->setParameter('category', $category);
+        if ($dto->announcementType) {
+            $qb->andWhere('s.announcementType = :announcementType')
+                ->setParameter('announcementType', AnnouncementType::from($dto->announcementType));
         }
         if ($dto->title) {
             $qb->andWhere($qb->expr()->orX(

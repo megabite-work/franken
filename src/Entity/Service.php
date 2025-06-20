@@ -2,9 +2,7 @@
 
 namespace App\Entity;
 
-use App\Entity\AttributeCategoryService;
-use App\Entity\CategoryServiceEntity;
-use App\Entity\UserCarAnnouncement;
+use App\Enum\AnnouncementType;
 use App\Repository\ServiceRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -20,10 +18,9 @@ class Service
     use TimestampableEntity;
     use SoftDeleteableEntity;
 
-    public const TYPE_MAIN = 'main';
     public const TYPE_MANAGEMENT = 'management';
     public const TYPE_SALE = 'sale';
-    public const TYPE_INTERNAL = 'internal';
+    public const TYPES = [self::TYPE_MANAGEMENT, self::TYPE_SALE];
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -31,50 +28,41 @@ class Service
     private ?int $id = null;
 
     #[ORM\Column(type: 'json_unicode', options: ['jsonb' => true])]
-    protected ?array $title = null;
+    private ?array $title = null;
 
     #[ORM\Column(nullable: true)]
-    protected ?float $price = null;
+    private ?float $price = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    protected ?string $priceOption = null;
+    private ?string $priceOption = null;
 
     #[ORM\Column(nullable: true)]
-    protected ?string $image = null;
+    private ?string $image = null;
 
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
-    protected ?array $description = null;
+    private ?array $description = null;
 
     #[ORM\Column(length: 255)]
-    protected ?string $type = null;
+    private ?string $type = null;
 
     #[ORM\Column]
-    protected ?bool $isActive = false;
+    private ?bool $isActive = false;
 
     #[ORM\Column(length: 255, nullable: true)]
-    protected ?string $key = null;
+    private ?string $key = null;
 
     #[ORM\Column(nullable: true, name: '`sort`')]
-    protected ?int $sort = null;
+    private ?int $sort = null;
 
-    #[ORM\ManyToMany(targetEntity: UserService::class, mappedBy: 'service')]
-    private Collection $userServices;
+    #[ORM\Column(enumType: AnnouncementType::class)]
+    private ?AnnouncementType $announcementType = null;
 
-    #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'service')]
-    private Collection $announcements;
-
-    #[ORM\OneToMany(targetEntity: AttributeCategoryService::class, mappedBy: "service")]
-    private Collection $attributeCategoryServices;
-
-    #[ORM\OneToMany(targetEntity: CategoryServiceEntity::class, mappedBy: "service")]
-    private Collection $categoryServiceEntities;
+    #[ORM\OneToMany(targetEntity: ServiceRequestItem::class, mappedBy: 'service')]
+    private Collection $requestItems;
 
     public function __construct()
     {
-        $this->userServices = new ArrayCollection();
-        $this->announcements = new ArrayCollection();
-        $this->attributeCategoryServices = new ArrayCollection();
-        $this->categoryServiceEntities = new ArrayCollection();
+        $this->requestItems = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -142,16 +130,6 @@ class Service
         return $this;
     }
 
-    public function getUsers(): Collection
-    {
-        return $this->userServices;
-    }
-
-    public function getAttributeCategoryServices(): Collection
-    {
-        return $this->attributeCategoryServices;
-    }
-
     public function getType(): ?string
     {
         return $this->type;
@@ -160,10 +138,8 @@ class Service
     public function getTypeName(): ?string
     {
         return match ($this->type) {
-            self::TYPE_MAIN => 'Asosiy xizmatlar',
             self::TYPE_MANAGEMENT => 'Boshqarish va saqlash',
             self::TYPE_SALE => 'Sotuvga tayyorlash',
-            self::TYPE_INTERNAL => 'Ichki xizmatlar',
             default => null,
         };
     }
@@ -173,11 +149,6 @@ class Service
         $this->type = $type;
 
         return $this;
-    }
-
-    public function getAnnouncements(): Collection
-    {
-        return $this->announcements;
     }
 
     public function getKey(): ?string
@@ -197,16 +168,11 @@ class Service
         return $this->isActive;
     }
 
-    public function setIsActive(?bool $isActive): self
+    public function setActive(?bool $isActive): self
     {
         $this->isActive = $isActive;
 
         return $this;
-    }
-
-    public function getCategoryServiceEntities(): Collection
-    {
-        return $this->categoryServiceEntities;
     }
 
     public function getSort(): ?int
@@ -219,5 +185,22 @@ class Service
         $this->sort = $sort;
 
         return $this;
+    }
+
+    public function getAnnouncementType(): ?AnnouncementType
+    {
+        return $this->announcementType;
+    }
+
+    public function setAnnouncementType(?AnnouncementType $announcementType): self
+    {
+        $this->announcementType = $announcementType;
+
+        return $this;
+    }
+
+    public function getRequestItems(): Collection
+    {
+        return $this->requestItems;
     }
 }

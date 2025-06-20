@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Entity\Announcement;
 use App\Entity\AttributeCategoryService;
+use App\Enum\AnnouncementType;
 use App\Repository\CategoryRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -29,6 +30,9 @@ class Category
 
     #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'childrens')]
     private ?self $parent = null;
+
+    #[ORM\Column(enumType: AnnouncementType::class)]
+    private AnnouncementType $type;
 
     #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'parent')]
     private Collection $childrens;
@@ -88,5 +92,17 @@ class Category
     public function getAttributeCategoryServices(): Collection
     {
         return $this->attributeCategoryServices;
+    }
+
+    public function getType(): AnnouncementType
+    {
+        return $this->type;
+    }
+
+    public function setType(AnnouncementType $type): self
+    {
+        $this->type = $type;
+
+        return $this;
     }
 }

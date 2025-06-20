@@ -17,16 +17,27 @@ final class UpdateBannerAction
 
     public function __invoke(int $id, BannerRequestDto $dto): void
     {
-        $this->em->find(Banner::class, $id)
-            ->setTitle($dto->title)
+        $banner = $this->em->find(Banner::class, $id);
+        $banner->setTitle($dto->title)
             ->setImage($dto->image)
             ->setLink($dto->link)
             ->setSort($dto->sort)
             ->setActive($dto->isActive);
-
-        $file = $this->em->getRepository(File::class)->findOneBy(['path' => $dto->image]);
-        $file->setTargetId($id)
-            ->setTargetClass('banner');
+        
+        if ($dto->image !== $banner->getImage()) {
+            $file = $this
+                ->em
+                ->getRepository(File::class)
+                ->findOneBy(['path' => $dto->image, 'targetClass' => null, 'targetId' => null]);
+            $file->setTargetId($id)->setTargetClass('banner');
+            $oldFile = $this
+                ->em
+                ->getRepository(File::class)
+                ->findOneBy(['path' => $banner->getImage(), 'targetClass' => 'banner', 'targetId' => $id]);
+            if ($oldFile) {
+                $this->em->remove($oldFile);
+            }
+        }
         $this->em->flush();
     }
 }

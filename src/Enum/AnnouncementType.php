@@ -13,12 +13,20 @@ enum AnnouncementType: string
     {
         return match ($this) {
             self::ESTATE => 'Estate',
-            self::CAR => 'Transport',
+            self::CAR => 'Car',
         };
     }
 
-    public static function toArray(): array
+    public static function values(): array
     {
-        return array_map(fn(self $case) => $case->value, self::cases());
+        return array_column(self::cases(), 'value');
+    }
+
+    public function getSlugKey(): string
+    {
+        return match ($this) {
+            self::ESTATE => 'M',
+            self::CAR => 'T',
+        };
     }
 }

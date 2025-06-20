@@ -9,10 +9,10 @@ use App\Action\File\AssignFileToTargetAction;
 use App\Dto\Announcement\AnnouncementDto;
 use App\Dto\Announcement\UserCarAnnouncementRequestDto;
 use App\Entity\Category;
-use App\Entity\Service;
 use App\Entity\User;
 use App\Entity\UserCar;
 use App\Entity\UserCarAnnouncement;
+use App\Enum\DealType;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class CreateUserCarAnnouncementAction
@@ -26,7 +26,6 @@ final class CreateUserCarAnnouncementAction
     public function __invoke(UserCarAnnouncementRequestDto $dto, User $user): AnnouncementDto
     {
         $category = $this->em->getReference(Category::class, $dto->categoryId);
-        $service = $this->em->getReference(Service::class, $dto->serviceId);
         $userCar = $this->em->getReference(UserCar::class, $dto->userCarId);
         $announcement = (new UserCarAnnouncement())
             ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
@@ -47,10 +46,10 @@ final class CreateUserCarAnnouncementAction
             ->setState($dto->state)
             ->setDrivenKm($dto->drivenKm)
             ->setCategory($category)
-            ->setService($service)
+            ->setDealType(DealType::from($dto->dealType))
             ->setUser($user)
             ->setUserCar($userCar)
-            ->setSlug($service->getKey());
+            ->setSlug(DealType::from($dto->dealType), UserCarAnnouncement::SLUG_KEY);
         $this->em->persist($announcement);
         $this->em->flush();
 

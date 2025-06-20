@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Dto\Category;
 
 use App\Entity\Category;
+use App\Enum\AnnouncementType;
 use App\Validator\Exists;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -27,5 +28,10 @@ final readonly class CategoryRequestDto
         )]
         #[OA\Property(type: 'object', example: ['uz' => 'nomlanishi', 'ru' => 'название', 'uzc' => 'title'])]
         public array $title,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Choice(callback: [AnnouncementType::class, 'values'])]
+        #[OA\Property(type: 'string', enum: AnnouncementType::class)]
+        public string $type,
     ) {}
 }

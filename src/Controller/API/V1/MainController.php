@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
-use App\Action\CategoryService\GetCategoryAndMainServicesAction;
+use App\Action\CategoryDealType\GetMainCategoriesAndDealTypesAction;
 use App\Action\Onboarding\GetAllOnboardingsAction;
 use App\Controller\AbstractController;
 use App\Dto\MainPage\MainPageDto;
@@ -49,7 +49,7 @@ class MainController extends AbstractController
             ),
         ]
     )]
-    public function main(GetCategoryAndMainServicesAction $action): JsonResponse
+    public function main(GetMainCategoriesAndDealTypesAction $action): JsonResponse
     {
         return $this->successResponse($action());
     }

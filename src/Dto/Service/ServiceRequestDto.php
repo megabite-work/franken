@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Dto\Service;
 
-use App\Entity\Category;
 use App\Entity\File;
 use App\Entity\Service;
+use App\Enum\AnnouncementType;
 use App\Validator\Exists;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -17,9 +17,9 @@ final readonly class ServiceRequestDto
     public function __construct(
         #[Groups(['create'])]
         #[Assert\NotBlank(groups: ['create'])]
-        #[Exists(Category::class, groups: ['create'])]
-        #[OA\Property(type: 'integer', example: 1)]
-        public ?int $categoryId,
+        #[Assert\Choice(callback: [AnnouncementType::class, 'values'])]
+        #[OA\Property(type: 'string', enum: AnnouncementType::class)]
+        public ?string $announcementType,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Collection(
@@ -51,13 +51,12 @@ final readonly class ServiceRequestDto
         public ?string $image,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\PositiveOrZero(groups: ['create', 'update'])]
         #[OA\Property(type: 'string', example: '10000')]
         public ?string $price,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Choice(choices: [Service::TYPE_MAIN, Service::TYPE_MANAGEMENT, Service::TYPE_SALE, Service::TYPE_INTERNAL], groups: ['create', 'update'])]
-        #[OA\Property(enum: [Service::TYPE_MAIN, Service::TYPE_MANAGEMENT, Service::TYPE_SALE, Service::TYPE_INTERNAL], example: Service::TYPE_MANAGEMENT)]
+        #[Assert\Choice(choices: Service::TYPES, groups: ['create', 'update'])]
+        #[OA\Property(enum: Service::TYPES, example: Service::TYPE_MANAGEMENT)]
         public string $type,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]

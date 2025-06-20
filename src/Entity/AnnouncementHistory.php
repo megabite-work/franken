@@ -5,13 +5,10 @@ namespace App\Entity;
 use App\Entity\Announcement;
 use App\Repository\AnnouncementHistoryRepository;
 use Doctrine\ORM\Mapping as ORM;
-use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: AnnouncementHistoryRepository::class)]
 class AnnouncementHistory
 {
-    use TimestampableEntity;
-
     public const TYPE_PRICE = 'price';
     public const TYPE_POST = 'post';
     public const TYPE_TOP = 'top';

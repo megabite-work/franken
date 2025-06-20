@@ -22,9 +22,11 @@ class CategoryRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('c')
             ->select('c');
-        $qb = $this->filter($qb, $dto);
 
-        return $qb->getQuery()->getResult();
+        return $this
+            ->filter($qb, $dto)
+            ->getQuery()
+            ->getResult();
     }
 
     public function findById(int $id): ?Category
@@ -33,19 +35,6 @@ class CategoryRepository extends ServiceEntityRepository
             FROM App\Entity\Category c
             LEFT JOIN c.parent p
             LEFT JOIN c.childrens ch
-            WHERE c.id = :id';
-
-        return $this->getEntityManager()
-            ->createQuery($dql)
-            ->setParameter('id', $id)
-            ->getOneOrNullResult();
-    }
-
-    public function findByIdWithParent(int $id): ?Category
-    {
-        $dql = 'SELECT c, p
-            FROM App\Entity\Category c
-            LEFT JOIN c.parent p
             WHERE c.id = :id';
 
         return $this->getEntityManager()

@@ -6,10 +6,10 @@ use App\DataFixtures\RealEstateAnnouncementFixtures;
 use App\DataFixtures\UserCarFixtures;
 use App\Entity\Category;
 use App\Entity\CurrencyRate;
-use App\Entity\Service;
 use App\Entity\User;
 use App\Entity\UserCar;
 use App\Entity\UserCarAnnouncement;
+use App\Enum\DealType;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\ORM\EntityManagerInterface;
@@ -22,35 +22,33 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
     public function load(ObjectManager $manager): void
     {
         foreach ($this->getData() as $item) {
-            $entity = (new UserCarAnnouncement())
-                ->setImages($item['images'])
-                ->setPrice($item['price'])
-                ->setCurrency($item['currency'])
-                ->setVideos($item['videos'])
-                ->setAddress($item['address'])
-                ->setLocation($item['location'])
-                ->setUser($this->em->getReference(User::class, $item['user']))
-                ->setUserCar($this->em->getReference(UserCar::class, $item['userCarId']))
-                ->setCategory($this->em->getReference(Category::class, $item['category']))
-                ->setService($this->em->getReference(Service::class, $item['service']))
-                ->setDetails($item['details'])
-                ->setPriceOptions($item['priceOptions'])
-                ->setFuelType($item['fuelType'])
-                ->setEngineSize($item['engineSize'])
-                ->setEngineType($item['engineType'])
-                ->setTransmission($item['transmission'])
-                ->setBodyType($item['bodyType'])
-                ->setManufacturingYear($item['manufacturingYear'])
-                ->setColor($item['color'])
-                ->setState($item['state'])
-                ->setDrivenKm($item['drivenKm'])
-                ->setSendModerationAt(new \DateTimeImmutable())
-                ->setSlug('I');
-            $clonedEntity = clone $entity;
-            $clonedEntity->setService($this->em->getReference(Service::class, 2))
-                ->setSlug('S');
-            $manager->persist($entity);
-            $manager->persist($clonedEntity);
+            foreach (DealType::cases() as $dealType) {
+                $entity = (new UserCarAnnouncement())
+                    ->setImages($item['images'])
+                    ->setPrice($item['price'])
+                    ->setCurrency($item['currency'])
+                    ->setVideos($item['videos'])
+                    ->setAddress($item['address'])
+                    ->setLocation($item['location'])
+                    ->setUser($this->em->getReference(User::class, $item['user']))
+                    ->setUserCar($this->em->getReference(UserCar::class, $item['userCarId']))
+                    ->setCategory($this->em->getReference(Category::class, $item['category']))
+                    ->setDetails($item['details'])
+                    ->setPriceOptions($item['priceOptions'])
+                    ->setFuelType($item['fuelType'])
+                    ->setEngineSize($item['engineSize'])
+                    ->setEngineType($item['engineType'])
+                    ->setTransmission($item['transmission'])
+                    ->setBodyType($item['bodyType'])
+                    ->setManufacturingYear($item['manufacturingYear'])
+                    ->setColor($item['color'])
+                    ->setState($item['state'])
+                    ->setDrivenKm($item['drivenKm'])
+                    ->setSendModerationAt(new \DateTimeImmutable())
+                    ->setDealType($dealType)
+                    ->setSlug($dealType, UserCarAnnouncement::SLUG_KEY);
+                $manager->persist($entity);
+            }
         }
 
         $manager->flush();
@@ -84,7 +82,6 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 'user' => 3,
                 'userCarId' => 1,
                 'category' => 7,
-                'service' => 1,
                 'details' => ["1998-yil qurilgan", "Lift mavjud"],
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Gaz'],
@@ -122,7 +119,6 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 'user' => 3,
                 'userCarId' => 2,
                 'category' => 7,
-                'service' => 1,
                 'details' => ["1998-yil qurilgan", "Lift mavjud"],
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Gaz'],
@@ -160,7 +156,6 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 'user' => 3,
                 'userCarId' => 1,
                 'category' => 7,
-                'service' => 1,
                 'details' => ["1998-yil qurilgan", "Lift mavjud"],
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Elektr'],
@@ -198,7 +193,6 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 'user' => 3,
                 'userCarId' => 2,
                 'category' => 2,
-                'service' => 1,
                 'details' => ["1998-yil qurilgan", "Lift mavjud"],
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Gaz'],
@@ -236,7 +230,6 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 'user' => 3,
                 'userCarId' => 1,
                 'category' => 7,
-                'service' => 1,
                 'details' => ["1998-yil qurilgan", "Lift mavjud"],
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Gaz'],

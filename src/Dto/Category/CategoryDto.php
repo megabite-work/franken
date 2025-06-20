@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Dto\Category;
 
 use App\Entity\Category;
+use App\Enum\AnnouncementType;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 
@@ -12,13 +13,15 @@ final readonly class CategoryDto
 {
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
-        public ?int $id = null,
+        public ?int $id,
         #[OA\Property(type: 'object', example: ['uz' => 'kategoriya', 'ru' => 'категория', 'uzc' => 'category'])]
-        public ?array $title = null,
+        public ?array $title,
+        #[OA\Property(type: 'string', enum: AnnouncementType::class)]
+        public ?AnnouncementType $type,
         #[OA\Property(type: 'object', ref: new Model(type: CategoryDto::class))]
-        public ?object $parent = null,
+        public ?object $parent,
         #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: CategoryDto::class)))]
-        public ?array $childrens = null,
+        public ?array $childrens,
     ) {}
 
     public static function fromEntityFull(?Category $entity): ?static
@@ -27,6 +30,7 @@ final readonly class CategoryDto
             ? new static(
                 id: $entity->getId(),
                 title: $entity->getTitle(),
+                type: $entity->getType(),
                 parent: CategoryDto::fromEntity($entity->getParent()),
                 childrens: CategoryDto::fromEntities($entity->getChildrens()->toArray()),
             )
@@ -39,6 +43,7 @@ final readonly class CategoryDto
             ? new static(
                 id: $entity->getId(),
                 title: $entity->getTitle(),
+                type: $entity->getType(),
                 parent: CategoryDto::fromEntity($entity->getParent()),
                 childrens: null,
             )
@@ -51,6 +56,7 @@ final readonly class CategoryDto
             ? new static(
                 id: $entity->getId(),
                 title: $entity->getTitle(),
+                type: $entity->getType(),
                 childrens: CategoryDto::fromEntities($entity->getChildrens()->toArray()),
                 parent: null,
             )
@@ -63,6 +69,7 @@ final readonly class CategoryDto
             ? new static(
                 id: $entity->getId(),
                 title: $entity->getTitle(),
+                type: $entity->getType(),
                 parent: null,
                 childrens: null,
             )

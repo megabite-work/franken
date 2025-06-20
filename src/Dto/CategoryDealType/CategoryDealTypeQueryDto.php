@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace App\Dto\CategoryServiceEntity;
+namespace App\Dto\CategoryDealType;
 
 use App\Entity\Category;
-use App\Entity\Service;
+use App\Enum\DealType;
 use App\Validator\Exists;
 use Symfony\Component\Validator\Constraints as Assert;
 
-final readonly class CategoryServiceEntityQueryDto
+final readonly class CategoryDealTypeQueryDto
 {
     public function __construct(
         #[Exists(Category::class)]
         public ?int $categoryId = null,
-        #[Exists(Service::class)]
-        public ?int $serviceId = null,
-        #[Assert\Length(max: 255)]
+        #[Assert\Choice(callback: [DealType::class, 'values'])]
+        public ?string $dealType = null,
+        #[Assert\Type(['boolean', 'null'])]
         public ?bool $isActive = null,
     ) {}
 }

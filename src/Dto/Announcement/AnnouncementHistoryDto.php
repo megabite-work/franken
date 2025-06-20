@@ -35,7 +35,7 @@ final readonly class AnnouncementHistoryDto
                 price: $entity->getPrice(),
                 percentage: $entity->getPercentage(),
                 isReserved: $entity->isReserved(),
-                startedAt: $entity->getCreatedAt(),
+                startedAt: $entity->getStartedAt(),
                 endedAt: $entity->getEndedAt(),
             )
             : null;

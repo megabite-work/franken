@@ -2,7 +2,8 @@
 
 namespace App\Entity;
 
-use App\Entity\UserService;
+use App\Entity\ServiceRequest;
+use App\Entity\ServiceRequestItem;
 use App\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -24,6 +25,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public const ROLE_USER = 'ROLE_USER';
     public const ROLE_MODERATOR = 'ROLE_MODERATOR';
     public const ROLE_ADMIN = 'ROLE_ADMIN';
+    public const ROLE_PARTNER = 'ROLE_PARTNER';
     public const LANGUAGE_UZBEK_LATIN = 'uz';
     public const LANGUAGE_UZBEK_CYRILLIC = 'uzc';
     public const LANGUAGE_RUSSIAN = 'ru';
@@ -69,7 +71,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $role = self::ROLE_USER;
 
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
-    private ?array $bonus = null;
+    private ?array $bonus = [];
 
     #[ORM\OneToMany(targetEntity: RealEstate::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
     private Collection $realEstates;
@@ -86,8 +88,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'moderator', orphanRemoval: true, cascade: ['remove'])]
     private Collection $checkedAnnouncements;
 
-    #[ORM\OneToMany(targetEntity: UserService::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
-    private Collection $userServices;
+    #[ORM\OneToMany(targetEntity: ServiceRequest::class, mappedBy: 'user')]
+    private Collection $serviceRequests;
+
+    #[ORM\OneToMany(targetEntity: ServiceRequestItem::class, mappedBy: 'partner')]
+    private Collection $serviceRequestItems;
+
+    #[ORM\OneToMany(targetEntity: ServiceRequest::class, mappedBy: 'moderator')]
+    private Collection $moderatedServiceRequests;
 
     #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
     private Collection $userTransactions;
@@ -97,12 +105,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function __construct()
     {
-        $this->userServices = new ArrayCollection();
+        $this->serviceRequests = new ArrayCollection();
+        $this->moderatedServiceRequests = new ArrayCollection();
         $this->userCars = new ArrayCollection();
         $this->realEstates = new ArrayCollection();
         $this->userTransactions = new ArrayCollection();
         $this->announcements = new ArrayCollection();
         $this->checkedAnnouncements = new ArrayCollection();
+        $this->favorites = new ArrayCollection();
+        $this->serviceRequestItems = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -185,9 +196,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->userCars;
     }
 
-    public function getServices(): Collection
+    public function getServiceRequests(): Collection
     {
-        return $this->userServices;
+        return $this->serviceRequests;
     }
 
     public function getFavorites(): Collection
@@ -297,5 +308,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getCheckedAnnouncements(): Collection
     {
         return $this->checkedAnnouncements;
+    }
+
+    public function getModeratedServiceRequests(): Collection
+    {
+        return $this->moderatedServiceRequests;
+    }
+
+    public function getServiceRequestItems(): Collection
+    {
+        return $this->serviceRequestItems;
     }
 }

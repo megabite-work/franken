@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Dto\Service;
 
 use App\Entity\Service;
+use App\Enum\AnnouncementType;
 use OpenApi\Attributes as OA;
 
 final readonly class ServiceDto
@@ -12,6 +13,8 @@ final readonly class ServiceDto
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
         public ?int $id,
+        #[OA\Property(type: 'string', enum: AnnouncementType::class)]
+        public ?AnnouncementType $announcementType,
         #[OA\Property(type: 'object', example: ['uz' => 'xizmat', 'ru' => 'сервис', 'uzc' => 'хизмат'])]
         public ?array $title,
         #[OA\Property(type: 'string', format: 'uri', example: 'https://via.placeholder.com/150')]
@@ -22,7 +25,7 @@ final readonly class ServiceDto
         public ?float $price,
         #[OA\Property(type: 'string', example: 'Kelishiladi', nullable: true)]
         public ?string $priceOption,
-        #[OA\Property(type: 'string', example: Service::TYPE_MANAGEMENT, enum: [Service::TYPE_MAIN, Service::TYPE_MANAGEMENT, Service::TYPE_SALE, Service::TYPE_INTERNAL])]
+        #[OA\Property(type: 'string', example: Service::TYPE_MANAGEMENT, enum: Service::TYPES)]
         public ?string $type,
         #[OA\Property(type: 'string', example: 'Boshqarish va saqlash', nullable: true)]
         public ?string $typeName,
@@ -37,6 +40,7 @@ final readonly class ServiceDto
         return $entity
             ? new static(
                 id: $entity->getId(),
+                announcementType: $entity->getAnnouncementType(),
                 title: $entity->getTitle(),
                 image: $entity->getImage(),
                 description: $entity->getDescription(),
@@ -55,6 +59,7 @@ final readonly class ServiceDto
         return $entity
             ? new static(
                 id: $entity->getId(),
+                announcementType: $entity->getAnnouncementType(),
                 title: $entity->getTitle(),
                 image: null,
                 description: null,

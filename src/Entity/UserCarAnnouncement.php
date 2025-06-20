@@ -165,13 +165,6 @@ class UserCarAnnouncement extends Announcement
         return $this;
     }
 
-    public function setSlug(?string $key): static
-    {
-        $this->slug = self::SLUG_KEY . $key . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
-
-        return $this;
-    }
-
     public function getUserCar(): ?UserCar
     {
         return $this->userCar;

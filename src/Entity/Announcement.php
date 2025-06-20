@@ -5,6 +5,8 @@ namespace App\Entity;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserCarAnnouncement;
 use App\Entity\UserTransaction;
+use App\Enum\AnnouncementType;
+use App\Enum\DealType;
 use App\Repository\AnnouncementRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -17,8 +19,8 @@ use Gedmo\Timestampable\Traits\TimestampableEntity;
 #[ORM\InheritanceType('SINGLE_TABLE')]
 #[ORM\DiscriminatorColumn(name: 'discriminator', type: 'string')]
 #[ORM\DiscriminatorMap([
-    Announcement::TYPE_ESTATE => RealEstateAnnouncement::class,
-    Announcement::TYPE_CAR => UserCarAnnouncement::class,
+    AnnouncementType::ESTATE->value => RealEstateAnnouncement::class,
+    AnnouncementType::CAR->value => UserCarAnnouncement::class,
 ])]
 #[Gedmo\SoftDeleteable]
 abstract class Announcement
@@ -44,11 +46,7 @@ abstract class Announcement
         self::STATUS_NOT_ACTIVE,
         self::STATUS_EXPIRED,
     ];
-    public const VIEW_CONTACT_SERVICE_KEY = 'ACV';
     public const DEFAULT_EXPIRED_DAYS = 10;
-    public const TYPE_ESTATE = 'estate';
-    public const TYPE_CAR = 'car';
-    public const TYPES = [self::TYPE_ESTATE, self::TYPE_CAR];
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -91,9 +89,6 @@ abstract class Announcement
     #[ORM\Column(type: 'text', nullable: true)]
     protected ?string $message = null;
 
-    #[ORM\Column]
-    protected bool $isReposition = false;
-
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
     protected ?\DateTimeImmutable $sendModerationAt = null;
 
@@ -120,9 +115,8 @@ abstract class Announcement
     #[ORM\JoinColumn(nullable: false)]
     protected ?Category $category = null;
 
-    #[ORM\ManyToOne(targetEntity: Service::class, inversedBy: 'announcements')]
-    #[ORM\JoinColumn(nullable: false)]
-    protected ?Service $service = null;
+    #[ORM\Column(enumType: DealType::class)]
+    private DealType $dealType;
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'checkedAnnouncements')]
     protected ?User $moderator = null;
@@ -291,24 +285,17 @@ abstract class Announcement
         return $this;
     }
 
-    public function getService(): ?Service
-    {
-        return $this->service;
-    }
-
-    public function setService(?Service $service): static
-    {
-        $this->service = $service;
-
-        return $this;
-    }
-
     public function getSlug(): ?string
     {
         return $this->slug;
     }
 
-    abstract public function setSlug(?string $key): static;
+    public function setSlug(DealType $dealType, ?string $key): static
+    {
+        $this->slug = $key . $dealType->getSlugKey() . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
+
+        return $this;
+    }
 
     public function getModerator(): ?User
     {
@@ -318,18 +305,6 @@ abstract class Announcement
     public function setModerator(?User $moderator): static
     {
         $this->moderator = $moderator;
-
-        return $this;
-    }
-
-    public function isReposition(): bool
-    {
-        return $this->isReposition;
-    }
-
-    public function setReposition(bool $isReposition): static
-    {
-        $this->isReposition = $isReposition;
 
         return $this;
     }
@@ -496,12 +471,12 @@ abstract class Announcement
         return $this->announcementAccesses;
     }
 
-    public function getType(): string
+    public function getType(): ?AnnouncementType
     {
         return match (true) {
-            $this instanceof RealEstateAnnouncement => Announcement::TYPE_ESTATE,
-            $this instanceof UserCarAnnouncement => Announcement::TYPE_CAR,
-            default => 'unknown',
+            $this instanceof RealEstateAnnouncement => AnnouncementType::ESTATE,
+            $this instanceof UserCarAnnouncement => AnnouncementType::CAR,
+            default => null,
         };
     }
 
@@ -527,5 +502,17 @@ abstract class Announcement
         return $this->getHistories()->count()
             ? $this->getHistories()->last()?->getPercentage()
             : 0;
+    }
+
+    public function getDealType(): DealType
+    {
+        return $this->dealType;
+    }
+
+    public function setDealType(DealType $dealType): self
+    {
+        $this->dealType = $dealType;
+
+        return $this;
     }
 }

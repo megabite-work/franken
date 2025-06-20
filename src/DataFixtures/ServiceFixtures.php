@@ -2,9 +2,8 @@
 
 namespace App\DataFixtures;
 
-use App\Entity\Category;
-use App\Entity\CategoryServiceEntity;
 use App\Entity\Service;
+use App\Enum\AnnouncementType;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -13,23 +12,19 @@ class ServiceFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         foreach ($this->getServices() as $service) {
-            $serviceEntity = (new Service())
-                ->setTitle($service['title'])
-                ->setImage($service['image'])
-                ->setDescription($service['description'])
-                ->setPrice($service['price'])
-                ->setType($service['type'])
-                ->setIsActive($service['isActive'])
-                ->setKey($service['key'])
-                ->setSort($service['sort']);
-            $manager->persist($serviceEntity);
-
-            foreach ($service['category_ids'] as $categoryId => $isActive) {
-                $categoryServiceEntity = (new CategoryServiceEntity())
-                    ->setCategory($manager->getReference(Category::class, (int) $categoryId))
-                    ->setService($serviceEntity)
-                    ->setIsActive($isActive);
-                $manager->persist($categoryServiceEntity);
+            foreach (AnnouncementType::cases() as $type) {
+                $isActive = rand(0, 1) === 1;
+                $entity = (new Service())
+                    ->setTitle($service['title'])
+                    ->setImage($service['image'])
+                    ->setDescription($service['description'])
+                    ->setPrice($service['price'])
+                    ->setType($service['type'])
+                    ->setActive($isActive)
+                    ->setKey($service['key'])
+                    ->setSort($service['sort'])
+                    ->setAnnouncementType($type);
+                $manager->persist($entity);
             }
         }
 
@@ -40,37 +35,13 @@ class ServiceFixtures extends Fixture
     {
         return [
             [
-                'title' => ['uz' => "Ijara", 'ru' => "Аренда", 'uzc' => "Rental"],
-                'price' => 10000,
-                'image' => 'https://via.placeholder.com/150',
-                'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
-                'type' => Service::TYPE_MAIN,
-                'isActive' => true,
-                'key' => 'I',
-                'sort' => 1,
-                'category_ids' => [1 => true, 7 => false],
-            ],
-            [
-                'title' => ['uz' => "Sotuv", 'ru' => "Продажа", 'uzc' => "Sale"],
-                'price' => 10000,
-                'image' => 'https://via.placeholder.com/151',
-                'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
-                'type' => Service::TYPE_MAIN,
-                'isActive' => true,
-                'key' => 'S',
-                'sort' => 2,
-                'category_ids' => [1 => true, 7 => true],
-            ],
-            [
                 'title' => ['uz' => "Sug'urta", 'ru' => "Страхование", 'uzc' => "Insurance"],
                 'price' => 10000,
                 'image' => 'https://via.placeholder.com/152',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'type' => Service::TYPE_MANAGEMENT,
-                'isActive' => false,
                 'key' => null,
                 'sort' => 1,
-                'category_ids' => [1 => false, 7 => false],
             ],
             [
                 'title' => ['uz' => "Bozor narxini baxolash", 'ru' => "Оценка рыночной цены", 'uzc' => "Market price assessment"],
@@ -78,10 +49,8 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/153',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'type' => Service::TYPE_SALE,
-                'isActive' => false,
                 'key' => null,
-                'sort' => 1,
-                'category_ids' => [1 => false, 7 => false],
+                'sort' => 4,
             ],
             [
                 'title' => ['uz' => "Foto obzor", 'ru' => "Фотообзор", 'uzc' => "Photo tour"],
@@ -89,10 +58,8 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/154',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'type' => Service::TYPE_SALE,
-                'isActive' => false,
                 'key' => null,
                 'sort' => 2,
-                'category_ids' => [1 => false, 7 => false],
             ],
             [
                 'title' => ['uz' => "Video obzor", 'ru' => "Видеобзор", 'uzc' => "Video tour"],
@@ -100,10 +67,8 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/155',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'type' => Service::TYPE_SALE,
-                'isActive' => false,
                 'key' => null,
                 'sort' => 3,
-                'category_ids' => [1 => false, 7 => false],
             ],
             [
                 'title' => ['uz' => "Ishonchli boshqaruv", 'ru' => "Надежное управление", 'uzc' => "Reliable management"],
@@ -111,10 +76,8 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/156',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'type' => Service::TYPE_MANAGEMENT,
-                'isActive' => false,
                 'key' => null,
-                'sort' => 2,
-                'category_ids' => [1 => false, 7 => false],
+                'sort' => 5,
             ],
             [
                 'title' => ['uz' => "Ta'mirlash", 'ru' => "Ремонт", 'uzc' => "Repair"],
@@ -122,10 +85,8 @@ class ServiceFixtures extends Fixture
                 'image' => 'https://via.placeholder.com/157',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
                 'type' => Service::TYPE_MANAGEMENT,
-                'isActive' => false,
                 'key' => null,
-                'sort' => 3,
-                'category_ids' => [1 => false, 7 => false],
+                'sort' => 6,
             ],
         ];
     }

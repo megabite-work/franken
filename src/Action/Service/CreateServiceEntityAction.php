@@ -2,14 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Action\ServiceEntity;
+namespace App\Action\Service;
 
 use App\Dto\Service\ServiceDto;
 use App\Dto\Service\ServiceRequestDto;
-use App\Entity\Category;
-use App\Entity\CategoryServiceEntity;
 use App\Entity\File;
-use App\Entity\Service as ServiceEntity;
+use App\Entity\Service;
+use App\Enum\AnnouncementType;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class CreateServiceEntityAction
@@ -20,12 +19,13 @@ final class CreateServiceEntityAction
 
     public function __invoke(ServiceRequestDto $dto): ServiceDto
     {
-        $service = (new ServiceEntity())
+        $service = (new Service())
+            ->setAnnouncementType(AnnouncementType::from($dto->announcementType))
             ->setTitle($dto->title)
             ->setImage($dto->image)
             ->setDescription($dto->description)
             ->setType($dto->type)
-            ->setIsActive($dto->isActive)
+            ->setActive($dto->isActive)
             ->setSort($dto->sort);
 
         if (is_numeric($dto->price)) {
@@ -34,16 +34,14 @@ final class CreateServiceEntityAction
             $service->setPriceOption($dto->price);
         }
         $this->em->persist($service);
-        $categoryService = (new CategoryServiceEntity())
-            ->setCategory($this->em->getReference(Category::class, $dto->categoryId))
-            ->setService($service)
-            ->setIsActive($dto->isActive);
-        $this->em->persist($categoryService);
         $this->em->flush();
 
-        $file = $this->em->getRepository(File::class)->findOneBy(['path' => $dto->image, 'targetId' => null]);
+        $file = $this
+            ->em
+            ->getRepository(File::class)
+            ->findOneBy(['path' => $dto->image, 'targetId' => null]);
         $file->setTargetId($service->getId())
-            ->setTargetClass('banner');
+            ->setTargetClass('service');
         $this->em->flush();
 
         return ServiceDto::fromEntity($service);

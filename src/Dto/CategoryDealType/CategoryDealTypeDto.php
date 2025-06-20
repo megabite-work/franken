@@ -2,38 +2,38 @@
 
 declare(strict_types=1);
 
-namespace App\Dto\CategoryServiceEntity;
+namespace App\Dto\CategoryDealType;
 
 use App\Dto\Category\CategoryDto;
-use App\Dto\Service\ServiceDto;
-use App\Entity\CategoryServiceEntity;
+use App\Entity\CategoryDealType;
+use App\Enum\DealType;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 
-final readonly class CategoryServiceEntityDto
+final readonly class CategoryDealTypeDto
 {
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
         public ?int $id = null,
         #[OA\Property(type: 'object', ref: new Model(type: CategoryDto::class))]
         public ?object $category = null,
-        #[OA\Property(type: 'object', ref: new Model(type: ServiceDto::class))]
-        public ?object $service = null,
+        #[OA\Property(type: 'string', enum: DealType::class)]
+        public ?DealType $dealType = null,
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive = null,
         #[OA\Property(type: 'integer', example: 5)]
         public ?int $announcementCount = null,
     ) {}
 
-    public static function fromEntity(?CategoryServiceEntity $entity, ?int $announcementCount = null): ?static
+    public static function fromEntity(?CategoryDealType $entity): ?static
     {
         return $entity
             ? new static(
                 id: $entity->getId(),
                 category: CategoryDto::fromEntity($entity->getCategory()),
-                service: ServiceDto::fromEntity($entity->getService()),
+                dealType: $entity->getDealType(),
                 isActive: $entity->isActive(),
-                announcementCount: $announcementCount,
+                announcementCount: $entity->getAnnouncementCount(),
             )
             : null;
     }
@@ -41,7 +41,7 @@ final readonly class CategoryServiceEntityDto
     public static function fromEntities(array $entities = []): array
     {
         return array_map(
-            fn(CategoryServiceEntity $entity) => static::fromEntity($entity),
+            fn(CategoryDealType $entity) => static::fromEntity($entity),
             $entities
         );
     }

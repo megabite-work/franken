@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace App\Action\File;
 
-use App\Entity\Announcement;
-use App\Entity\RealEstateAnnouncement;
-use App\Entity\UserCarAnnouncement;
 use App\Repository\FileRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -26,19 +23,10 @@ final class AssignFileToTargetAction
             $file = $indexedFiles[$item['url']];
             $file->setSubtype($item['subtype'] ?? null)
                 ->setTitle($item['title'] ?? null)
-                ->setTargetClass($this->getTargetClass($entity))
+                ->setTargetClass($entity->getType()?->value)
                 ->setTargetId($entity->getId());
         }
         
         $this->em->flush();
-    }
-
-    private function getTargetClass($entity): ?string
-    {
-        return match (true) {
-            $entity instanceof RealEstateAnnouncement => Announcement::TYPE_ESTATE,
-            $entity instanceof UserCarAnnouncement => Announcement::TYPE_CAR,
-            default => null,
-        };
     }
 }

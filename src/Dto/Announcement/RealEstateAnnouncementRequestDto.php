@@ -8,7 +8,7 @@ use App\Entity\Category;
 use App\Entity\CurrencyRate;
 use App\Entity\File;
 use App\Entity\RealEstate;
-use App\Entity\Service;
+use App\Enum\DealType;
 use App\Validator\Exists;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -29,9 +29,9 @@ final readonly class RealEstateAnnouncementRequestDto
         public ?int $categoryId,
         #[Groups(['create'])]
         #[Assert\NotBlank(groups: ['create'])]
-        #[Exists(Service::class, groups: ['create'])]
-        #[OA\Property(type: 'integer', example: 1)]
-        public ?int $serviceId,
+        #[OA\Property(type: 'string', enum: DealType::class)]
+        #[Assert\Choice(callback: [DealType::class, 'values'], groups: ['create'])]
+        public ?string $dealType = null,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Collection(fields: [

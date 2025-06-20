@@ -24,9 +24,11 @@ final class SendNotificationAction
             $this->firebaseNotificationService
                 ->sendNotification($deviceTokens, $message);
             $message->setDeviceCount(count($deviceTokens));
+            
             if ($isNeedFlush) {
                 $this->em->flush();
             }
+            
         } catch (\Throwable $th) {
             throw new ErrorException(
                 'Notification',

@@ -4,19 +4,18 @@ declare(strict_types=1);
 
 namespace App\Dto\Service;
 
-use App\Entity\Category;
 use App\Entity\Service;
-use App\Validator\Exists;
+use App\Enum\AnnouncementType;
 use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class ServiceQueryDto
 {
     public function __construct(
-        #[Exists(Category::class)]
-        public ?int $categoryId = null,
+        #[Assert\Choice(callback: [AnnouncementType::class, 'values'])]
+        public ?string $announcementType = null,
         #[Assert\Length(max: 255)]
         public ?string $title = null,
-        #[Assert\Choice(choices: [Service::TYPE_MANAGEMENT, Service::TYPE_SALE])]
+        #[Assert\Choice(choices: Service::TYPES)]
         public ?string $type = null,
         public ?bool $isActive = null,
     ) {}

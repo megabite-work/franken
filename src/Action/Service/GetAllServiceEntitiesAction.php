@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Action\ServiceEntity;
+namespace App\Action\Service;
 
 use App\Dto\Response\ListResponse;
 use App\Dto\Service\ServiceDto;

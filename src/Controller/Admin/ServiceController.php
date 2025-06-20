@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
-use App\Action\ServiceEntity\CreateServiceEntityAction;
-use App\Action\ServiceEntity\DeleteServiceEntityAction;
-use App\Action\ServiceEntity\GetAllServiceEntitiesAction;
-use App\Action\ServiceEntity\GetServiceEntityByIdAction;
-use App\Action\ServiceEntity\UpdateServiceEntityAction;
+use App\Action\Service\CreateServiceEntityAction;
+use App\Action\Service\DeleteServiceEntityAction;
+use App\Action\Service\GetAllServiceEntitiesAction;
+use App\Action\Service\GetServiceEntityByIdAction;
+use App\Action\Service\UpdateServiceEntityAction;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\Service\ServiceDto;

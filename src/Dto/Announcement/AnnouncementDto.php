@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Dto\Announcement;
 
 use App\Dto\Category\CategoryDto;
-use App\Dto\Service\ServiceDto;
 use App\Dto\User\UserDto;
 use App\Entity\Announcement;
 use App\Entity\CurrencyRate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserCarAnnouncement;
+use App\Enum\AnnouncementType;
+use App\Enum\DealType;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -87,9 +88,6 @@ final readonly class AnnouncementDto
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ["1998-yil qurilgan", "Lift mavjud"])]
         public ?array $details,
-        #[Groups(['admin', 'car', 'estate'])]
-        #[OA\Property(type: 'boolean', example: true)]
-        public ?bool $isReposition,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $createdAt,
@@ -115,8 +113,8 @@ final readonly class AnnouncementDto
         #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
         public ?object $user,
         #[Groups(['estate', 'car', 'client', 'admin'])]
-        #[OA\Property(type: 'object', ref: new Model(type: ServiceDto::class))]
-        public ?object $service,
+        #[OA\Property(type: 'string', enum: DealType::class)]
+        public ?DealType $dealType,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[OA\Property(type: 'object', ref: new Model(type: CategoryDto::class))]
         public ?object $category,
@@ -124,8 +122,8 @@ final readonly class AnnouncementDto
         #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
         public ?object $moderator,
         #[Groups(['admin', 'car', 'estate'])]
-        #[OA\Property(type: 'string', example: Announcement::TYPE_CAR)]
-        public ?string $discriminator,
+        #[OA\Property(type: 'string', enum: AnnouncementType::CAR)]
+        public ?AnnouncementType $type,
         #[Groups(['estate', 'car', 'client'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $hasUserAnnouncementAccess,
@@ -216,6 +214,9 @@ final readonly class AnnouncementDto
         #[Groups(['car', 'client', 'admin'])]
         #[OA\Property(type: 'integer', example: 15000)]
         public ?int $drivenKm,
+        #[Groups(['admin', 'car', 'estate'])]
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $isReposition = null,
     ) {}
 
     public static function forListAction(?Announcement $entity): ?static
@@ -258,8 +259,8 @@ final readonly class AnnouncementDto
                 category: CategoryDto::fromEntity($entity->getCategory()),
                 percentage: $entity->getPercentage(),
                 accessCount: $entity->getAnnouncementAccesses()->count(),
-                discriminator: Announcement::TYPE_ESTATE,
-                service: null,
+                type: $entity->getType(),
+                dealType: $entity->getDealType(),
                 status: null,
                 statusName: null,
                 surroundingObjects: null,
@@ -280,7 +281,6 @@ final readonly class AnnouncementDto
                 user: null,
                 hasUserAnnouncementAccess: null,
                 moderator: null,
-                isReposition: null,
                 sendModerationAt: null,
                 expiredAt: null,
                 topExpiredAt: null,
@@ -327,7 +327,8 @@ final readonly class AnnouncementDto
                 category: CategoryDto::fromEntity($entity->getCategory()),
                 percentage: $entity->getPercentage(),
                 accessCount: $entity->getAnnouncementAccesses()->count(),
-                discriminator: Announcement::TYPE_CAR,
+                type: $entity->getType(),
+                dealType: $entity->getDealType(),
                 area: null,
                 floorCount: null,
                 floor: null,
@@ -349,9 +350,7 @@ final readonly class AnnouncementDto
                 priceOptions: null,
                 details: null,
                 hasUserAnnouncementAccess: null,
-                isReposition: null,
                 user: null,
-                service: null,
                 moderator: null,
                 createdAt: null,
                 sendModerationAt: null,
@@ -402,13 +401,12 @@ final readonly class AnnouncementDto
                 user: UserDto::forShowContact($entity->getUser()),
                 percentage: $entity->getPercentage(),
                 accessCount: $entity->getAnnouncementAccesses()->count(),
-                discriminator: Announcement::TYPE_ESTATE,
+                type: $entity->getType(),
+                dealType: $entity->getDealType(),
                 status: null,
                 statusName: null,
                 createdAt: null,
-                service: null,
                 moderator: null,
-                isReposition: null,
                 sendModerationAt: null,
                 expiredAt: null,
                 topExpiredAt: null,
@@ -459,7 +457,8 @@ final readonly class AnnouncementDto
                 user: UserDto::forShowContact($entity->getUser()),
                 percentage: $entity->getPercentage(),
                 accessCount: $entity->getAnnouncementAccesses()->count(),
-                discriminator: Announcement::TYPE_CAR,
+                type: $entity->getType(),
+                dealType: $entity->getDealType(),
                 area: null,
                 surroundingObjects: null,
                 infrastructures: null,
@@ -479,9 +478,7 @@ final readonly class AnnouncementDto
                 status: null,
                 statusName: null,
                 createdAt: null,
-                service: null,
                 moderator: null,
-                isReposition: null,
                 sendModerationAt: null,
                 expiredAt: null,
                 topExpiredAt: null,
@@ -508,12 +505,12 @@ final readonly class AnnouncementDto
                 stoppedAt: $entity->getStoppedAt(),
                 deletedAt: $entity->getDeletedAt(),
                 category: CategoryDto::fromEntityWithParent($entity->getCategory()),
-                service: ServiceDto::forAnnouncementDashboard($entity->getService()),
+                dealType: $entity->getDealType(),
                 moderator: UserDto::frommoderator($entity->getModerator()),
                 histories: AnnouncementHistoryDto::fromEntities($entity->getHistories()->toArray()),
                 percentage: $entity->getPercentage(),
                 accessCount: $entity->getAnnouncementAccesses()->count(),
-                discriminator: $entity instanceof RealEstateAnnouncement ? Announcement::TYPE_ESTATE : Announcement::TYPE_CAR,
+                type: $entity->getType(),
                 price: null,
                 currency: null,
                 images: null,
@@ -542,7 +539,6 @@ final readonly class AnnouncementDto
                 acceptedAt: null,
                 hasUserAnnouncementAccess: null,
                 isFavorite: null,
-                isReposition: null,
                 fuelType: null,
                 engineSize: null,
                 engineType: null,
@@ -604,7 +600,6 @@ final readonly class AnnouncementDto
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),
                 createdAt: $entity->getCreatedAt(),
-                isReposition: $entity->isReposition(),
                 sendModerationAt: $entity->getSendModerationAt(),
                 expiredAt: $entity->getExpiredAt(),
                 topExpiredAt: $entity->getTopExpiredAt(),
@@ -613,8 +608,8 @@ final readonly class AnnouncementDto
                 histories: AnnouncementHistoryDto::fromEntities($entity->getHistories()->toArray()),
                 percentage: $entity->getPercentage(),
                 accessCount: $entity->getAnnouncementAccesses()->count(),
-                discriminator: Announcement::TYPE_ESTATE,
-                service: null,
+                type: $entity->getType(),
+                dealType: $entity->getDealType(),
                 moderator: null,
                 fuelType: null,
                 engineSize: null,
@@ -661,7 +656,6 @@ final readonly class AnnouncementDto
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),
                 createdAt: $entity->getCreatedAt(),
-                isReposition: $entity->isReposition(),
                 sendModerationAt: $entity->getSendModerationAt(),
                 expiredAt: $entity->getExpiredAt(),
                 topExpiredAt: $entity->getTopExpiredAt(),
@@ -670,7 +664,8 @@ final readonly class AnnouncementDto
                 histories: AnnouncementHistoryDto::fromEntities($entity->getHistories()->toArray()),
                 percentage: $entity->getPercentage(),
                 accessCount: $entity->getAnnouncementAccesses()->count(),
-                discriminator: Announcement::TYPE_ESTATE,
+                type: $entity->getType(),
+                dealType: $entity->getDealType(),
                 area: null,
                 surroundingObjects: null,
                 infrastructures: null,
@@ -687,7 +682,6 @@ final readonly class AnnouncementDto
                 homeDetails: null,
                 homePlan: null,
                 equipment: null,
-                service: null,
                 moderator: null,
             )
             : null;

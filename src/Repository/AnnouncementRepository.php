@@ -7,6 +7,8 @@ use App\Dto\Announcement\AnnouncementQueryDto;
 use App\Entity\Announcement;
 use App\Entity\CurrencyRate;
 use App\Entity\UserFavorite;
+use App\Enum\AnnouncementType;
+use App\Enum\DealType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -24,9 +26,8 @@ class AnnouncementRepository extends ServiceEntityRepository
     public function findAllByQuery(AnnouncementQueryDto $dto): Paginator
     {
         $qb = $this->createQueryBuilder('a')
-            ->select('a', 'c', 's', 'u', 'm', 'f', 'ac', 'h')
+            ->select('a', 'c', 'u', 'm', 'f', 'ac', 'h')
             ->join('a.category', 'c')
-            ->join('a.service', 's')
             ->join('a.user', 'u')
             ->leftJoin('a.favorites', 'f')
             ->leftJoin('a.announcementAccesses', 'ac')
@@ -42,13 +43,12 @@ class AnnouncementRepository extends ServiceEntityRepository
         $qb = $this->createQueryBuilder('a')
             ->select('COUNT(a.id)')
             ->join('a.category', 'c')
-            ->join('a.service', 's')
             ->join('a.user', 'u')
             ->leftJoin('a.moderator', 'm');
 
-        if ($dto->discriminator && $dto->discriminator === Announcement::TYPE_ESTATE) {
+        if ($dto->type && $dto->type === AnnouncementType::ESTATE->value) {
             $qb->andWhere('a INSTANCE OF App\Entity\RealEstateAnnouncement');
-        } else if ($dto->discriminator && $dto->discriminator === Announcement::TYPE_CAR) {
+        } else if ($dto->type && $dto->type === AnnouncementType::CAR->value) {
             $qb->andWhere('a INSTANCE OF App\Entity\UserCarAnnouncement');
         }
 
@@ -59,10 +59,9 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     public function findById(int $id): ?Announcement
     {
-        $dql = 'SELECT a, c, s, u, m, f, ac, h
+        $dql = 'SELECT a, c, u, m, f, ac, h
             FROM App\Entity\Announcement a
             JOIN a.category c
-            JOIN a.service s
             JOIN a.user u
             LEFT JOIN a.moderator m
             LEFT JOIN a.favorites f
@@ -101,24 +100,65 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    public function getCountByServiceId(int $serviceId, $discriminator): int
+    public function getCountByDealType(DealType $dealType, $discriminator): int
     {
-        $dql = 'SELECT COUNT(a.id)
+        $dql = "SELECT COUNT(a.id)
             FROM App\Entity\Announcement a
-            JOIN a.service s
-            WHERE s.id = :serviceId AND a INSTANCE OF ' . $discriminator;
+            WHERE a.dealType = :dealType AND a INSTANCE OF $discriminator";
 
         return $this->getEntityManager()
             ->createQuery($dql)
-            ->setParameter('serviceId', $serviceId)
+            ->setParameter('dealType', $dealType)
             ->getSingleScalarResult();
+    }
+
+    public function getRecentAnnouncementCountByUserFavorite(UserFavorite $userFavorite): int
+    {
+        $qb = $this->createQueryBuilder('a')
+            ->select('COUNT(a.id)')
+            ->join('a.category', 'c')
+            ->join('a.user', 'u')
+            ->leftJoin('a.moderator', 'm')
+            ->where('a.createdAt >= :createdAt')
+            ->setParameter('createdAt', $userFavorite->getUpdatedAt());
+        $dto = AnnouncementQueryDto::fromArray($userFavorite->getFilter());
+
+        return (int) $this->filter($qb, $dto)->getQuery()->getSingleScalarResult();
+    }
+
+    public function findAllIndexedById(array $ids = []): array
+    {
+        return $this->createQueryBuilder('a')
+            ->indexBy('a', 'a.id')
+            ->where('a.id IN (:ids)')
+            ->setParameter('ids', $ids)
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function markExpired()
+    {
+        $yesterdayStart = (new \DateTimeImmutable('yesterday'))->setTime(0, 0, 0);
+        $todayStart = (new \DateTimeImmutable('today'))->setTime(0, 0, 0);
+
+        $this->getEntityManager()
+            ->createQueryBuilder()
+            ->update('App\Entity\Announcement', 'a')
+            ->set('a.status', ':status')
+            ->where('a.expiredAt >= :yesterdayStart')
+            ->andWhere('a.expiredAt < :todayStart')
+            ->setParameter('yesterdayStart', $yesterdayStart)
+            ->setParameter('todayStart', $todayStart)
+            ->setParameter('status', Announcement::STATUS_EXPIRED)
+            ->getQuery()
+            ->execute();
     }
 
     private function filter(QueryBuilder $qb, AnnouncementQueryDto $dto): QueryBuilder
     {
-        if ($dto->discriminator && $dto->discriminator === Announcement::TYPE_ESTATE) {
+        if ($dto->type && $dto->type === AnnouncementType::ESTATE->value) {
             $qb->andWhere('a INSTANCE OF App\Entity\RealEstateAnnouncement');
-        } else if ($dto->discriminator && $dto->discriminator === Announcement::TYPE_CAR) {
+        } else if ($dto->type && $dto->type === AnnouncementType::CAR->value) {
             $qb->andWhere('a INSTANCE OF App\Entity\UserCarAnnouncement');
         }
         if ($dto->userId) {
@@ -133,9 +173,9 @@ class AnnouncementRepository extends ServiceEntityRepository
             $qb->andWhere('c.id IN (:categoryIds)')
                 ->setParameter('categoryIds', $dto->categoryIds);
         }
-        if ($dto->serviceId) {
-            $qb->andWhere('s.id = :serviceId')
-                ->setParameter('serviceId', $dto->serviceId);
+        if ($dto->dealType) {
+            $qb->andWhere('a.dealType = :dealType')
+                ->setParameter('dealType', DealType::from($dto->dealType));
         }
         if ($dto->from) {
             $qb->andWhere('a.createdAt >= :from')->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
@@ -221,47 +261,5 @@ class AnnouncementRepository extends ServiceEntityRepository
         }
 
         return $qb;
-    }
-
-    public function getRecentAnnouncementCountByUserFavorite(UserFavorite $userFavorite): int
-    {
-        $qb = $this->createQueryBuilder('rea')
-            ->select('COUNT(a.id)')
-            ->join('a.category', 'c')
-            ->join('a.service', 's')
-            ->join('a.user', 'u')
-            ->leftJoin('a.moderator', 'm')
-            ->where('a.createdAt >= :createdAt')
-            ->setParameter('createdAt', $userFavorite->getUpdatedAt());
-        $dto = AnnouncementQueryDto::fromArray($userFavorite->getFilter());
-
-        return (int) $this->filter($qb, $dto)->getQuery()->getSingleScalarResult();
-    }
-
-    public function findAllIndexedById(array $ids = []): array
-    {
-        return $this->createQueryBuilder('a')
-            ->indexBy('a', 'a.id')
-            ->where('a.id IN (:ids)')
-            ->setParameter('ids', $ids)
-            ->getQuery()
-            ->getResult();
-    }
-
-    public function markExpired()
-    {
-        $yesterdayStart = (new \DateTimeImmutable('yesterday'))->setTime(0, 0, 0);
-        $todayStart = (new \DateTimeImmutable('today'))->setTime(0, 0, 0);
-
-        $this->getEntityManager()->createQueryBuilder()
-            ->update('App\Entity\Announcement', 'a')
-            ->set('a.status', ':status')
-            ->where('a.expiredAt >= :yesterdayStart')
-            ->andWhere('a.expiredAt < :todayStart')
-            ->setParameter('yesterdayStart', $yesterdayStart)
-            ->setParameter('todayStart', $todayStart)
-            ->setParameter('status', Announcement::STATUS_EXPIRED)
-            ->getQuery()
-            ->execute();
     }
 }

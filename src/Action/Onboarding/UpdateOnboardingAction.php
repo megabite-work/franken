@@ -17,15 +17,28 @@ final class UpdateOnboardingAction
 
     public function __invoke(int $id, OnboardingRequestDto $dto): void
     {
-        $this->em->find(Onboarding::class, $id)
+        $onboarding = $this->em->find(Onboarding::class, $id);
+        $onboarding
             ->setTitle($dto->title)
             ->setImage($dto->image)
             ->setDescription($dto->description)
             ->setOrder($dto->order)
             ->setIsActive($dto->isActive);
-        $file = $this->em->getRepository(File::class)->findOneBy(['path' => $dto->image]);
-        $file->setTargetId($id)
-            ->setTargetClass('onboarding');
+
+        if ($dto->image !== $onboarding->getImage()) {
+            $file = $this
+                ->em
+                ->getRepository(File::class)
+                ->findOneBy(['path' => $dto->image, 'targetClass' => null, 'targetId' => null]);
+            $file->setTargetId($id)->setTargetClass('onboarding');
+            $oldFile = $this
+                ->em
+                ->getRepository(File::class)
+                ->findOneBy(['path' => $onboarding->getImage(), 'targetClass' => 'onboarding', 'targetId' => $id]);
+            if ($oldFile) {
+                $this->em->remove($oldFile);
+            }
+        }
         $this->em->flush();
     }
 }

@@ -7,9 +7,8 @@ use App\Entity\Category;
 use App\Entity\CurrencyRate;
 use App\Entity\RealEstate;
 use App\Entity\RealEstateAnnouncement;
-use App\Entity\Service;
 use App\Entity\User;
-use App\Factory\FileFactory;
+use App\Enum\DealType;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\ORM\EntityManagerInterface;
@@ -22,42 +21,40 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
     public function load(ObjectManager $manager): void
     {
         foreach ($this->getData() as $item) {
-            $entity = (new RealEstateAnnouncement())
-                ->setImages($item['images'])
-                ->setPrice($item['price'])
-                ->setCurrency($item['currency'])
-                ->setVideos($item['videos'])
-                ->setAddress($item['address'])
-                ->setLocation($item['location'])
-                ->setArea($item['area'])
-                ->setFloorCount($item['floorCount'])
-                ->setFloor($item['floor'])
-                ->setRoomCount($item['roomCount'])
-                ->setLandArea($item['landArea'])
-                ->setUser($this->em->getReference(User::class, $item['user']))
-                ->setRealEstate($this->em->getReference(RealEstate::class, $item['realEstateId']))
-                ->setCategory($this->em->getReference(Category::class, $item['category']))
-                ->setService($this->em->getReference(Service::class, $item['service']))
-                ->setGateCount($item['gateCount'])
-                ->setBuildingMaterials($item['buildingMaterials'])
-                ->setBuildingStyle($item['buildingStyle'])
-                ->setBussinessType($item['bussinessType'])
-                ->setDetails($item['details'])
-                ->setPlanningImage($item['planningImage'])
-                ->setHomeDetails($item['homeDetails'])
-                ->setHomePlan($item['homePlan'])
-                ->setEquipment($item['equipment'])
-                ->setInfrastructures($item['infrastructures'])
-                ->setSurroundingObjects($item['surroundingObjects'])
-                ->setPriceOptions($item['priceOptions'])
-                ->setAdditionalFacility($item['additionalFacility'])
-                ->setSlug('I')
-                ->setSendModerationAt(new \DateTimeImmutable());
-            $clonedEntity = clone $entity;
-            $clonedEntity->setService($this->em->getReference(Service::class, 2))
-                ->setSlug('S');
-            $manager->persist($entity);
-            $manager->persist($clonedEntity);
+            foreach (DealType::cases() as $dealType) {
+                $entity = (new RealEstateAnnouncement())
+                    ->setImages($item['images'])
+                    ->setPrice($item['price'])
+                    ->setCurrency($item['currency'])
+                    ->setVideos($item['videos'])
+                    ->setAddress($item['address'])
+                    ->setLocation($item['location'])
+                    ->setArea($item['area'])
+                    ->setFloorCount($item['floorCount'])
+                    ->setFloor($item['floor'])
+                    ->setRoomCount($item['roomCount'])
+                    ->setLandArea($item['landArea'])
+                    ->setUser($this->em->getReference(User::class, $item['user']))
+                    ->setRealEstate($this->em->getReference(RealEstate::class, $item['realEstateId']))
+                    ->setCategory($this->em->getReference(Category::class, $item['category']))
+                    ->setGateCount($item['gateCount'])
+                    ->setBuildingMaterials($item['buildingMaterials'])
+                    ->setBuildingStyle($item['buildingStyle'])
+                    ->setBussinessType($item['bussinessType'])
+                    ->setDetails($item['details'])
+                    ->setPlanningImage($item['planningImage'])
+                    ->setHomeDetails($item['homeDetails'])
+                    ->setHomePlan($item['homePlan'])
+                    ->setEquipment($item['equipment'])
+                    ->setInfrastructures($item['infrastructures'])
+                    ->setSurroundingObjects($item['surroundingObjects'])
+                    ->setPriceOptions($item['priceOptions'])
+                    ->setAdditionalFacility($item['additionalFacility'])
+                    ->setDealType($dealType)
+                    ->setSlug($dealType, RealEstateAnnouncement::SLUG_KEY)
+                    ->setSendModerationAt(new \DateTimeImmutable());
+                $manager->persist($entity);
+            }
         }
 
         $manager->flush();
@@ -102,7 +99,6 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 'user' => 3,
                 'realEstateId' => 1,
                 'category' => 2,
-                'service' => 1,
                 'gateCount' => null,
                 'buildingMaterials' => ['Keramika', "G'isht", "Gazoblok"],
                 'buildingStyle' => null,
@@ -154,7 +150,6 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 'user' => 3,
                 'realEstateId' => 2,
                 'category' => 3,
-                'service' => 1,
                 'gateCount' => 1,
                 'buildingMaterials' => ['Keramika', "G'isht", "Gazoblok"],
                 'buildingStyle' => ['Klassik', 'Modern'],
@@ -206,7 +201,6 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 'user' => 3,
                 'realEstateId' => 1,
                 'category' => 4,
-                'service' => 1,
                 'gateCount' => 1,
                 'buildingMaterials' => ['Keramika', "G'isht", "Gazoblok"],
                 'bussinessType' => 'Ofis',
@@ -252,7 +246,6 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 'user' => 3,
                 'realEstateId' => 2,
                 'category' => 5,
-                'service' => 1,
                 'gateCount' => null,
                 'buildingMaterials' => null,
                 'buildingStyle' => null,
@@ -298,7 +291,6 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 'user' => 3,
                 'realEstateId' => 1,
                 'category' => 6,
-                'service' => 1,
                 'gateCount' => null,
                 'buildingMaterials' => null,
                 'buildingStyle' => null,

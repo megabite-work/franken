@@ -11,8 +11,8 @@ use App\Dto\Announcement\RealEstateAnnouncementRequestDto;
 use App\Entity\Category;
 use App\Entity\RealEstate;
 use App\Entity\RealEstateAnnouncement;
-use App\Entity\Service;
 use App\Entity\User;
+use App\Enum\DealType;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class CreateRealEstateAnnouncementAction
@@ -26,7 +26,6 @@ final class CreateRealEstateAnnouncementAction
     public function __invoke(RealEstateAnnouncementRequestDto $dto, User $user): AnnouncementDto
     {
         $category = $this->em->getReference(Category::class, $dto->categoryId);
-        $service = $this->em->getReference(Service::class, $dto->serviceId);
         $realEstate = $this->em->getReference(RealEstate::class, $dto->realEstateId);
         $announcement = (new RealEstateAnnouncement())
             ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
@@ -54,10 +53,10 @@ final class CreateRealEstateAnnouncementAction
             ->setHomePlan($dto->homePlan)
             ->setLandArea($dto->landArea)
             ->setCategory($category)
-            ->setService($service)
+            ->setDealType(DealType::from($dto->dealType))
             ->setUser($user)
             ->setRealEstate($realEstate)
-            ->setSlug($service->getKey());
+            ->setSlug(DealType::from($dto->dealType), RealEstateAnnouncement::SLUG_KEY);
         $this->em->persist($announcement);
         $this->em->flush();
 

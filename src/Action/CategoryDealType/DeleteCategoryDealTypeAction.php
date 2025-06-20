@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Action\CategoryService;
+namespace App\Action\CategoryDealType;
 
-use App\Entity\CategoryServiceEntity;
+use App\Entity\CategoryDealType;
 use Doctrine\ORM\EntityManagerInterface;
 
-final class DeleteCategoryServiceAction
+final class DeleteCategoryDealTypeAction
 {
     public function __construct(
         private EntityManagerInterface $em,
@@ -15,8 +15,8 @@ final class DeleteCategoryServiceAction
 
     public function __invoke(int $id): void
     {
-        $category = $this->em->find(CategoryServiceEntity::class, $id);
-        $this->em->remove($category);
+        $entity = $this->em->find(CategoryDealType::class, $id);
+        $this->em->remove($entity);
         $this->em->flush();
     }
 }
