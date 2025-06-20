@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Xabarlar', 'url': path('message_list')}, {'title': 'Yangi xabar qo’shish', 'url': path('message_create')}] } %}
+{% endblock %}
+
+{% block body %}
+	<div>
+		<div class="mt-8 mb-[18px] min-h-10 flex items-center justify-between">
+			<h2 class="heading-2">
+				Yangi xabar qo’shish
+			</h2>
+		</div>
+        <div {{ react_component('apps/admin/features/message/components/Form') }}></div>
+	</div>
+{% endblock %}

@@ -1,10 +1,7 @@
-import RichTextEditor from "@/apps/admin/components/RichTextEditor";
+import React from "react";
 import UploadFile from "@/apps/admin/components/UploadFile";
-import { PROPERTY_TYPES } from "@/apps/admin/constants/options";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
-import { SelectField } from "@/components/ui/select";
-import React from "react";
 
 const Form = () => {
   return (

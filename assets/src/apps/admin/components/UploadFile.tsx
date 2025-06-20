@@ -16,17 +16,20 @@ type UploadedFile = {
 type Props = {
   className?: string;
   aspect?: number;
+  uploadedFile?: UploadedFile;
 };
 
 const UploadFile = ({
   className = "h-[600px] aspect-square",
   aspect = 1,
+  uploadedFile: initialUploadedFile,
 }: Props) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [isEdit, setIsEdit] = useState<boolean>(false);
   const [showCropper, setShowCropper] = useState<boolean>(false);
   const [imageSrc, setImageSrc] = useState<string | null>(null);
-  const [uploadedFile, setUploadedFile] = useState<UploadedFile | null>(null);
+  const [uploadedFile, setUploadedFile] = useState<UploadedFile | null>(
+    initialUploadedFile || null
+  );
   const [crop, setCrop] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [zoom, setZoom] = useState<number>(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<{
@@ -95,7 +98,6 @@ const UploadFile = ({
   };
 
   const onComplete = (image: string) => {
-    setIsEdit(false);
     uploadFile(image);
     setIsModalOpen(false);
     setCroppedImage(null);
@@ -111,144 +113,138 @@ const UploadFile = ({
     }
   }, [isModalOpen]);
 
-  if (uploadedFile && !isEdit) {
-    return (
-      <div className="flex flex-col gap-3">
-        <div className="relative w-[374px] h-30 rounded-[8px] overflow-hidden">
-          <img
-            src={uploadedFile.url}
-            alt={uploadedFile.name}
-            className="h-full w-full object-cover"
-          />
-          <Button
-            size="icon"
-            className="absolute bottom-7 right-3"
-            type="button"
-            onClick={onDelete}
-          >
-            <Trash2Icon className="text-white size-6" />
-          </Button>
-        </div>
-        <UploadButton
-          label="O'zgartirish"
-          onFileChange={(e) => {
-            setIsEdit(true);
-            onFileChange(e);
-          }}
-        />
-      </div>
-    );
-  }
-
   return (
-    <div className="flex gap-6">
-      <div className="h-30 w-30 shrink-0 rounded-[14px] bg-primary-foreground flex items-center justify-center">
-        <ImageIcon className="size-[42px] text-primary" />
-      </div>
-      <div className="w-[305px] flex flex-col gap-4">
-        <p className="text-sm leading-[150%] text-muted">
-          Rasm 600x600 hajmda hamda JPG,PNG yoki GIF formatda bo’lishi kerak.
-        </p>
-        <div className="w-full">
-          {imageSrc ? (
-            <>
-              <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-                <DialogContent
-                  onPointerDownOutside={(e) => e.preventDefault()}
-                  aria-describedby={undefined}
-                  showCloseButton={false}
-                  className="max-w-max sm:max-w-max"
-                >
-                  <VisuallyHidden>
-                    <DialogTitle>Crop image</DialogTitle>
-                  </VisuallyHidden>
-                  {croppedImage ? (
-                    <div className="flex flex-col gap-4">
-                      <div
-                        className={cn(
-                          "relative bg-primary-foreground",
-                          className
-                        )}
+    <>
+      {imageSrc && (
+        <>
+          <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+            <DialogContent
+              onPointerDownOutside={(e) => e.preventDefault()}
+              aria-describedby={undefined}
+              showCloseButton={false}
+              className="max-w-max sm:max-w-max"
+            >
+              <VisuallyHidden>
+                <DialogTitle>Crop image</DialogTitle>
+              </VisuallyHidden>
+              {croppedImage ? (
+                <div className="flex flex-col gap-4">
+                  <div
+                    className={cn("relative bg-primary-foreground", className)}
+                  >
+                    <img
+                      src={croppedImage}
+                      alt="cropped"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex-1">
+                      <Button
+                        type="button"
+                        size="lg"
+                        onClick={() => onComplete(croppedImage)}
                       >
-                        <img
-                          src={croppedImage}
-                          alt="cropped"
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div className="flex items-center justify-between gap-4">
-                        <div className="flex-1">
-                          <Button
-                            type="button"
-                            size="lg"
-                            onClick={() => onComplete(croppedImage)}
-                          >
-                            Tasdiqlash
-                          </Button>
-                        </div>
-                        <div className="flex-1">
-                          <Button
-                            type="button"
-                            variant="secondary"
-                            size="lg"
-                            onClick={() => setCroppedImage(null)}
-                          >
-                            Tozalash
-                          </Button>
-                        </div>
-                      </div>
+                        Tasdiqlash
+                      </Button>
                     </div>
-                  ) : (
-                    <div className="flex flex-col gap-4">
-                      <div
-                        className={cn("relative overflow-hidden", className)}
+                    <div className="flex-1">
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="lg"
+                        onClick={onClose}
                       >
-                        {showCropper ? (
-                          <Cropper
-                            image={imageSrc}
-                            crop={crop}
-                            zoom={zoom}
-                            aspect={aspect}
-                            onCropChange={setCrop}
-                            onCropComplete={onCropComplete}
-                            onZoomChange={setZoom}
-                          />
-                        ) : (
-                          <div className="h-full w-full animate-pulse bg-muted rounded-lg flex items-center justify-center"></div>
-                        )}
-                      </div>
-                      <div className="flex items-center justify-between gap-4">
-                        <div className="flex-1">
-                          <Button
-                            type="button"
-                            size="lg"
-                            onClick={showCroppedImage}
-                          >
-                            Qirqish
-                          </Button>
-                        </div>
-                        <div className="flex-1">
-                          <Button
-                            type="button"
-                            variant="secondary"
-                            size="lg"
-                            onClick={onClose}
-                          >
-                            Bekor qilish
-                          </Button>
-                        </div>
-                      </div>
+                        Tozalash
+                      </Button>
                     </div>
-                  )}
-                </DialogContent>
-              </Dialog>
-            </>
-          ) : (
-            <UploadButton label="Rasm yuklash" onFileChange={onFileChange} />
-          )}
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-4">
+                  <div className={cn("relative overflow-hidden", className)}>
+                    {showCropper ? (
+                      <Cropper
+                        image={imageSrc}
+                        crop={crop}
+                        zoom={zoom}
+                        aspect={aspect}
+                        onCropChange={setCrop}
+                        onCropComplete={onCropComplete}
+                        onZoomChange={setZoom}
+                      />
+                    ) : (
+                      <div className="h-full w-full animate-pulse bg-muted rounded-lg flex items-center justify-center"></div>
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex-1">
+                      <Button
+                        type="button"
+                        size="lg"
+                        onClick={showCroppedImage}
+                      >
+                        Qirqish
+                      </Button>
+                    </div>
+                    <div className="flex-1">
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="lg"
+                        onClick={onClose}
+                      >
+                        Bekor qilish
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
+        </>
+      )}
+      {uploadedFile || initialUploadedFile ? (
+        <div className="flex flex-col gap-3">
+          <div className="relative w-[374px] h-30 rounded-[8px] overflow-hidden">
+            <img
+              src={uploadedFile?.url || initialUploadedFile?.url}
+              alt={uploadedFile?.name || initialUploadedFile?.name}
+              className="h-full w-full object-cover"
+            />
+            <Button
+              size="icon"
+              className="absolute bottom-3 right-3"
+              type="button"
+              onClick={onDelete}
+            >
+              <Trash2Icon className="text-white size-6" />
+            </Button>
+          </div>
+          <UploadButton
+            label="O'zgartirish"
+            onFileChange={(e) => {
+              onFileChange(e);
+            }}
+          />
         </div>
-      </div>
-    </div>
+      ) : (
+        <div className="flex gap-6">
+          <div className="h-30 w-30 shrink-0 rounded-[14px] bg-primary-foreground flex items-center justify-center">
+            <ImageIcon className="size-[42px] text-primary" />
+          </div>
+          <div className="w-[305px] flex flex-col gap-4">
+            <p className="text-sm leading-[150%] text-muted">
+              Rasm 600x600 hajmda hamda JPG,PNG yoki GIF formatda bo’lishi
+              kerak.
+            </p>
+            <div className="w-full">
+              <UploadButton label="Rasm yuklash" onFileChange={onFileChange} />
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 

@@ -5,6 +5,7 @@ import Underline from "@tiptap/extension-underline";
 import TextAlign from "@tiptap/extension-text-align";
 import BulletList from "@tiptap/extension-bullet-list";
 import OrderedList from "@tiptap/extension-ordered-list";
+import Heading from '@tiptap/extension-heading'
 import ListItem from "@tiptap/extension-list-item";
 import {
   AlignCenterIcon,
@@ -155,7 +156,7 @@ const RichTextEditor = () => {
           <RedoIcon className="size-4" />
         </button>
       </div>
-      <div>
+      <div className="prose">
         <EditorContent editor={editor} className="prose-custom prose" />
       </div>
     </div>
