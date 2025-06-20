@@ -8,7 +8,7 @@ use App\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/announcements", format: 'html', name: 'announcements_')]
+#[Route(path: "/announcements", format: 'html', name: 'announcement_')]
 class AnnouncementController extends AbstractController
 {
     #[Route(path: "", methods: ["GET"], name: 'list')]

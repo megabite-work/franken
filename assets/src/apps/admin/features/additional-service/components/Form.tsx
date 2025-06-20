@@ -1,7 +1,6 @@
 import RichTextEditor from "@/apps/admin/components/RichTextEditor";
 import UploadFile from "@/apps/admin/components/UploadFile";
 import { PROPERTY_TYPES } from "@/apps/admin/constants/options";
-import { ImageIcon } from "@/components/Icons";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select";

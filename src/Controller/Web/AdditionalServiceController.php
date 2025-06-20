@@ -6,7 +6,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/additional-services", name: 'additional_services_')]
+#[Route(path: "/additional-services", name: 'additional_service_')]
 class AdditionalServiceController extends AbstractController
 {
     #[Route('', name: 'list', methods: ['GET'])]

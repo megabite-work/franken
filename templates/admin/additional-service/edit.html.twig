@@ -3,7 +3,7 @@
 {% set sort = app.request.query.get('sort')|default(null) %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_services_list')}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_service_list')}] } %}
 {% endblock %}
 
 {% block body %}
@@ -12,7 +12,7 @@
 			<h2 class="heading-2">
 				Qo’shimcha xizmatlar
 			</h2>
-			<div {{ react_component('apps/admin/features/real-estate/components/CreateButton', {'submitUrl': path('additional_services_list'), 'type': activeTab}) }} class="min-h-10"></div>
+			<div {{ react_component('apps/admin/features/real-estate/components/CreateButton', {'submitUrl': path('additional_service_list'), 'type': activeTab}) }} class="min-h-10"></div>
 		</div>
 	</div>
 {% endblock %}

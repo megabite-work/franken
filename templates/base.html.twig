@@ -1,5 +1,5 @@
 {% set currentRoute = app.request.attributes.get('_route') %}
-{% set isActiveAnnouncements = currentRoute starts with 'announcements_' %}
+{% set isActiveAnnouncements = currentRoute starts with 'announcement_' %}
 
 {% set menus = [
 	{
@@ -18,28 +18,28 @@
 				items: [
 					{
 						label: "Barcha e’lonlar",
-						route: path('announcements_list'),
-						active: currentRoute == 'announcements_list',
+						route: path('announcement_list'),
+						active: currentRoute == 'announcement_list',
 					},
 					{
 						label: "Ko'chmas mulk sotuvi",
-						route: path('announcements_real_estates'),
-						active: currentRoute == 'announcements_real_estates',
+						route: path('announcement_real_estates'),
+						active: currentRoute == 'announcement_real_estates',
 					},
 					{
 						label: "Transport sotuvi",
 						route: path('home'),
-						active: currentRoute == 'announcements_list_user_cars',
+						active: currentRoute == 'announcement_list_user_cars',
 					},
 					{
 						label: "Ko'chmas mulk ijarasi",
 						route: path('home'),
-						active: currentRoute == 'announcements_list_real_estates_rent',
+						active: currentRoute == 'announcement_list_real_estates_rent',
 					},
 					{
 						label: "Transport sotuvi",
 						route: path('home'),
-						active: currentRoute == 'announcements_list_user_cars_rent',
+						active: currentRoute == 'announcement_list_user_cars_rent',
 					},
 				]
 			},
@@ -56,8 +56,8 @@
 			{
 				label: "Qo'shimcha xizmatlar",
 				icon: 'money-paper',
-				route: path('additional_services_list'),
-				active: currentRoute starts with 'additional_services_',
+				route: path('additional_service_list'),
+				active: currentRoute starts with 'additional_service_',
 			},
 			{
 				label: "Tariflar",
@@ -82,7 +82,8 @@
 			{
 				label: "Ilova bannerlari",
 				icon: 'banner',
-				route: path('home')
+				route: path('banner_list'),
+				active: currentRoute starts with 'banner_',
 			},
 		]
 	},
