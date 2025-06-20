@@ -3,7 +3,7 @@
 {% set sort = app.request.query.get('sort')|default(null) %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_services_list')}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_service_list')}] } %}
 {% endblock %}
 
 {% block body %}
@@ -12,9 +12,9 @@
 			<h2 class="heading-2">
 				Qo’shimcha xizmatlar
 			</h2>
-			<div {{ react_component('apps/admin/components/CreateButtonLink', {'href': path('additional_services_create'), 'label': 'Yangi xizmat qo’shish'}) }} class="min-h-10"></div>
+			<div {{ react_component('apps/admin/components/CreateButtonLink', {'href': path('additional_service_create'), 'label': 'Yangi xizmat qo’shish'}) }} class="min-h-10"></div>
 		</div>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ko’chmas mulkka oid', 'url': path('additional_services_list'), 'active': activeTab == 'real-estate'}, {'title': 'Transport vositalariga oid', 'url': path('additional_services_list', {'tabIndex': 'transport'}), 'active': activeTab == 'transport'}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ko’chmas mulkka oid', 'url': path('additional_service_list'), 'active': activeTab == 'real-estate'}, {'title': 'Transport vositalariga oid', 'url': path('additional_service_list', {'tabIndex': 'transport'}), 'active': activeTab == 'transport'}] } %}
 		<div class="mt-6">
 			<table class="w-full">
 				<thead class="bg-dark text-white text-left">
@@ -79,7 +79,7 @@
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-6 min-w-[152px] min-h-8">
 									<div {{ react_component('apps/admin/components/Switch', {'checked': true}) }} class="h-6 w-10"></div>
-									<div {{ react_component('apps/admin/components/EditButtonLink', {'href': path('additional_services_list', {'tabIndex': activeTab, 'id': items})}) }}></div>
+									<div {{ react_component('apps/admin/components/EditButtonLink', {'href': path('additional_service_list', {'tabIndex': activeTab, 'id': items})}) }}></div>
 									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
 								</div>
 							</td>

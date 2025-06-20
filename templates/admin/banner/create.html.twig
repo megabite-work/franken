@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% set activeTab = app.request.query.get('tabIndex')|default('real-estate') %}
+{% set sort = app.request.query.get('sort')|default(null) %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Ilova bannerlar', 'url': path('banner_list')}, {'title': 'Yangi ilova banneri qo’shish', 'url': path('banner_create')}] } %}
+{% endblock %}
+
+{% block body %}
+	<div>
+		<div class="mt-8 mb-[18px] min-h-10 flex items-center justify-between">
+			<h2 class="heading-2">
+				Yangi ilova banneri qo’shish
+			</h2>
+		</div>
+        <div {{ react_component('apps/admin/features/banner/components/Form') }}></div>
+	</div>
+{% endblock %}

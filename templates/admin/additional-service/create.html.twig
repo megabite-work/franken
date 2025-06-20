@@ -3,7 +3,7 @@
 {% set sort = app.request.query.get('sort')|default(null) %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_services_list')}, {'title': 'Yangi xizmat qo’shish', 'url': path('additional_services_create')}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_service_list')}, {'title': 'Yangi xizmat qo’shish', 'url': path('additional_service_create')}] } %}
 {% endblock %}
 
 {% block body %}
