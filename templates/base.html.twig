@@ -62,7 +62,8 @@
 			{
 				label: "Tariflar",
 				icon: 'wallet',
-				route: path('home')
+				route: path('tariff_list'),
+				active: currentRoute starts with 'tariff_',
 			},
 			{
 				label: "Xabarlar",
@@ -168,7 +169,7 @@
 								<h4 class="heading-4 mb-4">{{ menu.category }}</h4>
 								{% for item in menu.items %}
 									{% if item.items is defined %}
-										<div class="bg-white rounded-md px-4 shadow-card">
+										<div class="px-4 {% if item.active is defined and item.active %}bg-white rounded-md shadow-card{% endif %}">
 											<button data-dropdown-toggle data-dropdown-id="dropdown-{{ loop.index }}" type="button" class="flex items-center justify-between gap-3 py-3 w-full cursor-pointer">
 												<div class="flex items-center gap-3">
 													<span {{ react_component('components/Icons', { name: item.icon, className: "size-6 link-transition group-hover:text-primary" } ) }} class="size-6"></span>
@@ -187,8 +188,8 @@
 											</div>
 										</div>
 									{% else %}
-										<div class="pl-4">
-											<a href="{{ item.route | default('#') }}" class="flex items-center gap-3 py-3 group text-muted-foreground {% if item.active is defined and item.active %}!text-primary{% endif %}">
+										<div>
+											<a href="{{ item.route | default('#') }}" class="flex items-center gap-3 py-3 pl-4 group text-muted-foreground {% if item.active is defined and item.active %}!text-primary bg-white rounded-md px-4 shadow-card{% endif %}">
 												<span {{ react_component('components/Icons', { name: item.icon, className: "size-6 link-transition text-inherit group-hover:text-primary" } ) }} class="size-6"></span>
 												<span class="label-sm-regular link-transition text-inherit group-hover:!text-primary {% if item.active is defined and item.active %}!text-primary{% endif %}">{{ item.label }}</span>
 												{% if item.count is defined %}
@@ -201,7 +202,7 @@
 							</li>
 						{% else %}
 							<li>
-								<a href="{{ menu.route }}" class="flex items-center gap-3 py-3 group text-muted-foreground {% if menu.active is defined and menu.active %}!text-primary{% endif %}">
+								<a href="{{ menu.route }}" class="flex items-center gap-3 py-3 pl-4 group text-muted-foreground {% if menu.active is defined and menu.active %}!text-primary bg-white rounded-md px-4 shadow-card{% endif %}">
 									<span {{ react_component('components/Icons', { name: menu.icon, className: "size-6 link-transition text-inherit group-hover:text-primary" } ) }} class="size-6"></span>
 									<span class="label-sm-regular link-transition text-inherit group-hover:!text-primary {% if menu.active is defined and menu.active %}!text-primary{% endif %}">{{ menu.label }}</span>
 								</a>
