@@ -12,10 +12,9 @@ import Form from "./Form";
 
 type Props = {
   submitUrl: string;
-  type: "information" | "location" | "price";
 };
 
-const CreateButton = ({ submitUrl, type }: Props) => {
+const CreateButton = ({ submitUrl }: Props) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -23,14 +22,15 @@ const CreateButton = ({ submitUrl, type }: Props) => {
       <DialogTrigger asChild>
         <Button size="lg" className="rounded-[8px]">
           <PlusIcon className="size-6 text-white" />
-          Yangi parametr qo’shish
+          Qo'shish
         </Button>
       </DialogTrigger>
       <DialogContent aria-describedby={undefined}>
         <DialogHeader>
-          <DialogTitle>Yangi parametr qo’shish</DialogTitle>
+          <DialogTitle>Yangi TOP qo’shish</DialogTitle>
         </DialogHeader>
         <Form
+          className="mt-6"
           footer={
             <div className="flex justify-end gap-3 mt-6">
               <Button

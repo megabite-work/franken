@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import { PlusIcon } from "@/components/Icons";
-import Button from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -9,28 +7,25 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import Form from "./Form";
+import { PencilIcon } from "@/components/Icons";
+import Button from "@/components/ui/button";
 
-type Props = {
-  submitUrl: string;
-  type: "information" | "location" | "price";
-};
-
-const CreateButton = ({ submitUrl, type }: Props) => {
+const EditButton = () => {
   const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="lg" className="rounded-[8px]">
-          <PlusIcon className="size-6 text-white" />
-          Yangi parametr qo’shish
+        <Button variant="secondary" size="icon" className="w-8 h-8">
+          <PencilIcon className="size-4 text-primary" />
         </Button>
       </DialogTrigger>
       <DialogContent aria-describedby={undefined}>
         <DialogHeader>
-          <DialogTitle>Yangi parametr qo’shish</DialogTitle>
+          <DialogTitle>Joriy paketni o’zgartirish</DialogTitle>
         </DialogHeader>
         <Form
+          className="mt-6"
           footer={
             <div className="flex justify-end gap-3 mt-6">
               <Button
@@ -42,7 +37,7 @@ const CreateButton = ({ submitUrl, type }: Props) => {
                 Bekor qilish
               </Button>
               <Button type="submit" className="w-max">
-                Tasdiqlash
+                O’zgarishlarni saqlash
               </Button>
             </div>
           }
@@ -52,4 +47,4 @@ const CreateButton = ({ submitUrl, type }: Props) => {
   );
 };
 
-export default CreateButton;
+export default EditButton;

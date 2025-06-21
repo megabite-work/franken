@@ -15,7 +15,7 @@ type Props = {
 };
 
 const CreateButton = ({ submitUrl }: Props) => {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -30,6 +30,7 @@ const CreateButton = ({ submitUrl }: Props) => {
           <DialogTitle>Yangi paket qo’shish</DialogTitle>
         </DialogHeader>
         <Form
+          className="mt-6"
           footer={
             <div className="flex justify-end gap-3 mt-6">
               <Button
