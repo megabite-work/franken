@@ -43,7 +43,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, nullable: true)]
     private ?string $phone = null;
 
     #[ORM\Column(length: 255)]
@@ -73,19 +73,25 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $bonus = [];
 
-    #[ORM\OneToMany(targetEntity: RealEstate::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
+    #[ORM\Column(type: 'boolean', nullable: true)]
+    private ?bool $partnerIsActive = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?float $partnerCommission = 0;
+
+    #[ORM\OneToMany(targetEntity: RealEstate::class, mappedBy: 'user')]
     private Collection $realEstates;
 
-    #[ORM\OneToMany(targetEntity: UserCar::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
+    #[ORM\OneToMany(targetEntity: UserCar::class, mappedBy: 'user')]
     private Collection $userCars;
 
-    #[ORM\OneToMany(targetEntity: UserFavorite::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
+    #[ORM\OneToMany(targetEntity: UserFavorite::class, mappedBy: 'user')]
     private Collection $favorites;
 
-    #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
+    #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'user')]
     private Collection $announcements;
 
-    #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'moderator', orphanRemoval: true, cascade: ['remove'])]
+    #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'moderator')]
     private Collection $checkedAnnouncements;
 
     #[ORM\OneToMany(targetEntity: ServiceRequest::class, mappedBy: 'user')]
@@ -97,8 +103,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: ServiceRequest::class, mappedBy: 'moderator')]
     private Collection $moderatedServiceRequests;
 
-    #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: 'user', orphanRemoval: true, cascade: ['remove'])]
+    #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: 'user')]
     private Collection $userTransactions;
+
+    #[ORM\OneToMany(targetEntity: PartnerService::class, mappedBy: 'partner')]
+    private Collection $partnerServices;
 
     #[ORM\OneToOne(targetEntity: Identification::class, orphanRemoval: true, cascade: ['remove'])]
     private ?Identification $identification = null;
@@ -114,6 +123,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->checkedAnnouncements = new ArrayCollection();
         $this->favorites = new ArrayCollection();
         $this->serviceRequestItems = new ArrayCollection();
+        $this->partnerServices = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -318,5 +328,74 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getServiceRequestItems(): Collection
     {
         return $this->serviceRequestItems;
+    }
+
+    public function getPartnerServices(): Collection
+    {
+        return $this->partnerServices;
+    }
+
+    public function isPartnerActive(): ?bool
+    {
+        return $this->partnerIsActive;
+    }
+
+    public function setPartnerIsActive(?bool $partnerIsActive): self
+    {
+        $this->partnerIsActive = $partnerIsActive;
+
+        return $this;
+    }
+
+    public function getPartnerAcceptedServiceRequestItemCount(): ?int
+    {
+        return $this
+            ->getPartnerServices()
+            ->filter(
+                fn(ServiceRequestItem $item) => $item->getStatus() === ServiceRequestItem::STATUS_ACCEPTED
+            )->count();
+    }
+
+    public function getPartnerRejectedServiceRequestItemCount(): ?int
+    {
+        return $this
+            ->getPartnerServices()
+            ->filter(
+                fn(ServiceRequestItem $item) => $item->getStatus() === ServiceRequestItem::STATUS_REJECTED
+            )->count();
+    }
+
+    public function getPartnerServiceRequestItemCount(): ?int
+    {
+        return $this
+            ->getPartnerServices()
+            ->count();
+    }
+
+    public function getPartnerSummServiceRequestItem(): ?float
+    {
+        return $this
+            ->getPartnerServices()
+            ->filter(
+                fn(ServiceRequestItem $item) => $item->getStatus() === ServiceRequestItem::STATUS_PAYED
+            )
+            ->reduce(fn(float $acc, ServiceRequestItem $item) => $acc + $item->getPrice() ?? 0, 0);
+    }
+
+    public function getPartnerCommissionServiceRequestItem(): ?float
+    {
+        return round($this->getPartnerSummServiceRequestItem() * ($this->partnerCommission / 100), 2);
+    }
+
+    public function getPartnerCommission(): ?float
+    {
+        return $this->partnerCommission;
+    }
+
+    public function setPartnerCommission(?float $partnerCommission): self
+    {
+        $this->partnerCommission = $partnerCommission;
+
+        return $this;
     }
 }

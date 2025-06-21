@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Dto\Service;
 
+use App\Entity\PartnerService;
 use App\Entity\Service;
 use App\Enum\AnnouncementType;
+use Doctrine\Common\Collections\Collection;
 use OpenApi\Attributes as OA;
 
 final readonly class ServiceDto
@@ -73,13 +75,12 @@ final readonly class ServiceDto
             : null;
     }
 
-    public static function fromEntities(?array $entities): ?array
+    public static function forPartnerServiceCollection(?Collection $entities): ?array
     {
         return $entities
-            ? \array_map(
-                fn(Service $entity) => self::fromEntity($entity),
-                $entities
-            )
+            ? $entities->map(
+                fn(PartnerService $entity) => self::forAnnouncementDashboard($entity->getService())
+            )->toArray()
             : null;
     }
 }

@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250621000532 extends AbstractMigration
+final class Version20250621034418 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -68,6 +68,9 @@ final class Version20250621000532 extends AbstractMigration
         $this->addSql('CREATE TABLE onboarding (id SERIAL NOT NULL, title JSONB NOT NULL, "order" INT NOT NULL, image VARCHAR(255) DEFAULT NULL, description JSONB DEFAULT NULL, is_active BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE otp (id SERIAL NOT NULL, phone VARCHAR(255) NOT NULL, code VARCHAR(255) NOT NULL, expires_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('COMMENT ON COLUMN otp.expires_at IS \'(DC2Type:datetime_immutable)\'');
+        $this->addSql('CREATE TABLE partner_service (id SERIAL NOT NULL, partner_id INT DEFAULT NULL, service_id INT DEFAULT NULL, price DOUBLE PRECISION DEFAULT NULL, price_option VARCHAR(255) DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE INDEX IDX_2677F9CF9393F8FE ON partner_service (partner_id)');
+        $this->addSql('CREATE INDEX IDX_2677F9CFED5CA9E6 ON partner_service (service_id)');
         $this->addSql('CREATE TABLE payme_transaction (id SERIAL NOT NULL, user_transaction_id INT NOT NULL, transaction_id VARCHAR(255) NOT NULL, state INT DEFAULT NULL, amount INT DEFAULT NULL, reason INT DEFAULT NULL, payme_time INT DEFAULT NULL, cancel_time INT DEFAULT NULL, create_time INT DEFAULT NULL, perform_time INT DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_35F8096444451456 ON payme_transaction (user_transaction_id)');
         $this->addSql('CREATE TABLE real_estate (id SERIAL NOT NULL, user_id INT DEFAULT NULL, cadastre_code VARCHAR(255) NOT NULL, title VARCHAR(255) NOT NULL, address JSONB NOT NULL, inv_cost INT DEFAULT NULL, total_area DOUBLE PRECISION DEFAULT NULL, land_area DOUBLE PRECISION DEFAULT NULL, extra_land_area DOUBLE PRECISION DEFAULT NULL, percentage DOUBLE PRECISION DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
@@ -78,12 +81,13 @@ final class Version20250621000532 extends AbstractMigration
         $this->addSql('CREATE TABLE service_request (id SERIAL NOT NULL, user_id INT DEFAULT NULL, moderator_id INT DEFAULT NULL, slug VARCHAR(255) NOT NULL, object TEXT NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_F413DD03A76ED395 ON service_request (user_id)');
         $this->addSql('CREATE INDEX IDX_F413DD03D0AFA354 ON service_request (moderator_id)');
-        $this->addSql('CREATE TABLE service_request_item (id SERIAL NOT NULL, service_id INT DEFAULT NULL, service_request_id INT DEFAULT NULL, partner_id INT DEFAULT NULL, status VARCHAR(255) NOT NULL, message TEXT DEFAULT NULL, price DOUBLE PRECISION DEFAULT NULL, price_option VARCHAR(255) DEFAULT NULL, accepted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, cancelled_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, ended_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, payed_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE service_request_item (id SERIAL NOT NULL, service_id INT DEFAULT NULL, service_request_id INT DEFAULT NULL, partner_id INT DEFAULT NULL, status VARCHAR(255) NOT NULL, message TEXT DEFAULT NULL, price DOUBLE PRECISION DEFAULT NULL, price_option VARCHAR(255) DEFAULT NULL, accepted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, cancelled_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, rejected_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, ended_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, payed_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_BF107701ED5CA9E6 ON service_request_item (service_id)');
         $this->addSql('CREATE INDEX IDX_BF107701D42F8111 ON service_request_item (service_request_id)');
         $this->addSql('CREATE INDEX IDX_BF1077019393F8FE ON service_request_item (partner_id)');
         $this->addSql('COMMENT ON COLUMN service_request_item.accepted_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('COMMENT ON COLUMN service_request_item.cancelled_at IS \'(DC2Type:datetime_immutable)\'');
+        $this->addSql('COMMENT ON COLUMN service_request_item.rejected_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('COMMENT ON COLUMN service_request_item.started_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('COMMENT ON COLUMN service_request_item.ended_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('COMMENT ON COLUMN service_request_item.payed_at IS \'(DC2Type:datetime_immutable)\'');
@@ -91,7 +95,7 @@ final class Version20250621000532 extends AbstractMigration
         $this->addSql('CREATE INDEX IDX_DD80F31BA76ED395 ON suggestion (user_id)');
         $this->addSql('CREATE TABLE tariff (id SERIAL NOT NULL, title JSONB DEFAULT NULL, "limit" INT NOT NULL, price DOUBLE PRECISION NOT NULL, sale DOUBLE PRECISION NOT NULL, "type" VARCHAR(255) NOT NULL, billing_cycle VARCHAR(255) DEFAULT NULL, expires_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, is_active BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('COMMENT ON COLUMN tariff.expires_at IS \'(DC2Type:datetime_immutable)\'');
-        $this->addSql('CREATE TABLE "user" (id SERIAL NOT NULL, identification_id INT DEFAULT NULL, phone VARCHAR(255) NOT NULL, password VARCHAR(255) NOT NULL, username VARCHAR(255) DEFAULT NULL, first_name VARCHAR(255) DEFAULT NULL, last_name VARCHAR(255) DEFAULT NULL, pincode VARCHAR(255) DEFAULT NULL, balance DOUBLE PRECISION NOT NULL, lang VARCHAR(30) DEFAULT NULL, role VARCHAR(30) NOT NULL, bonus JSONB DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE "user" (id SERIAL NOT NULL, identification_id INT DEFAULT NULL, phone VARCHAR(255) DEFAULT NULL, password VARCHAR(255) NOT NULL, username VARCHAR(255) DEFAULT NULL, first_name VARCHAR(255) DEFAULT NULL, last_name VARCHAR(255) DEFAULT NULL, pincode VARCHAR(255) DEFAULT NULL, balance DOUBLE PRECISION NOT NULL, lang VARCHAR(30) DEFAULT NULL, role VARCHAR(30) NOT NULL, bonus JSONB DEFAULT NULL, partner_is_active BOOLEAN DEFAULT NULL, partner_commission DOUBLE PRECISION DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_8D93D6494DFE3A85 ON "user" (identification_id)');
         $this->addSql('CREATE TABLE user_activity (id SERIAL NOT NULL, user_id INT NOT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, ended_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, duration_in_seconds INT NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_4CF9ED5AA76ED395 ON user_activity (user_id)');
@@ -136,6 +140,8 @@ final class Version20250621000532 extends AbstractMigration
         $this->addSql('ALTER TABLE click_transaction ADD CONSTRAINT FK_D664FBB44451456 FOREIGN KEY (user_transaction_id) REFERENCES user_transaction (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE file ADD CONSTRAINT FK_8C9F3610B03A8386 FOREIGN KEY (created_by_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE location ADD CONSTRAINT FK_5E9E89CB727ACA70 FOREIGN KEY (parent_id) REFERENCES location (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
+        $this->addSql('ALTER TABLE partner_service ADD CONSTRAINT FK_2677F9CF9393F8FE FOREIGN KEY (partner_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
+        $this->addSql('ALTER TABLE partner_service ADD CONSTRAINT FK_2677F9CFED5CA9E6 FOREIGN KEY (service_id) REFERENCES service (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE payme_transaction ADD CONSTRAINT FK_35F8096444451456 FOREIGN KEY (user_transaction_id) REFERENCES user_transaction (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE real_estate ADD CONSTRAINT FK_DE4E97A8A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE service_request ADD CONSTRAINT FK_F413DD03A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
@@ -181,6 +187,8 @@ final class Version20250621000532 extends AbstractMigration
         $this->addSql('ALTER TABLE click_transaction DROP CONSTRAINT FK_D664FBB44451456');
         $this->addSql('ALTER TABLE file DROP CONSTRAINT FK_8C9F3610B03A8386');
         $this->addSql('ALTER TABLE location DROP CONSTRAINT FK_5E9E89CB727ACA70');
+        $this->addSql('ALTER TABLE partner_service DROP CONSTRAINT FK_2677F9CF9393F8FE');
+        $this->addSql('ALTER TABLE partner_service DROP CONSTRAINT FK_2677F9CFED5CA9E6');
         $this->addSql('ALTER TABLE payme_transaction DROP CONSTRAINT FK_35F8096444451456');
         $this->addSql('ALTER TABLE real_estate DROP CONSTRAINT FK_DE4E97A8A76ED395');
         $this->addSql('ALTER TABLE service_request DROP CONSTRAINT FK_F413DD03A76ED395');
@@ -220,6 +228,7 @@ final class Version20250621000532 extends AbstractMigration
         $this->addSql('DROP TABLE message');
         $this->addSql('DROP TABLE onboarding');
         $this->addSql('DROP TABLE otp');
+        $this->addSql('DROP TABLE partner_service');
         $this->addSql('DROP TABLE payme_transaction');
         $this->addSql('DROP TABLE real_estate');
         $this->addSql('DROP TABLE refresh_tokens');

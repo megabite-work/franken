@@ -32,6 +32,8 @@ final readonly class ServiceRequestItemDto
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $cancelledAt,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $rejectedAt,
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $startedAt,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $endedAt,
@@ -56,6 +58,7 @@ final readonly class ServiceRequestItemDto
                 createdAt: $entity->getCreatedAt(),
                 acceptedAt: $entity->getAcceptedAt(),
                 cancelledAt: $entity->getCancelledAt(),
+                rejectedAt: $entity->getRejectedAt(),
                 startedAt: $entity->getStartedAt(),
                 endedAt: $entity->getEndedAt(),
                 payedAt: $entity->getPayedAt(),

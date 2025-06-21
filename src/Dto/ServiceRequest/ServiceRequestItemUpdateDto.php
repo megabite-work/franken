@@ -14,8 +14,7 @@ final readonly class ServiceRequestItemUpdateDto
     public function __construct(
         #[Groups(['update'])]
         #[Assert\NotBlank(groups: ['update'])]
-        #[Assert\Choice(choices: [ServiceRequestItem::STATUS_ACCEPTED, ServiceRequestItem::STATUS_CANCELLED], groups: ['update'])]
-        #[Assert\Choice(choices: [ServiceRequestItem::STATUS_IN_PROGRESS, ServiceRequestItem::STATUS_CANCELLED, ServiceRequestItem::STATUS_COMPLETED, ServiceRequestItem::STATUS_PAYED], groups: ['update'])]
+        #[Assert\Choice(choices: ServiceRequestItem::STATUSES, groups: ['update'])]
         #[OA\Property(type: 'string', example: ServiceRequestItem::STATUS_ACCEPTED, enum: ServiceRequestItem::STATUSES)]
         public string $status,
         #[Groups(['update'])]

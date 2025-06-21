@@ -14,9 +14,9 @@ final readonly class ServiceRequestDto
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
         public ?int $id,
-        #[OA\Property(type: 'string', format: 'uri', example: 'T5435872')]
+        #[OA\Property(type: 'string', example: 'T5435872')]
         public ?string $slug,
-        #[OA\Property(type: 'string', format: 'uri', example: 'Toshkent shaxar, Shayhontoxur tumani, Chaman ko’chasi 33/7 uy')]
+        #[OA\Property(type: 'string', example: 'Toshkent shaxar, Shayhontoxur tumani, Chaman ko’chasi 33/7 uy')]
         public ?string $object,
         #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
         public ?object $user,

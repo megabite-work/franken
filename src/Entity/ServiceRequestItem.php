@@ -18,6 +18,7 @@ class ServiceRequestItem
     public const STATUS_PENDING = 'pending';
     public const STATUS_ACCEPTED = 'accepted';
     public const STATUS_CANCELLED = 'cancelled';
+    public const STATUS_REJECTED = 'rejected';
     public const STATUS_IN_PROGRESS = 'in_progress';
     public const STATUS_COMPLETED = 'completed';
     public const STATUS_PAYED = 'payed';
@@ -25,6 +26,7 @@ class ServiceRequestItem
         self::STATUS_PENDING,
         self::STATUS_ACCEPTED,
         self::STATUS_CANCELLED,
+        self::STATUS_REJECTED,
         self::STATUS_IN_PROGRESS,
         self::STATUS_COMPLETED,
         self::STATUS_PAYED,
@@ -59,6 +61,9 @@ class ServiceRequestItem
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
     private ?\DateTimeImmutable $cancelledAt = null;
 
+    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    private ?\DateTimeImmutable $rejectedAt = null;
+    
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
     private ?\DateTimeImmutable $startedAt = null;
 
@@ -100,6 +105,7 @@ class ServiceRequestItem
         match ($status) {
             self::STATUS_ACCEPTED => $this->acceptedAt = new \DateTimeImmutable(),
             self::STATUS_CANCELLED => $this->cancelledAt = new \DateTimeImmutable(),
+            self::STATUS_REJECTED => $this->rejectedAt = new \DateTimeImmutable(),
             self::STATUS_IN_PROGRESS => $this->startedAt = new \DateTimeImmutable(),
             self::STATUS_COMPLETED => $this->endedAt = new \DateTimeImmutable(),
             self::STATUS_PAYED => $this->payedAt = new \DateTimeImmutable(),
@@ -229,6 +235,18 @@ class ServiceRequestItem
     public function setPartner(?User $partner): self
     {
         $this->partner = $partner;
+
+        return $this;
+    }
+
+    public function getRejectedAt(): ?\DateTimeImmutable
+    {
+        return $this->rejectedAt;
+    }
+
+    public function setRejectedAt(?\DateTimeImmutable $rejectedAt): self
+    {
+        $this->rejectedAt = $rejectedAt;
 
         return $this;
     }
