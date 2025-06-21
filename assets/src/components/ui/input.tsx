@@ -2,14 +2,26 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-type Props = React.ComponentProps<"input"> & {
+type BaseProps = Omit<React.ComponentProps<"input">, "placeholder"> & {
   label?: string;
   error?: boolean;
-  floatLabel?: boolean;
   leftIcon?: React.ReactNode;
 };
 
-const Input = React.forwardRef<HTMLInputElement, Props>(
+type FloatLabelProps = {
+  floatLabel: true;
+  placeholder?: never;
+};
+
+type RegularProps = {
+  floatLabel?: false;
+  placeholder?: string;
+};
+
+export type InputProps = BaseProps & (FloatLabelProps | RegularProps);
+
+
+const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, type, label, error, floatLabel, leftIcon, ...props }, ref) => {
     return (
       <div className="relative">
@@ -21,10 +33,10 @@ const Input = React.forwardRef<HTMLInputElement, Props>(
         <input
           ref={ref}
           {...props}
-          type="text"
+          type={type}
           id={props.name}
           className={cn(
-            "block text-[16px] h-12 leading-[16px] text-foreground rounded-lg px-4 w-full border-1 border-input appearance-none focus:outline-none focus-visible:border-primary focus:ring-[4px] focus:ring-primary/30 focus:border-2 peer transition-[color,box-shadow] focus:px-[15px]",
+            "block text-[16px] h-12 leading-[16px] text-foreground bg-white rounded-lg px-4 w-full border-1 border-input appearance-none focus:outline-none focus-visible:border-primary focus:ring-[4px] focus:ring-primary/30 focus:border-2 peer transition-[color,box-shadow] focus:px-[15px]",
             {
               "bg-bg-error border-border-error": error,
               "bg-input-disabled border-input-border-disabled": props.disabled,
