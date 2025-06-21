@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Action\CurrencyRate;
 
+use App\Entity\Announcement;
 use App\Entity\CurrencyRate;
-use App\Entity\RealEstateAnnouncement;
-use App\Entity\UserCarAnnouncement;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -67,13 +66,9 @@ final class UpsertCurrencyRateAction
 
     private function updateAnnouncementPrices(float $rate)
     {
-        $realEstateAnnouncements = $this->em
-            ->getRepository(RealEstateAnnouncement::class)
-            ->findBy(['status' => RealEstateAnnouncement::STATUS_ACTIVE]);
-        $usercarAnnouncements = $this->em
-            ->getRepository(UserCarAnnouncement::class)
-            ->findBy(['status' => UserCarAnnouncement::STATUS_ACTIVE]);
-        $announcements = array_merge($realEstateAnnouncements, $usercarAnnouncements);
+        $announcements = $this->em
+            ->getRepository(Announcement::class)
+            ->findBy(['status' => Announcement::STATUS_ACTIVE]);
 
         foreach ($announcements as $announcement) {
             $price = $announcement->getPrice();
