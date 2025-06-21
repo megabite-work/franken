@@ -23,6 +23,8 @@ final readonly class ServiceRequestQueryDto
         public ?string $from = null,
         #[Assert\Date]
         public ?string $to = null,
+        #[Assert\Choice(choices: ['ASC', 'DESC'])]
+        public ?string $sort = 'DESC',
         #[Assert\Positive]
         public int $page = 1,
         #[Assert\Positive]

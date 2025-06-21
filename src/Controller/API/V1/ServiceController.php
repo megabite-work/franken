@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
-use App\Action\ServiceEntity\GetAllServiceEntitiesAction;
-use App\Action\ServiceEntity\GetServiceEntityByIdAction;
+use App\Action\Service\GetAllServiceEntitiesAction;
+use App\Action\Service\GetServiceEntityByIdAction;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\Service\ServiceDto;
