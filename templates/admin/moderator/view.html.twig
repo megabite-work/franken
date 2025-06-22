@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar', 'url': path('moderator_list')}, {'title': 'Nozima Hamidova', 'url': path('moderator_view', {'id': id})}] } %}
+{% endblock %}
+
+{% block body %}
+	<div>
+		<div class="mt-8 mb-6 flex items-center justify-between">
+			<h2 class="heading-2">
+				Nozima Hamidova
+			</h2>
+		</div>
+		<div class="my-6 flex items-center justify-between">
+			<div class="flex flex-col gap-2">
+				<h3 class="heading-3">E’lonlar</h3>
+			</div>
+			<div class="flex items-center gap-2 min-h-10">
+				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'} ) }}></div>
+				<div {{ react_component('apps/admin/features/moderator/components/FilterButton') }}></div>
+			</div>
+		</div>
+		<div>
+			<table class="w-full">
+				<thead class="bg-dark text-white text-left">
+					<tr>
+						<th class="heading-5 py-3 px-3 pl-6 rounded-l">
+							<p>E’lon ID</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Jo’natilgan sana</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Ko’rib chiqilgan sana</p>
+						</th>
+						<th class="heading-5 py-3 px-3 pr-6 rounded-r">
+							<p>Status</p>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr class="border-b border-input last:border-transparent bg-accent">
+						<td class="py-6 px-3 pl-6">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular">3 ta</p>
+							</div>
+						</td>
+						<td class="py-6 px-3">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular"></p>
+							</div>
+						</td>
+						<td class="py-6 px-3">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular font-bold"></p>
+							</div>
+						</td>
+						<td class="py-6 px-3 pr-6">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular font-bold"></p>
+							</div>
+						</td>
+					</tr>
+					{% for items in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
+						<tr class="border-b border-input last:border-transparent">
+							<td class="py-6 px-3 pl-6">
+								<div class="flex flex-col gap-2">
+									<a href="{{ path('moderator_detail', {'id': id, 'announcementId': items}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">KMS3444123</a>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">12:33, 12.05.2024</p>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">14:33, 12.05.2024</p>
+								</div>
+							</td>
+							<td class="py-6 px-3 pr-6">
+								<div class="flex flex-col gap-2">
+									<div {{ react_component('apps/admin/components/StatusBadge', {'status': 'active'}) }} class="min-h-6"></div>
+								</div>
+							</td>
+						</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+{% endblock %}

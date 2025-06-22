@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+{% set activeTab = app.request.query.get('tabIndex')|default('post-ad') %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar', 'url': path('moderator_list')}] } %}
+{% endblock %}
+
+{% block body %}
+	<div>
+		<div class="mt-8 mb-6 flex items-center justify-between">
+			<h2 class="heading-2">
+				Moderatorlar
+			</h2>
+			<div {{ react_component('apps/admin/components/CreateButtonLink', {'href': path('moderator_list'), 'label': 'Yangi moderator qo’shish'} ) }} class="min-h-10"></div>
+		</div>
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'E’lonni joylashtirish bo’yicha', 'url': path('moderator_list'), 'active': activeTab == 'post-ad'}, {'title': 'Xizmatlar bo’yicha', 'url': path('moderator_list', {'tabIndex': 'service'}), 'active': activeTab == 'service'}] } %}
+		<div class="mt-6">
+			<table class="w-full">
+				<thead class="bg-dark text-white text-left">
+					<tr>
+						<th class="heading-5 py-3 px-3 pl-6 rounded-l">
+							<p>Ism-sharif</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Yo’nalishi</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Arizalar soni (Qabul/Rad)</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>O’rtacha moderatsiya vaqti</p>
+						</th>
+						<th class="heading-5 py-3 px-3 pr-6 rounded-r"></th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr class="border-b border-input last:border-transparent bg-accent">
+						<td class="py-6 px-3 pl-6">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular">3 ta</p>
+							</div>
+						</td>
+						<td class="py-6 px-3">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular"></p>
+							</div>
+						</td>
+						<td class="py-6 px-3">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular font-bold">220 (170/50)</p>
+							</div>
+						</td>
+						<td class="py-6 px-3">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular font-bold">42 daqiqa</p>
+							</div>
+						</td>
+						<td class="py-6 px-3 pr-6"></td>
+					</tr>
+					{% for items in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
+						<tr class="border-b border-input last:border-transparent">
+							<td class="py-6 px-3 pl-6">
+								<div class="flex flex-col gap-2">
+									<a href="{{ path('moderator_view', {'id': items}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Nozima Hamidova</a>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">Mulk sotuvi, transport sotuvi</p>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">60 (40/20)</p>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">42 daqiqa</p>
+								</div>
+							</td>
+							<td class="py-6 px-3 pr-6">
+								<div class="flex items-center gap-6 min-w-[152px] min-h-8">
+									<div {{ react_component('apps/admin/components/Switch', {'checked': true} ) }} class="h-6 w-10"></div>
+									<div {{ react_component('apps/admin/components/EditButtonLink', {'href': path('moderator_list', {'tabIndex': activeTab, 'id': items} )}) }}></div>
+									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
+								</div>
+							</td>
+						</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+{% endblock %}
