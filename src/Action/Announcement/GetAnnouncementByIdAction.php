@@ -14,9 +14,10 @@ final class GetAnnouncementByIdAction
     public function __construct(
         private EntityManagerInterface $em,
         private AnnouncementRepository $repo,
-    ) {}
+    ) {
+    }
 
-    public function __invoke(int $id, string|null|User $user = null): AnnouncementDto
+    public function __invoke(int $id, string|User|null $user = null): AnnouncementDto
     {
         $announcement = $this->repo->findById($id);
 
@@ -24,7 +25,7 @@ final class GetAnnouncementByIdAction
             $announcement->setFavorite($user)
                 ->setHasUserAnnouncementAccess($user);
         }
-        
+
         $announcement->incrementView($user);
         $this->em->flush();
 

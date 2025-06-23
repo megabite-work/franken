@@ -10,5 +10,6 @@ final readonly class PaymeRequestDto
         public int $id,
         public string $method,
         public array $params,
-    ) {}
+    ) {
+    }
 }

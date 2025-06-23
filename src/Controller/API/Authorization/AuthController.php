@@ -26,16 +26,16 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/api/auth", format: 'json')]
+#[Route(path: '/api/auth', format: 'json')]
 #[Tag(name: 'Authorization')]
 class AuthController extends AbstractController
 {
-    #[Route(path: "/verify-code", methods: ["POST"])]
+    #[Route(path: '/verify-code', methods: ['POST'])]
     #[OA\Post(
         summary: 'Send verify code',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: PhoneVerifyDto::class, groups: ['verify'])),
-            description: "Phone number",
+            description: 'Phone number',
             required: true
         ),
         responses: [
@@ -58,19 +58,19 @@ class AuthController extends AbstractController
             serializationContext: ['groups' => ['verify']],
             validationGroups: ['verify']
         )] PhoneVerifyDto $dto,
-        SendOtpAction $action
+        SendOtpAction $action,
     ): JsonResponse {
         $action($dto);
 
         return $this->emptyResponse(Response::HTTP_OK);
     }
 
-    #[Route(path: "/verify-check", methods: ["POST"])]
+    #[Route(path: '/verify-check', methods: ['POST'])]
     #[OA\Post(
         summary: 'Check verify code',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: PhoneVerifyDto::class, groups: ['check'])),
-            description: "Phone number and verify code.",
+            description: 'Phone number and verify code.',
             required: true
         ),
         responses: [
@@ -89,9 +89,9 @@ class AuthController extends AbstractController
                                     type: 'boolean',
                                     example: true,
                                     description: 'Whether the check is successful.',
-                                )
+                                ),
                             ]
-                        )
+                        ),
                     ]
                 )
             ),
@@ -110,17 +110,17 @@ class AuthController extends AbstractController
             serializationContext: ['groups' => ['check']],
             validationGroups: ['check']
         )] PhoneVerifyDto $dto,
-        CheckOtpAction $action
+        CheckOtpAction $action,
     ): JsonResponse {
         return $this->successResponse(['success' => $action($dto)]);
     }
 
-    #[Route(path: "/register", methods: ["POST"])]
+    #[Route(path: '/register', methods: ['POST'])]
     #[OA\Post(
         summary: 'Register',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: RegisterDto::class, groups: ['client'])),
-            description: "Register data.",
+            content: new OA\JsonContent(ref: new Model(type: RegisterDto::class, groups: ['register'])),
+            description: 'Register data.',
             required: true
         ),
         responses: [
@@ -143,20 +143,20 @@ class AuthController extends AbstractController
     #[Security(name: null)]
     public function register(
         #[MapRequestPayload(
-            serializationContext: ['groups' => ['client']],
-            validationGroups: ['client']
+            serializationContext: ['groups' => ['register']],
+            validationGroups: ['register']
         )] RegisterDto $dto,
-        RegisterAction $action
+        RegisterAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/pincode", methods: ["POST"])]
+    #[Route(path: '/pincode', methods: ['POST'])]
     #[OA\Post(
         summary: 'Set pincode',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: PincodeDto::class)),
-            description: "Pincode data.",
+            description: 'Pincode data.',
             required: true
         ),
         responses: [
@@ -181,12 +181,12 @@ class AuthController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/forgot", methods: ["POST"])]
+    #[Route(path: '/forgot', methods: ['POST'])]
     #[OA\Post(
         summary: 'Forgot password',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: PhoneVerifyDto::class, groups: ['forgot'])),
-            description: "Phone number",
+            description: 'Phone number',
             required: true
         ),
         responses: [
@@ -209,19 +209,19 @@ class AuthController extends AbstractController
             serializationContext: ['groups' => ['forgot']],
             validationGroups: ['forgot']
         )] PhoneVerifyDto $dto,
-        SendOtpAction $action
+        SendOtpAction $action,
     ): JsonResponse {
         $action($dto);
 
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/reset-password", methods: ["PATCH"])]
+    #[Route(path: '/reset-password', methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Reset password',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: ResetPasswordDto::class)),
-            description: "Reset password data.",
+            description: 'Reset password data.',
             required: true
         ),
         responses: [
@@ -241,14 +241,14 @@ class AuthController extends AbstractController
     #[Security(name: null)]
     public function resetPassword(
         #[MapRequestPayload] ResetPasswordDto $dto,
-        ResetPasswordAction $action
+        ResetPasswordAction $action,
     ): JsonResponse {
         $action($dto);
 
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/me", methods: ["POST"])]
+    #[Route(path: '/me', methods: ['POST'])]
     #[OA\Post(
         summary: 'Fetch user by token. If user not found, return null.',
         responses: [
@@ -262,7 +262,7 @@ class AuthController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: UserDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -278,7 +278,7 @@ class AuthController extends AbstractController
     public function me(MeAction $action): JsonResponse
     {
         return $this->successResponse(
-            $this->getUser() !== null
+            null !== $this->getUser()
                 ? $action($this->getUser()->getId())
                 : []
         );

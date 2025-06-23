@@ -12,7 +12,8 @@ final class UpdateUserFavoriteAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, UserFavoriteRequestDto $dto): void
     {

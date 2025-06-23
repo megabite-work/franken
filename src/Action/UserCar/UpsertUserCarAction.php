@@ -16,8 +16,9 @@ final class UpsertUserCarAction
     public function __construct(
         private UserCarRepository $repo,
         private EntityManagerInterface $em,
-        private LocationRepository $locationRepository
-    ) {}
+        private LocationRepository $locationRepository,
+    ) {
+    }
 
     public function __invoke(array $items, User $user): array
     {

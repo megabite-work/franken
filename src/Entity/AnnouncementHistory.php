@@ -2,7 +2,6 @@
 
 namespace App\Entity;
 
-use App\Entity\Announcement;
 use App\Repository\AnnouncementHistoryRepository;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -33,10 +32,10 @@ class AnnouncementHistory
     #[ORM\Column]
     private bool $isReserved = false;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $startedAt = null;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $endedAt = null;
 
     public function __construct()
@@ -135,7 +134,7 @@ class AnnouncementHistory
 
     public static function createPriceHistory(Announcement $announcement, float $newPrice, float $oldPrice): self
     {
-        return (new static())
+        return (new self())
             ->setAnnouncement($announcement)
             ->setPrice($newPrice)
             ->setPercentage(($oldPrice - $newPrice) / $oldPrice * 100)
@@ -148,9 +147,9 @@ class AnnouncementHistory
         float $price,
         string $type,
         bool $isReserved = true,
-        ?\DateTimeImmutable $endedAt = null
+        ?\DateTimeImmutable $endedAt = null,
     ): self {
-        return (new static())
+        return (new self())
             ->setAnnouncement($announcement)
             ->setPrice($price)
             ->setType($type)

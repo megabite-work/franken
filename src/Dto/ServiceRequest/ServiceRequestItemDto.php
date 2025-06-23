@@ -41,9 +41,8 @@ final readonly class ServiceRequestItemDto
         public ?\DateTimeInterface $payedAt,
         #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
         public ?object $partner,
-
-
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?ServiceRequestItem $entity): ?static
     {
@@ -69,6 +68,6 @@ final readonly class ServiceRequestItemDto
 
     public static function fromCollection(Collection $items): array
     {
-        return $items->map(fn(ServiceRequestItem $item) => ServiceRequestItemDto::fromEntity($item))->toArray();
+        return $items->map(fn (ServiceRequestItem $item) => ServiceRequestItemDto::fromEntity($item))->toArray();
     }
 }

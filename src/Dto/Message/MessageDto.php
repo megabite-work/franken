@@ -28,7 +28,8 @@ final readonly class MessageDto
         public ?string $percentage,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $createdAt,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?Message $entity): ?static
     {
@@ -50,7 +51,7 @@ final readonly class MessageDto
     public static function fromEntities(array $entities = []): array
     {
         return array_map(
-            fn(Message $entity) => static::fromEntity($entity),
+            fn (Message $entity) => static::fromEntity($entity),
             $entities
         );
     }

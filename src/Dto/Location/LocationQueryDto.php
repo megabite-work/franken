@@ -18,5 +18,6 @@ final readonly class LocationQueryDto
         #[Assert\Length(max: 10)]
         public ?string $code = null,
         public ?bool $isActive = null,
-    ) {}
+    ) {
+    }
 }

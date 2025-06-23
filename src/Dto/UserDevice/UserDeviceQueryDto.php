@@ -12,11 +12,12 @@ use Symfony\Component\Validator\Constraints as Assert;
 final readonly class UserDeviceQueryDto
 {
     public function __construct(
-        #[Assert\Choice(choices: ["ios", "android", "web"])]
+        #[Assert\Choice(choices: ['ios', 'android', 'web'])]
         public ?string $deviceType = null,
-        #[Exists(entity: UserDevice::class, field: "deviceToken")]
+        #[Exists(entity: UserDevice::class, field: 'deviceToken')]
         public ?string $deviceToken = null,
         #[Exists(entity: User::class)]
         public ?int $userId = null,
-    ) {}
+    ) {
+    }
 }

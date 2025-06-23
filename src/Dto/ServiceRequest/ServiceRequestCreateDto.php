@@ -18,7 +18,7 @@ final readonly class ServiceRequestCreateDto
         #[Assert\All(
             constraints: [
                 new Assert\NotBlank(groups: ['create']),
-                new Exists(Service::class, groups: ['create'])
+                new Exists(Service::class, groups: ['create']),
             ],
             groups: ['create']
         )]
@@ -28,5 +28,6 @@ final readonly class ServiceRequestCreateDto
         #[Assert\NotBlank(groups: ['create'])]
         #[OA\Property(type: 'string', example: 'Gentra Oq, 2023')]
         public string $object,
-    ) {}
+    ) {
+    }
 }

@@ -25,65 +25,65 @@ class PaymeErrors
     {
         $messages = [
             self::INVALID_HTTP_METHOD => [
-                "uz" => "Xato so'rov",
-                "ru" => "Ошибка запроса",
-                "en" => "Error request"
+                'uz' => "Xato so'rov",
+                'ru' => 'Ошибка запроса',
+                'en' => 'Error request',
             ],
             self::SYSTEM_ERROR => [
-                "uz" => "Ichki sistema hatoligi",
-                "ru" => "Внутренняя ошибка сервера",
-                "en" => "Internal server error"
+                'uz' => 'Ichki sistema hatoligi',
+                'ru' => 'Внутренняя ошибка сервера',
+                'en' => 'Internal server error',
             ],
             self::WRONG_AMOUNT => [
-                "uz" => "Notug'ri summa.",
-                "ru" => "Неверная сумма.",
-                "en" => "Wrong amount.",
+                'uz' => "Notug'ri summa.",
+                'ru' => 'Неверная сумма.',
+                'en' => 'Wrong amount.',
             ],
             self::USER_NOT_FOUND => [
-                "uz" => "Foydalanuvchi topilmadi",
-                "ru" => "Пользователь не найден",
-                "en" => "User not found",
+                'uz' => 'Foydalanuvchi topilmadi',
+                'ru' => 'Пользователь не найден',
+                'en' => 'User not found',
             ],
             self::JSON_RPC_ERROR => [
-                "uz" => "Notog`ri JSON-RPC obyekt yuborilgan.",
-                "ru" => "Передан неправильный JSON-RPC объект.",
-                "en" => "Handed the wrong JSON-RPC object."
+                'uz' => 'Notog`ri JSON-RPC obyekt yuborilgan.',
+                'ru' => 'Передан неправильный JSON-RPC объект.',
+                'en' => 'Handed the wrong JSON-RPC object.',
             ],
             self::TRANS_NOT_FOUND => [
-                "uz" => "Transaksiya topilmadi",
-                "ru" => "Трансакция не найдена",
-                "en" => "Transaction not found"
+                'uz' => 'Transaksiya topilmadi',
+                'ru' => 'Трансакция не найдена',
+                'en' => 'Transaction not found',
             ],
             self::METHOD_NOT_FOUND => [
-                "uz" => "Metod topilmadi",
-                "ru" => "Запрашиваемый метод не найден.",
-                "en" => "Method not found"
+                'uz' => 'Metod topilmadi',
+                'ru' => 'Запрашиваемый метод не найден.',
+                'en' => 'Method not found',
             ],
             self::JSON_PARSING_ERROR => [
-                "uz" => "Json pars qilganda hatolik yuz berdi",
-                "ru" => "Ошибка при парсинге JSON",
-                "en" => "Error while parsing json"
+                'uz' => 'Json pars qilganda hatolik yuz berdi',
+                'ru' => 'Ошибка при парсинге JSON',
+                'en' => 'Error while parsing json',
             ],
             self::CANT_PERFORM_TRANS => [
-                "uz" => "Bu operatsiyani bajarish mumkin emas",
-                "ru" => "Невозможно выполнить данную операцию.",
-                "en" => "Can't perform transaction",
+                'uz' => 'Bu operatsiyani bajarish mumkin emas',
+                'ru' => 'Невозможно выполнить данную операцию.',
+                'en' => "Can't perform transaction",
             ],
             self::CANT_CANCEL_TRANSACTION => [
-                "uz" => "Transaksiyani qaytarib bolmaydi",
-                "ru" => "Невозможно отменить транзакцию",
-                "en" => "You can not cancel the transaction"
+                'uz' => 'Transaksiyani qaytarib bolmaydi',
+                'ru' => 'Невозможно отменить транзакцию',
+                'en' => 'You can not cancel the transaction',
             ],
             self::PENDING_PAYMENT => [
-                "uz" => "To'lov kutilmoqda",
-                "ru" => "В ожидании оплаты",
-                "en" => "Pending payment"
+                'uz' => "To'lov kutilmoqda",
+                'ru' => 'В ожидании оплаты',
+                'en' => 'Pending payment',
             ],
             self::AUTH_ERROR => [
-                "uz" => "Avtorizatsiyadan otishda xatolik",
-                "ru" => "Ошибка аутентификации",
-                "en" => "Auth error"
-            ]
+                'uz' => 'Avtorizatsiyadan otishda xatolik',
+                'ru' => 'Ошибка аутентификации',
+                'en' => 'Auth error',
+            ],
         ];
 
         return $messages[$code] ?? [];
@@ -93,7 +93,7 @@ class PaymeErrors
     {
         $error = [
             'code' => $code,
-            'message' => $customMessage ?? self::getErrorMessage($code)
+            'message' => $customMessage ?? self::getErrorMessage($code),
         ];
 
         return new PaymeResponseDto(id: $id, error: $error);

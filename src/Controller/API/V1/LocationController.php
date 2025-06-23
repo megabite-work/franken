@@ -18,7 +18,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[OA\Tag(name: 'Location')]
 final class LocationController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of locations',
         responses: [
@@ -34,7 +34,7 @@ final class LocationController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: LocationDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),

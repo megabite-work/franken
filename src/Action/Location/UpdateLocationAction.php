@@ -12,8 +12,9 @@ final class UpdateLocationAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private LocationRepository $repo
-    ) {}
+        private LocationRepository $repo,
+    ) {
+    }
 
     public function __invoke(int $id, LocationRequestDto $dto): void
     {

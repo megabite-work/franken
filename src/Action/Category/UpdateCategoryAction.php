@@ -14,21 +14,22 @@ final class UpdateCategoryAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private CategoryRepository $repo
-    ) {}
-    
+        private CategoryRepository $repo,
+    ) {
+    }
+
     public function __invoke(int $id, CategoryRequestDto $dto): void
     {
         $category = $this->repo->findById($id);
         $category->setTitle($dto->title)->setType(AnnouncementType::from($dto->type));
 
-        if ($dto->parentId !== null) {
+        if (null !== $dto->parentId) {
             $parent = $this->em->getReference(Category::class, $dto->parentId);
             $category->setParent($parent);
-        } elseif ($dto->parentId === null) {
+        } elseif (null === $dto->parentId) {
             $category->setParent(null);
         }
-        
+
         $this->em->flush();
     }
 }

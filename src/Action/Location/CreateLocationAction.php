@@ -11,7 +11,8 @@ final class CreateLocationAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(array $name, string $code, ?Location $parent = null): Location
     {
@@ -21,7 +22,7 @@ final class CreateLocationAction
 
         if ($parent) {
             $location->setParent($parent)->setIsActive(true);
-        } elseif ($code == 10) {
+        } elseif (10 == $code) {
             $location->setIsActive(true);
         }
 

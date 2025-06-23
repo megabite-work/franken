@@ -24,13 +24,13 @@ class Exists extends Constraint
         ?string $message = null,
         ?array $groups = null,
         $payload = null,
-        array $options = []
+        array $options = [],
     ) {
         parent::__construct($options, $groups, $payload);
 
         $this->entity = $entity;
         $this->conditions = $conditions;
         $this->message = $message ?? $this->message;
-        $this->field = $field ?? $this->field;;
+        $this->field = $field ?? $this->field;
     }
 }

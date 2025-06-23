@@ -13,7 +13,8 @@ final class CreateAndPersistUserTariffAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(User $user, Tariff $tariff): void
     {

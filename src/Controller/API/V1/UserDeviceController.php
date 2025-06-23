@@ -42,9 +42,8 @@ class UserDeviceController extends AbstractController
                                 type: 'object',
                                 ref: new Model(type: UserDeviceDto::class)
                             )
-                        )
+                        ),
                     ]
-
                 )
             ),
             new OA\Response(
@@ -66,7 +65,7 @@ class UserDeviceController extends AbstractController
         summary: 'Create User device.',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: UserDeviceRequestDto::class)),
-            description: "User device data.",
+            description: 'User device data.',
             required: true
         ),
         responses: [
@@ -80,9 +79,8 @@ class UserDeviceController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: UserDeviceDto::class)
-                        )
+                        ),
                     ]
-
                 )
             ),
             new OA\Response(
@@ -97,7 +95,7 @@ class UserDeviceController extends AbstractController
     #[Security(name: null)]
     public function create(
         #[MapRequestPayload] UserDeviceRequestDto $dto,
-        CreateUserDeviceAction $action
+        CreateUserDeviceAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }

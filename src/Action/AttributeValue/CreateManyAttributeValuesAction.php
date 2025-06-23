@@ -12,15 +12,16 @@ final class CreateManyAttributeValuesAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private CreateAttributeValueAction $createAttributeValueAction
-    ) {}
+        private CreateAttributeValueAction $createAttributeValueAction,
+    ) {
+    }
 
     public function __invoke(array $dtos): array
     {
         try {
             $this->em->beginTransaction();
             $result = \array_map(
-                fn(AttributeValueRequestDto $dto) => ($this->createAttributeValueAction)($dto),
+                fn (AttributeValueRequestDto $dto) => ($this->createAttributeValueAction)($dto),
                 $dtos
             );
             $this->em->flush();

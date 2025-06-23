@@ -18,11 +18,11 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/services", format: 'json')]
+#[Route(path: '/services', format: 'json')]
 #[OA\Tag(name: 'Service')]
 class ServiceController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of services',
         responses: [
@@ -38,7 +38,7 @@ class ServiceController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: ServiceDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -57,7 +57,7 @@ class ServiceController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get Service',
         responses: [
@@ -71,7 +71,7 @@ class ServiceController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: ServiceDto::class),
-                        )
+                        ),
                     ]
                 )
             ),

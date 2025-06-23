@@ -10,7 +10,9 @@ use Zenstruck\Foundry\Persistence\PersistentProxyObjectFactory;
  */
 final class IdentificationFactory extends PersistentProxyObjectFactory
 {
-    public function __construct() {}
+    public function __construct()
+    {
+    }
 
     public static function class(): string
     {
@@ -28,13 +30,13 @@ final class IdentificationFactory extends PersistentProxyObjectFactory
                     'firstName' => self::faker()->firstName(),
                     'middleName' => self::faker()->firstNameMale(),
                     'lastName' => self::faker()->lastName(),
-                    'pinfl' => self::faker()->randomNumber(7, true) . self::faker()->randomNumber(7, true),
+                    'pinfl' => self::faker()->randomNumber(7, true).self::faker()->randomNumber(7, true),
                     'sdkHash' => self::faker()->uuid(),
                     'gender' => self::faker()->randomElement(['1', '2']),
                     'birthDate' => self::faker()->date('d.m.Y', '-25 years'),
                 ],
                 'document' => [
-                    'passData' => 'AD' . self::faker()->randomNumber(7, true),
+                    'passData' => 'AD'.self::faker()->randomNumber(7, true),
                     'issuedBy' => self::faker()->company(),
                     'issuedDate' => self::faker()->date('d.m.Y'),
                 ],
@@ -43,8 +45,8 @@ final class IdentificationFactory extends PersistentProxyObjectFactory
                 ],
             ],
             'expiredAt' => self::faker()->unixTime(),
-            'createdAt' => new \DateTime("2025-01-01 00:00:00"),
-            'updatedAt' => new \DateTime("2025-01-01 00:00:00"),
+            'createdAt' => new \DateTime('2025-01-01 00:00:00'),
+            'updatedAt' => new \DateTime('2025-01-01 00:00:00'),
         ];
     }
 

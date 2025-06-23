@@ -23,5 +23,6 @@ final readonly class UserTransactionRequestDto
         #[Assert\Choice(choices: PaymentInterface::PROVIDERS, groups: ['payment_link'])]
         #[OA\Property(type: 'string', example: PaymentInterface::PAYME)]
         public string $provider,
-    ) {}
+    ) {
+    }
 }

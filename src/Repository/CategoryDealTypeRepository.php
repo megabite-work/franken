@@ -67,7 +67,7 @@ class CategoryDealTypeRepository extends ServiceEntityRepository
             $qb->andWhere('cdt.dealType = :dealType')
                 ->setParameter('dealType', DealType::from($dto->dealType));
         }
-        if ($dto->isActive !== null) {
+        if (null !== $dto->isActive) {
             $qb->andWhere('cdt.isActive = :isActive')
                 ->setParameter('isActive', $dto->isActive);
         }

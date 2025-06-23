@@ -21,11 +21,11 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/suggestions", format: 'json')]
+#[Route(path: '/suggestions', format: 'json')]
 #[OA\Tag(name: 'Suggestions')]
 class SuggestionController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of suggestions',
         responses: [
@@ -41,7 +41,7 @@ class SuggestionController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: SuggestionDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -59,14 +59,14 @@ class SuggestionController extends AbstractController
         return $this->indexResponse($action($dto, $this->getUser()));
     }
 
-    #[Route(path: "", methods: ["POST"])]
+    #[Route(path: '', methods: ['POST'])]
     #[OA\Post(
         summary: 'Create Suggestion',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: SuggestionRequestDto::class, groups: ['create'])
             ),
-            description: "Suggestion data.",
+            description: 'Suggestion data.',
             required: true
         ),
         responses: [
@@ -80,7 +80,7 @@ class SuggestionController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: SuggestionDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -98,12 +98,12 @@ class SuggestionController extends AbstractController
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
         )] SuggestionRequestDto $dto,
-        CreateSuggestionAction $action
+        CreateSuggestionAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto, $this->getUser()), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete Message',
         responses: [

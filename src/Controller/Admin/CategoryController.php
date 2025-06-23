@@ -24,11 +24,11 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/categories", format: 'json')]
+#[Route(path: '/categories', format: 'json')]
 #[OA\Tag(name: 'Admin Category')]
 class CategoryController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of categories',
         responses: [
@@ -44,7 +44,7 @@ class CategoryController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: CategoryDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -62,7 +62,7 @@ class CategoryController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get category',
         responses: [
@@ -76,7 +76,7 @@ class CategoryController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: CategoryDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -96,12 +96,12 @@ class CategoryController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "", methods: ["POST"])]
+    #[Route(path: '', methods: ['POST'])]
     #[OA\Post(
         summary: 'Create category',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: CategoryRequestDto::class, groups: ['create'])),
-            description: "Category data.",
+            description: 'Category data.',
             required: true
         ),
         responses: [
@@ -115,7 +115,7 @@ class CategoryController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: CategoryDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -133,17 +133,17 @@ class CategoryController extends AbstractController
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create']
         )] CategoryRequestDto $dto,
-        CreateCategoryAction $action
+        CreateCategoryAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update category',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: CategoryRequestDto::class, groups: ['update'])),
-            description: "Category data.",
+            description: 'Category data.',
             required: true
         ),
         responses: [
@@ -166,7 +166,7 @@ class CategoryController extends AbstractController
             validationGroups: ['update']
         )] CategoryRequestDto $dto,
         int $id,
-        UpdateCategoryAction $action
+        UpdateCategoryAction $action,
     ): JsonResponse {
         $this->existsValidate($id, Category::class);
         $action($id, $dto);
@@ -174,7 +174,7 @@ class CategoryController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete category',
         responses: [

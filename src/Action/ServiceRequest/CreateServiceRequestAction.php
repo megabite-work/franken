@@ -16,7 +16,8 @@ final class CreateServiceRequestAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(ServiceRequestCreateDto $dto, User $user): ServiceRequestDto
     {

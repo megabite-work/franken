@@ -11,7 +11,8 @@ final class GetUserFavoriteByIdAction
 {
     public function __construct(
         private UserFavoriteRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id): UserFavoriteDto
     {

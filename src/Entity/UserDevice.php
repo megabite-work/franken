@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Enum\UserLanguage;
 use App\Repository\UserDeviceRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
@@ -25,29 +26,29 @@ class UserDevice
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
-    #[ORM\JoinColumn(onDelete: "CASCADE")]
+    #[ORM\JoinColumn(onDelete: 'CASCADE')]
     private ?User $user = null;
 
-    #[ORM\Column(type: "string", unique: true)]
+    #[ORM\Column(type: 'string', unique: true)]
     private string $deviceToken;
 
-    #[ORM\Column(type: "string")]
+    #[ORM\Column(type: 'string')]
     private string $deviceType;
 
-    #[ORM\Column(type: "string", nullable: true)]
+    #[ORM\Column(type: 'string', nullable: true)]
     private ?string $osVersion = null;
 
-    #[ORM\Column(type: "string", nullable: true)]
+    #[ORM\Column(type: 'string', nullable: true)]
     private ?string $appVersion = null;
 
-    #[ORM\Column(type: "datetime_immutable")]
+    #[ORM\Column(type: 'datetime_immutable')]
     private \DateTimeImmutable $lastActiveAt;
 
     #[ORM\Column(nullable: true)]
-    private ?int $bonus = self::DEFAULT_VIEW_COUNT;
+    private ?int $bonus = null;
 
-    #[ORM\Column(nullable: true)]
-    private ?string $lang = null;
+    #[ORM\Column(nullable: true, enumType: UserLanguage::class)]
+    private ?UserLanguage $lang = null;
 
     public function __construct()
     {
@@ -143,12 +144,12 @@ class UserDevice
         return $this;
     }
 
-    public function getLang(): ?string
+    public function getLang(): ?UserLanguage
     {
         return $this->lang;
     }
 
-    public function setLang(?string $lang): self
+    public function setLang(?UserLanguage $lang): self
     {
         $this->lang = $lang;
 

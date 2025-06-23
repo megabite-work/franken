@@ -22,12 +22,11 @@ class PartnerService
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $priceOption = null;
 
-    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'partnerServices')]
-    private ?User $partner = null;
+    #[ORM\ManyToOne(targetEntity: Partner::class, inversedBy: 'partnerServices')]
+    private ?Partner $partner = null;
 
     #[ORM\ManyToOne(targetEntity: Service::class)]
     private ?Service $service = null;
-
 
     public function getId(): ?int
     {
@@ -70,12 +69,12 @@ class PartnerService
         return $this;
     }
 
-    public function getPartner(): ?User
+    public function getPartner(): ?Partner
     {
         return $this->partner;
     }
 
-    public function setPartner(?User $partner): self
+    public function setPartner(?Partner $partner): self
     {
         $this->partner = $partner;
 

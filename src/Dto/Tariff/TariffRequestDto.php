@@ -7,7 +7,7 @@ namespace App\Dto\Tariff;
 use App\Entity\Tariff;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Validator\Constraints as Assert;;
+use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 final readonly class TariffRequestDto
@@ -52,7 +52,8 @@ final readonly class TariffRequestDto
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive = null,
-    ) {}
+    ) {
+    }
 
     #[Assert\Callback(groups: ['create', 'update'])]
     public function validate(ExecutionContextInterface $context, mixed $payload): void
@@ -69,7 +70,7 @@ final readonly class TariffRequestDto
 
     private function validateBase(ExecutionContextInterface $context): void
     {
-        if ($this->title === null && empty($this->title)) {
+        if (null === $this->title && empty($this->title)) {
             $context->buildViolation('Title cannot be null')
                 ->atPath('title')
                 ->addViolation();
@@ -79,7 +80,7 @@ final readonly class TariffRequestDto
                 ->atPath('title')
                 ->addViolation();
         }
-        if ($this->limit === null && empty($this->limit)) {
+        if (null === $this->limit && empty($this->limit)) {
             $context->buildViolation('Limit cannot be null')
                 ->atPath('limit')
                 ->addViolation();
@@ -89,7 +90,7 @@ final readonly class TariffRequestDto
                 ->atPath('limit')
                 ->addViolation();
         }
-        if ($this->price === null && empty($this->price)) {
+        if (null === $this->price && empty($this->price)) {
             $context->buildViolation('Price cannot be null')
                 ->atPath('price')
                 ->addViolation();
@@ -99,7 +100,7 @@ final readonly class TariffRequestDto
                 ->atPath('price')
                 ->addViolation();
         }
-        if ($this->sale === null) {
+        if (null === $this->sale) {
             $context->buildViolation('Sale cannot be null')
                 ->atPath('sale')
                 ->addViolation();
@@ -109,18 +110,18 @@ final readonly class TariffRequestDto
                 ->atPath('sale')
                 ->addViolation();
         }
-        if ($this->billingCycle === null && $this->billingCycle !== Tariff::MONTHLY) {
+        if (null === $this->billingCycle || Tariff::MONTHLY !== $this->billingCycle) {
             $context->buildViolation('Billing cycle must be one of the predefined values.')
                 ->atPath('billingCycle')
                 ->addViolation();
         }
 
-        if ($this->expiresAt === null || !\DateTime::createFromFormat('d.m.Y', $this->expiresAt)) {
+        if (null === $this->expiresAt || !\DateTime::createFromFormat('d.m.Y', $this->expiresAt)) {
             $context->buildViolation('Expires at must be a valid datetime.')
                 ->atPath('expiresAt')
                 ->addViolation();
         }
-        if ($this->isActive === null) {
+        if (null === $this->isActive) {
             $context->buildViolation('Is active cannot be null.')
                 ->atPath('isActive')
                 ->addViolation();
@@ -129,7 +130,7 @@ final readonly class TariffRequestDto
 
     private function validateView(ExecutionContextInterface $context): void
     {
-        if ($this->price === null && empty($this->price)) {
+        if (null === $this->price && empty($this->price)) {
             $context->buildViolation('Price cannot be null')
                 ->atPath('price')
                 ->addViolation();
@@ -139,7 +140,7 @@ final readonly class TariffRequestDto
                 ->atPath('price')
                 ->addViolation();
         }
-        if ($this->sale === null) {
+        if (null === $this->sale) {
             $context->buildViolation('Sale cannot be null')
                 ->atPath('sale')
                 ->addViolation();
@@ -153,7 +154,7 @@ final readonly class TariffRequestDto
 
     private function validatePostAndTop(ExecutionContextInterface $context): void
     {
-        if ($this->limit === null && empty($this->limit)) {
+        if (null === $this->limit && empty($this->limit)) {
             $context->buildViolation('Limit cannot be null')
                 ->atPath('limit')
                 ->addViolation();
@@ -163,7 +164,7 @@ final readonly class TariffRequestDto
                 ->atPath('limit')
                 ->addViolation();
         }
-        if ($this->price === null && empty($this->price)) {
+        if (null === $this->price && empty($this->price)) {
             $context->buildViolation('Price cannot be null')
                 ->atPath('price')
                 ->addViolation();
@@ -173,7 +174,7 @@ final readonly class TariffRequestDto
                 ->atPath('price')
                 ->addViolation();
         }
-        if ($this->sale === null) {
+        if (null === $this->sale) {
             $context->buildViolation('Sale cannot be null')
                 ->atPath('sale')
                 ->addViolation();
@@ -183,18 +184,18 @@ final readonly class TariffRequestDto
                 ->atPath('sale')
                 ->addViolation();
         }
-        if ($this->billingCycle === null && $this->billingCycle !== Tariff::DAILY) {
+        if (null === $this->billingCycle || Tariff::DAILY !== $this->billingCycle) {
             $context->buildViolation('Billing cycle must be one of the predefined values.')
                 ->atPath('billingCycle')
                 ->addViolation();
         }
 
-        if ($this->expiresAt === null || !\DateTime::createFromFormat('d.m.Y', $this->expiresAt)) {
+        if (null === $this->expiresAt || !\DateTime::createFromFormat('d.m.Y', $this->expiresAt)) {
             $context->buildViolation('Expires at must be a valid datetime.')
                 ->atPath('expiresAt')
                 ->addViolation();
         }
-        if ($this->isActive === null) {
+        if (null === $this->isActive) {
             $context->buildViolation('Is active cannot be null.')
                 ->atPath('isActive')
                 ->addViolation();

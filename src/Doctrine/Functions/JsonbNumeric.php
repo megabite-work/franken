@@ -9,8 +9,8 @@ use Doctrine\ORM\Query\TokenType;
 
 class JsonbNumeric extends FunctionNode
 {
-    public $jsonField = null;
-    public $key = null;
+    public $jsonField;
+    public $key;
 
     public function parse(Parser $parser): void
     {

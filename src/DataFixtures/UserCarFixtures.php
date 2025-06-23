@@ -10,7 +10,9 @@ use Doctrine\Persistence\ObjectManager;
 
 class UserCarFixtures extends Fixture
 {
-    public function __construct(private EntityManagerInterface $em) {}
+    public function __construct(private EntityManagerInterface $em)
+    {
+    }
 
     public function load(ObjectManager $manager): void
     {
@@ -39,7 +41,7 @@ class UserCarFixtures extends Fixture
     {
         return [
             [
-                'user' => 3,
+                'user' => 1,
                 'model' => 'DAMAS',
                 'color' => 'OQ',
                 'year' => 2023,
@@ -54,7 +56,7 @@ class UserCarFixtures extends Fixture
                 'ownerAddress' => 'ANDIJON VILOYATI, PAXTAOBOD TUMANI, ПАХТАКОР КФЙ ТЎРАОБОД МФЙ, 45-UY',
             ],
             [
-                'user' => 3,
+                'user' => 1,
                 'model' => 'COBALT',
                 'color' => 'JIGARRANG',
                 'year' => 2023,

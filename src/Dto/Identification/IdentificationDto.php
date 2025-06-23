@@ -49,7 +49,8 @@ final readonly class IdentificationDto
         public ?string $passport = null,
         public ?string $passportIssuedBy = null,
         public ?string $passportIssuedDate = null,
-    ) {}
+    ) {
+    }
 
     public static function forInitialize(?Identification $entity, ?string $client = null): ?static
     {

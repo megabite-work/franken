@@ -70,7 +70,7 @@ class ClickTransaction
         ?string $signString = null,
         ?int $resError = null,
         ?string $resErrorNote = null,
-        ?UserTransaction $userTransaction = null
+        ?UserTransaction $userTransaction = null,
     ) {
         $this->clickTransId = $clickTransId;
         $this->serviceId = $serviceId;

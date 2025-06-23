@@ -18,5 +18,6 @@ final readonly class CategoryQueryDto
         public ?bool $withParent = null,
         public ?bool $withChildrens = null,
         public ?bool $withTrashed = null,
-    ) {}
+    ) {
+    }
 }

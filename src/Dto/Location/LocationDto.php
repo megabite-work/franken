@@ -15,7 +15,7 @@ final readonly class LocationDto
         public ?int $id,
         #[OA\Parameter(type: 'object', example: ['uz' => 'nomi', 'ru' => 'название', 'uzc' => 'номи'])]
         public ?array $title,
-        #[OA\Parameter(type: 'string', example: "11")]
+        #[OA\Parameter(type: 'string', example: '11')]
         public ?string $code,
         #[OA\Parameter(type: 'boolean', example: true)]
         public ?bool $isActive,
@@ -23,7 +23,8 @@ final readonly class LocationDto
         public ?object $parent = null,
         #[OA\Parameter(type: 'array', items: new OA\Items(ref: new Model(type: LocationDto::class)))]
         public ?array $children = null,
-    ) {}
+    ) {
+    }
 
     public static function fromEntityWithParent(?Location $entity): ?static
     {
@@ -70,7 +71,7 @@ final readonly class LocationDto
     public static function fromEntities(array $entities = []): array
     {
         return array_map(
-            fn(Location $entity) => static::fromEntity($entity),
+            fn (Location $entity) => static::fromEntity($entity),
             $entities
         );
     }

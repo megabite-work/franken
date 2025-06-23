@@ -13,7 +13,8 @@ final class GetAllTariffsAction
 {
     public function __construct(
         private TariffRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(TariffQueryDto $dto): ListResponse
     {

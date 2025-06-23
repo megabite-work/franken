@@ -13,7 +13,8 @@ final class GetAllAnnouncementsForDashboardAction
 {
     public function __construct(
         private AnnouncementRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(AnnouncementQueryDto $dto): ListResponse
     {

@@ -51,7 +51,7 @@ class LocationRepository extends ServiceEntityRepository
             $qb->andWhere('l.parent IS NULL');
         }
 
-        if ($dto->isActive !== null) {
+        if (null !== $dto->isActive) {
             $qb->andWhere('l.isActive = :isActive')
                 ->setParameter('isActive', $dto->isActive);
         }

@@ -13,7 +13,8 @@ final class GetAllBannerAction
 {
     public function __construct(
         private BannerRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(BannerQueryDto $dto): ListResponse
     {

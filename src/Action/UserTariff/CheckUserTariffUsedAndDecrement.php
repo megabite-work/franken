@@ -12,13 +12,14 @@ final class CheckUserTariffUsedAndDecrement
 {
     public function __construct(
         private UserTariffRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(User $user): void
     {
         $userTariff = $this->repo->findOneNotExpired($user);
 
-        if (! $userTariff) {
+        if (!$userTariff) {
             throw new ErrorException('UserTariff', 'UserTariff not found');
         }
 

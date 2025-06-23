@@ -52,7 +52,7 @@ class ServiceRequestItemRepository extends ServiceEntityRepository
 
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
-    
+
     private function partnerFilter(QueryBuilder $qb, PartnerServiceRequestItemQueryDto $dto): QueryBuilder
     {
         if ($dto->from) {

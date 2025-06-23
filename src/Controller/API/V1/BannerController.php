@@ -15,11 +15,11 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/banners", format: 'json')]
+#[Route(path: '/banners', format: 'json')]
 #[OA\Tag(name: 'Banner')]
 class BannerController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of banners',
         responses: [
@@ -35,7 +35,7 @@ class BannerController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: BannerDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),

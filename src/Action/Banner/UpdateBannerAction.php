@@ -13,7 +13,8 @@ final class UpdateBannerAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, BannerRequestDto $dto): void
     {
@@ -23,7 +24,7 @@ final class UpdateBannerAction
             ->setLink($dto->link)
             ->setSort($dto->sort)
             ->setActive($dto->isActive);
-        
+
         if ($dto->image !== $banner->getImage()) {
             $file = $this
                 ->em

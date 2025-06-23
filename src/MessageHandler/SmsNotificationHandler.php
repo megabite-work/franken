@@ -12,8 +12,9 @@ use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 final class SmsNotificationHandler
 {
     public function __construct(
-        private SmsNotificationService $smsNotificationService
-    ) {}
+        private SmsNotificationService $smsNotificationService,
+    ) {
+    }
 
     public function __invoke(SmsNotification $message): void
     {

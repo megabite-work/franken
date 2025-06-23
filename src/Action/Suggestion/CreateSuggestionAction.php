@@ -14,7 +14,8 @@ final class CreateSuggestionAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(SuggestionRequestDto $dto, User $user): SuggestionDto
     {

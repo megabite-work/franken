@@ -13,7 +13,7 @@ class ServiceFixtures extends Fixture
     {
         foreach ($this->getServices() as $service) {
             foreach (AnnouncementType::cases() as $type) {
-                $isActive = rand(0, 1) === 1;
+                $isActive = 1 === rand(0, 1);
                 $entity = (new Service())
                     ->setTitle($service['title'])
                     ->setImage($service['image'])
@@ -35,7 +35,7 @@ class ServiceFixtures extends Fixture
     {
         return [
             [
-                'title' => ['uz' => "Sug'urta", 'ru' => "Страхование", 'uzc' => "Insurance"],
+                'title' => ['uz' => "Sug'urta", 'ru' => 'Страхование', 'uzc' => 'Insurance'],
                 'price' => 10000,
                 'image' => 'https://via.placeholder.com/152',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
@@ -44,7 +44,7 @@ class ServiceFixtures extends Fixture
                 'sort' => 1,
             ],
             [
-                'title' => ['uz' => "Bozor narxini baxolash", 'ru' => "Оценка рыночной цены", 'uzc' => "Market price assessment"],
+                'title' => ['uz' => 'Bozor narxini baxolash', 'ru' => 'Оценка рыночной цены', 'uzc' => 'Market price assessment'],
                 'price' => 10000,
                 'image' => 'https://via.placeholder.com/153',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
@@ -53,7 +53,7 @@ class ServiceFixtures extends Fixture
                 'sort' => 4,
             ],
             [
-                'title' => ['uz' => "Foto obzor", 'ru' => "Фотообзор", 'uzc' => "Photo tour"],
+                'title' => ['uz' => 'Foto obzor', 'ru' => 'Фотообзор', 'uzc' => 'Photo tour'],
                 'price' => 10000,
                 'image' => 'https://via.placeholder.com/154',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
@@ -62,7 +62,7 @@ class ServiceFixtures extends Fixture
                 'sort' => 2,
             ],
             [
-                'title' => ['uz' => "Video obzor", 'ru' => "Видеобзор", 'uzc' => "Video tour"],
+                'title' => ['uz' => 'Video obzor', 'ru' => 'Видеобзор', 'uzc' => 'Video tour'],
                 'price' => 10000,
                 'image' => 'https://via.placeholder.com/155',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
@@ -71,7 +71,7 @@ class ServiceFixtures extends Fixture
                 'sort' => 3,
             ],
             [
-                'title' => ['uz' => "Ishonchli boshqaruv", 'ru' => "Надежное управление", 'uzc' => "Reliable management"],
+                'title' => ['uz' => 'Ishonchli boshqaruv', 'ru' => 'Надежное управление', 'uzc' => 'Reliable management'],
                 'price' => 10000,
                 'image' => 'https://via.placeholder.com/156',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],
@@ -80,7 +80,7 @@ class ServiceFixtures extends Fixture
                 'sort' => 5,
             ],
             [
-                'title' => ['uz' => "Ta'mirlash", 'ru' => "Ремонт", 'uzc' => "Repair"],
+                'title' => ['uz' => "Ta'mirlash", 'ru' => 'Ремонт', 'uzc' => 'Repair'],
                 'price' => 10000,
                 'image' => 'https://via.placeholder.com/157',
                 'description' => ['uz' => 'Lorem ipsum dolor sit amet.', 'ru' => 'Lorem ipsum dolor sit amet.', 'uzc' => 'Lorem ipsum dolor sit amet.'],

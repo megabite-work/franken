@@ -12,8 +12,9 @@ use App\Repository\CategoryDealTypeRepository;
 final class GetAllCategoryDealTypesAction
 {
     public function __construct(
-        private CategoryDealTypeRepository $repo
-    ) {}
+        private CategoryDealTypeRepository $repo,
+    ) {
+    }
 
     public function __invoke(CategoryDealTypeQueryDto $dto): ListResponse
     {

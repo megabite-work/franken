@@ -15,7 +15,8 @@ final class SendNotificationAction
     public function __construct(
         private EntityManagerInterface $em,
         private FirebaseNotificationService $firebaseNotificationService,
-    ) {}
+    ) {
+    }
 
     public function __invoke(Message $message, bool $isNeedFlush = false): void
     {
@@ -24,16 +25,12 @@ final class SendNotificationAction
             $this->firebaseNotificationService
                 ->sendNotification($deviceTokens, $message);
             $message->setDeviceCount(count($deviceTokens));
-            
+
             if ($isNeedFlush) {
                 $this->em->flush();
             }
-            
         } catch (\Throwable $th) {
-            throw new ErrorException(
-                'Notification',
-                'Failed to send notification: ' . $th->getMessage(),
-            );
+            throw new ErrorException('Notification', 'Failed to send notification: '.$th->getMessage());
         }
     }
 }

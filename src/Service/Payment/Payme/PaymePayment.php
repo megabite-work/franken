@@ -23,12 +23,12 @@ class PaymePayment implements PaymentInterface
     public const STATE_CANCELLED = -1;
     public const STATE_CANCELLED_AFTER_COMPLETE = -2;
 
-    public const REASON_RECEIVERS_NOT_FOUND         = 1;
+    public const REASON_RECEIVERS_NOT_FOUND = 1;
     public const REASON_PROCESSING_EXECUTION_FAILED = 2;
-    public const REASON_EXECUTION_FAILED            = 3;
-    public const REASON_CANCELLED_BY_TIMEOUT        = 4;
-    public const REASON_FUND_RETURNED               = 5;
-    public const REASON_UNKNOWN                     = 10;
+    public const REASON_EXECUTION_FAILED = 3;
+    public const REASON_CANCELLED_BY_TIMEOUT = 4;
+    public const REASON_FUND_RETURNED = 5;
+    public const REASON_UNKNOWN = 10;
 
     public const METHOD_CHECKPERFORMTRANSACTION = 'CheckPerformTransaction';
     public const METHOD_CREATETRANSACTION = 'CreateTransaction';
@@ -61,13 +61,13 @@ class PaymePayment implements PaymentInterface
     public function __construct(
         #[Autowire(param: 'payme')] array $payme,
         private EntityManagerInterface $em,
-        private LoggerInterface $logger
+        private LoggerInterface $logger,
     ) {
         if (
-            empty($payme['merchantId']) ||
-            empty($payme['login']) ||
-            empty($payme['key']) ||
-            empty($payme['allowedIps'])
+            empty($payme['merchantId'])
+            || empty($payme['login'])
+            || empty($payme['key'])
+            || empty($payme['allowedIps'])
         ) {
             throw new ErrorException('Payment', 'Invalid Payme configuration');
         }
@@ -96,9 +96,11 @@ class PaymePayment implements PaymentInterface
             };
         } catch (ErrorException $e) {
             $this->logger->error($e->getMessage(), [$e]);
+
             return PaymeErrors::sendError(id: $dto->id, code: $e->getCode());
         } catch (\Throwable $th) {
             $this->logger->error($th->getMessage(), [$th]);
+
             return PaymeErrors::sendError(id: $dto->id, code: PaymeErrors::SYSTEM_ERROR);
         }
     }
@@ -137,7 +139,7 @@ class PaymePayment implements PaymentInterface
             return PaymeErrors::sendError(id: $this->requestId, code: PaymeErrors::USER_NOT_FOUND);
         }
 
-        if ($userTransaction->getStatus() !== UserTransaction::STATUS_PENDING) {
+        if (UserTransaction::STATUS_PENDING !== $userTransaction->getStatus()) {
             return PaymeErrors::sendError(id: $this->requestId, code: PaymeErrors::CANT_PERFORM_TRANS);
         }
 
@@ -186,9 +188,9 @@ class PaymePayment implements PaymentInterface
                 $this->em->flush();
 
                 return PaymeErrors::sendError(id: $this->requestId, code: PaymeErrors::CANT_PERFORM_TRANS, customMessage: [
-                    "uz" => "Tranzaksiya vaqti tugadi",
-                    "ru" => "Тайм-аут прошел",
-                    "en" => "Timeout passed"
+                    'uz' => 'Tranzaksiya vaqti tugadi',
+                    'ru' => 'Тайм-аут прошел',
+                    'en' => 'Timeout passed',
                 ]);
             }
 
@@ -244,9 +246,9 @@ class PaymePayment implements PaymentInterface
             $this->em->flush();
 
             return PaymeErrors::sendError(id: $this->requestId, code: PaymeErrors::CANT_PERFORM_TRANS, customMessage: [
-                "uz" => "Tranzaksiya vaqti tugadi",
-                "ru" => "Тайм-аут прошел",
-                "en" => "Timeout passed"
+                'uz' => 'Tranzaksiya vaqti tugadi',
+                'ru' => 'Тайм-аут прошел',
+                'en' => 'Timeout passed',
             ]);
         }
 

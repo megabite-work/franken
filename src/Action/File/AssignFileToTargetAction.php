@@ -12,7 +12,8 @@ final class AssignFileToTargetAction
     public function __construct(
         private EntityManagerInterface $em,
         private FileRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(array $files, $entity): void
     {
@@ -26,7 +27,7 @@ final class AssignFileToTargetAction
                 ->setTargetClass($entity->getType()?->value)
                 ->setTargetId($entity->getId());
         }
-        
+
         $this->em->flush();
     }
 }

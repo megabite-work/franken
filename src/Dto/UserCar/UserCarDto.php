@@ -36,8 +36,8 @@ final readonly class UserCarDto
         public ?string $owner,
         #[OA\Property(type: 'string', example: 'Toshkent shahar Yunusobod tumani Yunusobod ko\'chasi 45 uy')]
         public ?string $ownerAddress,
-
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?UserCar $entity): ?static
     {
@@ -64,7 +64,7 @@ final readonly class UserCarDto
     {
         return $entities
             ? \array_map(
-                fn(UserCar $entity) => self::fromEntity($entity),
+                fn (UserCar $entity) => self::fromEntity($entity),
                 $entities
             )
             : null;

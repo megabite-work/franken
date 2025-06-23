@@ -26,5 +26,6 @@ final readonly class CategoryDealTypeRequestDto
         #[Groups(['upsert'])]
         #[Assert\NotNull(groups: ['upsert'])]
         public bool $isActive = false,
-    ) {}
+    ) {
+    }
 }

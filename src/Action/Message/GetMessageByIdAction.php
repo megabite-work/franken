@@ -10,8 +10,9 @@ use App\Repository\MessageRepository;
 final class GetMessageByIdAction
 {
     public function __construct(
-        private MessageRepository $repo
-    ) {}
+        private MessageRepository $repo,
+    ) {
+    }
 
     public function __invoke(int $id): MessageDto
     {

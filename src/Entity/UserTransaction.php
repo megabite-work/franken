@@ -23,13 +23,13 @@ class UserTransaction
     public const TYPES = [
         self::INPUT,
         self::OUTPUT,
-        self::RESERVED
+        self::RESERVED,
     ];
     public const STATUSES = [
         self::STATUS_SUCCESS,
         self::STATUS_FAILED,
         self::STATUS_PENDING,
-        self::STATUS_CENCELLED
+        self::STATUS_CENCELLED,
     ];
 
     #[ORM\Id]
@@ -56,10 +56,10 @@ class UserTransaction
     #[ORM\ManyToOne(targetEntity: Announcement::class, inversedBy: 'transactions')]
     private ?Announcement $announcement = null;
 
-    #[ORM\OneToMany(targetEntity: ClickTransaction::class, mappedBy: "this")]
+    #[ORM\OneToMany(targetEntity: ClickTransaction::class, mappedBy: 'this')]
     private Collection $clickTransactions;
 
-    #[ORM\OneToMany(targetEntity: PaymeTransaction::class, mappedBy: "this")]
+    #[ORM\OneToMany(targetEntity: PaymeTransaction::class, mappedBy: 'this')]
     private Collection $paymeTransactions;
 
     public function __construct()
@@ -121,9 +121,9 @@ class UserTransaction
     public function getWhy(): ?array
     {
         return match (true) {
-            $this->type === self::INPUT => ['uz' => 'Karta orqali', 'ru' => 'По карте', 'uzc' => 'By card'],
-            $this->type === self::OUTPUT && $this->announcement === null => ['uz' => 'Tarif', 'ru' => 'Тариф', 'uzc' => 'Tariff'],
-            $this->announcement !== null => $this->tariff->getTitle(),
+            self::INPUT === $this->type => ['uz' => 'Karta orqali', 'ru' => 'По карте', 'uzc' => 'By card'],
+            self::OUTPUT === $this->type && null === $this->announcement => ['uz' => 'Tarif', 'ru' => 'Тариф', 'uzc' => 'Tariff'],
+            null !== $this->announcement => $this->tariff->getTitle(),
         };
     }
 
@@ -188,14 +188,14 @@ class UserTransaction
         $this->setStatus($status);
         $user = $this->getUser();
 
-        if ($this->getType() === UserTransaction::INPUT && $status === UserTransaction::STATUS_SUCCESS) {
+        if (UserTransaction::INPUT === $this->getType() && UserTransaction::STATUS_SUCCESS === $status) {
             $user->setBalance($user->getBalance() + $this->getAmount());
-        } else if ($this->getType() === UserTransaction::OUTPUT && $status === UserTransaction::STATUS_SUCCESS) {
+        } elseif (UserTransaction::OUTPUT === $this->getType() && UserTransaction::STATUS_SUCCESS === $status) {
             $user->setBalance($user->getBalance() - $this->getAmount());
-        } else if ($this->getType() === UserTransaction::RESERVED) {
-            if ($status === UserTransaction::STATUS_SUCCESS) {
+        } elseif (UserTransaction::RESERVED === $this->getType()) {
+            if (UserTransaction::STATUS_SUCCESS === $status) {
                 $this->setType(UserTransaction::OUTPUT);
-            } else if ($status === UserTransaction::STATUS_CENCELLED) {
+            } elseif (UserTransaction::STATUS_CENCELLED === $status) {
                 $user->setBalance($user->getBalance() + $this->getAmount());
             }
         }
@@ -203,7 +203,7 @@ class UserTransaction
 
     public static function createInput(User $user, float $amount): static
     {
-        return (new static())
+        return (new self())
             ->setUser($user)
             ->setType(self::INPUT)
             ->setAmount($amount)
@@ -213,8 +213,8 @@ class UserTransaction
     public static function createOutput(User $user, Tariff $tariff, ?Announcement $announcement = null): static
     {
         $user->setBalance($user->getBalance() - $tariff->getTotalPrice());
-        
-        return (new static())
+
+        return (new self())
             ->setUser($user)
             ->setType(self::OUTPUT)
             ->setAmount($tariff->getTotalPrice())
@@ -226,8 +226,8 @@ class UserTransaction
     public static function createReserved(User $user, Tariff $tariff, Announcement $announcement): static
     {
         $user->setBalance($user->getBalance() - $tariff->getTotalPrice());
-        
-        return (new static())
+
+        return (new self())
             ->setUser($user)
             ->setType(self::RESERVED)
             ->setAmount($tariff->getTotalPrice())

@@ -35,51 +35,51 @@ trait PaymeHelper
             'cancel_time' => 0,
             'transaction' => strval($transaction),
             'state' => $state,
-            'reason' => null
+            'reason' => null,
         ]);
     }
 
     public function successCheckPerformTransaction()
     {
         return $this->success([
-            "allow" => true
+            'allow' => true,
         ]);
     }
 
     public function successSetFiscalData()
     {
         return $this->success([
-            "allow" => true
+            'allow' => true,
         ]);
     }
 
     public function successPerformTransaction($state, $performTime, $transaction)
     {
         return $this->success([
-            "state" => $state,
-            "perform_time" => $performTime,
-            "transaction" => strval($transaction),
+            'state' => $state,
+            'perform_time' => $performTime,
+            'transaction' => strval($transaction),
         ]);
     }
 
     public function successCheckTransaction($createTime, $performTime, $cancelTime, $transaction, $state, $reason)
     {
         return $this->success([
-            "create_time" => $createTime ?? 0,
-            "perform_time" => $performTime ?? 0,
-            "cancel_time" => $cancelTime ?? 0,
-            "transaction" => strval($transaction),
-            "state" => $state,
-            "reason" => $reason
+            'create_time' => $createTime ?? 0,
+            'perform_time' => $performTime ?? 0,
+            'cancel_time' => $cancelTime ?? 0,
+            'transaction' => strval($transaction),
+            'state' => $state,
+            'reason' => $reason,
         ]);
     }
 
     public function successCancelTransaction($state, $cancelTime, $transaction)
     {
         return $this->success([
-            "state" => $state,
-            "cancel_time" => $cancelTime,
-            "transaction" => strval($transaction)
+            'state' => $state,
+            'cancel_time' => $cancelTime,
+            'transaction' => strval($transaction),
         ]);
     }
 
@@ -87,8 +87,11 @@ trait PaymeHelper
     {
         if (is_array($param)) {
             foreach ($param as $item) {
-                if (!$this->hasParam($item)) return false;
+                if (!$this->hasParam($item)) {
+                    return false;
+                }
             }
+
             return true;
         } else {
             return isset($this->params[$param]) && !empty($this->params[$param]);
@@ -107,8 +110,8 @@ trait PaymeHelper
     {
         return [
             'result' => [
-                'transactions' => $transactions
-            ]
+                'transactions' => $transactions,
+            ],
         ];
     }
 }

@@ -11,7 +11,8 @@ final class GetServiceEntityByIdAction
 {
     public function __construct(
         private ServiceRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id): ServiceDto
     {

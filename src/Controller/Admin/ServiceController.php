@@ -23,11 +23,11 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/services", format: 'json')]
+#[Route(path: '/services', format: 'json')]
 #[OA\Tag(name: 'Admin Service')]
 class ServiceController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of services',
         responses: [
@@ -43,7 +43,7 @@ class ServiceController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: ServiceDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -61,7 +61,7 @@ class ServiceController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get Service',
         responses: [
@@ -75,7 +75,7 @@ class ServiceController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: ServiceDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -95,14 +95,14 @@ class ServiceController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "", methods: ["POST"])]
+    #[Route(path: '', methods: ['POST'])]
     #[OA\Post(
         summary: 'Create Service',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: ServiceRequestDto::class, groups: ['create'])
             ),
-            description: "Service data.",
+            description: 'Service data.',
             required: true
         ),
         responses: [
@@ -116,7 +116,7 @@ class ServiceController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: ServiceDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -134,19 +134,19 @@ class ServiceController extends AbstractController
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
         )] ServiceRequestDto $dto,
-        CreateServiceEntityAction $action
+        CreateServiceEntityAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update Service',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: ServiceRequestDto::class, groups: ['update'])
             ),
-            description: "Service data.",
+            description: 'Service data.',
             required: true
         ),
         responses: [
@@ -170,7 +170,7 @@ class ServiceController extends AbstractController
         )]
         ServiceRequestDto $dto,
         int $id,
-        UpdateServiceEntityAction $action
+        UpdateServiceEntityAction $action,
     ): JsonResponse {
         $this->existsValidate($id, Service::class);
         $action($id, $dto);
@@ -178,7 +178,7 @@ class ServiceController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete Service',
         responses: [

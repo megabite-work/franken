@@ -12,7 +12,8 @@ final class GetRealEstateByIdAction
 {
     public function __construct(
         private RealEstateRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, User $user): RealEstateDto
     {

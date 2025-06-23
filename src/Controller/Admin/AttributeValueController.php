@@ -23,11 +23,11 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/attribute-values", format: 'json')]
+#[Route(path: '/attribute-values', format: 'json')]
 #[OA\Tag(name: 'Admin AttributeValue')]
 class AttributeValueController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of attribute-values',
         responses: [
@@ -43,7 +43,7 @@ class AttributeValueController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: AttributeValueDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -61,7 +61,7 @@ class AttributeValueController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get AttributeValue',
         responses: [
@@ -75,7 +75,7 @@ class AttributeValueController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: AttributeValueDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -95,7 +95,7 @@ class AttributeValueController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "", methods: ["POST"])]
+    #[Route(path: '', methods: ['POST'])]
     #[OA\Post(
         summary: 'Create AttributeValue',
         requestBody: new OA\RequestBody(
@@ -105,7 +105,7 @@ class AttributeValueController extends AbstractController
                     ref: new Model(type: AttributeValueRequestDto::class, groups: ['create'])
                 )
             ),
-            description: "AttributeValue data.",
+            description: 'AttributeValue data.',
             required: true
         ),
         responses: [
@@ -121,7 +121,7 @@ class AttributeValueController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: AttributeValueDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -140,17 +140,17 @@ class AttributeValueController extends AbstractController
             validationGroups: ['create'],
             type: AttributeValueRequestDto::class
         )] array $dtos,
-        CreateManyAttributeValuesAction $action
+        CreateManyAttributeValuesAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dtos), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update AttributeValue',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: AttributeValueRequestDto::class, groups: ['update'])),
-            description: "AttributeValue data.",
+            description: 'AttributeValue data.',
             required: true
         ),
         responses: [
@@ -173,7 +173,7 @@ class AttributeValueController extends AbstractController
             validationGroups: ['update']
         )] AttributeValueRequestDto $dto,
         int $id,
-        UpdateAttributeValueAction $action
+        UpdateAttributeValueAction $action,
     ): JsonResponse {
         $this->existsValidate($id, AttributeValue::class);
         $action($id, $dto);
@@ -181,7 +181,7 @@ class AttributeValueController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete AttributeValue',
         responses: [

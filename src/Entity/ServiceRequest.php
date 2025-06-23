@@ -34,7 +34,7 @@ class ServiceRequest
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'serviceRequests')]
     private ?User $user = null;
 
-    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'moderatedServiceRequests')]
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'serviceRequests')]
     private ?User $moderator = null;
 
     public function __construct()
@@ -59,7 +59,7 @@ class ServiceRequest
 
     public function setSlug(?string $slug): self
     {
-        $this->slug = $slug . time();
+        $this->slug = $slug.time();
 
         return $this;
     }
@@ -98,5 +98,36 @@ class ServiceRequest
         $this->moderator = $moderator;
 
         return $this;
+    }
+
+    public function getAcceptedItemCount()
+    {
+        return $this->items->filter(fn (ServiceRequestItem $item) => $item->isAccepted())->count();
+    }
+
+    public function getRejectedItemCount()
+    {
+        return $this->items->filter(fn (ServiceRequestItem $item) => $item->isRejected())->count();
+    }
+
+    public function getItemCount()
+    {
+        return $this->items->count();
+    }
+
+    public function getModerationTime()
+    {
+        if ($this->items->isEmpty()) {
+            return 0;
+        }
+
+        $d = $this
+            ->items
+            ->filter(fn (ServiceRequestItem $sri) => $sri->isAccepted() || $sri->isRejected());
+
+        $count = $d->count();
+        $avg = round($d->reduce(fn ($acc, ServiceRequestItem $sri) => $acc + $sri->getModerationTime(), 0) / $count);
+
+        return (int) $avg;
     }
 }

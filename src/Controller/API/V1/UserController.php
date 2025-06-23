@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Controller\API\V1;
 
 use App\Action\Announcement\GetAnnouncementAccessByUserIdAction;
-use App\Action\UserActivity\TrackUserActivityAction;
 use App\Action\User\GetUserTariffsAction;
 use App\Action\User\SynchronizeUserRealEstateAndCarsAction;
+use App\Action\UserActivity\TrackUserActivityAction;
 use App\Controller\AbstractController;
 use App\Dto\Announcement\AnnouncementAccessDto;
 use App\Dto\RealEstate\RealEstateDto;
@@ -17,14 +17,13 @@ use App\Entity\User;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/users", format: 'json')]
+#[Route(path: '/users', format: 'json')]
 #[OA\Tag(name: 'User')]
 class UserController extends AbstractController
 {
-    #[Route(path: "/activity", methods: ["POST"])]
+    #[Route(path: '/activity', methods: ['POST'])]
     #[OA\Post(
         summary: 'User activity',
         responses: [
@@ -48,7 +47,7 @@ class UserController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}/buyed-announcements", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}/buyed-announcements", methods: ['GET'])]
     #[OA\Get(
         summary: 'List of buyed announcements for user',
         responses: [
@@ -64,7 +63,7 @@ class UserController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: AnnouncementAccessDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -84,7 +83,7 @@ class UserController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "/tariffs", methods: ["GET"])]
+    #[Route(path: '/tariffs', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of buyed tariffs for user',
         responses: [
@@ -100,7 +99,7 @@ class UserController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: UserTariffDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -118,7 +117,7 @@ class UserController extends AbstractController
         return $this->successResponse($action($this->getUser()));
     }
 
-    #[Route(path: "/fetch", methods: ["POST"])]
+    #[Route(path: '/fetch', methods: ['POST'])]
     #[OA\Get(
         summary: 'Synchronize real estate and user cars',
         responses: [
@@ -134,7 +133,7 @@ class UserController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: RealEstateDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),

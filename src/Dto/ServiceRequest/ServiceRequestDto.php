@@ -23,8 +23,9 @@ final readonly class ServiceRequestDto
         #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
         public ?object $moderator,
         #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: ServiceRequestItemDto::class)))]
-        public ?array $items
-    ) {}
+        public ?array $items,
+    ) {
+    }
 
     public static function fromEntity(?ServiceRequest $entity): ?static
     {

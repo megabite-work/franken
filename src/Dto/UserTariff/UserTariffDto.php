@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Dto\UserTariff;
 
 use App\Dto\Tariff\TariffDto;
-use App\Dto\User\UserDto;
 use App\Entity\UserTariff;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -27,7 +26,8 @@ final readonly class UserTariffDto
         public ?\DateTimeImmutable $startedAt,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeImmutable $expiresAt,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?UserTariff $entity): ?static
     {
@@ -47,7 +47,7 @@ final readonly class UserTariffDto
     public static function fromEntities(array $entities = []): array
     {
         return array_map(
-            fn(UserTariff $entity) => static::fromEntity($entity),
+            fn (UserTariff $entity) => static::fromEntity($entity),
             $entities
         );
     }

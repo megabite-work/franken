@@ -5,6 +5,7 @@ namespace App\Validator;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class ExistsValidator extends ConstraintValidator
 {
@@ -12,6 +13,9 @@ class ExistsValidator extends ConstraintValidator
 
     public function validate(mixed $value, Constraint $constraint): void
     {
+        if (!$constraint instanceof Exists) {
+            throw new UnexpectedTypeException($constraint, Exists::class);
+        }
         if (null === $value || '' === $value) {
             return;
         }
@@ -38,12 +42,12 @@ class ExistsValidator extends ConstraintValidator
                 ->setParameter('{{ field }}', $constraint->field)
                 ->setParameter('{{ value }}', $value)
                 ->setParameter('{{ entity }}', substr($constraint->entity, strrpos($constraint->entity, '\\') + 1));
-                
-                if (!$this->context->getPropertyName()) {
-                    $violation->atPath($this->context->getMetadata()->getConstraints()[0]->field);
-                }
-                
-                $violation->addViolation();
+
+            if (!$this->context->getPropertyName()) {
+                $violation->atPath($this->context->getMetadata()->getConstraints()[0]->field);
+            }
+
+            $violation->addViolation();
         }
     }
 }

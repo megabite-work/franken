@@ -20,8 +20,9 @@ final class CreateRealEstateAnnouncementAction
     public function __construct(
         private EntityManagerInterface $em,
         private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction,
-        private AssignFileToTargetAction $assignFileToTargetAction
-    ) {}
+        private AssignFileToTargetAction $assignFileToTargetAction,
+    ) {
+    }
 
     public function __invoke(RealEstateAnnouncementRequestDto $dto, User $user): AnnouncementDto
     {

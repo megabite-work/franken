@@ -84,7 +84,7 @@ class IdentificationController extends AbstractController
             validationGroups: ['identification']
         )] IdentificationRequestDto $dto,
         UserIdentificationAction $action,
-        Request $request
+        Request $request,
     ): JsonResponse {
         return $this->successResponse($action($dto, $request->getClientIp(), $this->getUser()));
     }

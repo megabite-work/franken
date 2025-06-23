@@ -15,7 +15,8 @@ final class ResetPasswordAction
         private EntityManagerInterface $em,
         private UserRepository $repo,
         private UserPasswordHasherInterface $passwordHasher,
-    ) {}
+    ) {
+    }
 
     public function __invoke(ResetPasswordDto $dto): void
     {

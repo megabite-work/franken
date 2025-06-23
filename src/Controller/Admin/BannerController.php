@@ -23,11 +23,11 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/banners", format: 'json')]
+#[Route(path: '/banners', format: 'json')]
 #[OA\Tag(name: 'Admin Banner')]
 class BannerController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of banners',
         responses: [
@@ -43,7 +43,7 @@ class BannerController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: BannerDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -61,7 +61,7 @@ class BannerController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get Banner',
         responses: [
@@ -75,7 +75,7 @@ class BannerController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: BannerDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -95,14 +95,14 @@ class BannerController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "", methods: ["POST"])]
+    #[Route(path: '', methods: ['POST'])]
     #[OA\Post(
         summary: 'Create Banner',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: BannerRequestDto::class, groups: ['create'])
             ),
-            description: "Banner data.",
+            description: 'Banner data.',
             required: true
         ),
         responses: [
@@ -116,7 +116,7 @@ class BannerController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: BannerDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -134,19 +134,19 @@ class BannerController extends AbstractController
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
         )] BannerRequestDto $dto,
-        CreateBannerAction $action
+        CreateBannerAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update Banner',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: BannerRequestDto::class, groups: ['update'])
             ),
-            description: "Banner data.",
+            description: 'Banner data.',
             required: true
         ),
         responses: [
@@ -170,7 +170,7 @@ class BannerController extends AbstractController
         )]
         BannerRequestDto $dto,
         int $id,
-        UpdateBannerAction $action
+        UpdateBannerAction $action,
     ): JsonResponse {
         $this->existsValidate($id, Banner::class);
         $action($id, $dto);
@@ -178,7 +178,7 @@ class BannerController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete Banner',
         responses: [

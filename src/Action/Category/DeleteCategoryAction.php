@@ -12,15 +12,16 @@ final class DeleteCategoryAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private CategoryRepository $repo
-    ) {}
+        private CategoryRepository $repo,
+    ) {
+    }
 
     public function __invoke(int $id, ?bool $force): void
     {
         $category = $this->repo->findById($id);
 
-        if ($category->getChildrens()->isEmpty() === false) {
-            if ($force === true) {
+        if (false === $category->getChildrens()->isEmpty()) {
+            if (true === $force) {
                 foreach ($category->getChildrens() as $child) {
                     $this->em->remove($child);
                 }

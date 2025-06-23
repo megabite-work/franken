@@ -19,7 +19,7 @@ class JsonUnicodeType extends Type
 
     public function convertToDatabaseValue($attributeValue, AbstractPlatform $platform)
     {
-        if ($attributeValue === null) {
+        if (null === $attributeValue) {
             return null;
         }
 
@@ -32,7 +32,7 @@ class JsonUnicodeType extends Type
 
     public function convertToPHPValue($attributeValue, AbstractPlatform $platform)
     {
-        if ($attributeValue === null || $attributeValue === '') {
+        if (null === $attributeValue || '' === $attributeValue) {
             return null;
         }
 

@@ -13,14 +13,15 @@ final class DeleteFileAction
     public function __construct(
         private EntityManagerInterface $em,
         private FileRepository $repo,
-        private MinioService $minioService
-    ) {}
+        private MinioService $minioService,
+    ) {
+    }
 
     public function __invoke(string $fileKey): void
     {
         $file = $this->repo->findOneBy(['fileKey' => $fileKey]);
         $fileName = $file->getFileName();
-        if ($this->minioService->deleteFile($fileName)){
+        if ($this->minioService->deleteFile($fileName)) {
             $file = $this->repo->findOneBy(['fileName' => $fileName]);
             $this->em->remove($file);
             $this->em->flush();

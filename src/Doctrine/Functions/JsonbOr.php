@@ -9,8 +9,8 @@ use Doctrine\ORM\Query\TokenType;
 
 class JsonbOr extends FunctionNode
 {
-    public $jsonField = null;
-    public $search = null;
+    public $jsonField;
+    public $search;
 
     public function parse(Parser $parser): void
     {

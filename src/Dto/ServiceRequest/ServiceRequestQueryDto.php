@@ -28,6 +28,7 @@ final readonly class ServiceRequestQueryDto
         #[Assert\Positive]
         public int $page = 1,
         #[Assert\Positive]
-        public int $perPage = Paginator::ITEMS_PER_PAGE
-    ) {}
+        public int $perPage = Paginator::ITEMS_PER_PAGE,
+    ) {
+    }
 }

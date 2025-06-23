@@ -17,11 +17,11 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/attribute-values", format: 'json')]
+#[Route(path: '/attribute-values', format: 'json')]
 #[OA\Tag(name: 'AttributeValue')]
 class AttributeValueController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of attribute-values',
         responses: [
@@ -37,7 +37,7 @@ class AttributeValueController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: AttributeValueDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -55,7 +55,7 @@ class AttributeValueController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get AttributeValue',
         responses: [
@@ -69,7 +69,7 @@ class AttributeValueController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: AttributeValueDto::class),
-                        )
+                        ),
                     ]
                 )
             ),

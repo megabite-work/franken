@@ -22,5 +22,6 @@ final readonly class PincodeDto
         #[Assert\Length(min: 4, max: 4)]
         #[OA\Property(type: 'string', example: '1234')]
         public ?string $pincode,
-    ) {}
+    ) {
+    }
 }

@@ -24,7 +24,8 @@ final readonly class BannerDto
         public ?bool $isActive = null,
         #[OA\Property(type: 'string', format: 'date-time', example: '2023-10-01 12:00:00')]
         public ?\DateTimeInterface $createdAt = null,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?Banner $entity): ?static
     {
@@ -45,7 +46,7 @@ final readonly class BannerDto
     {
         return $entities
             ? \array_map(
-                fn(Banner $entity) => self::fromEntity($entity),
+                fn (Banner $entity) => self::fromEntity($entity),
                 $entities
             )
             : null;

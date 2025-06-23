@@ -5,22 +5,22 @@ declare(strict_types=1);
 namespace App\Service\Hamkor;
 
 use App\Exception\ErrorException;
-use App\Service\Hamkor\HamkorResponse;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class HamkorService
 {
     public function __construct(
-        private HttpClientInterface $hamkorClient
-    ) {}
+        private HttpClientInterface $hamkorClient,
+    ) {
+    }
 
     public function getRealEstateAndTransport(string $identifier, string $lang = 'uz'): HamkorResponse
     {
         $body = ['tin' => '', 'pinfl' => '', 'lang' => $lang];
 
-        if (strlen($identifier) === 14) {
+        if (14 === strlen($identifier)) {
             $body['pinfl'] = $identifier;
-        } elseif (strlen($identifier) === 9) {
+        } elseif (9 === strlen($identifier)) {
             $body['tin'] = $identifier;
         } else {
             throw new ErrorException('Hamkor', 'Invalid identifier');
@@ -35,7 +35,7 @@ class HamkorService
     {
         try {
             $headers = [
-                'Authorization' => 'Bearer ' . $this->getToken(),
+                'Authorization' => 'Bearer '.$this->getToken(),
             ];
 
             $response = $this->hamkorClient->request(
@@ -43,11 +43,11 @@ class HamkorService
                 $url,
                 [
                     'headers' => $headers,
-                    'json' => $body
+                    'json' => $body,
                 ]
             );
 
-            if ($response->getStatusCode() !== 200) {
+            if (200 !== $response->getStatusCode()) {
                 throw new ErrorException('Hamkor Service', 'Failed fetch data');
             }
 
@@ -67,6 +67,6 @@ class HamkorService
 
     private function getToken(): string
     {
-        return ''; // TODO: implement token run 
+        return ''; // TODO: implement token run
     }
 }

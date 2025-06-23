@@ -22,7 +22,8 @@ final readonly class CategoryDto
         public ?object $parent,
         #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: CategoryDto::class)))]
         public ?array $childrens,
-    ) {}
+    ) {
+    }
 
     public static function fromEntityFull(?Category $entity): ?static
     {
@@ -79,7 +80,7 @@ final readonly class CategoryDto
     public static function fromEntities(array $entities = []): array
     {
         return array_map(
-            fn(Category $entity) => static::fromEntity($entity),
+            fn (Category $entity) => static::fromEntity($entity),
             $entities
         );
     }

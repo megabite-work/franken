@@ -13,11 +13,12 @@ final class GetAllPartnerServiceRequestItemsAction
 {
     public function __construct(
         private ServiceRequestItemRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, PartnerServiceRequestItemQueryDto $dto): ListResponse
     {
-        $paginator = $this->repo->findAllPartnerServiceRequestItemsByQuery($id,$dto);
+        $paginator = $this->repo->findAllPartnerServiceRequestItemsByQuery($id, $dto);
         $data = $paginator->getData();
 
         \array_walk_recursive($data, function (&$entity) {

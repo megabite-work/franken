@@ -6,7 +6,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/messages", name: 'message_')]
+#[Route(path: '/messages', name: 'message_')]
 class MessageController extends AbstractController
 {
     #[Route('', name: 'list', methods: ['GET'])]

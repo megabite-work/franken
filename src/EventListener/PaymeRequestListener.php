@@ -15,28 +15,29 @@ final class PaymeRequestListener
 {
     public function __construct(
         #[Autowire(param: 'payme')] private array $payme,
-        private LoggerInterface $logger
-    ) {}
+        private LoggerInterface $logger,
+    ) {
+    }
 
     #[AsEventListener(event: KernelEvents::REQUEST)]
     public function onKernelRequest(RequestEvent $event): void
     {
         $request = $event->getRequest();
 
-        if ($request->getPathInfo() !== '/api/webhooks/payme') {
+        if ('/api/webhooks/payme' !== $request->getPathInfo()) {
             return;
         }
 
-        if ($request->getMethod() !== 'POST') {
+        if ('POST' !== $request->getMethod()) {
             $this->setResponse($event, PaymeErrors::INVALID_HTTP_METHOD);
         }
 
         $authorization = $request->headers->get('Authorization');
 
         if (
-            !$authorization ||
-            !preg_match('/^\s*Basic\s+(\S+)\s*$/i', $authorization, $matches) ||
-            base64_decode($matches[1]) !== $this->payme['login'] . ":" . $this->payme['key']
+            !$authorization
+            || !preg_match('/^\s*Basic\s+(\S+)\s*$/i', $authorization, $matches)
+            || $this->payme['login'].':'.$this->payme['key'] !== base64_decode($matches[1])
         ) {
             $this->setResponse($event, PaymeErrors::AUTH_ERROR);
         }
@@ -70,7 +71,7 @@ final class PaymeRequestListener
                 PaymeErrors::sendError($code)
             )
         );
-        
+
         return;
     }
 }

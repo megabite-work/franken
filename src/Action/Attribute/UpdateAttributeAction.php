@@ -16,7 +16,8 @@ final class UpdateAttributeAction
     public function __construct(
         private EntityManagerInterface $em,
         private AttributeRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, AttributeRequestDto $dto): void
     {
@@ -32,7 +33,7 @@ final class UpdateAttributeAction
             ->getRepository(AttributeCategoryService::class)
             ->findOneBy(['category' => $category, 'service' => $service, 'attribute' => $attribute]);
 
-        if ($attributeCategoryService === null) {
+        if (null === $attributeCategoryService) {
             $attributeCategoryService = (new AttributeCategoryService())
                 ->setCategory($category)
                 ->setAttribute($attribute)

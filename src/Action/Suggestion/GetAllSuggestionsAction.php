@@ -14,7 +14,8 @@ final class GetAllSuggestionsAction
 {
     public function __construct(
         private SuggestionRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(SuggestionQueryDto $dto, ?User $user = null): ListResponse
     {

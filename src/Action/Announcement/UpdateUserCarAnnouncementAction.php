@@ -17,8 +17,9 @@ final class UpdateUserCarAnnouncementAction
         private EntityManagerInterface $em,
         private AnnouncementRepository $repo,
         private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction,
-        private AssignFileToTargetAction $assignFileToTargetAction
-    ) {}
+        private AssignFileToTargetAction $assignFileToTargetAction,
+    ) {
+    }
 
     public function __invoke(int $id, UserCarAnnouncementRequestDto $dto): void
     {

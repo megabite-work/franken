@@ -5,13 +5,11 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Action\Announcement\GetAnnouncementAccessByUserIdAction;
-use App\Action\User\CreateAdministrativePersonalAction;
 use App\Action\User\DeleteUserAction;
 use App\Action\User\GetAllUsersAction;
 use App\Action\User\GetUserByIdAction;
 use App\Controller\AbstractController;
 use App\Dto\Announcement\AnnouncementAccessDto;
-use App\Dto\Auth\RegisterDto;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\User\UserDto;
 use App\Dto\User\UserQueryDto;
@@ -19,17 +17,15 @@ use App\Entity\User;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
-use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[Route(path: "/users", format: 'json')]
+#[Route(path: '/users', format: 'json')]
 #[OA\Tag(name: 'Admin User')]
 class UserController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of users',
         responses: [
@@ -45,7 +41,7 @@ class UserController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: UserDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -63,12 +59,12 @@ class UserController extends AbstractController
             serializationContext: ['groups' => ['admin']],
             validationGroups: ['admin']
         )] UserQueryDto $dto,
-        GetAllUsersAction $action
+        GetAllUsersAction $action,
     ): JsonResponse {
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}/buyed-announcements", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}/buyed-announcements", methods: ['GET'])]
     #[OA\Get(
         summary: 'List of buyed announcements for user',
         responses: [
@@ -84,7 +80,7 @@ class UserController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: AnnouncementAccessDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -104,7 +100,7 @@ class UserController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get user by id',
         responses: [
@@ -118,7 +114,7 @@ class UserController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: UserDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -138,51 +134,7 @@ class UserController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "", methods: ["POST"])]
-    #[OA\Post(
-        summary: 'Create administrative personal',
-        requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(
-                ref: new Model(type: RegisterDto::class, groups: ['admin'])
-            ),
-            description: "User data.",
-            required: true
-        ),
-        responses: [
-            new OA\Response(
-                response: 201,
-                description: 'Successfully.',
-                content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'data',
-                            type: 'object',
-                            ref: new Model(type: UserDto::class),
-                        )
-                    ]
-                )
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function create(
-        #[MapRequestPayload(
-            serializationContext: ['groups' => ['admin']],
-            validationGroups: ['admin'],
-        )] RegisterDto $dto,
-        CreateAdministrativePersonalAction $action
-    ): JsonResponse {
-        return $this->successResponse($action($dto), Response::HTTP_CREATED);
-    }
-
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete user',
         responses: [

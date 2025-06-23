@@ -18,7 +18,7 @@ final readonly class PartnerRequestDto
         #[Assert\All(
             constraints: [
                 new Assert\NotBlank(groups: ['create', 'update']),
-                new Exists(Service::class, groups: ['create', 'update'])
+                new Exists(Service::class, groups: ['create', 'update']),
             ],
             groups: ['create', 'update']
         )]
@@ -36,7 +36,7 @@ final readonly class PartnerRequestDto
             groups: ['create', 'update']
         )]
         #[OA\Property(type: 'string', example: 'login', nullable: true)]
-        public string $username,
+        public string $login,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create'])]
         #[Assert\Length(min: 8, max: 64, groups: ['create', 'update'])]
@@ -55,5 +55,6 @@ final readonly class PartnerRequestDto
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive = true,
-    ) {}
+    ) {
+    }
 }

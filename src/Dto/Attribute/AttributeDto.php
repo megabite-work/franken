@@ -28,7 +28,8 @@ final readonly class AttributeDto
         public ?bool $isMultipleSelect = false,
         #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: AttributeValueDto::class)))]
         public ?array $attributeValues = [],
-    ) {}
+    ) {
+    }
 
     public static function fromEntityFull(?Attribute $entity): ?static
     {

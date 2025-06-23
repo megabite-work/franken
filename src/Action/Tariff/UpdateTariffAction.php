@@ -12,7 +12,8 @@ final class UpdateTariffAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, TariffRequestDto $dto): void
     {

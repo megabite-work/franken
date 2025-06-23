@@ -19,11 +19,11 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/tariffs", format: 'json')]
+#[Route(path: '/tariffs', format: 'json')]
 #[OA\Tag(name: 'Tariff')]
 class TariffController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of tariffs',
         responses: [
@@ -39,7 +39,7 @@ class TariffController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: TariffDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -58,7 +58,7 @@ class TariffController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get Tariff',
         responses: [
@@ -72,7 +72,7 @@ class TariffController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: TariffDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -93,7 +93,7 @@ class TariffController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "/{id<\d+>}/buy", methods: ["POST"])]
+    #[Route(path: "/{id<\d+>}/buy", methods: ['POST'])]
     #[OA\Get(
         summary: 'Buy Tariff',
         responses: [

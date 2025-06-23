@@ -21,8 +21,8 @@ final class SynchronizeUserRealEstateAndCarsAction
         private HamkorService $hamkorService,
         private UpsertRealEstateAction $upsertRealEstateAction,
         private UpsertUserCarAction $upsertUserCarAction,
-
-    ) {}
+    ) {
+    }
 
     public function __invoke(User $user): array
     {
@@ -31,7 +31,7 @@ final class SynchronizeUserRealEstateAndCarsAction
             ->findOneBy(['type' => Tariff::TYPE_FETCH_ESTATES]);
         $identifier = $user->getIdentification()?->getIdentifier();
 
-        if (! $identifier || $user->getBalance() < $tariff->getTotalPrice()) {
+        if (!$identifier || $user->getBalance() < $tariff->getTotalPrice()) {
             throw new ErrorException('RealEstate', 'User not identified or not enough balance');
         }
 
@@ -39,7 +39,7 @@ final class SynchronizeUserRealEstateAndCarsAction
         $hamkorResponse = $this->getMockData($user->getIdentification()->getId());
         $userTransaction = UserTransaction::createOutput($user, $tariff);
         $this->em->persist($userTransaction);
-        
+
         if (!isset($user->getBonus()['post'])) {
             $bonus = $user->getBonus();
             $bonus['post'] = 1;
@@ -66,33 +66,33 @@ final class SynchronizeUserRealEstateAndCarsAction
     {
         return [
             [
-                "ns10_code" => 10,
-                "ns11_code" => 1010,
-                "tin" => null,
-                "name" => null,
-                "obj_code" => "17:15:02:04:03:0043:0001:045",
-                "obj_name" => "Квартира",
-                "address" => "ул. 1-кичик нохия, дом 1, кв. 45",
-                "percentage" => 0,
-                "inv_cost" => 54766660,
-                "total_area" => 56.93,
-                "land_area" => null,
-                "land_extra_area" => 0
+                'ns10_code' => 10,
+                'ns11_code' => 1010,
+                'tin' => null,
+                'name' => null,
+                'obj_code' => '17:15:02:04:03:0043:0001:045',
+                'obj_name' => 'Квартира',
+                'address' => 'ул. 1-кичик нохия, дом 1, кв. 45',
+                'percentage' => 0,
+                'inv_cost' => 54766660,
+                'total_area' => 56.93,
+                'land_area' => null,
+                'land_extra_area' => 0,
             ],
             [
-                "ns10_code" => 10,
-                "ns11_code" => 1010,
-                "tin" => "526271964",
-                "name" => null,
-                "obj_code" => "17:10:04:03:01:0324",
-                "obj_name" => "Индивидуальный дом",
-                "address" => "Тураобод МСГ, ул.  ТУРАОБОД, дом 55",
-                "percentage" => 0,
-                "inv_cost" => 103407496,
-                "total_area" => 182.08,
-                "land_area" => 2040,
-                "land_extra_area" => 0
-            ]
+                'ns10_code' => 10,
+                'ns11_code' => 1010,
+                'tin' => '526271964',
+                'name' => null,
+                'obj_code' => '17:10:04:03:01:0324',
+                'obj_name' => 'Индивидуальный дом',
+                'address' => 'Тураобод МСГ, ул.  ТУРАОБОД, дом 55',
+                'percentage' => 0,
+                'inv_cost' => 103407496,
+                'total_area' => 182.08,
+                'land_area' => 2040,
+                'land_extra_area' => 0,
+            ],
         ];
     }
 
@@ -100,33 +100,33 @@ final class SynchronizeUserRealEstateAndCarsAction
     {
         return [
             [
-                "MODEL" => "DAMAS",
-                "COLOR" => "OQ",
-                "YEAR" => 2023,
-                "AUTOTYPE" => 2,
-                "KUZOV" => null,
-                "MOTOR" => "XWB7T12YDRP815592",
-                "SHASSI" => "XWB7T12YDRP815592",
-                "GOS_NUMBER" => "01O139DB",
-                "REG_DATE" => "29.11.2023",
-                "DIVISION" => "Toshkent shari Yunusobod tumani RO' va IOB",
-                "OWNER" => "RAXMONOV SOYIBJON",
-                "ADRES" => "TOSHKENT SHAHRI, YUNUSOBOD TUMANI, ПАХТАКОР КФЙ ТЎРАОБОД МФЙ "
+                'MODEL' => 'DAMAS',
+                'COLOR' => 'OQ',
+                'YEAR' => 2023,
+                'AUTOTYPE' => 2,
+                'KUZOV' => null,
+                'MOTOR' => 'XWB7T12YDRP815592',
+                'SHASSI' => 'XWB7T12YDRP815592',
+                'GOS_NUMBER' => '01O139DB',
+                'REG_DATE' => '29.11.2023',
+                'DIVISION' => "Toshkent shari Yunusobod tumani RO' va IOB",
+                'OWNER' => 'RAXMONOV SOYIBJON',
+                'ADRES' => 'TOSHKENT SHAHRI, YUNUSOBOD TUMANI, ПАХТАКОР КФЙ ТЎРАОБОД МФЙ ',
             ],
             [
-                "MODEL" => "COBALT",
-                "COLOR" => "JIGARRANG",
-                "YEAR" => 2023,
-                "AUTOTYPE" => 2,
-                "KUZOV" => null,
-                "MOTOR" => "XWBJF69VEPA122818",
-                "SHASSI" => "-",
-                "GOS_NUMBER" => "01S300RA",
-                "REG_DATE" => "3-TRO'G (Paxtaobod t)",
-                "DIVISION" => "Toshkent shari Yunusobod tumani RO' va IOB",
-                "OWNER" => "RAXMONOV SOYIBJON",
-                "ADRES" => " TOSHKENT SHAHRI, YUNUSOBOD TUMANI"
-            ]
+                'MODEL' => 'COBALT',
+                'COLOR' => 'JIGARRANG',
+                'YEAR' => 2023,
+                'AUTOTYPE' => 2,
+                'KUZOV' => null,
+                'MOTOR' => 'XWBJF69VEPA122818',
+                'SHASSI' => '-',
+                'GOS_NUMBER' => '01S300RA',
+                'REG_DATE' => "3-TRO'G (Paxtaobod t)",
+                'DIVISION' => "Toshkent shari Yunusobod tumani RO' va IOB",
+                'OWNER' => 'RAXMONOV SOYIBJON',
+                'ADRES' => ' TOSHKENT SHAHRI, YUNUSOBOD TUMANI',
+            ],
         ];
     }
 }

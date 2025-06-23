@@ -11,7 +11,8 @@ final class DeleteBannerAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id): void
     {
@@ -20,4 +21,3 @@ final class DeleteBannerAction
         $this->em->flush();
     }
 }
-    

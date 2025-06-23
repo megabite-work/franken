@@ -11,8 +11,9 @@ final class UpdateUserDeviceLastActiveDateAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private UserDeviceRepository $repo
-    ) {}
+        private UserDeviceRepository $repo,
+    ) {
+    }
 
     public function __invoke(string $deviceToken): void
     {

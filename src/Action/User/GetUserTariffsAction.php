@@ -12,7 +12,8 @@ final class GetUserTariffsAction
 {
     public function __construct(
         private UserTariffRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(User $user): array
     {

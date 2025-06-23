@@ -50,13 +50,13 @@ class ClickPayment implements PaymentInterface
     public function __construct(
         #[Autowire(param: 'click')] array $click,
         private EntityManagerInterface $em,
-        private LoggerInterface $logger
+        private LoggerInterface $logger,
     ) {
         if (
-            empty($click['merchantId']) ||
-            empty($click['serviceId']) ||
-            empty($click['secretKey']) ||
-            empty($click['merchantUserId'])
+            empty($click['merchantId'])
+            || empty($click['serviceId'])
+            || empty($click['secretKey'])
+            || empty($click['merchantUserId'])
         ) {
             throw new ErrorException('Payment', 'Invalid Click configuration');
         }
@@ -86,7 +86,7 @@ class ClickPayment implements PaymentInterface
     {
         $id = $userTransaction->getId();
         $amount = $userTransaction->getAmount();
-        
+
         return "https://my.click.uz/services/pay?service_id={$this->serviceId}&merchant_id={$this->merchantId}&amount={$amount}&transaction_param={$id}";
     }
 
@@ -145,24 +145,24 @@ class ClickPayment implements PaymentInterface
     public function validate(ClickRequstDto $dto): ClickResponseDto
     {
         if (!(
-            isset($dto->clickTransId) &&
-            isset($dto->serviceId) &&
-            isset($dto->merchantTransId) &&
-            isset($dto->amount) &&
-            isset($dto->action) &&
-            isset($dto->error) &&
-            isset($dto->errorNote) &&
-            isset($dto->signTime) &&
-            isset($dto->signString) &&
-            isset($dto->clickPaydocId)
-        ) || $dto->action == 1 && ! isset($dto->merchantPrepareId)) {
+            isset($dto->clickTransId)
+            && isset($dto->serviceId)
+            && isset($dto->merchantTransId)
+            && isset($dto->amount)
+            && isset($dto->action)
+            && isset($dto->error)
+            && isset($dto->errorNote)
+            && isset($dto->signTime)
+            && isset($dto->signString)
+            && isset($dto->clickPaydocId)
+        ) || 1 == $dto->action && !isset($dto->merchantPrepareId)) {
             return $this->sendResponse(
                 static::REQUEST_ERROR,
                 static::REQUEST_ERROR_MESSAGE
             );
         }
 
-        if ($dto->error !== 0) {
+        if (0 !== $dto->error) {
             return $this->sendResponse(
                 static::TRANSACTION_CANCELLED,
                 static::TRANSACTION_CANCELLED_MESSAGE
@@ -175,13 +175,13 @@ class ClickPayment implements PaymentInterface
     private function signStringValidate(ClickRequstDto $dto): ClickResponseDto
     {
         $signString = md5(
-            $dto->clickTransId .
-                $dto->serviceId .
-                $this->secretKey .
-                $dto->merchantTransId .
-                ($dto->action == 1 ? $dto->merchantPrepareId : '') .
-                $dto->amount .
-                $dto->action .
+            $dto->clickTransId.
+                $dto->serviceId.
+                $this->secretKey.
+                $dto->merchantTransId.
+                (1 == $dto->action ? $dto->merchantPrepareId : '').
+                $dto->amount.
+                $dto->action.
                 $dto->signTime
         );
 
@@ -204,17 +204,17 @@ class ClickPayment implements PaymentInterface
             merchantPrepareId: $userTransaction->getId(),
         );
 
-        if ($userTransaction === null) {
+        if (null === $userTransaction) {
             return $this->sendResponse(
                 static::USER_NOT_FOUND,
                 static::USER_NOT_FOUND_MESSAGE
             );
         }
 
-        if ($dto->action === 1) {
+        if (1 === $dto->action) {
             $userTransaction = $this->em->find(UserTransaction::class, $dto->merchantPrepareId);
 
-            if ($userTransaction === null) {
+            if (null === $userTransaction) {
                 return $this->sendResponse(
                     static::TRANSACTION_NOT_FOUND,
                     static::TRANSACTION_NOT_FOUND_MESSAGE
@@ -230,15 +230,16 @@ class ClickPayment implements PaymentInterface
             ];
             $clickTransaction = $this->em->getRepository(ClickTransaction::class)->findOneBy($criteria);
 
-            if ($clickTransaction !== null && $clickTransaction->getError() === static::ALREADY_PAID) {
+            if (null !== $clickTransaction && $clickTransaction->getError() === static::ALREADY_PAID) {
                 return $this->sendResponse(
                     static::ALREADY_PAID,
                     static::ALREADY_PAID_MESSAGE
                 );
             }
 
-            if ($clickTransaction !== null && ($clickTransaction->getError() === static::TRANSACTION_CANCELLED || $dto->error === static::TRANSACTION_FAILED)) {
+            if (null !== $clickTransaction && ($clickTransaction->getError() === static::TRANSACTION_CANCELLED || $dto->error === static::TRANSACTION_FAILED)) {
                 $userTransaction->setStatus(UserTransaction::STATUS_CENCELLED);
+
                 return $this->sendResponse(
                     static::TRANSACTION_CANCELLED,
                     static::TRANSACTION_CANCELLED_MESSAGE
@@ -246,7 +247,7 @@ class ClickPayment implements PaymentInterface
             }
         }
 
-        if ($userTransaction->getStatus() === UserTransaction::STATUS_SUCCESS) {
+        if (UserTransaction::STATUS_SUCCESS === $userTransaction->getStatus()) {
             return $this->sendResponse(
                 static::ALREADY_PAID,
                 static::ALREADY_PAID_MESSAGE
@@ -260,7 +261,7 @@ class ClickPayment implements PaymentInterface
             );
         }
 
-        if ($userTransaction->getStatus() === UserTransaction::STATUS_CENCELLED) {
+        if (UserTransaction::STATUS_CENCELLED === $userTransaction->getStatus()) {
             return $this->sendResponse(
                 static::TRANSACTION_CANCELLED,
                 static::TRANSACTION_CANCELLED_MESSAGE
@@ -272,10 +273,10 @@ class ClickPayment implements PaymentInterface
 
     private function sendResponse(int $error, string $errorNote): ClickResponseDto
     {
-        if($error !== 0) {
+        if (0 !== $error) {
             $this->logger->error($errorNote);
         }
-        
+
         $response = new ClickResponseDto(
             clickTransId: $this->clickTransId,
             merchantTransId: $this->merchantTransId,

@@ -12,8 +12,9 @@ use App\Repository\CategoryRepository;
 final class GetAllCategoriesAction
 {
     public function __construct(
-        private CategoryRepository $repo
-    ) {}
+        private CategoryRepository $repo,
+    ) {
+    }
 
     public function __invoke(CategoryQueryDto $dto): ListResponse
     {

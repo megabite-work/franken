@@ -36,7 +36,8 @@ final readonly class RealEstateDto
         public ?bool $isActive,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $createdAt,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?RealEstate $entity): ?static
     {
@@ -61,7 +62,7 @@ final readonly class RealEstateDto
     {
         return $entities
             ? \array_map(
-                fn(RealEstate $entity) => self::fromEntity($entity),
+                fn (RealEstate $entity) => self::fromEntity($entity),
                 $entities,
             )
             : null;

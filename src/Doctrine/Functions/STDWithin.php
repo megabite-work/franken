@@ -9,10 +9,10 @@ use Doctrine\ORM\Query\TokenType;
 
 class STDWithin extends FunctionNode
 {
-    public $field = null;
-    public $longitude = null;
-    public $latitude = null;
-    public $radius = null;
+    public $field;
+    public $longitude;
+    public $latitude;
+    public $radius;
 
     public function parse(Parser $parser): void
     {

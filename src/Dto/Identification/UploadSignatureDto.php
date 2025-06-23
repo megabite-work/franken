@@ -22,5 +22,6 @@ final readonly class UploadSignatureDto
         #[Assert\NotBlank(groups: ['signature'])]
         #[OA\Property(type: 'string', format: 'uri', example: 'https://example.com/image.jpg')]
         public string $signature,
-    ) {}
+    ) {
+    }
 }

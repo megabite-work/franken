@@ -6,6 +6,7 @@ namespace App\Action\ServiceRequest;
 
 use App\Dto\ServiceRequest\ServiceRequestItemUpdateDto;
 use App\Entity\User;
+use App\Enum\UserRole;
 use App\Repository\ServiceRequestItemRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -13,8 +14,9 @@ final class UpdateServiceRequestItemAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private ServiceRequestItemRepository $repo
-    ) {}
+        private ServiceRequestItemRepository $repo,
+    ) {
+    }
 
     public function __invoke(int $id, ServiceRequestItemUpdateDto $dto, User $user): void
     {
@@ -22,7 +24,7 @@ final class UpdateServiceRequestItemAction
         $item->setStatus($dto->status)
             ->setPrice($dto->price)
             ->setMessage($dto->message);
-        $user->getRole() === User::ROLE_PARTNER
+        UserRole::PARTNER === $user->getRole()
             ? $item->getServiceRequest()->setModerator($user)
             : $item->setPartner($user);
 

@@ -10,8 +10,9 @@ use App\Repository\LocationRepository;
 final class GetLocationByCodeAction
 {
     public function __construct(
-        private LocationRepository  $repo,
-    ) {}
+        private LocationRepository $repo,
+    ) {
+    }
 
     public function __invoke(string $code): ?Location
     {

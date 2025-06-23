@@ -13,7 +13,8 @@ final class CreateUserFavoriteAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(UserFavoriteRequestDto $dto, User $user): void
     {

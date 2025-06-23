@@ -117,7 +117,7 @@ class TariffFixtures extends Fixture
                 'type' => Tariff::TYPE_FETCH_ESTATES,
             ],
             [
-                'title' => "Transport vositasini davlat bazasidan yangilash",
+                'title' => 'Transport vositasini davlat bazasidan yangilash',
                 'limit' => 0,
                 'price' => 50_000,
                 'sale' => 0,

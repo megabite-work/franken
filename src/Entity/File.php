@@ -2,15 +2,14 @@
 
 namespace App\Entity;
 
-use App\Entity\User;
 use App\Repository\FileRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: FileRepository::class)]
-#[ORM\UniqueConstraint(fields: ["fileKey"])]
-#[ORM\Index(fields: ["targetId", "targetClass"])]
+#[ORM\UniqueConstraint(fields: ['fileKey'])]
+#[ORM\Index(fields: ['targetId', 'targetClass'])]
 class File
 {
     use TimestampableEntity;
@@ -101,7 +100,7 @@ class File
 
     public function getSizeInMb(): ?string
     {
-        return round($this->size / 1024 / 1024, 2) . ' MB';
+        return round($this->size / 1024 / 1024, 2).' MB';
     }
 
     public function setSize(?int $size): self

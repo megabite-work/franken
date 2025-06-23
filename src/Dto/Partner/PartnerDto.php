@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Dto\Partner;
 
 use App\Dto\Service\ServiceDto;
-use App\Entity\User;
+use App\Entity\Partner;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 
@@ -28,36 +28,37 @@ final readonly class PartnerDto
         public ?float $commission = 0,
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive = true,
-    ) {}
+    ) {
+    }
 
-    public static function forCreateAction(?User $entity): ?static
+    public static function forCreateAction(?Partner $entity): ?static
     {
         return $entity
             ? new static(
                 id: $entity->getId(),
-                fullName: $entity->getFirstName(),
+                fullName: $entity->getFullName(),
                 services: ServiceDto::forPartnerServiceCollection($entity->getPartnerServices()),
                 acceptedCount: 0,
                 rejectedCount: 0,
                 sum: 0,
                 commission: 0,
-                isActive: $entity->isPartnerActive(),
+                isActive: $entity->isActive(),
             )
             : null;
     }
 
-    public static function forListAction(?User $entity): ?static
+    public static function forListAction(?Partner $entity): ?static
     {
         return $entity
             ? new static(
                 id: $entity->getId(),
-                fullName: $entity->getFirstName(),
+                fullName: $entity->getFullName(),
                 services: ServiceDto::forPartnerServiceCollection($entity->getPartnerServices()),
                 acceptedCount: $entity->getPartnerAcceptedServiceRequestItemCount(),
                 rejectedCount: $entity->getPartnerRejectedServiceRequestItemCount(),
                 sum: $entity->getPartnerSummServiceRequestItem(),
                 commission: $entity->getPartnerCommissionServiceRequestItem(),
-                isActive: $entity->isPartnerActive(),
+                isActive: $entity->isActive(),
             )
             : null;
     }

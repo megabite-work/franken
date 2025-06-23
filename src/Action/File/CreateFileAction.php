@@ -15,8 +15,9 @@ final class CreateFileAction
 {
     public function __construct(
         private MinioService $minioService,
-        private EntityManagerInterface $em
-    ) {}
+        private EntityManagerInterface $em,
+    ) {
+    }
 
     public function __invoke(array $files, User $user): array
     {
@@ -46,7 +47,7 @@ final class CreateFileAction
                 return $path;
             }
 
-            return throw new ErrorException('File', 'File not uploaded: ' . $uploadedFile->getClientOriginalName());
+            return throw new ErrorException('File', 'File not uploaded: '.$uploadedFile->getClientOriginalName());
         }, $files);
 
         $this->em->flush();

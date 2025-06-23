@@ -60,7 +60,7 @@ class AttributeCategoryServiceRepository extends ServiceEntityRepository
             $qb->andWhere('acs.type = :viewType')
                 ->setParameter('viewType', $dto->viewType);
         }
-        if ($dto->isActive !== null) {
+        if (null !== $dto->isActive) {
             $qb->andWhere('acs.isActive = :isActive')
                 ->setParameter('isActive', $dto->isActive);
         }

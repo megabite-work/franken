@@ -17,7 +17,8 @@ final readonly class UserAnnouncementAccessDto
         public ?string $type,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $startedAt,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?UserAnnouncementAccess $entity, ?object $announcement = null): ?static
     {
@@ -34,7 +35,7 @@ final readonly class UserAnnouncementAccessDto
     public static function fromEntities(array $entities = []): array
     {
         return array_map(
-            fn(UserAnnouncementAccess $entity): UserAnnouncementAccessDto => static::fromEntity($entity),
+            fn (UserAnnouncementAccess $entity): UserAnnouncementAccessDto => static::fromEntity($entity),
             $entities
         );
     }

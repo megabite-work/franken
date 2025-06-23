@@ -18,8 +18,9 @@ class ExceptionListener
 {
     public function __construct(
         private KernelInterface $kernel,
-        private LoggerInterface $logger
-    ) {}
+        private LoggerInterface $logger,
+    ) {
+    }
 
     public function __invoke(ExceptionEvent $event): void
     {
@@ -30,10 +31,10 @@ class ExceptionListener
         if ($exception instanceof ValidationFailedException || $exception->getPrevious() instanceof ValidationFailedException) {
             $response->setData($this->validationException($exception));
             $response->setStatusCode(Response::HTTP_UNPROCESSABLE_ENTITY);
-        } else if ($exception instanceof ErrorException || $exception->getPrevious() instanceof ErrorException) {
+        } elseif ($exception instanceof ErrorException || $exception->getPrevious() instanceof ErrorException) {
             $response->setData($this->errorException($exception, $isDebug));
             $response->setStatusCode($exception->getCode());
-        } else if ($exception instanceof HttpExceptionInterface) {
+        } elseif ($exception instanceof HttpExceptionInterface) {
             $response->setData($this->httpException($exception, $isDebug));
             $response->setStatusCode($exception->getStatusCode());
             $response->headers->replace($exception->getHeaders());

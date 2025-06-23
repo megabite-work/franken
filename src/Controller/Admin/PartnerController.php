@@ -6,8 +6,8 @@ namespace App\Controller\Admin;
 
 use App\Action\Partner\CreatePartnerAction;
 use App\Action\Partner\DeletePartnerAction;
-use App\Action\Partner\GetAllPartnerServiceRequestItemsAction;
 use App\Action\Partner\GetAllPartnersAction;
+use App\Action\Partner\GetAllPartnerServiceRequestItemsAction;
 use App\Action\Partner\GetPartnerByIdAction;
 use App\Action\Partner\UpdatePartnerAction;
 use App\Controller\AbstractController;
@@ -25,12 +25,14 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[Route(path: "/partners", format: 'json')]
+#[Route(path: '/partners', format: 'json')]
 #[OA\Tag(name: 'Admin Partner')]
+#[IsGranted('ROLE_ADMIN')]
 class PartnerController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of partners',
         responses: [
@@ -46,7 +48,7 @@ class PartnerController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: PartnerDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -64,7 +66,7 @@ class PartnerController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get partner',
         responses: [
@@ -78,7 +80,7 @@ class PartnerController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: PartnerDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -98,7 +100,7 @@ class PartnerController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "/{id<\d+>}/service-request-items", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}/service-request-items", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get partner service request items',
         responses: [
@@ -114,7 +116,7 @@ class PartnerController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: PartnerServiceRequestItemDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -134,14 +136,14 @@ class PartnerController extends AbstractController
         return $this->successResponse($action($id, $dto));
     }
 
-    #[Route(path: "", methods: ["POST"])]
+    #[Route(path: '', methods: ['POST'])]
     #[OA\Post(
         summary: 'Create Partner',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: PartnerRequestDto::class, groups: ['create'])
             ),
-            description: "Partner data.",
+            description: 'Partner data.',
             required: true
         ),
         responses: [
@@ -155,7 +157,7 @@ class PartnerController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: PartnerDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -173,19 +175,19 @@ class PartnerController extends AbstractController
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
         )] PartnerRequestDto $dto,
-        CreatePartnerAction $action
+        CreatePartnerAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update Service',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: PartnerRequestDto::class, groups: ['update'])
             ),
-            description: "Service data.",
+            description: 'Service data.',
             required: true
         ),
         responses: [
@@ -209,7 +211,7 @@ class PartnerController extends AbstractController
         )]
         PartnerRequestDto $dto,
         int $id,
-        UpdatePartnerAction $action
+        UpdatePartnerAction $action,
     ): JsonResponse {
         $this->existsValidate($id, User::class);
         $action($id, $dto);
@@ -217,7 +219,7 @@ class PartnerController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete Service',
         responses: [

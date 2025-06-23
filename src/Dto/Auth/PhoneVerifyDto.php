@@ -20,17 +20,18 @@ use Symfony\Component\Validator\Constraints as Assert;
 final readonly class PhoneVerifyDto
 {
     public function __construct(
-        #[Groups(["verify", "check", "forgot"])]
-        #[Assert\NotBlank(groups: ["verify", "check", "forgot"])]
-        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14})$/', groups: ["verify", "check", "forgot"])]
+        #[Groups(['verify', 'check', 'forgot'])]
+        #[Assert\NotBlank(groups: ['verify', 'check', 'forgot'])]
+        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14})$/', groups: ['verify', 'check', 'forgot'])]
         #[Exists(entity: User::class, field: 'phone', groups: ['forgot'])]
         #[OA\Property(type: 'string', example: '+998901234567')]
         public string $phone,
-        #[Groups(["check"])]
-        #[Assert\NotBlank(groups: ["check"])]
+        #[Groups(['check'])]
+        #[Assert\NotBlank(groups: ['check'])]
         #[Assert\Length(min: 4, max: 4, groups: ['check'])]
-        #[Assert\Regex(pattern: '/^\d{4}$/', groups: ["check"])]
+        #[Assert\Regex(pattern: '/^\d{4}$/', groups: ['check'])]
         #[OA\Property(type: 'integer', example: 1234)]
         public ?int $code = null,
-    ) {}
+    ) {
+    }
 }

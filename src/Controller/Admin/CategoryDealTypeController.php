@@ -22,11 +22,11 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/deal-types", format: 'json')]
+#[Route(path: '/deal-types', format: 'json')]
 #[OA\Tag(name: 'Admin Category Deal Types')]
 class CategoryDealTypeController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of category deal types',
         responses: [
@@ -42,7 +42,7 @@ class CategoryDealTypeController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: CategoryDealTypeDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -61,7 +61,7 @@ class CategoryDealTypeController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get category deal type',
         responses: [
@@ -75,7 +75,7 @@ class CategoryDealTypeController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: CategoryDealTypeDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -96,7 +96,7 @@ class CategoryDealTypeController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "", methods: ["POST"])]
+    #[Route(path: '', methods: ['POST'])]
     #[OA\Post(
         summary: 'Upsert category deal type',
         requestBody: new OA\RequestBody(
@@ -130,12 +130,12 @@ class CategoryDealTypeController extends AbstractController
             serializationContext: ['groups' => ['upsert']],
             validationGroups: ['upsert']
         )] CategoryDealTypeRequestDto $dto,
-        UpsertCategoryDealTypeAction $action
+        UpsertCategoryDealTypeAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete category deal type',
         responses: [

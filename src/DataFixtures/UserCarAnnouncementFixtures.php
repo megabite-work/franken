@@ -2,8 +2,6 @@
 
 namespace App\DataFixtures;
 
-use App\DataFixtures\RealEstateAnnouncementFixtures;
-use App\DataFixtures\UserCarFixtures;
 use App\Entity\Category;
 use App\Entity\CurrencyRate;
 use App\Entity\User;
@@ -17,7 +15,9 @@ use Doctrine\Persistence\ObjectManager;
 
 class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInterface
 {
-    public function __construct(private EntityManagerInterface $em) {}
+    public function __construct(private EntityManagerInterface $em)
+    {
+    }
 
     public function load(ObjectManager $manager): void
     {
@@ -79,10 +79,10 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'longitude' => 69.342,
                     'latitude' => 41.342,
                 ],
-                'user' => 3,
+                'user' => 1,
                 'userCarId' => 1,
                 'category' => 7,
-                'details' => ["1998-yil qurilgan", "Lift mavjud"],
+                'details' => ['1998-yil qurilgan', 'Lift mavjud'],
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Gaz'],
                 'engineSize' => 1.6,
@@ -116,10 +116,10 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'longitude' => 69.342,
                     'latitude' => 41.342,
                 ],
-                'user' => 3,
+                'user' => 1,
                 'userCarId' => 2,
                 'category' => 7,
-                'details' => ["1998-yil qurilgan", "Lift mavjud"],
+                'details' => ['1998-yil qurilgan', 'Lift mavjud'],
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Gaz'],
                 'engineSize' => 1.6,
@@ -153,10 +153,10 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'longitude' => 69.342,
                     'latitude' => 41.342,
                 ],
-                'user' => 3,
+                'user' => 1,
                 'userCarId' => 1,
                 'category' => 7,
-                'details' => ["1998-yil qurilgan", "Lift mavjud"],
+                'details' => ['1998-yil qurilgan', 'Lift mavjud'],
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Elektr'],
                 'engineSize' => 1.6,
@@ -190,10 +190,10 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'longitude' => 69.342,
                     'latitude' => 41.342,
                 ],
-                'user' => 3,
+                'user' => 1,
                 'userCarId' => 2,
                 'category' => 2,
-                'details' => ["1998-yil qurilgan", "Lift mavjud"],
+                'details' => ['1998-yil qurilgan', 'Lift mavjud'],
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Gaz'],
                 'engineSize' => 1.6,
@@ -227,10 +227,10 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     'longitude' => 69.342,
                     'latitude' => 41.342,
                 ],
-                'user' => 3,
+                'user' => 1,
                 'userCarId' => 1,
                 'category' => 7,
-                'details' => ["1998-yil qurilgan", "Lift mavjud"],
+                'details' => ['1998-yil qurilgan', 'Lift mavjud'],
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Gaz'],
                 'engineSize' => 1.6,

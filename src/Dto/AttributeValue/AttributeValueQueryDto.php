@@ -16,5 +16,6 @@ final readonly class AttributeValueQueryDto
         public ?string $title = null,
         #[Assert\Type(type: ['bool'])]
         public bool $withAttribute = false,
-    ) {}
+    ) {
+    }
 }

@@ -36,5 +36,6 @@ final readonly class BannerRequestDto
         #[Groups(['create', 'update'])]
         #[OA\Property(type: 'boolean', example: false)]
         public ?bool $isActive = true,
-    ) {}
+    ) {
+    }
 }

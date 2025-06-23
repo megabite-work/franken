@@ -8,5 +8,6 @@ final readonly class UserFavoriteQueryDto
 {
     public function __construct(
         public bool $isSearch = false,
-    ) {}
+    ) {
+    }
 }

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Dto\Attribute;
 
-use App\Dto\Attribute\AttributeDto;
 use App\Entity\AttributeCategoryService;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -22,7 +21,8 @@ final readonly class AttributeCategoryServiceDto
         public ?string $type,
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?AttributeCategoryService $entity): ?static
     {

@@ -12,7 +12,8 @@ final class TrackUserActivityAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(User $user): void
     {

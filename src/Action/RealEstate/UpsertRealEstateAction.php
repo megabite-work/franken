@@ -16,8 +16,9 @@ final class UpsertRealEstateAction
     public function __construct(
         private RealEstateRepository $repo,
         private EntityManagerInterface $em,
-        private LocationRepository $locationRepository
-    ) {}
+        private LocationRepository $locationRepository,
+    ) {
+    }
 
     public function __invoke(array $items, User $user): array
     {
@@ -49,7 +50,7 @@ final class UpsertRealEstateAction
                         ->setUser($user);
                     $this->em->persist($realEstate);
                 }
-                
+
                 $result[] = RealEstateDto::fromEntity($realEstate);
             }
         }

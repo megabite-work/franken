@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Dto\UserDevice;
 
-use App\Entity\User;
 use App\Entity\UserDevice;
+use App\Enum\UserLanguage;
 use OpenApi\Attributes as OA;
 
 final readonly class UserDeviceDto
@@ -19,13 +19,14 @@ final readonly class UserDeviceDto
         public ?string $deviceType,
         #[OA\Property(type: 'integer', example: 3, nullable: true)]
         public ?int $bonus,
-        #[OA\Property(type: 'string', example: User::LANGUAGE_UZBEK_LATIN, nullable: true)]
-        public ?string $lang,
+        #[OA\Property(type: 'string', enum: UserLanguage::class, nullable: true)]
+        public ?UserLanguage $lang,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $createdAt,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $lastActiveAt,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?UserDevice $entity): ?static
     {

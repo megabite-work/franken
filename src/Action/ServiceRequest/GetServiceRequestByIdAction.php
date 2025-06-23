@@ -11,7 +11,8 @@ final class GetServiceRequestByIdAction
 {
     public function __construct(
         private ServiceRequestRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id): ServiceRequestDto
     {

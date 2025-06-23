@@ -12,14 +12,15 @@ final class CheckOtpAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private OtpRepository $repo
-    ) {}
+        private OtpRepository $repo,
+    ) {
+    }
 
     public function __invoke(PhoneVerifyDto $dto): bool
     {
         $otp = $this->repo->findOneBy(['phone' => $dto->phone, 'code' => (string) $dto->code]);
 
-        if ($otp === null || $otp->isExpired()) {
+        if (null === $otp || $otp->isExpired()) {
             return false;
         }
 

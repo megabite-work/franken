@@ -14,7 +14,8 @@ final class GetAllAnnouncementsAction
 {
     public function __construct(
         private AnnouncementRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(AnnouncementQueryDto $dto, ?User $user = null): ListResponse
     {

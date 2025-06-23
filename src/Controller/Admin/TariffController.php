@@ -23,11 +23,11 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/tariffs", format: 'json')]
+#[Route(path: '/tariffs', format: 'json')]
 #[OA\Tag(name: 'Admin Tariff')]
 class TariffController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of tariffs',
         responses: [
@@ -43,7 +43,7 @@ class TariffController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: TariffDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -61,7 +61,7 @@ class TariffController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get Tariff',
         responses: [
@@ -75,7 +75,7 @@ class TariffController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: TariffDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -95,14 +95,14 @@ class TariffController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "", methods: ["POST"])]
+    #[Route(path: '', methods: ['POST'])]
     #[OA\Post(
         summary: 'Create Tariff',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: TariffRequestDto::class, groups: ['create'])
             ),
-            description: "Tariff data.",
+            description: 'Tariff data.',
             required: true
         ),
         responses: [
@@ -116,7 +116,7 @@ class TariffController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: TariffDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -134,19 +134,19 @@ class TariffController extends AbstractController
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
         )] TariffRequestDto $dto,
-        CreateTariffAction $action
+        CreateTariffAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update Tariff',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: TariffRequestDto::class, groups: ['update'])
             ),
-            description: "Tariff data.",
+            description: 'Tariff data.',
             required: true
         ),
         responses: [
@@ -170,7 +170,7 @@ class TariffController extends AbstractController
         )]
         TariffRequestDto $dto,
         int $id,
-        UpdateTariffAction $action
+        UpdateTariffAction $action,
     ): JsonResponse {
         $this->existsValidate($id, Tariff::class);
         $action($id, $dto);
@@ -178,7 +178,7 @@ class TariffController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete Tariff',
         responses: [

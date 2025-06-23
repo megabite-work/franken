@@ -36,7 +36,8 @@ final readonly class UserTransactionDto
         public ?object $user,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $createdAt,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?UserTransaction $entity): ?static
     {
@@ -61,7 +62,7 @@ final readonly class UserTransactionDto
     {
         return $entities
             ? \array_map(
-                fn(UserTransaction $entity) => self::fromEntity($entity),
+                fn (UserTransaction $entity) => self::fromEntity($entity),
                 $entities
             )
             : null;

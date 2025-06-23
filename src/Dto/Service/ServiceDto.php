@@ -35,7 +35,8 @@ final readonly class ServiceDto
         public ?int $sort,
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?Service $entity): ?static
     {
@@ -79,7 +80,7 @@ final readonly class ServiceDto
     {
         return $entities
             ? $entities->map(
-                fn(PartnerService $entity) => self::forAnnouncementDashboard($entity->getService())
+                fn (PartnerService $entity) => self::forAnnouncementDashboard($entity->getService())
             )->toArray()
             : null;
     }

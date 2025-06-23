@@ -2,7 +2,6 @@
 
 namespace App\Entity;
 
-use App\Entity\Category;
 use App\Enum\DealType;
 use App\Repository\CategoryDealTypeRepository;
 use Doctrine\ORM\Mapping as ORM;

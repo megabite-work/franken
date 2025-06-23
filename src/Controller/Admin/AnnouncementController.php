@@ -20,11 +20,11 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/announcements", format: 'json')]
+#[Route(path: '/announcements', format: 'json')]
 #[OA\Tag(name: 'Admin Announcements')]
 class AnnouncementController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of announcements',
         responses: [
@@ -40,7 +40,7 @@ class AnnouncementController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: AnnouncementDto::class, groups: ['admin']),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -58,12 +58,12 @@ class AnnouncementController extends AbstractController
             serializationContext: ['groups' => ['admin']],
             validationGroups: ['admin']
         )] AnnouncementQueryDto $dto,
-        GetAllAnnouncementsForDashboardAction $action
+        GetAllAnnouncementsForDashboardAction $action,
     ): JsonResponse {
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get announcement by id',
         responses: [
@@ -77,7 +77,7 @@ class AnnouncementController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: AnnouncementDto::class, groups: ['admin']),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -97,14 +97,14 @@ class AnnouncementController extends AbstractController
         return $this->successResponse($action($id, $this->getUser()));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update announcement status',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: UpdateAnnouncementStatusDto::class, groups: ['admin'])
             ),
-            description: "Announcement data.",
+            description: 'Announcement data.',
             required: true
         ),
         responses: [
@@ -128,7 +128,7 @@ class AnnouncementController extends AbstractController
         )]
         UpdateAnnouncementStatusDto $dto,
         int $id,
-        UpdateAnnouncementStatusAction $action
+        UpdateAnnouncementStatusAction $action,
     ): JsonResponse {
         $this->existsValidate($id, Announcement::class);
         $action($id, $dto, $this->getUser());

@@ -73,7 +73,7 @@ class FileController extends AbstractController
             ),
             name: 'files'
         )] array $files,
-        CreateFileAction $action
+        CreateFileAction $action,
     ): JsonResponse {
         return $this->successResponse($action($files, $this->getUser()));
     }

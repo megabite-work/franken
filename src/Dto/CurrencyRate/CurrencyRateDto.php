@@ -20,7 +20,8 @@ final readonly class CurrencyRateDto
         public ?float $rate = null,
         #[OA\Property(type: 'string', example: '10.04.2025')]
         public ?string $date = null,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?CurrencyRate $entity): ?static
     {

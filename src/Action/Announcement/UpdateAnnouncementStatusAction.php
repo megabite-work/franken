@@ -19,7 +19,8 @@ final class UpdateAnnouncementStatusAction
     public function __construct(
         private EntityManagerInterface $em,
         private AnnouncementRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, UpdateAnnouncementStatusDto $dto, ?User $moderator = null): void
     {
@@ -27,8 +28,8 @@ final class UpdateAnnouncementStatusAction
         $user = $announcement->getUser();
 
         if (
-            $dto->status === Announcement::STATUS_SENT_TO_MODERATION &&
-            \in_array($announcement->getStatus(), [Announcement::STATUS_CREATED, Announcement::STATUS_REJECTED, Announcement::STATUS_ACTIVE], true)
+            Announcement::STATUS_SENT_TO_MODERATION === $dto->status
+            && \in_array($announcement->getStatus(), [Announcement::STATUS_CREATED, Announcement::STATUS_REJECTED, Announcement::STATUS_ACTIVE], true)
         ) {
             if (!empty($user->getBonus()) && !empty($user->getBonus()['post'])) {
                 $bonus = $user->getBonus();
@@ -39,7 +40,7 @@ final class UpdateAnnouncementStatusAction
                 $this->em->persist($announcementHistory);
             } else {
                 $tariffs = $this->em->getRepository(Tariff::class)->findBy(['id' => $dto->tariffIds]);
-                $totalPrice = \array_reduce($tariffs, fn(int $carry, Tariff $item) => $carry + $item->getTotalPrice(), 0);
+                $totalPrice = \array_reduce($tariffs, fn (int $carry, Tariff $item) => $carry + $item->getTotalPrice(), 0);
 
                 if ($user->getBalance() < $totalPrice) {
                     throw new ErrorException('Announcement', 'Not enough balance');
@@ -55,7 +56,7 @@ final class UpdateAnnouncementStatusAction
                 $announcement->setPayedAt(new \DateTimeImmutable());
             }
             $announcement->setSendModerationAt(new \DateTimeImmutable())->setPayedAt(new \DateTimeImmutable());
-        } elseif ($dto->status === Announcement::STATUS_CREATED && $announcement->getStatus() === Announcement::STATUS_SENT_TO_MODERATION) {
+        } elseif (Announcement::STATUS_CREATED === $dto->status && Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
             $userTransactions = $this->em
                 ->getRepository(UserTransaction::class)
                 ->findBy([
@@ -79,11 +80,11 @@ final class UpdateAnnouncementStatusAction
                 $userTransaction->updateStatusAndUserBalance(UserTransaction::STATUS_CENCELLED);
             }
             $announcement->setSendModerationAt(null)->setPayedAt(null);
-        } elseif ($dto->status === Announcement::STATUS_NOT_ACTIVE && $announcement->getStatus() === Announcement::STATUS_ACTIVE) {
+        } elseif (Announcement::STATUS_NOT_ACTIVE === $dto->status && Announcement::STATUS_ACTIVE === $announcement->getStatus()) {
             $announcement->setStoppedAt(new \DateTimeImmutable());
-        } elseif ($dto->status === Announcement::STATUS_DELETED) {
+        } elseif (Announcement::STATUS_DELETED === $dto->status) {
             $announcement->setDeletedAt(new \DateTime());
-        } elseif ($dto->status === Announcement::STATUS_ACTIVE && $announcement->getStatus() === Announcement::STATUS_NOT_ACTIVE) {
+        } elseif (Announcement::STATUS_ACTIVE === $dto->status && Announcement::STATUS_NOT_ACTIVE === $announcement->getStatus()) {
             $announcement->setStoppedAt(null);
         } elseif ($moderator) {
             $userTransactions = $this->em
@@ -102,20 +103,20 @@ final class UpdateAnnouncementStatusAction
                 ]);
             $announcement->setMessage($dto->message)->setModerator($moderator);
 
-            if ($dto->status === Announcement::STATUS_ACCEPTED && $announcement->getStatus() === Announcement::STATUS_SENT_TO_MODERATION) {
+            if (Announcement::STATUS_ACCEPTED === $dto->status && Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
                 $announcement->setAcceptedAt(new \DateTimeImmutable());
                 if ($announcement->getPayedAt()) {
                     foreach ($userTransactions as $userTransaction) {
                         $expiredDay = $userTransaction->getTariff()->getLimit();
-                        if ($userTransaction->getTariff()->getType() === Tariff::TYPE_POST) {
+                        if (Tariff::TYPE_POST === $userTransaction->getTariff()->getType()) {
                             $announcement->setExpiredAt((new \DateTimeImmutable("+{$expiredDay} day"))->setTime(23, 59, 59));
-                        } else if ($userTransaction->getTariff()->getType() === Tariff::TYPE_TOP) {
+                        } elseif (Tariff::TYPE_TOP === $userTransaction->getTariff()->getType()) {
                             $announcement->setTopExpiredAt((new \DateTimeImmutable("+{$expiredDay} day"))->setTime(23, 59, 59));
                         }
                         $userTransaction->updateStatusAndUserBalance(UserTransaction::STATUS_SUCCESS);
 
                         foreach ($announcementHistories as $announcementHistory) {
-                            if ($userTransaction->getTariff()->getType() ===  $announcementHistory->getType()) {
+                            if ($userTransaction->getTariff()->getType() === $announcementHistory->getType()) {
                                 $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$expiredDay} day"))->setTime(23, 59, 59));
                             }
                         }
@@ -127,21 +128,21 @@ final class UpdateAnnouncementStatusAction
                             ->findOneBy([
                                 'announcement' => $announcement,
                                 'endedAt' => null,
-                                'price' => 0
+                                'price' => 0,
                             ]);
                         $defaultExpiredDays = Announcement::DEFAULT_EXPIRED_DAYS;
                         $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
                         $announcement->setExpiredAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
                     }
                 }
-            } elseif ($dto->status === Announcement::STATUS_REJECTED && $announcement->getStatus() === Announcement::STATUS_SENT_TO_MODERATION) {
+            } elseif (Announcement::STATUS_REJECTED === $dto->status && Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
                 if ($announcement->getPayedAt()) {
                     foreach ($userTransactions as $userTransaction) {
                         $userTransaction->updateStatusAndUserBalance(UserTransaction::STATUS_CENCELLED);
                     }
                 } elseif (!empty($user->getBonus()) && isset($user->getBonus()['post'])) {
                     $bonus = $user->getBonus();
-                    $bonus['post'] += 1;
+                    ++$bonus['post'];
                     $user->setBonus($bonus);
                 }
             }

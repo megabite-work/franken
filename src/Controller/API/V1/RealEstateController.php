@@ -15,11 +15,11 @@ use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/real-estates", format: 'json')]
+#[Route(path: '/real-estates', format: 'json')]
 #[OA\Tag(name: 'Real Estate')]
 class RealEstateController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of real estates',
         responses: [
@@ -35,7 +35,7 @@ class RealEstateController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: RealEstateDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -53,7 +53,7 @@ class RealEstateController extends AbstractController
         return $this->indexResponse($action($this->getUser()));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get real estate',
         responses: [
@@ -67,7 +67,7 @@ class RealEstateController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: RealEstateDto::class),
-                        )
+                        ),
                     ]
                 )
             ),

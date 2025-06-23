@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Action\Message;
 
-use App\Action\Message\SendNotificationAction;
 use App\Dto\Message\MessageRequestDto;
 use App\Entity\File;
 use App\Repository\MessageRepository;
@@ -16,7 +15,8 @@ final class UpdateMessageAction
         private EntityManagerInterface $em,
         private MessageRepository $repo,
         private SendNotificationAction $sendNotificationAction,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, MessageRequestDto $dto): void
     {
@@ -26,7 +26,7 @@ final class UpdateMessageAction
             ->setBody($dto->body)
             ->setIsPublished($dto->isPublished);
 
-        if ($message->getIsPublished() === false && $dto->isPublished === true) {
+        if (false === $message->getIsPublished() && true === $dto->isPublished) {
             $message->setClickCount(0);
             ($this->sendNotificationAction)($message);
         }

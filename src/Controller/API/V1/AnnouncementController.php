@@ -36,11 +36,11 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/announcements", format: 'json')]
+#[Route(path: '/announcements', format: 'json')]
 #[OA\Tag(name: 'Announcement')]
 class AnnouncementController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of announcements',
         responses: [
@@ -56,7 +56,7 @@ class AnnouncementController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: AnnouncementDto::class, groups: ['client']),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -75,12 +75,12 @@ class AnnouncementController extends AbstractController
             serializationContext: ['groups' => ['client']],
             validationGroups: ['client']
         )] AnnouncementQueryDto $dto,
-        GetAllAnnouncementsAction $action
+        GetAllAnnouncementsAction $action,
     ): JsonResponse {
         return $this->indexResponse($action($dto, $this->getUser()));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get announcement by id',
         parameters: [
@@ -103,7 +103,7 @@ class AnnouncementController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: AnnouncementDto::class, groups: ['client']),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -131,14 +131,14 @@ class AnnouncementController extends AbstractController
         return $this->successResponse($action($id, $deviceToken));
     }
 
-    #[Route(path: "/estate", methods: ["POST"])]
+    #[Route(path: '/estate', methods: ['POST'])]
     #[OA\Post(
         summary: 'Create real estate announcement',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: RealEstateAnnouncementRequestDto::class, groups: ['create'])
             ),
-            description: "Real estate announcement data.",
+            description: 'Real estate announcement data.',
             required: true
         ),
         responses: [
@@ -163,19 +163,19 @@ class AnnouncementController extends AbstractController
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
         )] RealEstateAnnouncementRequestDto $dto,
-        CreateRealEstateAnnouncementAction $action
+        CreateRealEstateAnnouncementAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto, $this->getUser()), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/car", methods: ["POST"])]
+    #[Route(path: '/car', methods: ['POST'])]
     #[OA\Post(
         summary: 'Create user car announcement',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: UserCarAnnouncementRequestDto::class, groups: ['create'])
             ),
-            description: "User car announcement data.",
+            description: 'User car announcement data.',
             required: true
         ),
         responses: [
@@ -200,19 +200,19 @@ class AnnouncementController extends AbstractController
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
         )] UserCarAnnouncementRequestDto $dto,
-        CreateUserCarAnnouncementAction $action
+        CreateUserCarAnnouncementAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto, $this->getUser()), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/{id<\d+>}/status", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}/status", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update announcement status',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: UpdateAnnouncementStatusDto::class, groups: ['client'])
             ),
-            description: "Announcement data.",
+            description: 'Announcement data.',
             required: true
         ),
         responses: [
@@ -236,7 +236,7 @@ class AnnouncementController extends AbstractController
             validationGroups: ['client']
         )]
         UpdateAnnouncementStatusDto $dto,
-        UpdateAnnouncementStatusAction $action
+        UpdateAnnouncementStatusAction $action,
     ): JsonResponse {
         $this->existsValidate($id, Announcement::class);
         $action($id, $dto);
@@ -244,14 +244,14 @@ class AnnouncementController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}/estate", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}/estate", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update real estate announcement',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: RealEstateAnnouncementRequestDto::class, groups: ['update'])
             ),
-            description: "Real estate announcement data.",
+            description: 'Real estate announcement data.',
             required: true
         ),
         responses: [
@@ -275,7 +275,7 @@ class AnnouncementController extends AbstractController
             validationGroups: ['update']
         )]
         RealEstateAnnouncementRequestDto $dto,
-        UpdateRealEstateAnnouncementAction $action
+        UpdateRealEstateAnnouncementAction $action,
     ): JsonResponse {
         $this->existsValidate($id, Announcement::class);
         $action($id, $dto);
@@ -283,14 +283,14 @@ class AnnouncementController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}/car", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}/car", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update user car announcement',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: UserCarAnnouncementRequestDto::class, groups: ['update'])
             ),
-            description: "User car announcement data.",
+            description: 'User car announcement data.',
             required: true
         ),
         responses: [
@@ -314,7 +314,7 @@ class AnnouncementController extends AbstractController
             validationGroups: ['update']
         )]
         UserCarAnnouncementRequestDto $dto,
-        UpdateUserCarAnnouncementAction $action
+        UpdateUserCarAnnouncementAction $action,
     ): JsonResponse {
         $this->existsValidate($id, Announcement::class);
         $action($id, $dto);
@@ -322,7 +322,7 @@ class AnnouncementController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete announcement',
         responses: [
@@ -347,7 +347,7 @@ class AnnouncementController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}/contact", methods: ["POST"])]
+    #[Route(path: "/{id<\d+>}/contact", methods: ['POST'])]
     #[OA\Post(
         summary: 'View contact announcement',
         parameters: [
@@ -377,26 +377,26 @@ class AnnouncementController extends AbstractController
         int $id,
         Request $request,
         ViewAnnouncementContactAction $action,
-        #[MapQueryParameter(name: 'from_balance')] ?bool $fromBalance = false
+        #[MapQueryParameter(name: 'from_balance')] ?bool $fromBalance = false,
     ): JsonResponse {
         $this->existsValidate($id, Announcement::class);
         $deviceToken = null;
-        
-        if ($this->getUser() === null && $request->headers->has('Device-Token')) {
+
+        if (null === $this->getUser() && $request->headers->has('Device-Token')) {
             $deviceToken = $request->headers->get('Device-Token');
             $this->existsValidate($deviceToken, UserDevice::class, 'deviceToken');
-        } else if ($this->getUser() !== null) {
+        } elseif (null !== $this->getUser()) {
             $deviceToken = $this->getUser();
         } else {
             throw new ErrorException('Announcement', 'User or device token not found');
         }
-        
+
         $action($id, $deviceToken, $fromBalance);
 
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/metro", methods: ["GET"])]
+    #[Route(path: '/metro', methods: ['GET'])]
     #[OA\Get(
         summary: 'Get metro stations',
         responses: [
@@ -412,7 +412,7 @@ class AnnouncementController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: MetroStationDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -430,7 +430,7 @@ class AnnouncementController extends AbstractController
         return $this->successResponse(MetroStationDto::fromArray());
     }
 
-    #[Route(path: "/markets", methods: ["GET"])]
+    #[Route(path: '/markets', methods: ['GET'])]
     #[OA\Get(
         summary: 'Get markets',
         responses: [
@@ -446,7 +446,7 @@ class AnnouncementController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: MarketDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),

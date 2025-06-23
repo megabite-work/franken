@@ -47,5 +47,6 @@ final readonly class OnboardingRequestDto
         #[Groups(['create', 'update'])]
         #[OA\Property(type: 'boolean', example: false)]
         public ?bool $isActive = false,
-    ) {}
+    ) {
+    }
 }

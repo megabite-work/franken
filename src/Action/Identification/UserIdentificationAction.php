@@ -18,7 +18,8 @@ class UserIdentificationAction
         private EntityManagerInterface $em,
         private IdentificationRepository $repo,
         private readonly ApiClient $apiClient,
-    ) {}
+    ) {
+    }
 
     public function __invoke(IdentificationRequestDto $dto, string $ip, User $user): IdentificationDto
     {

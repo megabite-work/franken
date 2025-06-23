@@ -14,7 +14,8 @@ final class FirebaseNotificationService
 {
     public function __construct(
         private Messaging $messaging,
-    ) {}
+    ) {
+    }
 
     public function sendNotification(array $deviceTokens, Message $message): void
     {

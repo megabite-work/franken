@@ -28,5 +28,6 @@ final readonly class ResetPasswordDto
         #[Assert\EqualTo(propertyPath: 'password')]
         #[OA\Property(type: 'string', example: 'P@assword25')]
         public string $passwordConfirmation,
-    ) {}
+    ) {
+    }
 }

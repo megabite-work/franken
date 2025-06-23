@@ -11,8 +11,9 @@ use Symfony\Component\Scheduler\Attribute\AsCronTask;
 final class MarkExpiredTariffsAsInactiveTask
 {
     public function __construct(
-        private MarkExpiredTariffsInactiveAction $action
-    ) {}
+        private MarkExpiredTariffsInactiveAction $action,
+    ) {
+    }
 
     public function __invoke()
     {

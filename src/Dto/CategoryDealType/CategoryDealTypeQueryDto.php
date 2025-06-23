@@ -18,5 +18,6 @@ final readonly class CategoryDealTypeQueryDto
         public ?string $dealType = null,
         #[Assert\Type(['boolean', 'null'])]
         public ?bool $isActive = null,
-    ) {}
+    ) {
+    }
 }

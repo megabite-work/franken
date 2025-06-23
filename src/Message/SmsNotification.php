@@ -13,7 +13,8 @@ final class SmsNotification
         private string $phone,
         private string $text,
         private ?string $originator = null,
-    ) {}
+    ) {
+    }
 
     public function getPhone(): string
     {

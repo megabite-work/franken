@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Dto\Announcement;
 
 use App\Dto\Category\CategoryDto;
+use App\Dto\Staff\StaffDto;
 use App\Dto\User\UserDto;
 use App\Entity\Announcement;
 use App\Entity\CurrencyRate;
@@ -86,7 +87,7 @@ final readonly class AnnouncementDto
         #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Ipoteka', 'Naqd', 'Nasiya'])]
         public ?array $priceOptions,
         #[Groups(['estate', 'car', 'client', 'admin'])]
-        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ["1998-yil qurilgan", "Lift mavjud"])]
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['1998-yil qurilgan', 'Lift mavjud'])]
         public ?array $details,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
@@ -119,10 +120,10 @@ final readonly class AnnouncementDto
         #[OA\Property(type: 'object', ref: new Model(type: CategoryDto::class))]
         public ?object $category,
         #[Groups(['admin', 'car', 'estate'])]
-        #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
+        #[OA\Property(type: 'object', ref: new Model(type: StaffDto::class))]
         public ?object $moderator,
         #[Groups(['admin', 'car', 'estate'])]
-        #[OA\Property(type: 'string', enum: AnnouncementType::CAR)]
+        #[OA\Property(type: 'string', enum: AnnouncementType::class)]
         public ?AnnouncementType $type,
         #[Groups(['estate', 'car', 'client'])]
         #[OA\Property(type: 'boolean', example: true)]
@@ -152,7 +153,7 @@ final readonly class AnnouncementDto
         #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ["Elektr ta'minoti", "Gaz ta'minoti"])]
         public ?array $infrastructures,
         #[Groups(['client', 'admin'])]
-        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ["Shahsiy avtoturargoh", "Bolalar o'yingohi"])]
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Shahsiy avtoturargoh', "Bolalar o'yingohi"])]
         public ?array $additionalFacility,
         #[Groups(['client', 'admin'])]
         #[OA\Property(type: 'string', format: 'uri', example: 'https://example.com/planning-image.jpg')]
@@ -173,16 +174,16 @@ final readonly class AnnouncementDto
         #[OA\Property(type: 'string', example: 'Office')]
         public ?string $bussinessType,
         #[Groups(['client', 'admin'])]
-        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Keramika', "G'isht", "Gazoblok"])]
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Keramika', "G'isht", 'Gazoblok'])]
         public ?array $buildingMaterials,
         #[Groups(['client', 'admin'])]
         #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Klassik', 'Modern'])]
         public ?array $buildingStyle,
         #[Groups(['client', 'admin'])]
-        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ["Torets", "Balkon", "Studiya"])]
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Torets', 'Balkon', 'Studiya'])]
         public ?array $homeDetails,
         #[Groups(['client', 'admin'])]
-        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ["2 ta mehmonxona", "1 ta oshxona", "1 ta balkon", "1 ta torets"])]
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['2 ta mehmonxona', '1 ta oshxona', '1 ta balkon', '1 ta torets'])]
         public ?array $homePlan,
         #[Groups(['client', 'admin'])]
         #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Remonttalab', 'mebelsiz'])]
@@ -217,7 +218,8 @@ final readonly class AnnouncementDto
         #[Groups(['admin', 'car', 'estate'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isReposition = null,
-    ) {}
+    ) {
+    }
 
     public static function forListAction(?Announcement $entity): ?static
     {
@@ -506,7 +508,7 @@ final readonly class AnnouncementDto
                 deletedAt: $entity->getDeletedAt(),
                 category: CategoryDto::fromEntityWithParent($entity->getCategory()),
                 dealType: $entity->getDealType(),
-                moderator: UserDto::frommoderator($entity->getModerator()),
+                moderator: StaffDto::forAnnouncement($entity->getModerator()),
                 histories: AnnouncementHistoryDto::fromEntities($entity->getHistories()->toArray()),
                 percentage: $entity->getPercentage(),
                 accessCount: $entity->getAnnouncementAccesses()->count(),
@@ -683,6 +685,69 @@ final readonly class AnnouncementDto
                 homePlan: null,
                 equipment: null,
                 moderator: null,
+            )
+            : null;
+    }
+
+    public static function forModerator(?Announcement $entity): ?static
+    {
+        return $entity
+            ? new static(
+                id: $entity->getId(),
+                slug: $entity->getSlug(),
+                status: $entity->getStatus(),
+                statusName: $entity->getStatusName(),
+                sendModerationAt: $entity->getSendModerationAt(),
+                expiredAt: $entity->getExpiredAt(),
+                topExpiredAt: $entity->getTopExpiredAt(),
+                stoppedAt: $entity->getStoppedAt(),
+                deletedAt: $entity->getDeletedAt(),
+                dealType: $entity->getDealType(),
+                type: $entity->getType(),
+                address: null,
+                user: null,
+                category: null,
+                moderator: null,
+                histories: null,
+                percentage: null,
+                accessCount: null,
+                price: null,
+                currency: null,
+                images: null,
+                videos: null,
+                location: null,
+                area: null,
+                views: null,
+                surroundingObjects: null,
+                priceOptions: null,
+                details: null,
+                infrastructures: null,
+                additionalFacility: null,
+                planningImage: null,
+                floorCount: null,
+                floor: null,
+                roomCount: null,
+                gateCount: null,
+                landArea: null,
+                bussinessType: null,
+                buildingMaterials: null,
+                buildingStyle: null,
+                homeDetails: null,
+                homePlan: null,
+                equipment: null,
+                createdAt: null,
+                acceptedAt: null,
+                hasUserAnnouncementAccess: null,
+                isFavorite: null,
+                fuelType: null,
+                engineSize: null,
+                engineType: null,
+                transmission: null,
+                bodyType: null,
+                manufacturingYear: null,
+                color: null,
+                state: null,
+                drivenKm: null,
             )
             : null;
     }

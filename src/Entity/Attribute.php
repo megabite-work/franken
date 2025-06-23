@@ -2,7 +2,6 @@
 
 namespace App\Entity;
 
-use App\Entity\AttributeCategoryService;
 use App\Repository\AttributeRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -24,7 +23,7 @@ class Attribute
         self::TYPE_SELECT,
         self::TYPE_NUMBER,
         self::TYPE_DATE,
-        self::TYPE_CHECKBOX
+        self::TYPE_CHECKBOX,
     ];
 
     #[ORM\Id]
@@ -53,7 +52,7 @@ class Attribute
     #[ORM\OneToMany(targetEntity: AttributeValue::class, mappedBy: 'attribute')]
     private Collection $attributeValues;
 
-    #[ORM\OneToMany(targetEntity: AttributeCategoryService::class, mappedBy: "attribute")]
+    #[ORM\OneToMany(targetEntity: AttributeCategoryService::class, mappedBy: 'attribute')]
     private Collection $attributeCategoryServices;
 
     public function __construct()

@@ -15,5 +15,6 @@ final readonly class ErrorResponse
             )
         )]
         public ?array $error,
-    ) {}
+    ) {
+    }
 }

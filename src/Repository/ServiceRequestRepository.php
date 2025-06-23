@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Doctrine\Paginator\Paginator;
 use App\Dto\ServiceRequest\ServiceRequestQueryDto;
+use App\Dto\Staff\ModerationsQueryDto;
 use App\Entity\ServiceRequest;
 use App\Enum\AnnouncementType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -50,6 +51,37 @@ class ServiceRequestRepository extends ServiceEntityRepository
             ->createQuery($dql)
             ->setParameter('id', $id)
             ->getOneOrNullResult();
+    }
+
+    public function findAllByModerator(int $id, ModerationsQueryDto $dto): Paginator
+    {
+        $qb = $this->createQueryBuilder('sr')
+            ->select('sr, s, u, m, i')
+            ->leftJoin('sr.items', 'i')
+            ->leftJoin('i.service', 's')
+            ->leftJoin('sr.user', 'u')
+            ->leftJoin('sr.moderator', 'm')
+            ->where('m.id = :id')
+            ->setParameter('id', $id);
+        $qb = $this->moderationsFilter($qb, $dto);
+
+        return new Paginator($qb, $dto->page, $dto->perPage);
+    }
+
+    private function moderationsFilter(QueryBuilder $qb, ModerationsQueryDto $dto): QueryBuilder
+    {
+        if ($dto->status) {
+            $qb->andWhere('a.status = :status')
+                ->setParameter('status', $dto->status);
+        }
+        if ($dto->from) {
+            $qb->andWhere('mh.createdAt >= :from ')->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
+        }
+        if ($dto->to) {
+            $qb->andWhere('mh.createdAt <= :to')->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
+        }
+
+        return $qb;
     }
 
     private function filter(QueryBuilder $qb, ServiceRequestQueryDto $dto): QueryBuilder

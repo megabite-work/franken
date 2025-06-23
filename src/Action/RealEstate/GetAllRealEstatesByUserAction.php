@@ -13,7 +13,8 @@ final class GetAllRealEstatesByUserAction
 {
     public function __construct(
         private RealEstateRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(User $user): ListResponse
     {

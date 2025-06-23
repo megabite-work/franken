@@ -21,11 +21,11 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/onboarding", format: 'json')]
+#[Route(path: '/onboarding', format: 'json')]
 #[OA\Tag(name: 'Admin Onboarding')]
 class OnboardingController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of Onboardings',
         responses: [
@@ -41,7 +41,7 @@ class OnboardingController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: OnboardingDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -59,7 +59,7 @@ class OnboardingController extends AbstractController
         return $this->indexResponse($action());
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get Onboarding',
         responses: [
@@ -73,7 +73,7 @@ class OnboardingController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: OnboardingDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -93,14 +93,14 @@ class OnboardingController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "", methods: ["POST"])]
+    #[Route(path: '', methods: ['POST'])]
     #[OA\Post(
         summary: 'Create Onboarding',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: OnboardingRequestDto::class, groups: ['create'])
             ),
-            description: "Onboarding data.",
+            description: 'Onboarding data.',
             required: true
         ),
         responses: [
@@ -114,7 +114,7 @@ class OnboardingController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: OnboardingDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -132,19 +132,19 @@ class OnboardingController extends AbstractController
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
         )] OnboardingRequestDto $dto,
-        CreateOnboardingAction $action
+        CreateOnboardingAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update Onboarding',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: OnboardingRequestDto::class, groups: ['update'])
             ),
-            description: "Onboarding data.",
+            description: 'Onboarding data.',
             required: true
         ),
         responses: [
@@ -168,7 +168,7 @@ class OnboardingController extends AbstractController
         )]
         OnboardingRequestDto $dto,
         int $id,
-        UpdateOnboardingAction $action
+        UpdateOnboardingAction $action,
     ): JsonResponse {
         $this->existsValidate($id, Onboarding::class);
         $action($id, $dto);
@@ -176,7 +176,7 @@ class OnboardingController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete Onboarding',
         responses: [

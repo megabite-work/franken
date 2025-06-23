@@ -14,7 +14,8 @@ final class CreateCategoryAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(CategoryRequestDto $dto): CategoryDto
     {
@@ -22,7 +23,7 @@ final class CreateCategoryAction
             ->setTitle($dto->title)
             ->setType(AnnouncementType::from($dto->type));
 
-        if ($dto->parentId !== null) {
+        if (null !== $dto->parentId) {
             $parent = $this->em->getReference(Category::class, $dto->parentId);
             $category->setParent($parent);
         }

@@ -15,7 +15,8 @@ final class ApiClient
         private readonly HttpClientInterface $myIdClient,
         private readonly LoggerInterface $logger,
         #[Autowire(param: 'myId')] private readonly array $myId,
-    ) {}
+    ) {
+    }
 
     public function getAccessToken(string $code): ?string
     {

@@ -21,7 +21,7 @@ class CategoryFixtures extends Fixture
                 ->setParent($category['parent'] ? $this->getReference($category['parent'], Category::class) : null);
             $manager->persist($categoryEntity);
 
-            if ($category['parent'] === null) {
+            if (null === $category['parent']) {
                 $this->addReference($category['reference'], $categoryEntity);
             }
         }
@@ -32,13 +32,13 @@ class CategoryFixtures extends Fixture
     public function getCategories(): array
     {
         return [
-            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => "Ko'chmas mulk", 'ru' => "Недвижимость", 'uzc' => "Real estate"], 'parent' => null, 'reference' => self::REAL_ESTATE_REFERENCE],
-            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => "Ko'p qavatli uy", 'ru' => "Многоэтажный дом", 'uzc' => "Multi-storey building"], 'parent' => static::REAL_ESTATE_REFERENCE],
-            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => "Individual turar joy", 'ru' => "Индивидуальное размещение", 'uzc' => "Individual accommodation"], 'parent' => static::REAL_ESTATE_REFERENCE],
-            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => "Noturar uy-joy", 'ru' => "Необжитое место", 'uzc' => "Unsettled place"], 'parent' => static::REAL_ESTATE_REFERENCE],
-            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => "Bo'sh yer", 'ru' => "Пустое место", 'uzc' => "Empty space"], 'parent' => static::REAL_ESTATE_REFERENCE],
-            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => "Boshqa", 'ru' => "Другое", 'uzc' => "Other"], 'parent' => static::REAL_ESTATE_REFERENCE],
-            ['type' => AnnouncementType::CAR, 'title' => ['uz' => "Transport", 'ru' => "Транспорт", 'uzc' => "Transport"], 'parent' => null, 'reference' => self::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => "Ko'chmas mulk", 'ru' => 'Недвижимость', 'uzc' => 'Real estate'], 'parent' => null, 'reference' => self::REAL_ESTATE_REFERENCE],
+            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => "Ko'p qavatli uy", 'ru' => 'Многоэтажный дом', 'uzc' => 'Multi-storey building'], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => 'Individual turar joy', 'ru' => 'Индивидуальное размещение', 'uzc' => 'Individual accommodation'], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => 'Noturar uy-joy', 'ru' => 'Необжитое место', 'uzc' => 'Unsettled place'], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => "Bo'sh yer", 'ru' => 'Пустое место', 'uzc' => 'Empty space'], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => 'Boshqa', 'ru' => 'Другое', 'uzc' => 'Other'], 'parent' => static::REAL_ESTATE_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Transport', 'ru' => 'Транспорт', 'uzc' => 'Transport'], 'parent' => null, 'reference' => self::TRANSPORT_REFERENCE],
         ];
     }
 }

@@ -13,7 +13,8 @@ final class GetAllAttributesAction
 {
     public function __construct(
         private AttributeCategoryServiceRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(AttributeQueryDto $dto): ListResponse
     {

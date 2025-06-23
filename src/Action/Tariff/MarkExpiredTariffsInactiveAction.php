@@ -10,7 +10,8 @@ final class MarkExpiredTariffsInactiveAction
 {
     public function __construct(
         private TariffRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke()
     {

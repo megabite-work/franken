@@ -30,7 +30,7 @@ class UserRepository extends ServiceEntityRepository implements UserLoaderInterf
             ->createQuery(
                 'SELECT u 
                 FROM App\Entity\User u 
-                WHERE u.username = :identifier OR u.phone = :identifier'
+                WHERE u.phone = :identifier'
             )
             ->setParameter('identifier', $identifier)
             ->getOneOrNullResult();

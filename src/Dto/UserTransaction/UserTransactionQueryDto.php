@@ -20,5 +20,6 @@ final readonly class UserTransactionQueryDto
         public ?string $type = null,
         #[Assert\Choice(choices: UserTransaction::STATUSES)]
         public ?string $status = null,
-    ) {}
+    ) {
+    }
 }

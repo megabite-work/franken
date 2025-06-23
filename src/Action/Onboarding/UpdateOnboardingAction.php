@@ -13,7 +13,8 @@ final class UpdateOnboardingAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, OnboardingRequestDto $dto): void
     {

@@ -17,7 +17,8 @@ final class RegisterAction
         private EntityManagerInterface $em,
         private UserPasswordHasherInterface $passwordHasher,
         private UserDeviceRepository $userDeviceRepository,
-    ) {}
+    ) {
+    }
 
     public function __invoke(RegisterDto $dto): UserDto
     {

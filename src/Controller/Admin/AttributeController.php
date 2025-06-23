@@ -24,11 +24,11 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/attributes", format: 'json')]
+#[Route(path: '/attributes', format: 'json')]
 #[OA\Tag(name: 'Admin Attribute')]
 class AttributeController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of attributes',
         responses: [
@@ -44,7 +44,7 @@ class AttributeController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: AttributeCategoryServiceDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -62,7 +62,7 @@ class AttributeController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get Attribute',
         responses: [
@@ -76,7 +76,7 @@ class AttributeController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: AttributeDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -96,7 +96,7 @@ class AttributeController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "", methods: ["POST"])]
+    #[Route(path: '', methods: ['POST'])]
     #[OA\Post(
         summary: 'Create Attribute',
         requestBody: new OA\RequestBody(
@@ -106,7 +106,7 @@ class AttributeController extends AbstractController
                     ref: new Model(type: AttributeRequestDto::class, groups: ['create'])
                 )
             ),
-            description: "Attribute data.",
+            description: 'Attribute data.',
             required: true
         ),
         responses: [
@@ -122,7 +122,7 @@ class AttributeController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: AttributeDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -141,17 +141,17 @@ class AttributeController extends AbstractController
             validationGroups: ['create'],
             type: AttributeRequestDto::class,
         )] array $dtos,
-        CreateManyAttributesAction $action
+        CreateManyAttributesAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dtos), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update Attribute',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(ref: new Model(type: AttributeRequestDto::class, groups: ['update'])),
-            description: "Attribute data.",
+            description: 'Attribute data.',
             required: true
         ),
         responses: [
@@ -182,7 +182,7 @@ class AttributeController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete Attribute',
         responses: [

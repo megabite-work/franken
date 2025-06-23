@@ -13,7 +13,8 @@ class UploadSignatureAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(UploadSignatureDto $dto, User $user): void
     {
@@ -21,7 +22,7 @@ class UploadSignatureAction
         $repo->findOneBy(
             [
                 'user' => $user,
-                'requestId' => $dto->requestId
+                'requestId' => $dto->requestId,
             ]
         )
             ?->setSignature($dto->signature);

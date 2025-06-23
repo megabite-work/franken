@@ -36,9 +36,6 @@ final readonly class AnnouncementQueryDto
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[Exists(User::class)]
         public ?int $userId = null,
-        #[Groups(['estate', 'car', 'admin'])]
-        #[Exists(User::class)]
-        public ?int $moderatorId = null,
         #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\Length(min: 3, max: 4, groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\Choice(choices: ['ASC', 'DESC'], groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
@@ -86,7 +83,7 @@ final readonly class AnnouncementQueryDto
         #[Assert\All(
             constraints: [
                 new Assert\Length(max: 255, groups: ['estate', 'car', 'client', 'admin', 'create', 'update']),
-                new Assert\Type('string', groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])
+                new Assert\Type('string', groups: ['estate', 'car', 'client', 'admin', 'create', 'update']),
             ],
             groups: ['estate', 'car', 'client', 'admin', 'create', 'update']
         )]
@@ -108,7 +105,7 @@ final readonly class AnnouncementQueryDto
             constraints: [
                 new Assert\NotBlank(groups: ['estate', 'client', 'admin', 'create', 'update']),
                 new Assert\Length(max: 255, groups: ['estate', 'client', 'admin', 'create', 'update']),
-                new Assert\Type('string', groups: ['estate', 'client', 'admin', 'create', 'update'])
+                new Assert\Type('string', groups: ['estate', 'client', 'admin', 'create', 'update']),
             ],
             groups: ['estate', 'client', 'admin', 'create', 'update']
         )]
@@ -123,7 +120,7 @@ final readonly class AnnouncementQueryDto
         #[Assert\All(
             constraints: [
                 new Assert\Length(max: 255, groups: ['estate', 'client', 'admin', 'create', 'update']),
-                new Assert\Type('string', groups: ['estate', 'client', 'admin', 'create', 'update'])
+                new Assert\Type('string', groups: ['estate', 'client', 'admin', 'create', 'update']),
             ],
             groups: ['estate', 'client', 'admin', 'create', 'update']
         )]
@@ -132,7 +129,7 @@ final readonly class AnnouncementQueryDto
         #[Assert\All(
             constraints: [
                 new Assert\Length(max: 255, groups: ['estate', 'client', 'admin', 'create', 'update']),
-                new Assert\Type('string', groups: ['estate', 'client', 'admin', 'create', 'update'])
+                new Assert\Type('string', groups: ['estate', 'client', 'admin', 'create', 'update']),
             ],
             groups: ['estate', 'client', 'admin', 'create', 'update']
         )]
@@ -147,8 +144,9 @@ final readonly class AnnouncementQueryDto
         public int $page = 1,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[Assert\Positive(groups: ['estate', 'car', 'client', 'admin'])]
-        public int $perPage = Paginator::ITEMS_PER_PAGE
-    ) {}
+        public int $perPage = Paginator::ITEMS_PER_PAGE,
+    ) {
+    }
 
     public function toArray(): array
     {
@@ -171,7 +169,7 @@ final readonly class AnnouncementQueryDto
     #[Assert\Callback(groups: ['car', 'client', 'admin', 'create', 'update'])]
     public function validateManufacturingYear(ExecutionContextInterface $context): void
     {
-        if ($this->manufacturingYear === null) {
+        if (null === $this->manufacturingYear) {
             return;
         }
 

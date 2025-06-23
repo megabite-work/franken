@@ -6,9 +6,9 @@ namespace App\Action\Partner;
 
 use App\Dto\Partner\PartnerDto;
 use App\Dto\Partner\PartnerRequestDto;
+use App\Entity\Partner;
 use App\Entity\PartnerService;
 use App\Entity\Service;
-use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
@@ -17,14 +17,15 @@ final class CreatePartnerAction
     public function __construct(
         private EntityManagerInterface $em,
         private UserPasswordHasherInterface $passwordHasher,
-    ) {}
+    ) {
+    }
 
     public function __invoke(PartnerRequestDto $dto): PartnerDto
     {
-        $partner = new User();
-        $partner->setFirstName($dto->fullName)
-            ->setUsername($dto->username)
-            ->setPartnerIsActive($dto->isActive)
+        $partner = new Partner();
+        $partner->setFullName($dto->fullName)
+            ->setLogin($dto->login)
+            ->setActive($dto->isActive)
             ->setPassword($this->passwordHasher->hashPassword($partner, $dto->password));
         $this->em->persist($partner);
         $services = $this->em->getRepository(Service::class)->findBy(['id' => $dto->services]);

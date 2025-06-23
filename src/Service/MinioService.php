@@ -20,16 +20,16 @@ class MinioService
     {
         $this->s3Client = new S3Client([
             'version' => $minio['version'],
-            'region'  => $minio['region'],
+            'region' => $minio['region'],
             'endpoint' => $minio['endpoint'],
             'use_path_style_endpoint' => $minio['usePathStyleEndpoint'],
             'credentials' => [
-                'key'    => $minio['accessKey'],
+                'key' => $minio['accessKey'],
                 'secret' => $minio['secretKey'],
             ],
             'http' => [
-                'verify' => $minio['secure']
-            ]
+                'verify' => $minio['secure'],
+            ],
         ]);
 
         $this->bucketName = $minio['bucket'];
@@ -45,10 +45,11 @@ class MinioService
         try {
             $this->s3Client->putObject([
                 'Bucket' => $this->bucketName,
-                'Key'    => $fileName,
+                'Key' => $fileName,
                 'SourceFile' => $filePath,
-                'ACL'    => 'public-read',
+                'ACL' => 'public-read',
             ]);
+
             return true;
         } catch (AwsException $e) {
             return false;
@@ -57,14 +58,14 @@ class MinioService
 
     public function getFileUrl(string $fileName): string
     {
-        return $this->endpoint . '/' . $this->bucketName . '/' . $fileName;
+        return $this->endpoint.'/'.$this->bucketName.'/'.$fileName;
     }
 
     public function download(string $fileName): string
     {
         $result = $this->s3Client->getObject([
             'Bucket' => $this->bucketName,
-            'Key'    => $fileName,
+            'Key' => $fileName,
         ]);
 
         return (string) $result['Body'];
@@ -75,8 +76,9 @@ class MinioService
         try {
             $this->s3Client->deleteObject([
                 'Bucket' => $this->bucketName,
-                'Key'    => $fileName,
+                'Key' => $fileName,
             ]);
+
             return true;
         } catch (AwsException $e) {
             return false;
@@ -97,14 +99,14 @@ class MinioService
     public function upload($files): array
     {
         return array_map(function (UploadedFile $file) {
-            $fileName = uniqid() . '.' . $file->guessExtension();
+            $fileName = uniqid().'.'.$file->guessExtension();
             $filePath = $file->getPathname();
 
             if ($this->uploadFile($filePath, $fileName)) {
                 return $this->getFileUrl($fileName);
             }
 
-            return throw new ErrorException('File', 'File not uploaded: ' . $file->getClientOriginalName());
+            return throw new ErrorException('File', 'File not uploaded: '.$file->getClientOriginalName());
         }, $files);
     }
 }

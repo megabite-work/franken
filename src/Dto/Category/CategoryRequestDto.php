@@ -9,7 +9,7 @@ use App\Enum\AnnouncementType;
 use App\Validator\Exists;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Validator\Constraints as Assert;;
+use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class CategoryRequestDto
 {
@@ -33,5 +33,6 @@ final readonly class CategoryRequestDto
         #[Assert\Choice(callback: [AnnouncementType::class, 'values'])]
         #[OA\Property(type: 'string', enum: AnnouncementType::class)]
         public string $type,
-    ) {}
+    ) {
+    }
 }

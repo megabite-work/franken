@@ -10,7 +10,9 @@ use Doctrine\Persistence\ObjectManager;
 
 class RealEstateFixtures extends Fixture
 {
-    public function __construct(private EntityManagerInterface $em) {}
+    public function __construct(private EntityManagerInterface $em)
+    {
+    }
 
     public function load(ObjectManager $manager): void
     {
@@ -49,7 +51,7 @@ class RealEstateFixtures extends Fixture
                 'landArea' => null,
                 'extraLandArea' => 0,
                 'percentage' => 0,
-                'user' => 3,
+                'user' => 1,
             ],
             [
                 'cadastreCode' => '17:10:04:03:01:0324',
@@ -65,7 +67,7 @@ class RealEstateFixtures extends Fixture
                 'landArea' => 2040,
                 'extraLandArea' => 0,
                 'percentage' => 0,
-                'user' => 3,
+                'user' => 1,
             ],
         ];
     }

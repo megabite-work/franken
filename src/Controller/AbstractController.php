@@ -16,7 +16,9 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 abstract class AbstractController extends \Symfony\Bundle\FrameworkBundle\Controller\AbstractController
 {
-    public function __construct(private ValidatorInterface $validator) {}
+    public function __construct(private ValidatorInterface $validator)
+    {
+    }
 
     public function successResponse(object|array|null $data, int $status = Response::HTTP_OK): JsonResponse
     {
@@ -55,7 +57,7 @@ abstract class AbstractController extends \Symfony\Bundle\FrameworkBundle\Contro
     {
         $columns = is_array($payload) ? $payload : [$payload];
         $entities = is_array($entities) ? $entities : [$entities];
-        $fields = $field === null ? [null] : (is_array($field) ? $field : [$field]);
+        $fields = null === $field ? [null] : (is_array($field) ? $field : [$field]);
 
         foreach ($columns as $key => $column) {
             $violations = $this->validator->validate($column, new Exists($entities[$key], $fields[$key]));

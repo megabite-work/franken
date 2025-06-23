@@ -2,8 +2,6 @@
 
 namespace App\Entity;
 
-use App\Entity\Announcement;
-use App\Entity\AttributeCategoryService;
 use App\Enum\AnnouncementType;
 use App\Repository\CategoryRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -40,7 +38,7 @@ class Category
     #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'category')]
     private Collection $announcements;
 
-    #[ORM\OneToMany(targetEntity: AttributeCategoryService::class, mappedBy: "category")]
+    #[ORM\OneToMany(targetEntity: AttributeCategoryService::class, mappedBy: 'category')]
     private Collection $attributeCategoryServices;
 
     public function __construct()
@@ -67,7 +65,7 @@ class Category
         return $this;
     }
 
-    public function getParent(): ?static
+    public function getParent(): ?Category
     {
         return $this->parent;
     }

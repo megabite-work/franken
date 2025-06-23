@@ -14,11 +14,11 @@ use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/currency-rates", format: 'json')]
+#[Route(path: '/currency-rates', format: 'json')]
 #[OA\Tag(name: 'Currency Rates')]
 class CurrencyRateController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of currency rates',
         responses: [
@@ -34,7 +34,7 @@ class CurrencyRateController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: CurrencyRateDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),

@@ -15,7 +15,8 @@ class InitializeIdentificationAction
     public function __construct(
         private EntityManagerInterface $em,
         #[Autowire(param: 'clientSdk')] private array $clientSdk,
-    ) {}
+    ) {
+    }
 
     public function __invoke(string $ip): IdentificationDto
     {

@@ -17,11 +17,12 @@ final class FileDto
         public ?string $mimeType,
         public ?string $title,
         public ?string $subtype,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?File $entity): ?static
     {
-        return $entity 
+        return $entity
         ? new static(
             id: $entity->getId(),
             originalName: $entity->getOriginalName(),

@@ -12,7 +12,8 @@ final class GetAllOnboardingsAction
 {
     public function __construct(
         private OnboardingRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(): ListResponse
     {

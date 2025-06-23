@@ -15,7 +15,8 @@ final class CreatePaymentLinkAction
     public function __construct(
         private EntityManagerInterface $em,
         private PaymentFactory $paymentFactory,
-    ) {}
+    ) {
+    }
 
     public function __invoke(UserTransactionRequestDto $dto, User $user): string
     {

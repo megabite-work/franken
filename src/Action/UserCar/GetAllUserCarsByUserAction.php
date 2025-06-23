@@ -13,7 +13,8 @@ final class GetAllUserCarsByUserAction
 {
     public function __construct(
         private UserCarRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(User $user): ListResponse
     {

@@ -12,8 +12,9 @@ final class SetPincodeAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private UserRepository $repo
-    ) {}
+        private UserRepository $repo,
+    ) {
+    }
 
     public function __invoke(PincodeDto $dto): void
     {

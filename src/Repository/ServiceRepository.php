@@ -48,7 +48,7 @@ class ServiceRepository extends ServiceEntityRepository
             $qb->andWhere('s.type = :type')
                 ->setParameter('type', $dto->type);
         }
-        if ($dto->isActive !== null) {
+        if (null !== $dto->isActive) {
             $qb->andWhere('s.isActive = :isActive')
                 ->setParameter('isActive', $dto->isActive);
         }

@@ -29,7 +29,7 @@ class BannerRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, BannerQueryDto $dto): QueryBuilder
     {
-        if ($dto->isActive !== null) {
+        if (null !== $dto->isActive) {
             $qb->andWhere('s.isActive = :isActive')
                 ->setParameter('isActive', $dto->isActive);
         }

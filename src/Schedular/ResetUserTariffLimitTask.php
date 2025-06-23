@@ -11,8 +11,9 @@ use Symfony\Component\Scheduler\Attribute\AsCronTask;
 final class ResetUserTariffLimitTask
 {
     public function __construct(
-        private ResetUserTariffLimitAction $action
-    ) {}
+        private ResetUserTariffLimitAction $action,
+    ) {
+    }
 
     public function __invoke(): void
     {

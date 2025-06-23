@@ -10,8 +10,9 @@ use App\Repository\CategoryRepository;
 final class GetCategoryByIdAction
 {
     public function __construct(
-        private CategoryRepository $repo
-    ) {}
+        private CategoryRepository $repo,
+    ) {
+    }
 
     public function __invoke(int $id): CategoryDto
     {

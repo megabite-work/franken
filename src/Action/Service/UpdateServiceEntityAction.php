@@ -14,7 +14,8 @@ final class UpdateServiceEntityAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, ServiceRequestDto $dto): void
     {

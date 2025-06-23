@@ -21,5 +21,6 @@ final readonly class SuggestionRequestDto
         #[Assert\Length(max: 2000, groups: ['create'])]
         #[OA\Property(type: 'string', example: 'Your message here')]
         public ?string $message,
-    ) {}
+    ) {
+    }
 }

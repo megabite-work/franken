@@ -31,16 +31,16 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\NotBlank(groups: ['create'])]
         #[OA\Property(type: 'string', enum: DealType::class)]
         #[Assert\Choice(callback: [DealType::class, 'values'], groups: ['create'])]
-        public ?string $dealType = null,
+        public ?string $dealType,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Collection(fields: [
             CurrencyRate::UZS => [new Assert\PositiveOrZero(groups: ['create', 'update'])],
-            CurrencyRate::USD => [new Assert\PositiveOrZero(groups: ['create', 'update'])]
+            CurrencyRate::USD => [new Assert\PositiveOrZero(groups: ['create', 'update'])],
         ], groups: ['create', 'update'])]
         #[OA\Property(type: 'object', properties: [
             new OA\Property(property: CurrencyRate::UZS, type: 'number'),
-            new OA\Property(property: CurrencyRate::USD, type: 'number')
+            new OA\Property(property: CurrencyRate::USD, type: 'number'),
         ])]
         public array $price,
         #[Groups(['create', 'update'])]
@@ -65,10 +65,10 @@ final readonly class RealEstateAnnouncementRequestDto
                         'url' => new Assert\Required([
                             new Assert\NotBlank(groups: ['create', 'update']),
                             new Assert\Url(groups: ['create', 'update']),
-                            new Exists(File::class, field: 'path', groups: ['create', 'update'])
+                            new Exists(File::class, field: 'path', groups: ['create', 'update']),
                         ], groups: ['create', 'update']),
                         'title' => new Assert\Optional([
-                            new Assert\Length(max: 255, groups: ['create', 'update'])
+                            new Assert\Length(max: 255, groups: ['create', 'update']),
                         ], groups: ['create', 'update']),
                     ],
                     groups: ['create', 'update']
@@ -100,7 +100,7 @@ final readonly class RealEstateAnnouncementRequestDto
                             new Exists(File::class, field: 'path', groups: ['create', 'update']),
                         ], groups: ['create', 'update']),
                         'title' => new Assert\Optional([
-                            new Assert\Length(max: 255, groups: ['create', 'update'])
+                            new Assert\Length(max: 255, groups: ['create', 'update']),
                         ], groups: ['create', 'update']),
                     ],
                     groups: ['create', 'update']
@@ -113,15 +113,15 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\Collection(fields: [
             'region' => [
                 new Assert\NotBlank(groups: ['create', 'update']),
-                new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])
+                new Assert\Length(min: 5, max: 255, groups: ['create', 'update']),
             ],
             'district' => [
                 new Assert\NotBlank(groups: ['create', 'update']),
-                new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])
+                new Assert\Length(min: 5, max: 255, groups: ['create', 'update']),
             ],
             'street' => [
                 new Assert\NotBlank(groups: ['create', 'update']),
-                new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])
+                new Assert\Length(min: 5, max: 255, groups: ['create', 'update']),
             ],
             'home' => [new Assert\Length(max: 255, groups: ['create', 'update'])],
         ], groups: ['create', 'update'])]
@@ -138,12 +138,12 @@ final readonly class RealEstateAnnouncementRequestDto
             'longitude' => [
                 new Assert\NotBlank(groups: ['create', 'update']),
                 new Assert\Type(type: 'numeric', groups: ['create', 'update']),
-                new Assert\Range(min: -90, max: 90, groups: ['create', 'update'])
+                new Assert\Range(min: -90, max: 90, groups: ['create', 'update']),
             ],
             'latitude' => [
                 new Assert\NotBlank(groups: ['create', 'update']),
                 new Assert\Type(type: 'numeric', groups: ['create', 'update']),
-                new Assert\Range(min: -180, max: 180, groups: ['create', 'update'])
+                new Assert\Range(min: -180, max: 180, groups: ['create', 'update']),
             ],
         ], groups: ['create', 'update'])]
         #[OA\Property(type: 'object', properties: [
@@ -231,7 +231,7 @@ final readonly class RealEstateAnnouncementRequestDto
             type: 'array',
             items: new OA\Items(type: 'string'),
             description: 'Details',
-            example: ["1998-yil qurilgan", "Lift mavjud"]
+            example: ['1998-yil qurilgan', 'Lift mavjud']
         )]
         public ?array $details,
         #[Groups(['create', 'update'])]
@@ -263,7 +263,7 @@ final readonly class RealEstateAnnouncementRequestDto
             type: 'array',
             items: new OA\Items(type: 'string'),
             description: 'Additional facilities',
-            example: ["Shahsiy avtoturargoh", "Bolalar o'yingohi"]
+            example: ['Shahsiy avtoturargoh', "Bolalar o'yingohi"]
         )]
         public ?array $additionalFacility,
         #[Groups(['create', 'update'])]
@@ -335,7 +335,7 @@ final readonly class RealEstateAnnouncementRequestDto
             type: 'array',
             items: new OA\Items(type: 'string'),
             description: 'Building materials',
-            example: ['Keramika', "G'isht", "Gazoblok"]
+            example: ['Keramika', "G'isht", 'Gazoblok']
         )]
         public ?array $buildingMaterials,
         #[Groups(['create', 'update'])]
@@ -367,7 +367,7 @@ final readonly class RealEstateAnnouncementRequestDto
             type: 'array',
             items: new OA\Items(type: 'string'),
             description: 'Home details',
-            example: ["Torets", "Balkon", "Studiya"]
+            example: ['Torets', 'Balkon', 'Studiya']
         )]
         public ?array $homeDetails,
         #[Groups(['create', 'update'])]
@@ -383,7 +383,7 @@ final readonly class RealEstateAnnouncementRequestDto
             type: 'array',
             items: new OA\Items(type: 'string'),
             description: 'Home plan',
-            example: ["2 ta mehmonxona", "1 ta oshxona", "1 ta balkon", "1 ta torets"]
+            example: ['2 ta mehmonxona', '1 ta oshxona', '1 ta balkon', '1 ta torets']
         )]
         public ?array $homePlan,
         #[Groups(['create', 'update'])]
@@ -405,5 +405,6 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\Choice(choices: CurrencyRate::CURRENCY_TYPES, groups: ['create', 'update'])]
         public ?string $currency = CurrencyRate::UZS,
-    ) {}
+    ) {
+    }
 }

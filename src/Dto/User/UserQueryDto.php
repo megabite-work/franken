@@ -16,6 +16,7 @@ final readonly class UserQueryDto
         public int $page = 1,
         #[Groups(['admin'])]
         #[Assert\Positive(groups: ['admin'])]
-        public int $perPage = Paginator::ITEMS_PER_PAGE
-    ) {}
+        public int $perPage = Paginator::ITEMS_PER_PAGE,
+    ) {
+    }
 }

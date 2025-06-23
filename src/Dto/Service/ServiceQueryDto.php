@@ -18,5 +18,6 @@ final readonly class ServiceQueryDto
         #[Assert\Choice(choices: Service::TYPES)]
         public ?string $type = null,
         public ?bool $isActive = null,
-    ) {}
+    ) {
+    }
 }

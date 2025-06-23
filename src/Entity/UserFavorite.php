@@ -2,7 +2,6 @@
 
 namespace App\Entity;
 
-use App\Entity\Announcement;
 use App\Repository\UserFavoriteRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;

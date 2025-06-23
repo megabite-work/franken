@@ -2,11 +2,9 @@
 
 namespace App\Repository;
 
-use App\Dto\UserFavorite\UserFavoriteQueryDto;
 use App\Entity\User;
 use App\Entity\UserFavorite;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**

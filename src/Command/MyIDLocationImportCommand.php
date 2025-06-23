@@ -20,7 +20,7 @@ class MyIDLocationImportCommand extends Command
     public function __construct(
         private EntityManagerInterface $em,
         private GetLocationByCodeAction $getLocationByCodeAction,
-        private CreateLocationAction $createLocationAction
+        private CreateLocationAction $createLocationAction,
     ) {
         parent::__construct();
     }
@@ -83,7 +83,7 @@ class MyIDLocationImportCommand extends Command
 
             \fclose($handle);
         }
-        $output->writeln('Locations imported. How many: ' . $row);
+        $output->writeln('Locations imported. How many: '.$row);
 
         return Command::SUCCESS;
     }

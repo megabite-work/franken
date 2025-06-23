@@ -6,7 +6,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/tariffs", name: 'tariff_')]
+#[Route(path: '/tariffs', name: 'tariff_')]
 class TariffController extends AbstractController
 {
     #[Route('', name: 'list', methods: ['GET'])]

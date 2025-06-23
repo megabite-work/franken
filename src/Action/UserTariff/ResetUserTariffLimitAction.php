@@ -10,7 +10,8 @@ final class ResetUserTariffLimitAction
 {
     public function __construct(
         private UserTariffRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke()
     {

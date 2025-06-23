@@ -13,7 +13,8 @@ final class GetAllServiceRequestsAction
 {
     public function __construct(
         private ServiceRequestRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(ServiceRequestQueryDto $dto): ListResponse
     {

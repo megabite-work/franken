@@ -15,11 +15,11 @@ use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/user-cars", format: 'json')]
+#[Route(path: '/user-cars', format: 'json')]
 #[OA\Tag(name: 'User Car')]
 class UserCarController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of user cars',
         responses: [
@@ -35,7 +35,7 @@ class UserCarController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: UserCarDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -48,11 +48,12 @@ class UserCarController extends AbstractController
             ),
         ]
     )]
-    public function list(GetAllUserCarsByUserAction $action): JsonResponse {
+    public function list(GetAllUserCarsByUserAction $action): JsonResponse
+    {
         return $this->indexResponse($action($this->getUser()));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get user car',
         responses: [
@@ -66,7 +67,7 @@ class UserCarController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: UserCarDto::class),
-                        )
+                        ),
                     ]
                 )
             ),

@@ -19,7 +19,8 @@ final class ViewAnnouncementContactAction
     public function __construct(
         private EntityManagerInterface $em,
         private CheckUserTariffUsedAndDecrement $checkUserTariffUsedAndDecrement,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, User|string $user, ?bool $fromBalance = false): void
     {

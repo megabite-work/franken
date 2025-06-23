@@ -31,16 +31,16 @@ final readonly class UserCarAnnouncementRequestDto
         #[Assert\NotBlank(groups: ['create'])]
         #[OA\Property(type: 'string', enum: DealType::class)]
         #[Assert\Choice(callback: [DealType::class, 'values'], groups: ['create'])]
-        public ?string $dealType = null,
+        public ?string $dealType,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Collection(fields: [
             CurrencyRate::UZS => [new Assert\PositiveOrZero(groups: ['create', 'update'])],
-            CurrencyRate::USD => [new Assert\PositiveOrZero(groups: ['create', 'update'])]
+            CurrencyRate::USD => [new Assert\PositiveOrZero(groups: ['create', 'update'])],
         ], groups: ['create', 'update'])]
         #[OA\Property(type: 'object', properties: [
             new OA\Property(property: CurrencyRate::UZS, type: 'number'),
-            new OA\Property(property: CurrencyRate::USD, type: 'number')
+            new OA\Property(property: CurrencyRate::USD, type: 'number'),
         ])]
         public array $price,
         #[Groups(['create', 'update'])]
@@ -48,15 +48,15 @@ final readonly class UserCarAnnouncementRequestDto
         #[Assert\Collection(fields: [
             'region' => [
                 new Assert\NotBlank(groups: ['create', 'update']),
-                new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])
+                new Assert\Length(min: 5, max: 255, groups: ['create', 'update']),
             ],
             'district' => [
                 new Assert\NotBlank(groups: ['create', 'update']),
-                new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])
+                new Assert\Length(min: 5, max: 255, groups: ['create', 'update']),
             ],
             'street' => [
                 new Assert\NotBlank(groups: ['create', 'update']),
-                new Assert\Length(min: 5, max: 255, groups: ['create', 'update'])
+                new Assert\Length(min: 5, max: 255, groups: ['create', 'update']),
             ],
             'home' => [new Assert\Length(max: 255, groups: ['create', 'update'])],
         ], groups: ['create', 'update'])]
@@ -73,12 +73,12 @@ final readonly class UserCarAnnouncementRequestDto
             'longitude' => [
                 new Assert\NotBlank(groups: ['create', 'update']),
                 new Assert\Type(type: 'numeric', groups: ['create', 'update']),
-                new Assert\Range(min: -90, max: 90, groups: ['create', 'update'])
+                new Assert\Range(min: -90, max: 90, groups: ['create', 'update']),
             ],
             'latitude' => [
                 new Assert\NotBlank(groups: ['create', 'update']),
                 new Assert\Type(type: 'numeric', groups: ['create', 'update']),
-                new Assert\Range(min: -180, max: 180, groups: ['create', 'update'])
+                new Assert\Range(min: -180, max: 180, groups: ['create', 'update']),
             ],
         ], groups: ['create', 'update'])]
         #[OA\Property(type: 'object', properties: [
@@ -120,10 +120,10 @@ final readonly class UserCarAnnouncementRequestDto
                         'url' => new Assert\Required([
                             new Assert\NotBlank(groups: ['create', 'update']),
                             new Assert\Url(groups: ['create', 'update']),
-                            new Exists(File::class, field: 'path', groups: ['create', 'update'])
+                            new Exists(File::class, field: 'path', groups: ['create', 'update']),
                         ], groups: ['create', 'update']),
                         'title' => new Assert\Optional([
-                            new Assert\Length(max: 255, groups: ['create', 'update'])
+                            new Assert\Length(max: 255, groups: ['create', 'update']),
                         ], groups: ['create', 'update']),
                     ],
                     groups: ['create', 'update']
@@ -155,7 +155,7 @@ final readonly class UserCarAnnouncementRequestDto
                             new Exists(File::class, field: 'path', groups: ['create', 'update']),
                         ], groups: ['create', 'update']),
                         'title' => new Assert\Optional([
-                            new Assert\Length(max: 255, groups: ['create', 'update'])
+                            new Assert\Length(max: 255, groups: ['create', 'update']),
                         ], groups: ['create', 'update']),
                     ],
                     groups: ['create', 'update']
@@ -248,5 +248,6 @@ final readonly class UserCarAnnouncementRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\Choice(choices: CurrencyRate::CURRENCY_TYPES, groups: ['create', 'update'])]
         public ?string $currency = CurrencyRate::UZS,
-    ) {}
+    ) {
+    }
 }

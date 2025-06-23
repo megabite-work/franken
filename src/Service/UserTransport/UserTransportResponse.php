@@ -4,7 +4,6 @@ namespace App\Service\UserTransport;
 
 use App\Dto\UserCar\UserCarYhxbbDto;
 
-
 final readonly class UserTransportResponse
 {
     /**
@@ -12,5 +11,6 @@ final readonly class UserTransportResponse
      */
     public function __construct(
         public array $userCars = [],
-    ) {}
+    ) {
+    }
 }

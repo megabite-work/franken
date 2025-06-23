@@ -12,5 +12,6 @@ final readonly class MessageQueryDto
         #[Assert\NotBlank(allowNull: true)]
         #[Assert\Length(max: 255)]
         public ?string $title = null,
-    ) {}
+    ) {
+    }
 }

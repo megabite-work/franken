@@ -23,7 +23,8 @@ final readonly class CategoryDealTypeDto
         public ?bool $isActive = null,
         #[OA\Property(type: 'integer', example: 5)]
         public ?int $announcementCount = null,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?CategoryDealType $entity): ?static
     {
@@ -41,7 +42,7 @@ final readonly class CategoryDealTypeDto
     public static function fromEntities(array $entities = []): array
     {
         return array_map(
-            fn(CategoryDealType $entity) => static::fromEntity($entity),
+            fn (CategoryDealType $entity) => static::fromEntity($entity),
             $entities
         );
     }

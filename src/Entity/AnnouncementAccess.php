@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Entity\Announcement;
 use App\Repository\AnnouncementAccessRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
@@ -19,15 +18,15 @@ class AnnouncementAccess
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: "announcementAccesses")]
-    #[ORM\JoinColumn(nullable: false, onDelete: "CASCADE")]
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'announcementAccesses')]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?User $user = null;
 
-    #[ORM\ManyToOne(targetEntity: Announcement::class, inversedBy: "announcementAccesses")]
+    #[ORM\ManyToOne(targetEntity: Announcement::class, inversedBy: 'announcementAccesses')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Announcement $announcement = null;
 
-    #[ORM\Column(type: "datetime_immutable")]
+    #[ORM\Column(type: 'datetime_immutable')]
     private \DateTimeImmutable $startedAt;
 
     #[ORM\Column(length: 255, nullable: true)]

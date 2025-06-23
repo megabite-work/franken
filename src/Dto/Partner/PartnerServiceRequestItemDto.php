@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\Partner;
 
+use App\Dto\Staff\StaffDto;
 use App\Dto\User\UserDto;
 use App\Entity\ServiceRequestItem;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -22,7 +23,7 @@ final readonly class PartnerServiceRequestItemDto
         public ?string $object,
         #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
         public ?object $user,
-        #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
+        #[OA\Property(type: 'object', ref: new Model(type: StaffDto::class))]
         public ?object $moderator,
         #[OA\Property(type: 'string', enum: ServiceRequestItem::STATUSES, example: ServiceRequestItem::STATUS_IN_PROGRESS)]
         public ?string $status,
@@ -48,7 +49,8 @@ final readonly class PartnerServiceRequestItemDto
         public ?\DateTimeInterface $payedAt,
         #[OA\Property(type: 'float', example: 100)]
         public ?float $commission = 0,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?ServiceRequestItem $entity): ?static
     {
@@ -59,7 +61,7 @@ final readonly class PartnerServiceRequestItemDto
                 serviceTitle: $entity->getServiceTitle(),
                 object: $entity->getServiceRequest()->getObject(),
                 user: UserDto::fromEntity($entity->getServiceRequest()->getUser()),
-                moderator: UserDto::fromEntity($entity->getServiceRequest()->getModerator()),
+                moderator: StaffDto::forAnnouncement($entity->getServiceRequest()->getModerator()),
                 status: $entity->getStatus(),
                 message: $entity->getMessage(),
                 price: $entity->getPrice(),
@@ -71,7 +73,7 @@ final readonly class PartnerServiceRequestItemDto
                 startedAt: $entity->getStartedAt(),
                 endedAt: $entity->getEndedAt(),
                 payedAt: $entity->getPayedAt(),
-                commission: $entity->getPartner()->getPartnerCommission(),
+                commission: $entity->getPartner()->getCommission(),
             )
             : null;
     }

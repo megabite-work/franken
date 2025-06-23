@@ -21,7 +21,7 @@ class UserActivityRepository extends ServiceEntityRepository
     {
         $start = (new \DateTimeImmutable())->setTime(0, 0, 0);
         $end = (new \DateTimeImmutable())->setTime(23, 59, 59);
-        
+
         return $this->createQueryBuilder('uda')
             ->where('uda.user = :user')
             ->andWhere('uda.createdAt BETWEEN :start AND :end')

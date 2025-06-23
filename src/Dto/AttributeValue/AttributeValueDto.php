@@ -18,7 +18,8 @@ final readonly class AttributeValueDto
         public ?array $title = null,
         #[OA\Property(type: 'object', ref: new Model(type: AttributeDto::class))]
         public ?object $attribute = null,
-    ) {}
+    ) {
+    }
 
     public static function fromEntityFull(?AttributeValue $entity): ?static
     {
@@ -44,7 +45,7 @@ final readonly class AttributeValueDto
     public static function fromEntities(array $entities = []): array
     {
         return array_map(
-            fn(AttributeValue $entity) => static::fromEntity($entity),
+            fn (AttributeValue $entity) => static::fromEntity($entity),
             $entities
         );
     }

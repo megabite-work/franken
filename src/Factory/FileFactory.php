@@ -27,7 +27,7 @@ final class FileFactory extends PersistentProxyObjectFactory
         $filename = sprintf('%s.mp4', uniqid());
 
         return $this->with([
-            'originalName' => self::faker()->word() . '.mp4',
+            'originalName' => self::faker()->word().'.mp4',
             'fileName' => $filename,
             'mimeType' => 'video/mp4',
             'targetClass' => $targetClass,
@@ -40,7 +40,7 @@ final class FileFactory extends PersistentProxyObjectFactory
         $filename = \sprintf('%s.png', uniqid());
 
         return [
-            'originalName' => self::faker()->word() . '.png',
+            'originalName' => self::faker()->word().'.png',
             'fileName' => $filename,
             'path' => self::faker()->imageUrl(640, 480, 'business'),
             'size' => self::faker()->numberBetween(100_000, 2_000_000),

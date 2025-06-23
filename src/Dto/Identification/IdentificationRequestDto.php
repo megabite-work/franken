@@ -22,5 +22,6 @@ final readonly class IdentificationRequestDto
         #[Assert\NotBlank(groups: ['identification'])]
         #[OA\Property(type: 'string', example: 'code')]
         public string $code,
-    ) {}
+    ) {
+    }
 }

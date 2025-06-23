@@ -17,7 +17,8 @@ final class BuyTariffAction
         private EntityManagerInterface $em,
         private TariffRepository $repo,
         private CreateAndPersistUserTariffAction $createAndPersistUserTariffAction,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, User $user): void
     {

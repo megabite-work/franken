@@ -14,7 +14,8 @@ final class CreateBannerAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(BannerRequestDto $dto): BannerDto
     {

@@ -14,7 +14,8 @@ final readonly class MainPageDto
         public ?array $estate,
         #[OA\Property(type: 'object', example: ['category_id' => 7, 'sale' => ['count' => 2, 'is_active' => true], 'rent' => ['count' => 0, 'is_active' => false]])]
         public ?array $car,
-    ) {}
+    ) {
+    }
 
     public static function fromArray(array $data): ?static
     {

@@ -15,14 +15,15 @@ final class CreateManyAttributesAction
     public function __construct(
         private CreateAttributeAction $createAttributeAction,
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(array $dtos): array
     {
         try {
             $this->em->beginTransaction();
             $attributes = array_map(
-                fn(AttributeRequestDto $dto) => ($this->createAttributeAction)($dto),
+                fn (AttributeRequestDto $dto) => ($this->createAttributeAction)($dto),
                 $dtos
             );
             $this->em->flush();
@@ -35,7 +36,7 @@ final class CreateManyAttributesAction
         $result = [];
         /** @var Attribute $attribute */
         foreach ($attributes as $attribute) {
-            $attribute->setKey('key_' . $attribute->getId());
+            $attribute->setKey('key_'.$attribute->getId());
             $result[] = AttributeDto::fromEntity($attribute);
         }
 

@@ -11,7 +11,8 @@ final class GetUserTransactionByIdAction
 {
     public function __construct(
         private UserTransactionRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id): UserTransactionDto
     {

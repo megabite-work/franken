@@ -17,7 +17,7 @@ class ErrorException extends \RuntimeException
             [
                 'path' => $this->path,
                 'error' => $this->message,
-            ]
+            ],
         ];
     }
 
@@ -29,7 +29,7 @@ class ErrorException extends \RuntimeException
                 'error' => $this->message,
                 'file' => $this->file,
                 'line' => $this->line,
-            ]
+            ],
         ];
     }
 }

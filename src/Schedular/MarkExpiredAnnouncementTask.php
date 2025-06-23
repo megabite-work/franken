@@ -11,8 +11,9 @@ use Symfony\Component\Scheduler\Attribute\AsCronTask;
 final class MarkExpiredAnnouncementTask
 {
     public function __construct(
-        private MarkExpiredAnnouncementAction $markExpiredAnnouncementAction
-    ) {}
+        private MarkExpiredAnnouncementAction $markExpiredAnnouncementAction,
+    ) {
+    }
 
     public function __invoke()
     {

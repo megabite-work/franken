@@ -12,8 +12,9 @@ use App\Repository\UserDeviceRepository;
 final class GetAllUserDevicesAction
 {
     public function __construct(
-        private UserDeviceRepository $repo
-    ) {}
+        private UserDeviceRepository $repo,
+    ) {
+    }
 
     public function __invoke(UserDeviceQueryDto $dto): ListResponse
     {

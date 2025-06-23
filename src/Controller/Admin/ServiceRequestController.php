@@ -24,11 +24,11 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/service-requests", format: 'json')]
+#[Route(path: '/service-requests', format: 'json')]
 #[OA\Tag(name: 'Admin Service Request')]
 class ServiceRequestController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of service requests',
         responses: [
@@ -44,7 +44,7 @@ class ServiceRequestController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: ServiceRequestDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -62,7 +62,7 @@ class ServiceRequestController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get Service Request',
         responses: [
@@ -76,7 +76,7 @@ class ServiceRequestController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: ServiceRequestDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -96,14 +96,14 @@ class ServiceRequestController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "", methods: ["POST"])]
+    #[Route(path: '', methods: ['POST'])]
     #[OA\Post(
         summary: 'Create Service Request',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: ServiceRequestDto::class, groups: ['create'])
             ),
-            description: "Service request data.",
+            description: 'Service request data.',
             required: true
         ),
         responses: [
@@ -117,7 +117,7 @@ class ServiceRequestController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: ServiceRequestDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -135,19 +135,19 @@ class ServiceRequestController extends AbstractController
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
         )] ServiceRequestDto $dto,
-        CreateServiceRequestAction $action
+        CreateServiceRequestAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto, $this->getUser()), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/{service_request_item_id<\d+>}", methods: ["PATCH"])]
+    #[Route(path: "/{service_request_item_id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update Service Request',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: ServiceRequestItemUpdateDto::class, groups: ['update'])
             ),
-            description: "Service request item data.",
+            description: 'Service request item data.',
             required: true
         ),
         responses: [
@@ -171,7 +171,7 @@ class ServiceRequestController extends AbstractController
         )]
         ServiceRequestItemUpdateDto $dto,
         int $serviceRequestItemId,
-        UpdateServiceRequestItemAction $action
+        UpdateServiceRequestItemAction $action,
     ): JsonResponse {
         $this->existsValidate($serviceRequestItemId, ServiceRequestItem::class);
         $action($serviceRequestItemId, $dto, $this->getUser());
@@ -179,7 +179,7 @@ class ServiceRequestController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete Service Request',
         responses: [

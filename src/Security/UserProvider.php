@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Security;
 
+use App\Entity\AbstractUser;
+use App\Entity\Partner;
+use App\Entity\Staff;
 use App\Entity\User;
-use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
@@ -16,15 +18,28 @@ use Symfony\Component\Security\Core\User\UserProviderInterface;
 
 class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
 {
+    /**
+     * @param \App\Enum\UserRole[] $allowedRoles
+     */
     public function __construct(
         private EntityManagerInterface $em,
-        private UserRepository $userRepository,
         private array $allowedRoles = [],
-    ) {}
+    ) {
+    }
 
     public function loadUserByIdentifier(string $identifier): UserInterface
     {
-        $user = $this->userRepository->loadUserByIdentifier($identifier);
+        $user = null;
+
+        foreach ([User::class, Staff::class, Partner::class] as $class) {
+            $repo = $this->em->getRepository($class);
+            $user = $repo->loadUserByIdentifier($identifier);
+
+            if (null !== $user) {
+                break;
+            }
+        }
+
         $this->checkUserRole($identifier, $user);
 
         return $user;
@@ -32,7 +47,7 @@ class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
 
     public function refreshUser(UserInterface $user): UserInterface
     {
-        if (!$user instanceof User) {
+        if (!$user instanceof AbstractUser) {
             throw new UnsupportedUserException(sprintf('Invalid user class "%s".', get_class($user)));
         }
 
@@ -41,17 +56,17 @@ class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
 
     public function supportsClass(string $class): bool
     {
-        return User::class === $class || is_subclass_of($class, User::class);
+        return AbstractUser::class === $class || is_subclass_of($class, AbstractUser::class);
     }
 
     public function upgradePassword(PasswordAuthenticatedUserInterface $user, string $newHashedPassword): void
     {
-        /** @var User $user */
+        /* @var AbstractUser $user */
         $user->setPassword($newHashedPassword);
         $this->em->flush();
     }
 
-    private function checkUserRole(string $identifier, ?User $user): void
+    private function checkUserRole(string $identifier, ?AbstractUser $user): void
     {
         if (null === $user) {
             $e = new UserNotFoundException('Invalid credentials.', 404);

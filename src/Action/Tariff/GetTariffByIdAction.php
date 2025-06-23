@@ -11,7 +11,8 @@ final class GetTariffByIdAction
 {
     public function __construct(
         private TariffRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id): TariffDto
     {

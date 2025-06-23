@@ -9,9 +9,9 @@ use Doctrine\ORM\Query\TokenType;
 
 class JsonbIlike extends FunctionNode
 {
-    public $jsonField = null;
-    public $key = null;
-    public $search = null;
+    public $jsonField;
+    public $key;
+    public $search;
 
     public function parse(Parser $parser): void
     {

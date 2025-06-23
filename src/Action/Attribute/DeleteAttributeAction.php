@@ -11,7 +11,8 @@ final class DeleteAttributeAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id): void
     {

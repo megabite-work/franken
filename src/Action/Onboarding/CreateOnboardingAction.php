@@ -14,7 +14,8 @@ final class CreateOnboardingAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(OnboardingRequestDto $dto): OnboardingDto
     {

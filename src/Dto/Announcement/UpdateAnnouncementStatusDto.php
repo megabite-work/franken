@@ -21,11 +21,11 @@ final readonly class UpdateAnnouncementStatusDto
             Announcement::STATUS_SENT_TO_MODERATION,
             Announcement::STATUS_ACTIVE,
             Announcement::STATUS_NOT_ACTIVE,
-            Announcement::STATUS_DELETED
+            Announcement::STATUS_DELETED,
         ], groups: ['client'])]
         #[Assert\Choice(choices: [
             Announcement::STATUS_ACCEPTED,
-            Announcement::STATUS_REJECTED
+            Announcement::STATUS_REJECTED,
         ], groups: ['admin'])]
         #[OA\Property(
             type: 'string',
@@ -36,9 +36,9 @@ final readonly class UpdateAnnouncementStatusDto
         #[Groups(['client'])]
         #[Assert\NotBlank(allowNull: true, groups: ['client'])]
         #[Assert\When(
-            expression: 'this.status === ' . Announcement::STATUS_SENT_TO_MODERATION,
+            expression: 'this.status === '.Announcement::STATUS_SENT_TO_MODERATION,
             constraints: [
-                new Assert\All(new Exists(Tariff::class, groups: ['client']), groups: ['client'])
+                new Assert\All(new Exists(Tariff::class, groups: ['client']), groups: ['client']),
             ],
             groups: ['client']
         )]
@@ -49,5 +49,6 @@ final readonly class UpdateAnnouncementStatusDto
         #[Assert\Length(min: 3, max: 255, groups: ['admin'])]
         #[OA\Property(type: 'string', example: 'Error message')]
         public ?string $message = null,
-    ) {}
+    ) {
+    }
 }

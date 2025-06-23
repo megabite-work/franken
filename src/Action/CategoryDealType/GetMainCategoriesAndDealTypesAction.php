@@ -17,14 +17,15 @@ final class GetMainCategoriesAndDealTypesAction
 {
     public function __construct(
         private CategoryDealTypeRepository $repo,
-        private EntityManagerInterface $em
-    ) {}
+        private EntityManagerInterface $em,
+    ) {
+    }
 
     public function __invoke(): MainPageDto
     {
         $categoryDealTypes = $this->repo->findWithMainCategories();
         $data = [];
-        
+
         /** @var CategoryDealType $categoryDealType */
         foreach ($categoryDealTypes as $categoryDealType) {
             $count = 0;
@@ -32,11 +33,11 @@ final class GetMainCategoriesAndDealTypesAction
             $dealType = $categoryDealType->getDealType();
 
             if ($categoryDealType->isActive()) {
-                $discriminator = $categoryType === AnnouncementType::CAR ? UserCarAnnouncement::class : RealEstateAnnouncement::class;
+                $discriminator = AnnouncementType::CAR === $categoryType ? UserCarAnnouncement::class : RealEstateAnnouncement::class;
                 $announcementRepo = $this->em->getRepository(Announcement::class);
                 $count = $announcementRepo->getCountByDealType($dealType, $discriminator);
             }
-            
+
             if (!isset($data[$categoryType->value])) {
                 $data[$categoryType->value] = ['category_id' => $categoryDealType->getCategory()->getId()];
             }

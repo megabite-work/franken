@@ -12,8 +12,9 @@ use App\Repository\AttributeValueRepository;
 final class GetAllAttributeValuesAction
 {
     public function __construct(
-        private AttributeValueRepository $attributeValueRepository
-    ) {}
+        private AttributeValueRepository $attributeValueRepository,
+    ) {
+    }
 
     public function __invoke(AttributeValueQueryDto $dto): ListResponse
     {

@@ -12,14 +12,15 @@ final class GetAllCurrencyRatesAction
 {
     public function __construct(
         private CurrencyRateRepository $repo,
-        private UpsertCurrencyRateAction $upsertCurrencyRateAction
-    ) {}
+        private UpsertCurrencyRateAction $upsertCurrencyRateAction,
+    ) {
+    }
 
     public function __invoke(): ListResponse
     {
         $data = $this->repo->findAll();
 
-        if ($data === []) {
+        if ([] === $data) {
             ($this->upsertCurrencyRateAction)();
             $data = $this->repo->findAll();
         }

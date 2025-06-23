@@ -17,8 +17,9 @@ final class UpdateRealEstateAnnouncementAction
         private EntityManagerInterface $em,
         private AnnouncementRepository $repo,
         private ConvertAnnouncementPriceAction $convertAnnouncementPriceAction,
-        private AssignFileToTargetAction $assignFileToTargetAction
-    ) {}
+        private AssignFileToTargetAction $assignFileToTargetAction,
+    ) {
+    }
 
     public function __invoke(int $id, RealEstateAnnouncementRequestDto $dto): void
     {

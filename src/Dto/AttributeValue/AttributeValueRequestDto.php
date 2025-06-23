@@ -7,9 +7,8 @@ namespace App\Dto\AttributeValue;
 use App\Entity\Attribute;
 use App\Validator\Exists;
 use OpenApi\Attributes as OA;
-
 use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Validator\Constraints as Assert;;
+use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class AttributeValueRequestDto
 {
@@ -28,5 +27,6 @@ final readonly class AttributeValueRequestDto
         )]
         #[OA\Property(type: 'object', example: ['uz' => 'nomlanishi', 'ru' => 'название', 'uzc' => 'title'])]
         public array $title,
-    ) {}
+    ) {
+    }
 }

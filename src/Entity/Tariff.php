@@ -2,7 +2,6 @@
 
 namespace App\Entity;
 
-use App\Entity\UserTransaction;
 use App\Repository\TariffRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -53,13 +52,13 @@ class Tariff
     #[ORM\Column(nullable: true)]
     private ?string $billingCycle = null;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $expiresAt = null;
 
     #[ORM\Column]
     private ?bool $isActive = true;
 
-    #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: "tariff")]
+    #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: 'tariff')]
     private Collection $transactions;
 
     public function __construct()

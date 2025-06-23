@@ -32,7 +32,7 @@ class UserCar
         '10' => 'Грузопассажирский',
         '11' => 'Полуприцеп',
     ];
-    
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -213,7 +213,7 @@ class UserCar
 
         return $this;
     }
-    
+
     public function getUser(): ?User
     {
         return $this->user;

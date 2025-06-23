@@ -46,7 +46,7 @@ class ServiceRequestItem
     #[ORM\Column]
     private string $status = self::STATUS_PENDING;
 
-    #[ORM\Column(type: "text", nullable: true)]
+    #[ORM\Column(type: 'text', nullable: true)]
     private ?string $message = null;
 
     #[ORM\Column(nullable: true)]
@@ -55,26 +55,26 @@ class ServiceRequestItem
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $priceOption = null;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $acceptedAt = null;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $cancelledAt = null;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $rejectedAt = null;
-    
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $startedAt = null;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $endedAt = null;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $payedAt = null;
 
-    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'serviceRequestItems')]
-    private ?User $partner = null;
+    #[ORM\ManyToOne(targetEntity: Partner::class, inversedBy: 'serviceRequestItems')]
+    private ?Partner $partner = null;
 
     public function getId(): ?int
     {
@@ -227,12 +227,12 @@ class ServiceRequestItem
         return $this->getService()?->getTitle();
     }
 
-    public function getPartner(): ?User
+    public function getPartner(): ?Partner
     {
         return $this->partner;
     }
 
-    public function setPartner(?User $partner): self
+    public function setPartner(?Partner $partner): self
     {
         $this->partner = $partner;
 
@@ -249,5 +249,26 @@ class ServiceRequestItem
         $this->rejectedAt = $rejectedAt;
 
         return $this;
+    }
+
+    public function isAccepted(): bool
+    {
+        return self::STATUS_ACCEPTED === $this->status;
+    }
+
+    public function isRejected(): bool
+    {
+        return self::STATUS_REJECTED === $this->status;
+    }
+
+    public function getModerationTime(): int
+    {
+        if (!$this->acceptedAt || !$this->rejectedAt) {
+            return 0;
+        }
+
+        $start = $this->acceptedAt ?: ($this->rejectedAt ?: $this->createdAt);
+
+        return $start->getTimestamp() - $this->createdAt->getTimestamp();
     }
 }

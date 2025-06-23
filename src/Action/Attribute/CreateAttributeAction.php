@@ -16,7 +16,8 @@ final class CreateAttributeAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(AttributeRequestDto $dto): Attribute
     {

@@ -11,5 +11,6 @@ final class PaymeResponseDto
         public ?int $id = null,
         public ?array $result = null,
         public ?array $error = null,
-    ) {}
+    ) {
+    }
 }

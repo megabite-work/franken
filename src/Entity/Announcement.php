@@ -2,9 +2,6 @@
 
 namespace App\Entity;
 
-use App\Entity\RealEstateAnnouncement;
-use App\Entity\UserCarAnnouncement;
-use App\Entity\UserTransaction;
 use App\Enum\AnnouncementType;
 use App\Enum\DealType;
 use App\Repository\AnnouncementRepository;
@@ -89,22 +86,22 @@ abstract class Announcement
     #[ORM\Column(type: 'text', nullable: true)]
     protected ?string $message = null;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     protected ?\DateTimeImmutable $sendModerationAt = null;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     protected ?\DateTimeImmutable $expiredAt = null;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     protected ?\DateTimeImmutable $topExpiredAt = null;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     protected ?\DateTimeImmutable $stoppedAt = null;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     protected ?\DateTimeImmutable $payedAt = null;
 
-    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     protected ?\DateTimeImmutable $acceptedAt = null;
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'announcements')]
@@ -118,8 +115,8 @@ abstract class Announcement
     #[ORM\Column(enumType: DealType::class)]
     private DealType $dealType;
 
-    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'checkedAnnouncements')]
-    protected ?User $moderator = null;
+    #[ORM\OneToMany(targetEntity: ModerationHistory::class, mappedBy: 'announcement')]
+    protected ?Collection $moderationHistories = null;
 
     #[ORM\OneToMany(targetEntity: AnnouncementHistory::class, mappedBy: 'announcement', orphanRemoval: true, cascade: ['remove'])]
     protected Collection $histories;
@@ -130,7 +127,7 @@ abstract class Announcement
     #[ORM\OneToMany(targetEntity: UserFavorite::class, mappedBy: 'announcement', orphanRemoval: true, cascade: ['remove'])]
     private Collection $favorites;
 
-    #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: "announcement")]
+    #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: 'announcement')]
     private Collection $transactions;
 
     protected bool $isFavorite = false;
@@ -142,6 +139,7 @@ abstract class Announcement
         $this->announcementAccesses = new ArrayCollection();
         $this->favorites = new ArrayCollection();
         $this->transactions = new ArrayCollection();
+        $this->moderationHistories = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -230,7 +228,7 @@ abstract class Announcement
 
     public function setStatus(?string $status): static
     {
-        $this->status = $status === self::STATUS_ACCEPTED && $this->acceptedAt !== null
+        $this->status = self::STATUS_ACCEPTED === $status && null !== $this->acceptedAt
             ? self::STATUS_ACTIVE
             : $status;
 
@@ -292,19 +290,7 @@ abstract class Announcement
 
     public function setSlug(DealType $dealType, ?string $key): static
     {
-        $this->slug = $key . $dealType->getSlugKey() . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
-
-        return $this;
-    }
-
-    public function getModerator(): ?User
-    {
-        return $this->moderator;
-    }
-
-    public function setModerator(?User $moderator): static
-    {
-        $this->moderator = $moderator;
+        $this->slug = $key.$dealType->getSlugKey().'-'.date('y').substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
 
         return $this;
     }
@@ -454,14 +440,14 @@ abstract class Announcement
     public function incrementView(?User $user = null): static
     {
         if (
-            $user instanceof User &&
-            ($user->getId() === $this->getUser()->getId() ||
-                \in_array("ROLE_ADMIN", $user->getRoles(), true))
+            $user instanceof User
+            && ($user->getId() === $this->getUser()->getId()
+                || \in_array('ROLE_ADMIN', $user->getRoles(), true))
         ) {
             return $this;
         }
 
-        $this->views += 1;
+        ++$this->views;
 
         return $this;
     }
@@ -514,5 +500,18 @@ abstract class Announcement
         $this->dealType = $dealType;
 
         return $this;
+    }
+
+    public function getModerationHistories(): ?Collection
+    {
+        return $this->moderationHistories;
+    }
+
+    public function getModerator(): ?Staff
+    {
+        return $this
+            ->getModerationHistories()
+            ->last()
+            ?->getModerator();
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types= 1);
+declare(strict_types=1);
 
 namespace App\Service\Payment;
 
@@ -11,5 +11,6 @@ interface PaymentInterface
     public const PROVIDERS = [self::CLICK, self::PAYME];
     public const CLICK = 'click';
     public const PAYME = 'payme';
+
     public function getPaymentLink(UserTransaction $userTransaction): string;
 }

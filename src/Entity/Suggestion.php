@@ -22,7 +22,7 @@ class Suggestion
     #[ORM\Column(nullable: true)]
     private ?string $phone = null;
 
-    #[ORM\Column(type: "text")]
+    #[ORM\Column(type: 'text')]
     private ?string $message = null;
 
     public function getId(): ?int

@@ -11,7 +11,8 @@ final class GetAnnouncementAccessByUserIdAction
 {
     public function __construct(
         private AnnouncementAccessRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id): array
     {

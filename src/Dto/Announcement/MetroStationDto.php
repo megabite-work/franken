@@ -13,12 +13,13 @@ final readonly class MetroStationDto
         public ?int $key = null,
         #[OA\Property(type: 'object', example: ['uz' => 'Beruniy', 'uzc' => 'Беруний'])]
         public ?array $title = null,
-    ) {}
+    ) {
+    }
 
     public static function fromArray(): array
     {
         return \array_map(
-            static fn(array $item) => new self(
+            static fn (array $item) => new self(
                 key: $item['key'],
                 title: $item['title']
             ),
@@ -43,7 +44,7 @@ final readonly class MetroStationDto
             ['key' => 11, 'title' => ['uz' => 'Olmazor', 'uzc' => 'Олмазор']],
             ['key' => 12, 'title' => ['uz' => 'Choshtepa', 'uzc' => 'Чоштепа']],
             ['key' => 13, 'title' => ['uz' => "O'zgarish", 'uzc' => 'Узгариш']],
-            ['key' => 13, 'title' => ['uz' => "Sergeli", 'uzc' => 'Сергели']],
+            ['key' => 13, 'title' => ['uz' => 'Sergeli', 'uzc' => 'Сергели']],
             ['key' => 14, 'title' => ['uz' => 'Yangihayot', 'uzc' => 'Янгихаёт']],
             ['key' => 15, 'title' => ['uz' => 'Qipchoq', 'uzc' => 'Қипчоқ']],
             ['key' => 16, 'title' => ['uz' => 'Turon', 'uzc' => 'Турон']],
@@ -65,19 +66,19 @@ final readonly class MetroStationDto
             ['key' => 33, 'title' => ['uz' => 'Oybek', 'uzc' => 'Ойбек']],
             ['key' => 34, 'title' => ['uz' => 'Kosmonavtlar', 'uzc' => 'Космонавтлар']],
             ['key' => 35, 'title' => ['uz' => "O'zbekiston", 'uzc' => 'Узбекистон']],
-            ['key' => 36, 'title' => ['uz' => "Alisher Navoiy", 'uzc' => 'Алишер Навоий']],
-            ['key' => 37, 'title' => ['uz' => "G‘afur G‘ulom", 'uzc' => 'Ғафур Ғулом']],
-            ['key' => 38, 'title' => ['uz' => "Chorsu", 'uzc' => 'Чорсу']],
-            ['key' => 39, 'title' => ['uz' => "Tinchlik", 'uzc' => 'Тинчлик']],
-            ['key' => 40, 'title' => ['uz' => "Beruniy", 'uzc' => 'Беруний']],
+            ['key' => 36, 'title' => ['uz' => 'Alisher Navoiy', 'uzc' => 'Алишер Навоий']],
+            ['key' => 37, 'title' => ['uz' => 'G‘afur G‘ulom', 'uzc' => 'Ғафур Ғулом']],
+            ['key' => 38, 'title' => ['uz' => 'Chorsu', 'uzc' => 'Чорсу']],
+            ['key' => 39, 'title' => ['uz' => 'Tinchlik', 'uzc' => 'Тинчлик']],
+            ['key' => 40, 'title' => ['uz' => 'Beruniy', 'uzc' => 'Беруний']],
             ['key' => 41, 'title' => ['uz' => "Ming O'rik", 'uzc' => 'Минг Урик']],
-            ['key' => 42, 'title' => ['uz' => "Yunus Rajabiy", 'uzc' => 'Юнус Ражабий']],
-            ['key' => 43, 'title' => ['uz' => "Abdulla Qodiriy", 'uzc' => 'Абдулла Қодирий']],
-            ['key' => 44, 'title' => ['uz' => "Minor", 'uzc' => 'Минор']],
-            ['key' => 45, 'title' => ['uz' => "Bodomzor", 'uzc' => 'Бодомзор']],
-            ['key' => 46, 'title' => ['uz' => "Shahriston", 'uzc' => 'Шаҳристон']],
-            ['key' => 47, 'title' => ['uz' => "Yunusobod", 'uzc' => 'Юнусобод']],
-            ['key' => 48, 'title' => ['uz' => "Turkiston", 'uzc' => 'Туркистон']],
+            ['key' => 42, 'title' => ['uz' => 'Yunus Rajabiy', 'uzc' => 'Юнус Ражабий']],
+            ['key' => 43, 'title' => ['uz' => 'Abdulla Qodiriy', 'uzc' => 'Абдулла Қодирий']],
+            ['key' => 44, 'title' => ['uz' => 'Minor', 'uzc' => 'Минор']],
+            ['key' => 45, 'title' => ['uz' => 'Bodomzor', 'uzc' => 'Бодомзор']],
+            ['key' => 46, 'title' => ['uz' => 'Shahriston', 'uzc' => 'Шаҳристон']],
+            ['key' => 47, 'title' => ['uz' => 'Yunusobod', 'uzc' => 'Юнусобод']],
+            ['key' => 48, 'title' => ['uz' => 'Turkiston', 'uzc' => 'Туркистон']],
         ];
     }
 }

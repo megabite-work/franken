@@ -11,8 +11,9 @@ final class DeleteSuggestionAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private SuggestionRepository $repo
-    ) {}
+        private SuggestionRepository $repo,
+    ) {
+    }
 
     public function __invoke(int $id): void
     {

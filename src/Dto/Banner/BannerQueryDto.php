@@ -12,5 +12,6 @@ final readonly class BannerQueryDto
         #[Assert\Length(max: 255)]
         public ?string $title = null,
         public ?bool $isActive = null,
-    ) {}
+    ) {
+    }
 }

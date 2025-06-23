@@ -16,7 +16,8 @@ final class UpsertCurrencyRateAction
         private EntityManagerInterface $em,
         private HttpClientInterface $httpClient,
         private LoggerInterface $currencyLogger,
-    ) {}
+    ) {
+    }
 
     public function __invoke(): void
     {
@@ -41,7 +42,7 @@ final class UpsertCurrencyRateAction
         }, $rates);
 
         $this->em->flush();
-        $this->currencyLogger->info("Currency rates updated successfully");
+        $this->currencyLogger->info('Currency rates updated successfully');
     }
 
     private function create(array $item)
@@ -72,10 +73,10 @@ final class UpsertCurrencyRateAction
 
         foreach ($announcements as $announcement) {
             $price = $announcement->getPrice();
-            if ($price !== null) {
-                if ($announcement->getCurrency() === CurrencyRate::UZS) {
+            if (null !== $price) {
+                if (CurrencyRate::UZS === $announcement->getCurrency()) {
                     $price[CurrencyRate::USD] = round($price[CurrencyRate::UZS] / $rate, 2);
-                } elseif ($announcement->getCurrency() === CurrencyRate::USD) {
+                } elseif (CurrencyRate::USD === $announcement->getCurrency()) {
                     $price[CurrencyRate::UZS] = round($price[CurrencyRate::USD] * $rate, 2);
                 }
 

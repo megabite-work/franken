@@ -24,7 +24,8 @@ final readonly class UserFavoriteDto
         public ?int $recentCount,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $createdAt,
-    ) {}
+    ) {
+    }
 
     public static function forSearch(?UserFavorite $entity, ?int $recentCount = null): ?static
     {

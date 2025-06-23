@@ -12,63 +12,44 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
-// #[UniqueEntity(fields: ['username'], message: 'Bunday foydalanuvchi mavjud', entityClass: User::class, groups: ['client', 'admin'])]
-#[UniqueEntity(fields: ['phone'], entityClass: User::class, groups: ['client', 'admin'])]
+#[UniqueEntity(fields: ['phone'], entityClass: User::class, groups: ['register'])]
 final readonly class RegisterDto
 {
     public function __construct(
-        #[Groups(['client', 'admin'])]
-        #[Assert\NotBlank(groups: ['client', 'admin'])]
-        #[Assert\Length(min: 3, max: 60, groups: ['client', 'admin'])]
+        #[Groups(['register'])]
+        #[Assert\NotBlank(groups: ['register'])]
+        #[Assert\Length(min: 3, max: 60, groups: ['register'])]
         #[OA\Property(type: 'string', example: 'firstName')]
         public string $firstName,
-        #[Groups(['client', 'admin'])]
-        #[Assert\NotBlank(groups: ['client', 'admin'])]
-        #[Assert\Length(min: 3, max: 60, groups: ['client', 'admin'])]
+        #[Groups(['register'])]
+        #[Assert\NotBlank(groups: ['register'])]
+        #[Assert\Length(min: 3, max: 60, groups: ['register'])]
         #[OA\Property(type: 'string', example: 'lastName')]
         public string $lastName,
-        #[Groups(['client'])]
-        #[Assert\NotBlank(groups: ['client'])]
-        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14})$/', groups: ['client'])]
+        #[Groups(['register'])]
+        #[Assert\NotBlank(groups: ['register'])]
+        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14})$/', groups: ['register'])]
         #[OA\Property(type: 'string', example: '+998901234567')]
         public string $phone,
-        #[Groups(['client', 'admin'])]
-        #[Assert\NotBlank(groups: ['client', 'admin'])]
-        #[Assert\Length(min: 8, max: 64, groups: ['client', 'admin'])]
+        #[Groups(['register'])]
+        #[Assert\NotBlank(groups: ['register'])]
+        #[Assert\Length(min: 8, max: 64, groups: ['register'])]
         #[Assert\Regex(
             pattern: '/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$%^&*()_+=!?]).{8,}$/',
-            groups: ['client', 'admin']
+            groups: ['register']
         )]
         #[OA\Property(type: 'string', example: 'P@assword25')]
         public string $password,
-        #[Groups(['client', 'admin'])]
-        #[Assert\NotBlank(groups: ['client', 'admin'])]
-        #[Assert\EqualTo(propertyPath: 'password', groups: ['client', 'admin'])]
+        #[Groups(['register'])]
+        #[Assert\NotBlank(groups: ['register'])]
+        #[Assert\EqualTo(propertyPath: 'password', groups: ['register'])]
         #[OA\Property(type: 'string', example: 'P@assword25')]
         public string $passwordConfirmation,
-        #[Groups(['client'])]
-        #[Assert\NotBlank(groups: ['client'])]
-        #[Exists(UserDevice::class, field: 'deviceToken', groups: ['client'])]
+        #[Groups(['register'])]
+        #[Assert\NotBlank(groups: ['register'])]
+        #[Exists(UserDevice::class, field: 'deviceToken', groups: ['register'])]
         #[OA\Property(type: 'string', example: 'deviceToken')]
         public ?string $deviceToken = null,
-        #[Groups(['admin'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['admin'])]
-        #[Assert\Length(min: 3, max: 30, groups: ['admin'])]
-        #[Assert\Regex(
-            pattern: '/^[a-zA-Z0-9_-]{3,20}$/',
-            groups: ['admin']
-        )]
-        #[OA\Property(type: 'string', example: 'username', nullable: true)]
-        public ?string $username = null,
-        #[Groups(['admin'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['admin'])]
-        #[Assert\Choice(choices: User::ALL_LANGUAGES, groups: ['admin'])]
-        #[OA\Property(type: 'string', example: User::LANGUAGE_UZBEK_LATIN)]
-        public ?string $lang = User::LANGUAGE_UZBEK_LATIN,
-        #[Groups(['admin'])]
-        #[Assert\NotBlank(groups: ['admin'])]
-        #[Assert\Choice(choices: [User::ROLE_ADMIN, User::ROLE_MODERATOR], groups: ['admin'])]
-        #[OA\Property(type: 'string', example: User::ROLE_MODERATOR)]
-        public ?string $role = User::ROLE_MODERATOR,
-    ) {}
+    ) {
+    }
 }

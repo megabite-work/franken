@@ -21,7 +21,7 @@ final readonly class OnboardingDto
             example: [
                 'uz' => 'Lorem ipsum dolor sit amet.',
                 'ru' => 'Lorem ipsum dolor sit amet.',
-                'uzc' => 'Lorem ipsum dolor sit amet.'
+                'uzc' => 'Lorem ipsum dolor sit amet.',
             ]
         )]
         public ?array $description = null,
@@ -29,7 +29,8 @@ final readonly class OnboardingDto
         public ?int $order = null,
         #[OA\Property(type: 'boolean', example: false)]
         public ?bool $isActive = null,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?Onboarding $entity): ?static
     {
@@ -49,7 +50,7 @@ final readonly class OnboardingDto
     {
         return $entities
             ? \array_map(
-                fn(Onboarding $entity) => self::fromEntity($entity),
+                fn (Onboarding $entity) => self::fromEntity($entity),
                 $entities
             )
             : null;

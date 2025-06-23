@@ -8,16 +8,16 @@ use App\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/announcements", format: 'html', name: 'announcement_')]
+#[Route(path: '/announcements', format: 'html', name: 'announcement_')]
 class AnnouncementController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"], name: 'list')]
+    #[Route(path: '', methods: ['GET'], name: 'list')]
     public function viewList(): Response
     {
         return $this->render('admin/announcement/list.html.twig');
     }
 
-    #[Route(path: "/real-estates", methods: ["GET"], name: 'real_estates')]
+    #[Route(path: '/real-estates', methods: ['GET'], name: 'real_estates')]
     public function viewRealEstatesList(): Response
     {
         return $this->render('admin/announcement/real-estates.html.twig');

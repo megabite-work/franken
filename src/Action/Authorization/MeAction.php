@@ -11,7 +11,8 @@ final class MeAction
 {
     public function __construct(
         private UserRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id): UserDto
     {

@@ -18,11 +18,11 @@ class PointType extends Type
 
     public function convertToDatabaseValue($location, AbstractPlatform $platform): ?string
     {
-        if ($location === null) {
+        if (null === $location) {
             return null;
         }
         if (!is_array($location) || !isset($location['latitude']) || !isset($location['longitude'])) {
-            throw new \InvalidArgumentException("Invalid location format");
+            throw new \InvalidArgumentException('Invalid location format');
         }
 
         return sprintf('SRID=4326;POINT(%f %f)', $location['longitude'], $location['latitude']);
@@ -30,7 +30,7 @@ class PointType extends Type
 
     public function convertToPHPValue($location, AbstractPlatform $platform): ?array
     {
-        if ($location === null) {
+        if (null === $location) {
             return null;
         }
         if (str_starts_with($location, 'SRID=')) {

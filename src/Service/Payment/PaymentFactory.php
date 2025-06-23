@@ -12,18 +12,16 @@ readonly class PaymentFactory
 {
     public function __construct(
         private PaymePayment $paymePayment,
-        private ClickPayment $clickPayment
-    ) {}
+        private ClickPayment $clickPayment,
+    ) {
+    }
 
     public function getPaymentProvider(string $provider): PaymentInterface
     {
         return match ($provider) {
             PaymentInterface::CLICK => $this->clickPayment,
             PaymentInterface::PAYME => $this->paymePayment,
-            default => throw new ErrorException(
-                'Payment',
-                'Invalid payment type, available types: ' . implode(', ', PaymentInterface::PROVIDERS)
-            ),
+            default => throw new ErrorException('Payment', 'Invalid payment type, available types: '.implode(', ', PaymentInterface::PROVIDERS)),
         };
     }
 }

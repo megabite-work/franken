@@ -2,9 +2,6 @@
 
 namespace App\Entity;
 
-use App\Entity\Announcement;
-use App\Entity\RealEstate;
-use App\Enum\DealType;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -68,7 +65,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->area;
     }
 
-    public function setArea(?float $area): self
+    public function setArea(?float $area): static
     {
         $this->area = $area;
 
@@ -80,7 +77,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->surroundingObjects;
     }
 
-    public function setSurroundingObjects(?array $surroundingObjects): self
+    public function setSurroundingObjects(?array $surroundingObjects): static
     {
         $this->surroundingObjects = $surroundingObjects;
 
@@ -92,7 +89,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->infrastructures;
     }
 
-    public function setInfrastructures(?array $infrastructures): self
+    public function setInfrastructures(?array $infrastructures): static
     {
         $this->infrastructures = $infrastructures;
 
@@ -104,7 +101,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->additionalFacility;
     }
 
-    public function setAdditionalFacility(?array $additionalFacility): self
+    public function setAdditionalFacility(?array $additionalFacility): static
     {
         $this->additionalFacility = $additionalFacility;
 
@@ -116,7 +113,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->planningImage;
     }
 
-    public function setPlanningImage(?string $planningImage): self
+    public function setPlanningImage(?string $planningImage): static
     {
         $this->planningImage = $planningImage;
 
@@ -128,7 +125,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->floorCount;
     }
 
-    public function setFloorCount(?int $floorCount): self
+    public function setFloorCount(?int $floorCount): static
     {
         $this->floorCount = $floorCount;
 
@@ -140,7 +137,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->floor;
     }
 
-    public function setFloor(?int $floor): self
+    public function setFloor(?int $floor): static
     {
         $this->floor = $floor;
 
@@ -152,7 +149,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->roomCount;
     }
 
-    public function setRoomCount(?int $roomCount): self
+    public function setRoomCount(?int $roomCount): static
     {
         $this->roomCount = $roomCount;
 
@@ -164,7 +161,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->gateCount;
     }
 
-    public function setGateCount(?int $gateCount): self
+    public function setGateCount(?int $gateCount): static
     {
         $this->gateCount = $gateCount;
 
@@ -176,7 +173,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->landArea;
     }
 
-    public function setLandArea(?float $landArea): self
+    public function setLandArea(?float $landArea): static
     {
         $this->landArea = $landArea;
 
@@ -188,7 +185,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->bussinessType;
     }
 
-    public function setBussinessType(?string $bussinessType): self
+    public function setBussinessType(?string $bussinessType): static
     {
         $this->bussinessType = $bussinessType;
 
@@ -200,7 +197,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->buildingMaterials;
     }
 
-    public function setBuildingMaterials(?array $buildingMaterials): self
+    public function setBuildingMaterials(?array $buildingMaterials): static
     {
         $this->buildingMaterials = $buildingMaterials;
 
@@ -212,7 +209,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->buildingStyle;
     }
 
-    public function setBuildingStyle(?array $buildingStyle): self
+    public function setBuildingStyle(?array $buildingStyle): static
     {
         $this->buildingStyle = $buildingStyle;
 
@@ -224,7 +221,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->homeDetails;
     }
 
-    public function setHomeDetails(?array $homeDetails): self
+    public function setHomeDetails(?array $homeDetails): static
     {
         $this->homeDetails = $homeDetails;
 
@@ -236,7 +233,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->homePlan;
     }
 
-    public function setHomePlan(?array $homePlan): self
+    public function setHomePlan(?array $homePlan): static
     {
         $this->homePlan = $homePlan;
 
@@ -248,7 +245,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->equipment;
     }
 
-    public function setEquipment(?array $equipment): self
+    public function setEquipment(?array $equipment): static
     {
         $this->equipment = $equipment;
 
@@ -260,7 +257,7 @@ class RealEstateAnnouncement extends Announcement
         return $this->realEstate;
     }
 
-    public function setRealEstate(?RealEstate $realEstate): self
+    public function setRealEstate(?RealEstate $realEstate): static
     {
         $this->realEstate = $realEstate;
 

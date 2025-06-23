@@ -25,5 +25,6 @@ final readonly class ServiceRequestItemUpdateDto
         #[Assert\PositiveOrZero(groups: ['update'])]
         #[OA\Property(type: 'number', example: 100.0, nullable: true)]
         public ?float $price,
-    ) {}
+    ) {
+    }
 }

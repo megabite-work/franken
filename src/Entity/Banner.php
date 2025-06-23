@@ -59,6 +59,7 @@ class Banner
 
         return $this;
     }
+
     public function getLink(): ?string
     {
         return $this->link;

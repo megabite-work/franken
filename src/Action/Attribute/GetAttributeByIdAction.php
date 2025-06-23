@@ -11,7 +11,8 @@ final class GetAttributeByIdAction
 {
     public function __construct(
         private AttributeRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id): AttributeDto
     {

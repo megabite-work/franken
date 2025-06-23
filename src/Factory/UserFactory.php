@@ -3,58 +3,42 @@
 namespace App\Factory;
 
 use App\Entity\User;
+use App\Enum\UserDefaultCount;
+use App\Enum\UserLanguage;
+use App\Enum\UserRole;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Zenstruck\Foundry\Persistence\PersistentProxyObjectFactory;
 
 final class UserFactory extends PersistentProxyObjectFactory
 {
     public const BONUSES = [
-        ['view' => User::DEFAULT_VIEW_COUNT, 'post' => User::DEFAULT_POST_COUNT],
-        ['view' => User::DEFAULT_VIEW_COUNT],
-        ['post' => User::DEFAULT_POST_COUNT],
-        ['view' => User::DEFAULT_VIEW_COUNT - 1],
+        ['view' => UserDefaultCount::VIEW->value, 'post' => UserDefaultCount::POST->value],
+        ['view' => UserDefaultCount::VIEW->value],
+        ['post' => UserDefaultCount::POST->value],
+        ['view' => UserDefaultCount::VIEW->value - 1],
         null,
     ];
-    
-    public function __construct(private UserPasswordHasherInterface $passwordHasher) {}
+
+    public function __construct(private UserPasswordHasherInterface $passwordHasher)
+    {
+    }
 
     public static function class(): string
     {
         return User::class;
     }
 
-    public function admin(): self
-    {
-        return $this->with([
-            'username' => 'admin',
-            'role' => User::ROLE_ADMIN,
-            'phone' => "+998901234567",
-            'balance' => 0,
-        ]);
-    }
-
-    public function moderator(): self
-    {
-        return $this->with([
-            'username' => 'moderator',
-            'role' => User::ROLE_MODERATOR,
-            'phone' => "+998991234567",
-            'balance' => 0,
-        ]);
-    }
-
     protected function defaults(): array|callable
     {
         return [
-            'phone' => "+998911234567",
-            'username' => 'user',
+            'phone' => '+998901234567',
             'firstName' => self::faker()->firstName(),
             'lastName' => self::faker()->lastName(),
             'password' => 'P@assword25',
             'pincode' => '1234',
-            'role' => User::ROLE_USER,
-            'bonus' => null,
-            'lang' => self::faker()->randomElement(User::ALL_LANGUAGES),
+            'role' => UserRole::USER,
+            'bonus' => self::faker()->randomElement(self::BONUSES),
+            'lang' => self::faker()->randomElement(UserLanguage::cases()),
             'balance' => self::faker()->randomElement([100000, 0]),
             'identification' => null,
             'createdAt' => self::faker()->dateTime(),

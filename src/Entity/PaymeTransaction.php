@@ -50,7 +50,7 @@ class PaymeTransaction
         ?int $cancelTime = null,
         ?int $createTime = null,
         ?int $performTime = null,
-        ?UserTransaction $userTransaction = null
+        ?UserTransaction $userTransaction = null,
     ) {
         $this->transactionId = $transactionId;
         $this->state = $state;

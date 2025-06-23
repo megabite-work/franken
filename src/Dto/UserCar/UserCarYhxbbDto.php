@@ -35,8 +35,8 @@ final readonly class UserCarYhxbbDto
         public ?string $prevPlateNumber = null,
         public ?string $prevTexPassportSeria = null,
         public ?string $prevTexPassportNumber = null,
-
-    ) {}
+    ) {
+    }
 
     public static function fromArrayItem(?array $item, ?string $owner): ?static
     {
@@ -80,7 +80,7 @@ final readonly class UserCarYhxbbDto
             ? \array_values(
                 \array_filter(
                     \array_map(
-                        fn(array $item) => self::fromArrayItem($item, $owner),
+                        fn (array $item) => self::fromArrayItem($item, $owner),
                         $data
                     )
                 )

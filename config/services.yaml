@@ -52,12 +52,11 @@ services:
     class: App\Security\UserProvider
     bind:
       $allowedRoles:
-        - !php/const App\Entity\User::ROLE_USER
-        - !php/const App\Entity\User::ROLE_ADMIN
-        - !php/const App\Entity\User::ROLE_MODERATOR
+        - !php/enum App\Enum\UserRole::USER
   admin_user_provider:
     class: App\Security\UserProvider
     bind:
       $allowedRoles:
-        - !php/const App\Entity\User::ROLE_ADMIN
-        - !php/const App\Entity\User::ROLE_MODERATOR
+        - !php/enum App\Enum\UserRole::ADMIN
+        - !php/enum App\Enum\UserRole::MODERATOR
+        - !php/enum App\Enum\UserRole::PARTNER

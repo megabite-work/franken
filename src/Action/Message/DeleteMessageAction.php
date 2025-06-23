@@ -11,8 +11,9 @@ final class DeleteMessageAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private MessageRepository $repo
-    ) {}
+        private MessageRepository $repo,
+    ) {
+    }
 
     public function __invoke(int $id): void
     {

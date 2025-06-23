@@ -25,11 +25,11 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/user-favorites", format: 'json')]
+#[Route(path: '/user-favorites', format: 'json')]
 #[OA\Tag(name: 'User Favorite')]
 class UserFavoriteController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of user favorites',
         responses: [
@@ -45,7 +45,7 @@ class UserFavoriteController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: UserFavoriteDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -63,7 +63,7 @@ class UserFavoriteController extends AbstractController
         return $this->indexResponse($action($dto, $this->getUser()));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get user favorite',
         responses: [
@@ -77,7 +77,7 @@ class UserFavoriteController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: UserFavoriteDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -97,14 +97,14 @@ class UserFavoriteController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "", methods: ["POST"])]
+    #[Route(path: '', methods: ['POST'])]
     #[OA\Post(
         summary: 'Create user favorite',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: UserFavoriteRequestDto::class, groups: ['create'])
             ),
-            description: "User favorite data.",
+            description: 'User favorite data.',
             required: true
         ),
         responses: [
@@ -118,7 +118,7 @@ class UserFavoriteController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: UserFavoriteDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -136,19 +136,19 @@ class UserFavoriteController extends AbstractController
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
         )] UserFavoriteRequestDto $dto,
-        CreateUserFavoriteAction $action
+        CreateUserFavoriteAction $action,
     ): JsonResponse {
         return $this->successResponse($action($dto, $this->getUser()), Response::HTTP_CREATED);
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update user favorite',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: UserFavoriteRequestDto::class, groups: ['update'])
             ),
-            description: "UserFavorite data.",
+            description: 'UserFavorite data.',
             required: true
         ),
         responses: [
@@ -172,7 +172,7 @@ class UserFavoriteController extends AbstractController
         )]
         UserFavoriteRequestDto $dto,
         int $id,
-        UpdateUserFavoriteAction $action
+        UpdateUserFavoriteAction $action,
     ): JsonResponse {
         $this->existsValidate($id, UserFavorite::class);
         $action($id, $dto);
@@ -180,7 +180,7 @@ class UserFavoriteController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["DELETE"])]
+    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
         summary: 'Delete UserFavorite',
         responses: [
@@ -205,7 +205,7 @@ class UserFavoriteController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{announcement_id<\d+>}/toggle", methods: ["POST"])]
+    #[Route(path: "/{announcement_id<\d+>}/toggle", methods: ['POST'])]
     #[OA\Delete(
         summary: 'Toggle UserFavorite',
         responses: [

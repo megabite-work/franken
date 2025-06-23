@@ -12,8 +12,9 @@ use App\Repository\MessageRepository;
 final class GetAllMessagesAction
 {
     public function __construct(
-        private MessageRepository $repo
-    ) {}
+        private MessageRepository $repo,
+    ) {
+    }
 
     public function __invoke(MessageQueryDto $dto): ListResponse
     {

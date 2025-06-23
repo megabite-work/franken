@@ -18,5 +18,6 @@ final readonly class ClickRequstDto
         public ?string $errorNote = null,
         public ?string $signTime = null,
         public ?string $signString = null,
-    ) {}
+    ) {
+    }
 }

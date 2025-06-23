@@ -23,9 +23,8 @@ final readonly class SuggestionDto
         public ?\DateTimeInterface $createdAt,
         #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
         public ?object $user,
-
-
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?Suggestion $entity): ?static
     {
@@ -42,6 +41,6 @@ final readonly class SuggestionDto
 
     public static function fromCollection(Collection $items): array
     {
-        return $items->map(fn(Suggestion $item) => SuggestionDto::fromEntity($item))->toArray();
+        return $items->map(fn (Suggestion $item) => SuggestionDto::fromEntity($item))->toArray();
     }
 }

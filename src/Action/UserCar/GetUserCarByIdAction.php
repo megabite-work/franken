@@ -12,7 +12,8 @@ final class GetUserCarByIdAction
 {
     public function __construct(
         private UserCarRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, User $user): UserCarDto
     {

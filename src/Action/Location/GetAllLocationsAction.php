@@ -13,7 +13,8 @@ final class GetAllLocationsAction
 {
     public function __construct(
         private LocationRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(LocationQueryDto $dto): ListResponse
     {

@@ -28,7 +28,8 @@ final readonly class TariffDto
         public ?bool $isActive,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeImmutable $expiresAt,
-    ) {}
+    ) {
+    }
 
     public static function fromEntity(?Tariff $entity): ?static
     {
@@ -50,7 +51,7 @@ final readonly class TariffDto
     public static function fromEntities(array $entities = []): array
     {
         return array_map(
-            fn(Tariff $entity) => static::fromEntity($entity),
+            fn (Tariff $entity) => static::fromEntity($entity),
             $entities
         );
     }

@@ -43,9 +43,9 @@ class IdentificationRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('i')
             ->where('i.createdAt = :createdAt')
-            ->setParameter('createdAt', new \DateTime("2025-01-01 00:00:00"))
+            ->setParameter('createdAt', new \DateTime('2025-01-01 00:00:00'))
             ->andWhere('i.updatedAt = :updatedAt')
-            ->setParameter('updatedAt', new \DateTime("2025-01-01 00:00:00"))
+            ->setParameter('updatedAt', new \DateTime('2025-01-01 00:00:00'))
             ->orderBy('RAND()')
             ->setMaxResults(1)
             ->getQuery()

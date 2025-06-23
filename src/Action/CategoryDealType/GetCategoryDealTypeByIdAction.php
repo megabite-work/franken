@@ -10,9 +10,10 @@ use App\Repository\CategoryDealTypeRepository;
 final class GetCategoryDealTypeByIdAction
 {
     public function __construct(
-        private CategoryDealTypeRepository $repo
-    ) {}
-    
+        private CategoryDealTypeRepository $repo,
+    ) {
+    }
+
     public function __invoke(int $id): CategoryDealTypeDto
     {
         return CategoryDealTypeDto::fromEntity(

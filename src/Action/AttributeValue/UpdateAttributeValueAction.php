@@ -13,8 +13,9 @@ final class UpdateAttributeValueAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private AttributeValueRepository $repo
-    ) {}
+        private AttributeValueRepository $repo,
+    ) {
+    }
 
     public function __invoke(int $id, AttributeValueRequestDto $dto): void
     {

@@ -13,7 +13,8 @@ final class ToggleUserFavoriteAnnouncementAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $announcementId, User $user): void
     {

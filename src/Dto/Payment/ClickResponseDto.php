@@ -13,5 +13,6 @@ final class ClickResponseDto
         public ?int $error = null,
         public ?string $errorNote = null,
         public ?int $merchantConfirmId = null,
-    ) {}
+    ) {
+    }
 }

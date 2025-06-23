@@ -6,7 +6,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/banners", name: 'banner_')]
+#[Route(path: '/banners', name: 'banner_')]
 class BannerController extends AbstractController
 {
     #[Route('', name: 'list', methods: ['GET'])]

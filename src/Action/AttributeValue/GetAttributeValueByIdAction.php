@@ -10,8 +10,9 @@ use App\Repository\AttributeValueRepository;
 final class GetAttributeValueByIdAction
 {
     public function __construct(
-        private AttributeValueRepository $repo
-    ) {}
+        private AttributeValueRepository $repo,
+    ) {
+    }
 
     public function __invoke(int $id): AttributeValueDto
     {

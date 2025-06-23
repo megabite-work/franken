@@ -11,7 +11,8 @@ final class GetOnboardingByIdAction
 {
     public function __construct(
         private OnboardingRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id): OnboardingDto
     {

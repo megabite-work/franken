@@ -21,11 +21,11 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/messages", format: 'json')]
+#[Route(path: '/messages', format: 'json')]
 #[OA\Tag(name: 'Message')]
 class MessageController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of messages',
         responses: [
@@ -41,7 +41,7 @@ class MessageController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: MessageDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -60,7 +60,7 @@ class MessageController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get Message',
         responses: [
@@ -74,7 +74,7 @@ class MessageController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: MessageDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -95,7 +95,7 @@ class MessageController extends AbstractController
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: "/{id<\d+>}/click", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}/click", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Increment click count',
         parameters: [

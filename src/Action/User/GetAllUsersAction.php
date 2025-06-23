@@ -13,7 +13,8 @@ final class GetAllUsersAction
 {
     public function __construct(
         private UserRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(UserQueryDto $dto): ListResponse
     {

@@ -16,8 +16,9 @@ final class UpsertCategoryDealTypeAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private CategoryDealTypeRepository $repo
-    ) {}
+        private CategoryDealTypeRepository $repo,
+    ) {
+    }
 
     public function __invoke(CategoryDealTypeRequestDto $dto): CategoryDealTypeDto
     {
@@ -25,7 +26,7 @@ final class UpsertCategoryDealTypeAction
         $cdt = $this->repo
             ->findOneBy(['category' => $category, 'dealType' => DealType::from($dto->dealType)]);
 
-        if ($cdt === null) {
+        if (null === $cdt) {
             $cdt = (new CategoryDealType())
                 ->setCategory($category)
                 ->setDealType(DealType::from($dto->dealType));

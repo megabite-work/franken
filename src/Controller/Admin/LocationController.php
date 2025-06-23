@@ -21,7 +21,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[OA\Tag(name: 'Admin Location')]
 final class LocationController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of locations',
         responses: [
@@ -37,7 +37,7 @@ final class LocationController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: LocationDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -55,14 +55,14 @@ final class LocationController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["PATCH"])]
+    #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
         summary: 'Update location',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: LocationRequestDto::class, groups: ['update'])
             ),
-            description: "Location data.",
+            description: 'Location data.',
             required: true
         ),
         responses: [
@@ -86,7 +86,7 @@ final class LocationController extends AbstractController
         )]
         LocationRequestDto $dto,
         int $id,
-        UpdateLocationAction $action
+        UpdateLocationAction $action,
     ): JsonResponse {
         $this->existsValidate($id, Location::class);
         $action($id, $dto);

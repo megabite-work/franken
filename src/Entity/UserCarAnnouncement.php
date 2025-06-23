@@ -2,8 +2,6 @@
 
 namespace App\Entity;
 
-use App\Entity\Announcement;
-use App\Entity\UserCar;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -26,7 +24,7 @@ class UserCarAnnouncement extends Announcement
     public const AUTO_TYPE_OTHER = 9;
     public const AUTO_TYPE_CARGO_AND_PASSENGER = 10;
     public const AUTO_TYPE_SEMITRAILER = 11;
-    
+
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $fuelType = null;
 
@@ -62,7 +60,7 @@ class UserCarAnnouncement extends Announcement
         return $this->fuelType;
     }
 
-    public function setFuelType(?array $fuelType): self
+    public function setFuelType(?array $fuelType): static
     {
         $this->fuelType = $fuelType;
 
@@ -74,7 +72,7 @@ class UserCarAnnouncement extends Announcement
         return $this->engineSize;
     }
 
-    public function setEngineSize(?float $engineSize): self
+    public function setEngineSize(?float $engineSize): static
     {
         $this->engineSize = $engineSize;
 
@@ -86,7 +84,7 @@ class UserCarAnnouncement extends Announcement
         return $this->engineType;
     }
 
-    public function setEngineType(?string $engineType): self
+    public function setEngineType(?string $engineType): static
     {
         $this->engineType = $engineType;
 
@@ -98,7 +96,7 @@ class UserCarAnnouncement extends Announcement
         return $this->transmission;
     }
 
-    public function setTransmission(?string $transmission): self
+    public function setTransmission(?string $transmission): static
     {
         $this->transmission = $transmission;
 
@@ -110,7 +108,7 @@ class UserCarAnnouncement extends Announcement
         return $this->bodyType;
     }
 
-    public function setBodyType(?string $bodyType): self
+    public function setBodyType(?string $bodyType): static
     {
         $this->bodyType = $bodyType;
 
@@ -122,7 +120,7 @@ class UserCarAnnouncement extends Announcement
         return $this->manufacturingYear;
     }
 
-    public function setManufacturingYear(?int $manufacturingYear): self
+    public function setManufacturingYear(?int $manufacturingYear): static
     {
         $this->manufacturingYear = $manufacturingYear;
 
@@ -134,7 +132,7 @@ class UserCarAnnouncement extends Announcement
         return $this->color;
     }
 
-    public function setColor(?string $color): self
+    public function setColor(?string $color): static
     {
         $this->color = $color;
 
@@ -146,7 +144,7 @@ class UserCarAnnouncement extends Announcement
         return $this->state;
     }
 
-    public function setState(?string $state): self
+    public function setState(?string $state): static
     {
         $this->state = $state;
 
@@ -158,7 +156,7 @@ class UserCarAnnouncement extends Announcement
         return $this->drivenKm;
     }
 
-    public function setDrivenKm(?int $drivenKm): self
+    public function setDrivenKm(?int $drivenKm): static
     {
         $this->drivenKm = $drivenKm;
 
@@ -170,7 +168,7 @@ class UserCarAnnouncement extends Announcement
         return $this->userCar;
     }
 
-    public function setUserCar(?UserCar $userCar): self
+    public function setUserCar(?UserCar $userCar): static
     {
         $this->userCar = $userCar;
 

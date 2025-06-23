@@ -79,6 +79,7 @@ class Identification
     public function setAuthorizationCode(?string $authorizationCode): self
     {
         $this->authorizationCode = $authorizationCode;
+
         return $this;
     }
 
@@ -179,7 +180,7 @@ class Identification
         }
 
         // 1- Мужчина, 2- Женщина
-        return $userData['profile']['gender'] == 1 ? 'male' : 'female';
+        return 1 == $userData['profile']['gender'] ? 'male' : 'female';
     }
 
     public function getPassport(): ?string

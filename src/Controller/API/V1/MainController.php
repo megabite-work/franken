@@ -16,12 +16,12 @@ use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/main", format: 'json')]
+#[Route(path: '/main', format: 'json')]
 #[OA\Tag(name: 'Home Page')]
 #[Security(name: null)]
 class MainController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'Get main page',
         description: 'Get main page',
@@ -36,7 +36,7 @@ class MainController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: MainPageDto::class),
-                        )
+                        ),
                     ]
                 )
             ),
@@ -72,10 +72,10 @@ class MainController extends AbstractController
                             ),
                             example: [
                                 ['code' => 'uz', 'name' => "O'zbekcha"],
-                                ['code' => 'ru', 'name' => "Русский"],
-                                ['code' => 'uzc', 'name' => "Узбекча"],
+                                ['code' => 'ru', 'name' => 'Русский'],
+                                ['code' => 'uzc', 'name' => 'Узбекча'],
                             ]
-                        )
+                        ),
                     ]
                 )
             ),
@@ -92,8 +92,8 @@ class MainController extends AbstractController
     {
         $languages = [
             ['code' => 'uz', 'name' => "O'zbekcha"],
-            ['code' => 'ru', 'name' => "Русский"],
-            ['code' => 'uzc', 'name' => "Узбекча"],
+            ['code' => 'ru', 'name' => 'Русский'],
+            ['code' => 'uzc', 'name' => 'Узбекча'],
         ];
 
         return $this->successResponse($languages);
@@ -116,7 +116,7 @@ class MainController extends AbstractController
                                 type: 'object',
                                 ref: new Model(type: OnboardingDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),

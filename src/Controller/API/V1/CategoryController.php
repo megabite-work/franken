@@ -18,11 +18,11 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/categories", format: 'json')]
+#[Route(path: '/categories', format: 'json')]
 #[OA\Tag(name: 'Category')]
 class CategoryController extends AbstractController
 {
-    #[Route(path: "", methods: ["GET"])]
+    #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
         summary: 'List of categories',
         responses: [
@@ -38,7 +38,7 @@ class CategoryController extends AbstractController
                             items: new OA\Items(
                                 ref: new Model(type: CategoryDto::class),
                             )
-                        )
+                        ),
                     ]
                 )
             ),
@@ -57,7 +57,7 @@ class CategoryController extends AbstractController
         return $this->indexResponse($action($dto));
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ["GET"])]
+    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get category',
         responses: [
@@ -71,7 +71,7 @@ class CategoryController extends AbstractController
                             property: 'data',
                             type: 'object',
                             ref: new Model(type: CategoryDto::class),
-                        )
+                        ),
                     ]
                 )
             ),

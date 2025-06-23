@@ -65,10 +65,10 @@ class Otp
 
     public function isExpired(): bool
     {
-        if ($this->expiresAt === null) {
+        if (null === $this->expiresAt) {
             return true;
         }
-        
+
         return new \DateTimeImmutable() > $this->expiresAt;
     }
 }

@@ -62,7 +62,7 @@ final readonly class AttributeRequestDto
                         'uzc' => [new Assert\NotBlank(allowNull: true, groups: ['create']), new Assert\Length(max: 255, groups: ['create'])],
                     ],
                     groups: ['create']
-                )
+                ),
             ],
             groups: ['create']
         )]
@@ -74,5 +74,6 @@ final readonly class AttributeRequestDto
         public ?bool $hasComment = false,
         #[Groups(['create', 'update'])]
         public ?bool $isMultipleSelect = false,
-    ) {}
+    ) {
+    }
 }

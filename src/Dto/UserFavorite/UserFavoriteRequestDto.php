@@ -31,5 +31,6 @@ final readonly class UserFavoriteRequestDto
         #[Assert\Type(type: ['bool', 'null'], groups: ['create', 'update'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $autoNotify = true,
-    ) {}
+    ) {
+    }
 }

@@ -6,7 +6,7 @@ namespace App\Dto\Message;
 
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
-use Symfony\Component\Validator\Constraints as Assert;;
+use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class MessageRequestDto
 {
@@ -28,5 +28,6 @@ final readonly class MessageRequestDto
         #[Groups(['create', 'update'])]
         #[OA\Property(type: 'boolean', example: false)]
         public ?bool $isPublished = false,
-    ) {}
+    ) {
+    }
 }

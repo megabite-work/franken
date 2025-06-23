@@ -24,5 +24,6 @@ final readonly class AttributeQueryDto
         public ?string $viewType = null,
         #[Assert\Type(type: ['bool', 'null'])]
         public ?bool $isActive = null,
-    ) {}
+    ) {
+    }
 }

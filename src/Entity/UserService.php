@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
-use App\Entity\Service;
-use App\Entity\User;
 use App\Repository\UserServiceRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
@@ -20,11 +18,11 @@ class UserService
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: "userServices")]
-    #[ORM\JoinColumn(nullable: false, onDelete: "CASCADE")]
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'userServices')]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?User $user = null;
 
-    #[ORM\ManyToOne(targetEntity: Service::class, inversedBy: "userServices")]
+    #[ORM\ManyToOne(targetEntity: Service::class, inversedBy: 'userServices')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Service $service = null;
 

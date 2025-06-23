@@ -2,16 +2,13 @@
 
 namespace App\Entity;
 
-use App\Entity\Attribute;
-use App\Entity\Category;
-use App\Entity\Service;
 use App\Repository\AttributeCategoryServiceRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: AttributeCategoryServiceRepository::class)]
 #[ORM\UniqueConstraint(
-    name: "unique_attribute_category_service",
-    fields: ["category", "service", "attribute"]
+    name: 'unique_attribute_category_service',
+    fields: ['category', 'service', 'attribute']
 )]
 class AttributeCategoryService
 {
@@ -26,15 +23,15 @@ class AttributeCategoryService
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: "attributeCategoryServices")]
+    #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'attributeCategoryServices')]
     #[ORM\JoinColumn(nullable: false)]
     private Category $category;
 
-    #[ORM\ManyToOne(targetEntity: Service::class, inversedBy: "attributeCategoryServices")]
+    #[ORM\ManyToOne(targetEntity: Service::class, inversedBy: 'attributeCategoryServices')]
     #[ORM\JoinColumn(nullable: false)]
     private Service $service;
 
-    #[ORM\ManyToOne(targetEntity: Attribute::class, inversedBy: "attributeCategoryServices")]
+    #[ORM\ManyToOne(targetEntity: Attribute::class, inversedBy: 'attributeCategoryServices')]
     #[ORM\JoinColumn(nullable: false)]
     private Attribute $attribute;
 

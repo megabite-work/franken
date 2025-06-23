@@ -11,7 +11,8 @@ final class GetBannerByIdAction
 {
     public function __construct(
         private BannerRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id): BannerDto
     {
