@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace App\Action\Announcement;
 
 use App\Dto\Announcement\UpdateAnnouncementStatusDto;
+use App\Entity\AbstractUser;
 use App\Entity\Announcement;
 use App\Entity\AnnouncementHistory;
+use App\Entity\ModerationHistory;
 use App\Entity\Tariff;
-use App\Entity\User;
 use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
 use App\Repository\AnnouncementRepository;
@@ -19,10 +20,9 @@ final class UpdateAnnouncementStatusAction
     public function __construct(
         private EntityManagerInterface $em,
         private AnnouncementRepository $repo,
-    ) {
-    }
+    ) {}
 
-    public function __invoke(int $id, UpdateAnnouncementStatusDto $dto, ?User $moderator = null): void
+    public function __invoke(int $id, UpdateAnnouncementStatusDto $dto, ?AbstractUser $moderator = null): void
     {
         $announcement = $this->repo->findById($id);
         $user = $announcement->getUser();
@@ -40,7 +40,7 @@ final class UpdateAnnouncementStatusAction
                 $this->em->persist($announcementHistory);
             } else {
                 $tariffs = $this->em->getRepository(Tariff::class)->findBy(['id' => $dto->tariffIds]);
-                $totalPrice = \array_reduce($tariffs, fn (int $carry, Tariff $item) => $carry + $item->getTotalPrice(), 0);
+                $totalPrice = \array_reduce($tariffs, fn(int $carry, Tariff $item) => $carry + $item->getTotalPrice(), 0);
 
                 if ($user->getBalance() < $totalPrice) {
                     throw new ErrorException('Announcement', 'Not enough balance');
@@ -101,7 +101,7 @@ final class UpdateAnnouncementStatusAction
                     'announcement' => $announcement,
                     'endedAt' => null,
                 ]);
-            $announcement->setMessage($dto->message)->setModerator($moderator);
+            $this->em->persist(new ModerationHistory($announcement, $moderator));
 
             if (Announcement::STATUS_ACCEPTED === $dto->status && Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
                 $announcement->setAcceptedAt(new \DateTimeImmutable());

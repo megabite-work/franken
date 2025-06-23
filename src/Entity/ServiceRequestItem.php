@@ -73,8 +73,8 @@ class ServiceRequestItem
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $payedAt = null;
 
-    #[ORM\ManyToOne(targetEntity: Partner::class, inversedBy: 'serviceRequestItems')]
-    private ?Partner $partner = null;
+    #[ORM\ManyToOne(targetEntity: AbstractUser::class, inversedBy: 'serviceRequestItems')]
+    private ?AbstractUser $partner = null;
 
     public function getId(): ?int
     {
@@ -227,12 +227,12 @@ class ServiceRequestItem
         return $this->getService()?->getTitle();
     }
 
-    public function getPartner(): ?Partner
+    public function getPartner(): ?AbstractUser
     {
         return $this->partner;
     }
 
-    public function setPartner(?Partner $partner): self
+    public function setPartner(?AbstractUser $partner): self
     {
         $this->partner = $partner;
 
