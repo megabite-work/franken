@@ -46,43 +46,12 @@ class UserRepository extends ServiceEntityRepository implements UserLoaderInterf
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
-    public function findAllPartnersByQuery(PartnerQueryDto $dto): Paginator
-    {
-        $qb = $this->createQueryBuilder('p')
-            ->select('p, ps, s, sri, sr, c, m, sris')
-            ->leftJoin('p.partnerServices', 'ps')
-            ->leftJoin('ps.service', 's')
-            ->leftJoin('p.serviceRequestItems', 'sri')
-            ->leftJoin('sri.serviceRequest', 'sr')
-            ->leftJoin('sr.user', 'c')
-            ->leftJoin('sr.moderator', 'm')
-            ->leftJoin('sri.service', 'sris');
-        $qb = $this->partnerFilter($qb, $dto);
-
-        return new Paginator($qb, $dto->page, $dto->perPage);
-    }
-
-    public function findPartnerById(int $id): ?User
-    {
-        $dql = 'SELECT p, ps, s
-            FROM App\Entity\User p
-            LEFT JOIN p.partnerServices ps
-            LEFT JOIN ps.service s
-            WHERE p.id = :id';
-
-        return $this->getEntityManager()
-            ->createQuery($dql)
-            ->setParameter('id', $id)
-            ->getOneOrNullResult();
-    }
-
     public function findById(int $id)
     {
-        $dql = 'SELECT u, i, rea, uca, re, uc
+        $dql = 'SELECT u, i, a, re, uc
             FROM App\Entity\User u
             LEFT JOIN u.identification i
-            LEFT JOIN u.realEstateAnnouncements rea
-            LEFT JOIN u.userCarAnnouncements uca
+            LEFT JOIN u.announcements a
             LEFT JOIN u.realEstates re
             LEFT JOIN u.userCars uc
             LEFT JOIN u.userTariffs uc
