@@ -23,7 +23,7 @@ final class PartnerFactory extends PersistentProxyObjectFactory
     protected function defaults(): array|callable
     {
         return [
-            'login' => 'moderator',
+            'login' => 'partner',
             'fullName' => self::faker()->firstName().' '.self::faker()->lastName(),
             'password' => 'P@assword25',
             'role' => UserRole::PARTNER,
