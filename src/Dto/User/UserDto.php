@@ -26,7 +26,7 @@ final readonly class UserDto
         #[OA\Property(type: 'float', example: 10000)]
         public ?float $balance,
         #[OA\Property(type: 'string', enum: UserLanguage::class)]
-        public ?string $lang,
+        public ?UserLanguage $lang,
         #[OA\Property(type: 'string', enum: UserRole::class)]
         public ?UserRole $role,
         #[OA\Property(type: 'object', example: ['view' => UserDefaultCount::VIEW->value, 'post' => UserDefaultCount::POST->value])]

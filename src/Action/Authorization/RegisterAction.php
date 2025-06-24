@@ -7,6 +7,7 @@ namespace App\Action\Authorization;
 use App\Dto\Auth\RegisterDto;
 use App\Dto\User\UserDto;
 use App\Entity\User;
+use App\Enum\UserRole;
 use App\Repository\UserDeviceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -25,7 +26,8 @@ final class RegisterAction
         $user = (new User())
             ->setPhone($dto->phone)
             ->setFirstName($dto->firstName)
-            ->setLastName($dto->lastName);
+            ->setLastName($dto->lastName)
+            ->setRole(UserRole::USER);
         $user->setPassword($this->passwordHasher->hashPassword($user, $dto->password));
         $this->em->persist($user);
         $this->assign($dto->deviceToken, $user);
