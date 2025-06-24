@@ -2,7 +2,11 @@ import getIcon from "@/components/Icons";
 import { Option } from "@/types";
 
 export const STATUS_TYPES: Option[] = [
-  { value: "active", label: "Aktiv", icon: getIcon({ name: 'check', className: 'size-6 text-success' }) },
+  {
+    value: "active",
+    label: "Aktiv",
+    icon: getIcon({ name: "check", className: "size-6 text-success" }),
+  },
   { value: "moderation_primary", label: "Moderatsiyada (Birlamchi)" },
   { value: "moderation_current", label: "Moderatsiyada (Joriy)" },
   { value: "moderation_retry", label: "Moderatsiyada (Qayta)" },
@@ -44,4 +48,24 @@ export const REGIONS: Option[] = [
   { value: "fergana", label: "Farg’ona viloyati" },
   { value: "jizzakh", label: "Jizzax viloyati" },
   { value: "navoiy", label: "Navoiy viloyati" },
+];
+
+export const REAL_ESTATE_SERVICES: Option[] = [
+  { label: "Avtoremont", value: "avtoremont" },
+  { label: "Ximchistka", value: "ximchistka" },
+  { label: "Tonirovka", value: "tonirovka" },
+  { label: "Evakuator xizmati", value: "evakuator" },
+  { label: "Avtomobilni yuvish", value: "car_wash" },
+  { label: "Elektr xizmatlari", value: "electrical" },
+  { label: "O’t o'chdirish xizmati", value: "fire_service" },
+];
+
+export const VEHICLE_SERVICES: Option[] = [
+  { label: "Avtoremont", value: "avtoremont" },
+  { label: "Ximchistka", value: "ximchistka" },
+  { label: "Tonirovka", value: "tonirovka" },
+  { label: "Evakuator xizmati", value: "evakuator" },
+  { label: "Avtomobilni yuvish", value: "car_wash" },
+  { label: "Elektr xizmatlari", value: "electrical" },
+  { label: "O’t o'chdirish xizmati", value: "fire_service" },
 ];
