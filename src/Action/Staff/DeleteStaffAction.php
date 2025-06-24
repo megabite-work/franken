@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Action\Partner;
+namespace App\Action\Staff;
 
 use App\Entity\Staff;
 use Doctrine\ORM\EntityManagerInterface;
