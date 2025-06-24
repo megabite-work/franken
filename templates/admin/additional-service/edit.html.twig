@@ -3,16 +3,16 @@
 {% set sort = app.request.query.get('sort')|default(null) %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_service_list')}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_service_list')}, {'title': 'Xizmatni tahrirlash', 'url': path('additional_service_edit', { id: id })}] } %}
 {% endblock %}
 
 {% block body %}
 	<div>
-		<div class="mt-8 mb-6 flex items-center justify-between">
+		<div class="mt-8 mb-[18px] min-h-10 flex items-center justify-between">
 			<h2 class="heading-2">
-				Qo’shimcha xizmatlar
+				Xizmatni tahrirlash
 			</h2>
-			<div {{ react_component('apps/admin/features/real-estate/components/CreateButton', {'submitUrl': path('additional_service_list'), 'type': activeTab}) }} class="min-h-10"></div>
 		</div>
+        <div {{ react_component('apps/admin/features/additional-service/components/Form') }}></div>
 	</div>
 {% endblock %}

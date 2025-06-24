@@ -1,7 +1,8 @@
+import getIcon from "@/components/Icons";
 import { Option } from "@/types";
 
 export const STATUS_TYPES: Option[] = [
-  { value: "active", label: "Aktiv" },
+  { value: "active", label: "Aktiv", icon: getIcon({ name: 'check', className: 'size-6 text-success' }) },
   { value: "moderation_primary", label: "Moderatsiyada (Birlamchi)" },
   { value: "moderation_current", label: "Moderatsiyada (Joriy)" },
   { value: "moderation_retry", label: "Moderatsiyada (Qayta)" },

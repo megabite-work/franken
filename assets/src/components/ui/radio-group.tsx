@@ -28,7 +28,7 @@ const RadioGroupItem = React.forwardRef<
       ref={ref}
       data-slot="radio-group-item"
       className={cn(
-        "border-input-primary text-primary focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 aspect-square size-6 shrink-0 rounded-full border bg-white disabled:text-muted-foreground transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:bg-input-disabled disabled:border-input-border-disabled data-[state=checked]:bg-primary disabled:data-[state=checked]:bg-input-disabled data-[state=checked]:border-primary disabled:data-[state=checked]:border-input-border-disabled",
+        "border-input-primary text-white focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 aspect-square size-6 shrink-0 rounded-full border bg-white disabled:text-muted-foreground transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:bg-input-disabled disabled:border-input-border-disabled data-[state=checked]:bg-primary disabled:data-[state=checked]:bg-input-disabled data-[state=checked]:border-primary disabled:data-[state=checked]:border-input-border-disabled",
         className
       )}
       {...props}
@@ -37,7 +37,7 @@ const RadioGroupItem = React.forwardRef<
         data-slot="radio-group-indicator"
         className="relative flex items-center justify-center text-inherit"
       >
-        <CircleIcon className="fill-current absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2" />
+        <CircleIcon className="fill-current w-2 h-2 absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2" />
       </RadioGroupPrimitive.Indicator>
     </RadioGroupPrimitive.Item>
   )

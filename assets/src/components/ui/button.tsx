@@ -25,6 +25,7 @@ const buttonVariants = cva(
         sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5 text-[14px] leading-[14px]",
         lg: "h-10 rounded-md px-6 has-[>svg]:px-6 text-[16px] leading-[16px]",
         icon: "size-10",
+        "icon-sm": "size-8 rounded-[9px]",
       },
     },
     defaultVariants: {
@@ -39,13 +40,15 @@ const SlotWrapper = React.forwardRef<HTMLElement, React.ComponentPropsWithoutRef
 );
 SlotWrapper.displayName = "SlotWrapper";
 
+export type ButtonProps = React.ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean;
+    content?: React.ReactNode;
+  };
+
 const Button = React.forwardRef<
   HTMLButtonElement,
-  React.ComponentProps<"button"> &
-    VariantProps<typeof buttonVariants> & {
-      asChild?: boolean;
-      content?: React.ReactNode;
-    }
+  ButtonProps
 >(({ className, variant, size, asChild = false, content, ...props }, ref) => {
   const Comp = asChild ? SlotWrapper : "button";
 

@@ -4,7 +4,7 @@ import React from "react";
 
 const DeleteButton = () => {
   return (
-    <Button variant="destructive" size="icon" className="w-8 h-8">
+    <Button variant="destructive" size="icon-sm" className="w-8 h-8">
       <TrashIcon />
     </Button>
   );

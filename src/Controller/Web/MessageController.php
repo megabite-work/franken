@@ -21,7 +21,7 @@ class MessageController extends AbstractController
         return $this->render('admin/message/create.html.twig');
     }
 
-    #[Route('/{id}', name: 'edit', methods: ['GET'])]
+    #[Route('/{id}/edit', name: 'edit', methods: ['GET'])]
     public function edit(int $id): Response
     {
         return $this->render('admin/message/edit.html.twig', [

@@ -16,7 +16,7 @@ const EditButton = () => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="secondary" size="icon" className="w-8 h-8">
+        <Button variant="secondary" size="icon-sm" className="w-8 h-8">
           <PencilIcon className="size-4 text-primary" />
         </Button>
       </DialogTrigger>

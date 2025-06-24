@@ -12,7 +12,7 @@
 			<h2 class="heading-2">
 				Qo’shimcha xizmatlar
 			</h2>
-			<div {{ react_component('apps/admin/components/CreateButtonLink', {'href': path('additional_service_create'), 'label': 'Yangi xizmat qo’shish'}) }} class="min-h-10"></div>
+			<div {{ react_component('apps/admin/components/LinkButton', {'href': path('additional_service_create'), 'label': 'Yangi xizmat qo’shish'}) }} class="min-h-10"></div>
 		</div>
 		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ko’chmas mulkka oid', 'url': path('additional_service_list'), 'active': activeTab == 'real-estate'}, {'title': 'Transport vositalariga oid', 'url': path('additional_service_list', {'tabIndex': 'transport'}), 'active': activeTab == 'transport'}] } %}
 		<div class="mt-6">
@@ -52,7 +52,7 @@
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
 									<a href="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-{{ items }}.jpg" target="_blank">
-										<img src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-{{ items }}.jpg" alt="image" class="w-30 h-10 object-cover">
+										<img src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-{{ items }}.jpg" alt="image" class="w-30 h-10 object-cover" loading="lazy">
 									</a>
 								</div>
 							</td>
@@ -79,7 +79,7 @@
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-6 min-w-[152px] min-h-8">
 									<div {{ react_component('apps/admin/components/Switch', {'checked': true}) }} class="h-6 w-10"></div>
-									<div {{ react_component('apps/admin/components/EditButtonLink', {'href': path('additional_service_list', {'tabIndex': activeTab, 'id': items})}) }}></div>
+									<div {{ react_component('apps/admin/components/LinkButton', {'href': path('additional_service_edit', { id: 1 }), 'size': 'icon-sm', 'variant': 'secondary', 'icon': {'name': 'pencil', 'className': 'text-primary'}}) }}></div>
 									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
 								</div>
 							</td>

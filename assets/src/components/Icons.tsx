@@ -686,7 +686,51 @@ export const CalendarIcon = (props: IconProps) => {
   );
 };
 
-type Icons =
+export const HourglassIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="25"
+      height="24"
+      viewBox="0 0 25 24"
+      fill="none"
+      {...props}
+      className={cn("text-[#B26205]", props.className)}
+    >
+      <path
+        d="M5.5 21C5.5 21 5.50022 17.85 6.89887 16.5C8.29752 15.15 12.4939 12 12.4939 12M12.4939 12C12.4939 12 16.4501 9.25736 18.0888 7.5C19.7276 5.74264 19.4877 3 19.4877 3M12.4939 12C12.4939 12 8.29752 8.85 6.89887 7.5C5.50022 6.15 5.5 3 5.5 3M12.4939 12C12.4939 12 16.4501 14.7426 18.0888 16.5C19.7276 18.2574 19.4877 21 19.4877 21M20.5 3H4.5M20.5 21H4.5M15.5 18H9.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const SnowFlakeIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M8.00049 2V14M6.00049 2.66667L8.00049 4.66667L10.0005 2.66667M6.00049 13.3333L8.00049 11.3333L10.0005 13.3333M2.8123 4.9863L13.2046 10.9863M2.42383 6.85881L4.88267 6.19997L4.22383 3.74115M11.7771 12.2588L11.1183 9.79997L13.5771 9.14115M13.2045 5.0137L2.81219 11.0137M11.7769 3.74119L11.118 6.20003L13.5769 6.85885M2.42387 9.14119L4.88271 9.80003L4.22387 12.2588"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+export type Icons =
   | "arrow-narrow-left"
   | "home"
   | "cube"
@@ -718,7 +762,9 @@ type Icons =
   | "pause"
   | "close"
   | "image"
-  | "calendar";
+  | "calendar"
+  | "hourglass"
+  | "snowflake";
 
 const icons: Record<Icons, React.FC<IconProps>> = {
   "arrow-narrow-left": (props) => <ArrowNarrowLeftIcon {...props} />,
@@ -753,9 +799,11 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   close: (props) => <CloseIcon {...props} />,
   image: (props) => <ImageIcon {...props} />,
   calendar: (props) => <CalendarIcon {...props} />,
+  hourglass: (props) => <HourglassIcon {...props} />,
+  snowflake: (props) => <SnowFlakeIcon {...props} />,
 };
 
-type GetIconProps = IconProps & {
+export type GetIconProps = IconProps & {
   name: Icons;
 };
 
