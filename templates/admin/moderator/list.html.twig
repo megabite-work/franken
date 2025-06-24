@@ -1,5 +1,5 @@
 {% extends 'base.html.twig' %}
-{% set activeTab = app.request.query.get('tabIndex')|default('post-ad') %}
+{% set activeTab = app.request.query.get('tabIndex')|default('ad-posting') %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar', 'url': path('moderator_list')}] } %}
@@ -11,9 +11,9 @@
 			<h2 class="heading-2">
 				Moderatorlar
 			</h2>
-			<div {{ react_component('apps/admin/components/CreateButtonLink', {'href': path('moderator_list'), 'label': 'Yangi moderator qo’shish'} ) }} class="min-h-10"></div>
+			<div {{ react_component('apps/admin/features/moderator/components/CreateButton') }} class="min-h-10"></div>
 		</div>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'E’lonni joylashtirish bo’yicha', 'url': path('moderator_list'), 'active': activeTab == 'post-ad'}, {'title': 'Xizmatlar bo’yicha', 'url': path('moderator_list', {'tabIndex': 'service'}), 'active': activeTab == 'service'}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'E’lonni joylashtirish bo’yicha', 'url': path('moderator_list'), 'active': activeTab == 'ad-posting'}, {'title': 'Xizmatlar bo’yicha', 'url': path('moderator_list', {'tabIndex': 'service'}), 'active': activeTab == 'service'}] } %}
 		<div class="mt-6">
 			<table class="w-full">
 				<thead class="bg-dark text-white text-left">
@@ -61,7 +61,11 @@
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
 								<div class="flex flex-col gap-2">
-									<a href="{{ path('moderator_view', {'id': items}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Nozima Hamidova</a>
+									{% if activeTab == 'ad-posting' %}
+										<a href="{{ path('moderator_ad_posting_list', {'id': items}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Nozima Hamidova</a>
+									{% else %}
+										<a href="{{ path('moderator_service_list', {'id': items}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Holida Ravshanova</a>
+									{% endif %}
 								</div>
 							</td>
 							<td class="py-6 px-3">
@@ -80,9 +84,9 @@
 								</div>
 							</td>
 							<td class="py-6 px-3 pr-6">
-								<div class="flex items-center gap-6 min-w-[152px] min-h-8">
+								<div class="flex items-center justify-end gap-6 min-w-[152px] min-h-8">
 									<div {{ react_component('apps/admin/components/Switch', {'checked': true} ) }} class="h-6 w-10"></div>
-									<div {{ react_component('apps/admin/components/EditButtonLink', {'href': path('moderator_list', {'tabIndex': activeTab, 'id': items} )}) }}></div>
+									<div {{ react_component('apps/admin/features/moderator/components/EditButton', {'submitUrl': ''}) }}></div>
 									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
 								</div>
 							</td>

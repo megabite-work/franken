@@ -15,18 +15,26 @@ class ModeratorController extends AbstractController
         return $this->render('admin/moderator/list.html.twig');
     }
 
-    #[Route('/{id}', name: 'view', methods: ['GET'])]
-    public function view(int $id): Response
+    #[Route('/{id}/ad-posting', name: 'ad_posting_list', methods: ['GET'])]
+    public function adPostingList(int $id): Response
     {
-        return $this->render('admin/moderator/view.html.twig', [
+        return $this->render('admin/moderator/ad-posting-list.html.twig', [
             'id' => $id,
         ]);
     }
 
-    #[Route('/{id}/announcements/{announcementId}', name: 'detail', methods: ['GET'])]
-    public function detail(int $id, int $announcementId): Response
+    #[Route('/{id}/services', name: 'service_list', methods: ['GET'])]
+    public function serviceList(int $id): Response
     {
-        return $this->render('admin/moderator/announcement-detail.html.twig', [
+        return $this->render('admin/moderator/service-list.html.twig', [
+            'id' => $id,
+        ]);
+    }
+
+    #[Route('/{id}/ad-posting/{announcementId}', name: 'ad_posting_detail', methods: ['GET'])]
+    public function adPostingDetail(int $id, int $announcementId): Response
+    {
+        return $this->render('admin/moderator/ad-posting-detail.html.twig', [
             'id' => $id,
             'announcementId' => $announcementId,
         ]);

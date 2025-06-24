@@ -21,7 +21,7 @@ class BannerController extends AbstractController
         return $this->render('admin/banner/create.html.twig');
     }
 
-    #[Route('/{id}', name: 'edit', methods: ['GET'])]
+    #[Route('/{id}/edit', name: 'edit', methods: ['GET'])]
     public function edit(int $id): Response
     {
         return $this->render('admin/banner/edit.html.twig', [

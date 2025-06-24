@@ -21,7 +21,7 @@ class AdditionalServiceController extends AbstractController
         return $this->render('admin/additional-service/create.html.twig');
     }
 
-    #[Route('/{id}', name: 'edit', methods: ['GET'])]
+    #[Route('/{id}/edit', name: 'edit', methods: ['GET'])]
     public function edit(int $id): Response
     {
         return $this->render('admin/additional-service/edit.html.twig', [

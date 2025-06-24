@@ -10,7 +10,7 @@
 			<h2 class="heading-2">
 				Xabarlar
 			</h2>
-			<div {{ react_component('apps/admin/components/CreateButtonLink', {'href': path('message_create'), 'label': 'Yangi xabar qo’shish'}) }} class="min-h-10"></div>
+			<div {{ react_component('apps/admin/components/LinkButton', {'href': path('message_create'), 'label': 'Yangi xabar qo’shish'}) }} class="min-h-10"></div>
 		</div>
 		<div class="mt-6">
 			<table class="w-full">
@@ -48,7 +48,7 @@
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
 									<a href="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-{{ items }}.jpg" target="_blank">
-										<img src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-{{ items }}.jpg" alt="image" class="w-30 h-10 object-cover">
+										<img src="https://flowbite.s3.amazonaws.com/docs/gallery/masonry/image-{{ items }}.jpg" alt="image" class="w-30 h-10 object-cover" loading="lazy">
 									</a>
 								</div>
 							</td>
@@ -59,7 +59,7 @@
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-6 w-[88px] min-h-8">
-									<div {{ react_component('apps/admin/components/EditButtonLink', {'href': path('message_list')}) }}></div>
+									<div {{ react_component('apps/admin/components/LinkButton', {'href': path('message_edit', { id: items }), 'size': 'icon-sm', 'variant': 'secondary', 'icon': {'name': 'pencil', 'className': 'text-primary'}}) }}></div>
 									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
 								</div>
 							</td>

@@ -730,7 +730,7 @@ export const SnowFlakeIcon = (props: IconProps) => {
   );
 };
 
-type Icons =
+export type Icons =
   | "arrow-narrow-left"
   | "home"
   | "cube"
@@ -803,7 +803,7 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   snowflake: (props) => <SnowFlakeIcon {...props} />,
 };
 
-type GetIconProps = IconProps & {
+export type GetIconProps = IconProps & {
   name: Icons;
 };
 

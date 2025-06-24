@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar', 'url': path('moderator_list')}, {'title': 'Nozima Hamidova', 'url': path('moderator_view', {'id': id})}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar', 'url': path('moderator_list')}, {'title': 'Nozima Hamidova', 'url': path('moderator_ad_posting_list', {'id': id})}] } %}
 {% endblock %}
 
 {% block body %}
@@ -65,7 +65,7 @@
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
 								<div class="flex flex-col gap-2">
-									<a href="{{ path('moderator_detail', {'id': id, 'announcementId': items}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">KMS3444123</a>
+									<a href="{{ path('moderator_ad_posting_detail', {'id': id, 'announcementId': items}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">KMS3444123</a>
 								</div>
 							</td>
 							<td class="py-6 px-3">
