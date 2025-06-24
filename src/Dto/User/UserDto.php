@@ -9,6 +9,7 @@ use App\Entity\User;
 use App\Enum\UserDefaultCount;
 use App\Enum\UserLanguage;
 use App\Enum\UserRole;
+use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 
 final readonly class UserDto
@@ -32,13 +33,9 @@ final readonly class UserDto
         public ?array $bonus,
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isIdentified,
-        #[OA\Property(type: 'integer', example: 2)]
-        public ?int $realEstateCount = null,
-        #[OA\Property(type: 'integer', example: 2)]
-        public ?int $userCarCount = null,
+        #[OA\Property(type: 'object', ref: new Model(type: IdentificationDto::class))]
         public ?object $identification = null,
-    ) {
-    }
+    ) {}
 
     public static function forMe(?User $entity): ?static
     {
@@ -54,8 +51,6 @@ final readonly class UserDto
                 bonus: $entity->getBonus(),
                 isIdentified: $entity->isIdentified(),
                 identification: IdentificationDto::fromEntity($entity->getIdentification()),
-                realEstateCount: $entity->getRealEstates()->count(),
-                userCarCount: $entity->getUserCars()->count(),
             )
             : null;
     }
