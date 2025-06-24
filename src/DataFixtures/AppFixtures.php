@@ -3,6 +3,7 @@
 namespace App\DataFixtures;
 
 use App\Factory\IdentificationFactory;
+use App\Factory\PartnerFactory;
 use App\Factory\StaffFactory;
 use App\Factory\UserFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -23,7 +24,11 @@ class AppFixtures extends Fixture
             ]
         );
         StaffFactory::new()->admin()->create();
-        StaffFactory::createMany(8);
+        StaffFactory::createMany(
+            8,
+            fn($i) => ['login' => "moderator{$i}"]
+        );
+        PartnerFactory::createOne();
         IdentificationFactory::createMany(4);
     }
 }

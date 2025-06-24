@@ -25,7 +25,7 @@ final class CreatePartnerAction
         $partner = new Partner();
         $partner->setFullName($dto->fullName)
             ->setLogin($dto->login)
-            ->setActive($dto->isActive)
+            ->setIsActive($dto->isActive)
             ->setPassword($this->passwordHasher->hashPassword($partner, $dto->password));
         $this->em->persist($partner);
         $services = $this->em->getRepository(Service::class)->findBy(['id' => $dto->services]);
