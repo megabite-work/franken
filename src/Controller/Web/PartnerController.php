@@ -6,7 +6,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: "/partners", name: 'partner_')]
+#[Route(path: '/partners', name: 'partner_')]
 class PartnerController extends AbstractController
 {
     #[Route('', name: 'list', methods: ['GET'])]
