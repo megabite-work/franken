@@ -21,7 +21,10 @@ framework:
                     Content-Type: "application/json"
 
     session: true
-
+    trusted_proxies: '%env(TRUSTED_PROXIES)%'
+    trusted_headers:
+        X-Forwarded-Proto: true
+        X-Forwarded-Host: true
     #esi: true
     #fragments: true
 
