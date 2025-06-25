@@ -23,8 +23,10 @@ framework:
     session: true
     trusted_proxies: '%env(TRUSTED_PROXIES)%'
     trusted_headers:
-        X-Forwarded-Proto: true
-        X-Forwarded-Host: true
+        X-Forwarded-Proto
+        X-Forwarded-Host
+        X-Forwarded-Port
+        X-Forwarded-For
     #esi: true
     #fragments: true
 
