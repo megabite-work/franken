@@ -39,5 +39,6 @@ jobs:
           password: ${{ secrets.PASSWORD }}
           script: |
             cd /var/www/html/mulkim/staging/api
+            echo "TRUSTED_PROXIES=127.0.0.1,REMOTE_ADDR" >> .env
             make deploy
             # make load-fixtures
