@@ -17,7 +17,7 @@ final readonly class MainPageDto
     ) {
     }
 
-    public static function fromArray(array $data): ?static
+    public static function fromArray(array $data): static
     {
         return new static(
             estate: $data[AnnouncementType::ESTATE->value],

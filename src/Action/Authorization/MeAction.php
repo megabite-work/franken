@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Action\Authorization;
 
 use App\Dto\User\UserDto;
+use App\Entity\User;
 use App\Repository\UserRepository;
 
 final class MeAction
@@ -14,10 +15,10 @@ final class MeAction
     ) {
     }
 
-    public function __invoke(int $id): UserDto
+    public function __invoke(User $user): UserDto
     {
         return UserDto::forMe(
-            $this->repo->findMe($id)
+            $this->repo->findMe($user->getId())
         );
     }
 }

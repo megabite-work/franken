@@ -9,6 +9,7 @@ use App\Exception\ErrorException;
 use Kreait\Firebase\Contract\Messaging;
 use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
+use Kreait\Firebase\Messaging\RegistrationTokens;
 
 final class FirebaseNotificationService
 {
@@ -22,6 +23,8 @@ final class FirebaseNotificationService
         if (empty($deviceTokens)) {
             throw new ErrorException('User Device', 'No active devices');
         }
+
+        $deviceTokens = RegistrationTokens::fromValue($deviceTokens);
 
         $message = CloudMessage::new()
             ->withNotification(Notification::create(

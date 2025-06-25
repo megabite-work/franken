@@ -223,6 +223,7 @@ abstract class Announcement
             static::STATUS_ACTIVE => ['uz' => 'Faol', 'ru' => 'Активно', 'uzc' => 'Active'],
             static::STATUS_NOT_ACTIVE => ['uz' => 'Nofaol', 'ru' => 'Не активно', 'uzc' => 'Not active'],
             static::STATUS_EXPIRED => ['uz' => 'Muddati tugagan', 'ru' => 'Срок действия истек', 'uzc' => 'Expired'],
+            default => null,
         };
     }
 
@@ -403,7 +404,7 @@ abstract class Announcement
 
     public function setFavorite(string|User $user): static
     {
-        $this->isFavorite = $this->favorites->exists(function ($key, Userfavorite $favorite) use ($user) {
+        $this->isFavorite = $this->favorites->exists(function ($key, UserFavorite $favorite) use ($user) {
             return $user instanceof User && $favorite->getUser()->getId() === $user->getId();
         });
 
@@ -437,12 +438,10 @@ abstract class Announcement
             ->first() ?: null;
     }
 
-    public function incrementView(?User $user = null): static
+    public function incrementView(string|User $user): static
     {
         if (
-            $user instanceof User
-            && ($user->getId() === $this->getUser()->getId()
-                || \in_array('ROLE_ADMIN', $user->getRoles(), true))
+            $user instanceof User && ($user->getId() === $this->getUser()->getId())
         ) {
             return $this;
         }

@@ -62,6 +62,7 @@ final class ViewAnnouncementContactAction
 
     public function contactByDeviceToken(string $deviceToken): void
     {
+        /** @var UserDevice $deviceTokenEntity */
         $deviceTokenEntity = $this->em->getRepository(UserDevice::class)->findOneBy(['deviceToken' => $deviceToken]);
         if (!empty($deviceTokenEntity->getBonus()) && $deviceTokenEntity->getBonus() > 0) {
             $deviceTokenEntity->setBonus($deviceTokenEntity->getBonus() - 1);

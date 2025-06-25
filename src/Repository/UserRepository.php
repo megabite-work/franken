@@ -3,15 +3,11 @@
 namespace App\Repository;
 
 use App\Doctrine\Paginator\Paginator;
-use App\Dto\Partner\PartnerQueryDto;
 use App\Dto\User\UserQueryDto;
 use App\Entity\User;
-use App\Enum\AnnouncementType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface;
-use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * @extends ServiceEntityRepository<User>
@@ -23,7 +19,7 @@ class UserRepository extends ServiceEntityRepository implements UserLoaderInterf
         parent::__construct($registry, User::class);
     }
 
-    public function loadUserByIdentifier(string $identifier): ?UserInterface
+    public function loadUserByIdentifier(string $identifier): ?User
     {
         return $this
             ->getEntityManager()
@@ -74,23 +70,5 @@ class UserRepository extends ServiceEntityRepository implements UserLoaderInterf
             ->createQuery($dql)
             ->setParameter('id', $id)
             ->getOneOrNullResult();
-    }
-
-    private function partnerFilter(QueryBuilder $qb, PartnerQueryDto $dto): QueryBuilder
-    {
-        if ($dto->serviceType) {
-            $qb->andWhere('s.announcementType = :announcementType')
-                ->setParameter('announcementType', AnnouncementType::from($dto->serviceType));
-        }
-        if ($dto->from) {
-            $qb->andWhere('p.createdAt >= :from')->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
-        }
-        if ($dto->to) {
-            $qb->andWhere('p.createdAt <= :to')->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
-        }
-
-        $qb->orderBy('p.createdAt', $dto->sort ?? 'DESC');
-
-        return $qb;
     }
 }

@@ -20,7 +20,7 @@ final class PartnerFactory extends PersistentProxyObjectFactory
         return Partner::class;
     }
 
-    protected function defaults(): array|callable
+    protected function defaults(): array
     {
         return [
             'login' => 'partner',

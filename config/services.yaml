@@ -49,12 +49,12 @@ services:
     calls:
       - [setAnnotationReader, ["@gedmo.mapping.driver.attribute"]]
   api_user_provider:
-    class: App\Security\UserProvider
+    class: App\Security\ApiUserProvider
     bind:
       $allowedRoles:
         - !php/enum App\Enum\UserRole::USER
   admin_user_provider:
-    class: App\Security\UserProvider
+    class: App\Security\AdminUserProvider
     bind:
       $allowedRoles:
         - !php/enum App\Enum\UserRole::ADMIN

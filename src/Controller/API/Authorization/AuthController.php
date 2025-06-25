@@ -279,7 +279,7 @@ class AuthController extends AbstractController
     {
         return $this->successResponse(
             null !== $this->getUser()
-                ? $action($this->getUser()->getId())
+                ? $action($this->getUser())
                 : []
         );
     }

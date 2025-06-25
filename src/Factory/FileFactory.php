@@ -35,7 +35,7 @@ final class FileFactory extends PersistentProxyObjectFactory
         ]);
     }
 
-    protected function defaults(): array|callable
+    protected function defaults(): array
     {
         $filename = \sprintf('%s.png', uniqid());
 

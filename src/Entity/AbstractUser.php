@@ -67,7 +67,7 @@ abstract class AbstractUser implements UserInterface, PasswordAuthenticatedUserI
         return $this->lang;
     }
 
-    public function setLang(?UserLanguage $lang): self
+    public function setLang(?UserLanguage $lang): static
     {
         $this->lang = $lang;
 
@@ -79,7 +79,7 @@ abstract class AbstractUser implements UserInterface, PasswordAuthenticatedUserI
         return $this->role;
     }
 
-    public function setRole(?UserRole $role): self
+    public function setRole(?UserRole $role): static
     {
         $this->role = $role;
 

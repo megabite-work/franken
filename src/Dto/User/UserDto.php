@@ -35,7 +35,8 @@ final readonly class UserDto
         public ?bool $isIdentified,
         #[OA\Property(type: 'object', ref: new Model(type: IdentificationDto::class))]
         public ?object $identification = null,
-    ) {}
+    ) {
+    }
 
     public static function forMe(?User $entity): ?static
     {

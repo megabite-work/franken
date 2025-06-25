@@ -28,6 +28,9 @@ final class CreateRealEstateAnnouncementAction
     {
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $realEstate = $this->em->getReference(RealEstate::class, $dto->realEstateId);
+        /**
+         * @var RealEstateAnnouncement $announcement
+         */
         $announcement = (new RealEstateAnnouncement())
             ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
@@ -37,6 +40,7 @@ final class CreateRealEstateAnnouncementAction
             ->setArea($dto->area)
             ->setBuildingMaterials($dto->buildingMaterials)
             ->setBuildingStyle($dto->buildingStyle)
+            ->setRealEstate($realEstate)
             ->setBussinessType($dto->bussinessType)
             ->setDetails($dto->details)
             ->setInfrastructures($dto->infrastructures)
@@ -56,7 +60,6 @@ final class CreateRealEstateAnnouncementAction
             ->setCategory($category)
             ->setDealType(DealType::from($dto->dealType))
             ->setUser($user)
-            ->setRealEstate($realEstate)
             ->setSlug(DealType::from($dto->dealType), RealEstateAnnouncement::SLUG_KEY);
         $this->em->persist($announcement);
         $this->em->flush();

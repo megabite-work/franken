@@ -14,7 +14,6 @@ use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
-use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Http\Authentication\AuthenticationFailureHandlerInterface;
 use Symfony\Component\Security\Http\Authenticator\InteractiveAuthenticatorInterface;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
@@ -32,7 +31,7 @@ class CustomAuthenticator implements InteractiveAuthenticatorInterface
 
     public function __construct(
         private HttpUtils $httpUtils,
-        private UserProvider $userProvider,
+        private ApiUserProvider $apiUserProvider,
         private AuthenticationSuccessHandler $successHandler,
         private ?AuthenticationFailureHandlerInterface $failureHandler = null,
         array $options = [],
@@ -75,12 +74,12 @@ class CustomAuthenticator implements InteractiveAuthenticatorInterface
         $credentials = 4 !== strlen($credential['password'])
             ? new PasswordCredentials($credential['password'])
             : new CustomCredentials(
-                function ($pincode, UserInterface|User $user) {
+                function ($pincode, User $user) {
                     return password_verify($pincode, $user->getPincode());
                 },
                 $credential['password']
             );
-        $userBadge = new UserBadge($credential['login'], $this->userProvider->loadUserByIdentifier(...));
+        $userBadge = new UserBadge($credential['login'], $this->apiUserProvider->loadUserByIdentifier(...));
         $passport = new Passport($userBadge, $credentials);
 
         return $passport;
@@ -93,10 +92,6 @@ class CustomAuthenticator implements InteractiveAuthenticatorInterface
 
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
     {
-        if (null === $this->successHandler) {
-            return null; // let the original request continue
-        }
-
         return $this->successHandler->onAuthenticationSuccess($request, $token);
     }
 

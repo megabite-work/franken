@@ -9,6 +9,7 @@ use App\Action\File\DeleteFileAction;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
 use App\Entity\File;
+use App\Entity\User;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -75,7 +76,10 @@ class FileController extends AbstractController
         )] array $files,
         CreateFileAction $action,
     ): JsonResponse {
-        return $this->successResponse($action($files, $this->getUser()));
+        /** @var User $user */
+        $user = $this->getUser();
+
+        return $this->successResponse($action($files, $user));
     }
 
     #[Route('/{fileKey}', methods: ['DELETE'])]

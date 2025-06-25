@@ -51,7 +51,7 @@ class AnnouncementRepository extends ServiceEntityRepository
             $qb->andWhere('a INSTANCE OF App\Entity\UserCarAnnouncement');
         }
 
-        return $this->filter($qb, $dto)
+        return (int) $this->filter($qb, $dto)
             ->getQuery()
             ->getSingleScalarResult();
     }
@@ -104,7 +104,7 @@ class AnnouncementRepository extends ServiceEntityRepository
             FROM App\Entity\Announcement a
             WHERE a.dealType = :dealType AND a INSTANCE OF $discriminator";
 
-        return $this->getEntityManager()
+        return (int) $this->getEntityManager()
             ->createQuery($dql)
             ->setParameter('dealType', $dealType)
             ->getSingleScalarResult();
@@ -255,6 +255,7 @@ class AnnouncementRepository extends ServiceEntityRepository
                     ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
                 'price_desc' => $qb->orderBy('JSONB_FLOAT(a.price, :currency)', 'DESC')
                     ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
+                default => $qb,
             };
         }
         if ($dto->roomCount) {

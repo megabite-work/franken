@@ -13,6 +13,7 @@ use App\Service\Payment\PaymentInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class ClickPayment implements PaymentInterface
 {
@@ -51,6 +52,7 @@ class ClickPayment implements PaymentInterface
         #[Autowire(param: 'click')] array $click,
         private EntityManagerInterface $em,
         private LoggerInterface $logger,
+        private HttpClientInterface $httpClient,
     ) {
         if (
             empty($click['merchantId'])
@@ -135,6 +137,7 @@ class ClickPayment implements PaymentInterface
 
         if ($dto->error === static::SUCCESS && $response->error === static::SUCCESS) {
             $userTransaction->updateStatusAndUserBalance(UserTransaction::STATUS_SUCCESS);
+            $this->sendOfd($dto->clickPaydocId, $dto->serviceId, $dto->amount);
         }
 
         $this->em->flush();
@@ -285,5 +288,58 @@ class ClickPayment implements PaymentInterface
         );
 
         return $response;
+    }
+
+    private function sendOfd(int $paymentId, int $serviceId, float $price): void
+    {
+        $url = 'https://api.click.uz/v2/merchant/payment/ofd_data/submit_items';
+
+        $data = [
+            'service_id' => $serviceId,
+            'payment_id' => $paymentId,
+            'items' => [
+                [
+                    'Name' => 'Test',
+                    'Barcode' => null,
+                    'Labels' => 'Test label',
+                    'SPIC' => '10305001001000000',
+                    'Units' => null,
+                    'PackageCode' => '1500628',
+                    'GoodPrice' => $price,
+                    'Price' => $price,
+                    'Amount' => 1,
+                    'VAT' => 0,
+                    'VATPercent' => 0,
+                    'Discount' => 0,
+                    'Other' => 0,
+                    'CommissionInfo' => [
+                        'TIN' => 'TIN',
+                        'PINFL' => null,
+                    ],
+                ],
+            ],
+            'received_ecash' => $price,
+            'received_cash' => 0,
+            'received_card' => 0,
+        ];
+
+        $timestamp = time();
+        $digest = sha1($timestamp.$this->secretKey);
+        $authHeader = "$this->merchantUserId:$digest:$timestamp";
+
+        $response = $this->httpClient->request('POST', $url, [
+            'json' => $data,
+            'headers' => [
+                'Accept' => 'application/json',
+                'Content-Type' => 'application/json',
+                'Auth' => $authHeader,
+            ],
+        ]);
+
+        $res = $response->toArray(false);
+
+        if (empty($res['error_code']) || 0 != $res['error_code']) {
+            $this->logger->error((string) json_encode($response, JSON_UNESCAPED_UNICODE));
+        }
     }
 }

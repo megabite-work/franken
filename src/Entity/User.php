@@ -90,6 +90,10 @@ class User extends AbstractUser
 
     public function getUserIdentifier(): string
     {
+        if (!$this->phone) {
+            throw new \LogicException('User has no phone set.');
+        }
+
         return $this->phone;
     }
 

@@ -73,8 +73,8 @@ class ServiceRequestItem
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $payedAt = null;
 
-    #[ORM\ManyToOne(targetEntity: AbstractUser::class, inversedBy: 'serviceRequestItems')]
-    private ?AbstractUser $partner = null;
+    #[ORM\ManyToOne(targetEntity: Partner::class, inversedBy: 'serviceRequestItems')]
+    private ?Partner $partner = null;
 
     public function getId(): ?int
     {
@@ -109,6 +109,7 @@ class ServiceRequestItem
             self::STATUS_IN_PROGRESS => $this->startedAt = new \DateTimeImmutable(),
             self::STATUS_COMPLETED => $this->endedAt = new \DateTimeImmutable(),
             self::STATUS_PAYED => $this->payedAt = new \DateTimeImmutable(),
+            default => null,
         };
 
         return $this;
@@ -227,12 +228,12 @@ class ServiceRequestItem
         return $this->getService()?->getTitle();
     }
 
-    public function getPartner(): ?AbstractUser
+    public function getPartner(): ?Partner
     {
         return $this->partner;
     }
 
-    public function setPartner(?AbstractUser $partner): self
+    public function setPartner(?Partner $partner): self
     {
         $this->partner = $partner;
 
@@ -267,7 +268,7 @@ class ServiceRequestItem
             return 0;
         }
 
-        $start = $this->acceptedAt ?: ($this->rejectedAt ?: $this->createdAt);
+        $start = $this->acceptedAt ?? $this->rejectedAt;
 
         return $start->getTimestamp() - $this->createdAt->getTimestamp();
     }

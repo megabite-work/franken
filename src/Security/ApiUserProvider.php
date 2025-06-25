@@ -19,6 +19,7 @@ class ApiUserProvider implements UserProviderInterface, PasswordUpgraderInterfac
     public function __construct(
         private EntityManagerInterface $em,
         private UserRepository $userRepository,
+        /** @var \App\Enum\UserRole[] */
         private array $allowedRoles = [],
     ) {
     }
@@ -45,9 +46,11 @@ class ApiUserProvider implements UserProviderInterface, PasswordUpgraderInterfac
         return User::class === $class || is_subclass_of($class, User::class);
     }
 
+    /**
+     * @param User $user
+     */
     public function upgradePassword(PasswordAuthenticatedUserInterface $user, string $newHashedPassword): void
     {
-        /* @var User $user */
         $user->setPassword($newHashedPassword);
         $this->em->flush();
     }

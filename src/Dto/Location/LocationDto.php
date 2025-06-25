@@ -11,17 +11,17 @@ use OpenApi\Attributes as OA;
 final readonly class LocationDto
 {
     public function __construct(
-        #[OA\Parameter(type: 'integer', example: 2)]
+        #[OA\Property(type: 'integer', example: 2)]
         public ?int $id,
-        #[OA\Parameter(type: 'object', example: ['uz' => 'nomi', 'ru' => 'название', 'uzc' => 'номи'])]
+        #[OA\Property(type: 'object', example: ['uz' => 'nomi', 'ru' => 'название', 'uzc' => 'номи'])]
         public ?array $title,
-        #[OA\Parameter(type: 'string', example: '11')]
+        #[OA\Property(type: 'string', example: '11')]
         public ?string $code,
-        #[OA\Parameter(type: 'boolean', example: true)]
+        #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive,
-        #[OA\Parameter(type: 'object', ref: new Model(type: LocationDto::class))]
+        #[OA\Property(type: 'object', ref: new Model(type: LocationDto::class))]
         public ?object $parent = null,
-        #[OA\Parameter(type: 'array', items: new OA\Items(ref: new Model(type: LocationDto::class)))]
+        #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: LocationDto::class)))]
         public ?array $children = null,
     ) {
     }

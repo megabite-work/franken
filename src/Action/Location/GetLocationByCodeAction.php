@@ -16,6 +16,9 @@ final class GetLocationByCodeAction
 
     public function __invoke(string $code): ?Location
     {
-        return $this->repo->findOneBy(['code' => $code]);
+        /** @var Location|null $location */
+        $location = $this->repo->findOneBy(['code' => $code]);
+
+        return $location;
     }
 }

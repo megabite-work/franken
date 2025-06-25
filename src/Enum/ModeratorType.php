@@ -15,23 +15,8 @@ enum ModeratorType: string
         return match ($this) {
             self::ANNOUNCEMENT => "E'lon joylashtirish",
             self::SERVICE => 'Qo‘shimcha xizmatlar',
+            default => '',
         };
-    }
-
-    public static function map(): array
-    {
-        return [
-            self::ANNOUNCEMENT => [
-                ModeratorScope::ESTATE_SALE,
-                ModeratorScope::ESTATE_RENT,
-                ModeratorScope::CAR_SALE,
-                ModeratorScope::CAR_RENT,
-            ],
-            self::SERVICE => [
-                ModeratorScope::ESTATE_SERVICE,
-                ModeratorScope::CAR_SERVICE,
-            ],
-        ];
     }
 
     public static function values(): array

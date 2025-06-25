@@ -11,11 +11,14 @@ use App\Action\ServiceRequest\GetServiceRequestByIdAction;
 use App\Action\ServiceRequest\UpdateServiceRequestItemAction;
 use App\Controller\AbstractController;
 use App\Dto\Response\ErrorResponse;
+use App\Dto\ServiceRequest\ServiceRequestCreateDto;
 use App\Dto\ServiceRequest\ServiceRequestDto;
 use App\Dto\ServiceRequest\ServiceRequestItemUpdateDto;
 use App\Dto\ServiceRequest\ServiceRequestQueryDto;
+use App\Entity\AbstractUser;
 use App\Entity\ServiceRequest;
 use App\Entity\ServiceRequestItem;
+use App\Entity\User;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -134,10 +137,15 @@ class ServiceRequestController extends AbstractController
         #[MapRequestPayload(
             serializationContext: ['groups' => ['create']],
             validationGroups: ['create'],
-        )] ServiceRequestDto $dto,
+        )] ServiceRequestCreateDto $dto,
         CreateServiceRequestAction $action,
     ): JsonResponse {
-        return $this->successResponse($action($dto, $this->getUser()), Response::HTTP_CREATED);
+        /**
+         * @var User $user
+         */
+        $user = $this->getUser();
+
+        return $this->successResponse($action($dto, $user), Response::HTTP_CREATED);
     }
 
     #[Route(path: "/{service_request_item_id<\d+>}", methods: ['PATCH'])]
@@ -174,7 +182,11 @@ class ServiceRequestController extends AbstractController
         UpdateServiceRequestItemAction $action,
     ): JsonResponse {
         $this->existsValidate($serviceRequestItemId, ServiceRequestItem::class);
-        $action($serviceRequestItemId, $dto, $this->getUser());
+        /**
+         * @var AbstractUser $user
+         */
+        $user = $this->getUser();
+        $action($serviceRequestItemId, $dto, $user);
 
         return $this->emptyResponse();
     }

@@ -28,6 +28,9 @@ final class CreateUserCarAnnouncementAction
     {
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $userCar = $this->em->getReference(UserCar::class, $dto->userCarId);
+        /**
+         * @var UserCarAnnouncement $announcement
+         */
         $announcement = (new UserCarAnnouncement())
             ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
             ->setCurrency($dto->currency)
@@ -41,6 +44,7 @@ final class CreateUserCarAnnouncementAction
             ->setEngineSize($dto->engineSize)
             ->setEngineType($dto->engineType)
             ->setTransmission($dto->transmission)
+            ->setUserCar($userCar)
             ->setBodyType($dto->bodyType)
             ->setManufacturingYear($dto->manufacturingYear)
             ->setColor($dto->color)
@@ -49,7 +53,6 @@ final class CreateUserCarAnnouncementAction
             ->setCategory($category)
             ->setDealType(DealType::from($dto->dealType))
             ->setUser($user)
-            ->setUserCar($userCar)
             ->setSlug(DealType::from($dto->dealType), UserCarAnnouncement::SLUG_KEY);
         $this->em->persist($announcement);
         $this->em->flush();

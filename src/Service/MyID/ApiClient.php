@@ -18,7 +18,7 @@ final class ApiClient
     ) {
     }
 
-    public function getAccessToken(string $code): ?string
+    public function getAccessToken(string $code): string
     {
         $formData = new FormDataPart([
             'grant_type' => 'authorization_code',

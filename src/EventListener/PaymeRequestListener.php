@@ -47,7 +47,7 @@ final class PaymeRequestListener
         if (!in_array($ip, $this->payme['allowedIps'])) {
             $this->setResponse($event, PaymeErrors::AUTH_ERROR);
         }
-
+        $data = [];
         try {
             $data = $request->toArray();
         } catch (\Throwable $th) {
@@ -65,7 +65,7 @@ final class PaymeRequestListener
 
     private function setResponse(RequestEvent $event, int $code): void
     {
-        $this->logger->error($code);
+        $this->logger->error((string) $code);
         $event->setResponse(
             new JsonResponse(
                 PaymeErrors::sendError($code)

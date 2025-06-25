@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Action\UserFavorite;
 
+use App\Dto\UserFavorite\UserFavoriteDto;
 use App\Dto\UserFavorite\UserFavoriteRequestDto;
 use App\Entity\User;
 use App\Entity\UserFavorite;
@@ -16,7 +17,7 @@ final class CreateUserFavoriteAction
     ) {
     }
 
-    public function __invoke(UserFavoriteRequestDto $dto, User $user): void
+    public function __invoke(UserFavoriteRequestDto $dto, User $user): UserFavoriteDto
     {
         $userFavorite = (new UserFavorite())
             ->setTitle($dto->title)
@@ -25,5 +26,7 @@ final class CreateUserFavoriteAction
             ->setUser($user);
         $this->em->persist($userFavorite);
         $this->em->flush();
+
+        return UserFavoriteDto::forSearch($userFavorite);
     }
 }

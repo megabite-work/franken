@@ -34,13 +34,13 @@ class UserActivityRepository extends ServiceEntityRepository
 
     public function getTotalUsagePerDay(User $user, \DateTimeInterface $date): int
     {
-        return $this->createQueryBuilder('uda')
+        return (int) $this->createQueryBuilder('uda')
             ->select('SUM(uda.durationInSeconds)')
             ->where('uda.user = :user')
             ->andWhere('DATE(uda.startedAt) = :date')
             ->setParameter('user', $user)
             ->setParameter('date', $date->format('Y-m-d'))
             ->getQuery()
-            ->getSingleScalarResult() ?? 0;
+            ->getSingleScalarResult();
     }
 }

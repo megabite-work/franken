@@ -34,8 +34,8 @@ class ServiceRequest
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'serviceRequests')]
     private ?User $user = null;
 
-    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'serviceRequests')]
-    private ?User $moderator = null;
+    #[ORM\ManyToOne(targetEntity: Staff::class, inversedBy: 'serviceRequests')]
+    private ?Staff $moderator = null;
 
     public function __construct()
     {
@@ -88,12 +88,12 @@ class ServiceRequest
         return $this;
     }
 
-    public function getModerator(): ?User
+    public function getModerator(): ?Staff
     {
         return $this->moderator;
     }
 
-    public function setModerator(?User $moderator): self
+    public function setModerator(?Staff $moderator): self
     {
         $this->moderator = $moderator;
 

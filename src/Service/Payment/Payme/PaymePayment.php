@@ -9,6 +9,7 @@ use App\Dto\Payment\PaymeResponseDto;
 use App\Entity\PaymeTransaction;
 use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
+use App\Repository\PaymeTransactionRepository;
 use App\Service\Payment\PaymentInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -48,10 +49,7 @@ class PaymePayment implements PaymentInterface
     ];
 
     private string $merchantId;
-    private string $login;
-    private string $key;
     private string $identity = 'id';
-    private array $allowedIps;
     private ?array $params = null;
     private ?int $requestId = null;
     private int $minAmount = 1_000_00;
@@ -61,21 +59,16 @@ class PaymePayment implements PaymentInterface
     public function __construct(
         #[Autowire(param: 'payme')] array $payme,
         private EntityManagerInterface $em,
+        private PaymeTransactionRepository $paymeTransactionRepository,
         private LoggerInterface $logger,
     ) {
         if (
             empty($payme['merchantId'])
-            || empty($payme['login'])
-            || empty($payme['key'])
-            || empty($payme['allowedIps'])
         ) {
             throw new ErrorException('Payment', 'Invalid Payme configuration');
         }
 
         $this->merchantId = $payme['merchantId'];
-        $this->login = $payme['login'];
-        $this->key = $payme['key'];
-        $this->allowedIps = $payme['allowedIps'];
         $this->identity = $payme['identity'] ?? $this->identity;
     }
 
@@ -226,7 +219,7 @@ class PaymePayment implements PaymentInterface
         }
 
         $transactionId = $this->params[$this->identity];
-        $paymeTransaction = $this->em->getRepository(PaymeTransaction::class)->findByTransactionIdWithUserTransaction($transactionId);
+        $paymeTransaction = $this->paymeTransactionRepository->findByTransactionIdWithUserTransaction($transactionId);
 
         if (!$paymeTransaction) {
             return PaymeErrors::sendError(id: $this->requestId, code: PaymeErrors::TRANS_NOT_FOUND);
@@ -273,8 +266,7 @@ class PaymePayment implements PaymentInterface
 
         $transactionId = $this->params[$this->identity];
         $reason = $this->params['reason'];
-        $paymeTransaction = $this->em
-            ->getRepository(PaymeTransaction::class)
+        $paymeTransaction = $this->paymeTransactionRepository
             ->findByTransactionIdWithUserTransaction($transactionId);
 
         if (!$paymeTransaction) {
@@ -337,7 +329,7 @@ class PaymePayment implements PaymentInterface
 
         $from = $this->params['from'];
         $to = $this->params['to'];
-        $paymeTransactions = $this->em->getRepository(PaymeTransaction::class)->findByFromAndTo($from, $to);
+        $paymeTransactions = $this->paymeTransactionRepository->findByFromAndTo($from, $to);
 
         if (empty($paymeTransactions)) {
             return $this->successGetStatement([]);

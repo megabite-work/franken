@@ -8,6 +8,7 @@ use App\Action\CurrencyRate\ConvertAnnouncementPriceAction;
 use App\Action\File\AssignFileToTargetAction;
 use App\Dto\Announcement\RealEstateAnnouncementRequestDto;
 use App\Entity\AnnouncementHistory;
+use App\Entity\RealEstateAnnouncement;
 use App\Repository\AnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -23,6 +24,9 @@ final class UpdateRealEstateAnnouncementAction
 
     public function __invoke(int $id, RealEstateAnnouncementRequestDto $dto): void
     {
+        /**
+         * @var RealEstateAnnouncement $announcement
+         */
         $announcement = $this->repo->findById($id);
         $announcement
             ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))

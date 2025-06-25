@@ -22,14 +22,14 @@ final class CreateModeratorAction
 
     public function __invoke(StaffRequestDto $dto): StaffDto
     {
-        $moderator = (new Staff())
+        $moderator = new Staff();
+        $moderator->setPassword($this->passwordHasher->hashPassword($moderator, $dto->password))
             ->setLogin($dto->login)
             ->setFullName($dto->fullName)
-            ->setScopes($dto->scopes)
             ->setTypes($dto->types)
+            ->setScopes($dto->scopes)
             ->setLang(UserLanguage::UZBEK_LATIN)
             ->setRole(UserRole::MODERATOR);
-        $moderator->setPassword($this->passwordHasher->hashPassword($moderator, $dto->password));
         $this->em->persist($moderator);
         $this->em->flush();
 

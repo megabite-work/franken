@@ -9,7 +9,9 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class ExistsValidator extends ConstraintValidator
 {
-    public function __construct(private EntityManagerInterface $em) {}
+    public function __construct(private EntityManagerInterface $em)
+    {
+    }
 
     public function validate(mixed $value, Constraint $constraint): void
     {
@@ -23,7 +25,7 @@ class ExistsValidator extends ConstraintValidator
         $qb = $this->em->createQueryBuilder()
             ->select('e')
             ->from($constraint->entity, 'e')
-            ->where('e.' . $constraint->field . ' = :value')
+            ->where('e.'.$constraint->field.' = :value')
             ->setParameter('value', $value);
 
         foreach ($constraint->conditions as $field => $condition) {
@@ -44,7 +46,7 @@ class ExistsValidator extends ConstraintValidator
                 ->setParameter('{{ entity }}', substr($constraint->entity, strrpos($constraint->entity, '\\') + 1));
 
             if (!$this->context->getPropertyName()) {
-                $violation->atPath($this->context->getMetadata()->getConstraints()[0]->field);
+                $violation->atPath($constraint->field);
             }
 
             $violation->addViolation();

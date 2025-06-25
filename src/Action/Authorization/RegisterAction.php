@@ -7,6 +7,7 @@ namespace App\Action\Authorization;
 use App\Dto\Auth\RegisterDto;
 use App\Dto\User\UserDto;
 use App\Entity\User;
+use App\Entity\UserDevice;
 use App\Enum\UserRole;
 use App\Repository\UserDeviceRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -38,6 +39,7 @@ final class RegisterAction
 
     private function assign(string $deviceToken, User $user)
     {
+        /** @var UserDevice $userDevice */
         $userDevice = $this->userDeviceRepository->findOneBy(['deviceToken' => $deviceToken]);
         $userDevice->setUser($user);
         $user->setBonus(['view' => $userDevice->getBonus()])->setLang($userDevice->getLang());

@@ -19,7 +19,7 @@ final class IdentificationFactory extends PersistentProxyObjectFactory
         return Identification::class;
     }
 
-    protected function defaults(): array|callable
+    protected function defaults(): array
     {
         return [
             'requestId' => self::faker()->uuid(),

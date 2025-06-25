@@ -6,7 +6,6 @@ namespace App\Action\ServiceRequest;
 
 use App\Dto\ServiceRequest\ServiceRequestItemUpdateDto;
 use App\Entity\AbstractUser;
-use App\Entity\User;
 use App\Enum\UserRole;
 use App\Repository\ServiceRequestItemRepository;
 use Doctrine\ORM\EntityManagerInterface;

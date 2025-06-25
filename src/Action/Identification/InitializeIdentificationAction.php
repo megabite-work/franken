@@ -20,7 +20,7 @@ class InitializeIdentificationAction
 
     public function __invoke(string $ip): IdentificationDto
     {
-        $client = \base64_encode(\json_encode($this->clientSdk));
+        $client = \base64_encode((string) \json_encode($this->clientSdk));
         // $identification = new Identification();
         $identification = $this->em
             ->getRepository(Identification::class)

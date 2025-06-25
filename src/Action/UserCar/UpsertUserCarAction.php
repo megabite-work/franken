@@ -7,7 +7,6 @@ namespace App\Action\UserCar;
 use App\Dto\UserCar\UserCarDto;
 use App\Entity\User;
 use App\Entity\UserCar;
-use App\Repository\LocationRepository;
 use App\Repository\UserCarRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -16,7 +15,6 @@ final class UpsertUserCarAction
     public function __construct(
         private UserCarRepository $repo,
         private EntityManagerInterface $em,
-        private LocationRepository $locationRepository,
     ) {
     }
 

@@ -4,11 +4,11 @@ namespace App\Repository;
 
 use App\Doctrine\Paginator\Paginator;
 use App\Dto\Staff\StaffQueryDto;
+use App\Entity\AbstractUser;
 use App\Entity\Staff;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface;
-use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * @extends ServiceEntityRepository<Staff>
@@ -20,7 +20,7 @@ class StaffRepository extends ServiceEntityRepository implements UserLoaderInter
         parent::__construct($registry, Staff::class);
     }
 
-    public function loadUserByIdentifier(string $identifier): ?UserInterface
+    public function loadUserByIdentifier(string $identifier): ?AbstractUser
     {
         return $this
             ->getEntityManager()

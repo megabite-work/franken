@@ -4,7 +4,6 @@ namespace App\Command;
 
 use App\Action\Location\CreateLocationAction;
 use App\Action\Location\GetLocationByCodeAction;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -18,7 +17,6 @@ use Symfony\Component\Console\Output\OutputInterface;
 class MyIDLocationImportCommand extends Command
 {
     public function __construct(
-        private EntityManagerInterface $em,
         private GetLocationByCodeAction $getLocationByCodeAction,
         private CreateLocationAction $createLocationAction,
     ) {

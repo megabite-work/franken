@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Action\Announcement;
 
 use App\Dto\Announcement\AnnouncementDto;
+use App\Entity\AbstractUser;
 use App\Entity\User;
 use App\Repository\AnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -17,17 +18,18 @@ final class GetAnnouncementByIdAction
     ) {
     }
 
-    public function __invoke(int $id, string|User|null $user = null): AnnouncementDto
+    public function __invoke(int $id, string|AbstractUser|null $user = null): AnnouncementDto
     {
         $announcement = $this->repo->findById($id);
 
-        if ($user) {
+        if ($user && $user instanceof User) {
             $announcement->setFavorite($user)
                 ->setHasUserAnnouncementAccess($user);
         }
-
-        $announcement->incrementView($user);
-        $this->em->flush();
+        if (is_string($user) || null === $user || $user instanceof User) {
+            $announcement->incrementView($user);
+            $this->em->flush();
+        }
 
         return AnnouncementDto::forShowAction($announcement);
     }

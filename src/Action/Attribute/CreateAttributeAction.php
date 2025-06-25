@@ -33,7 +33,7 @@ final class CreateAttributeAction
         $service = $this->em->getReference(Service::class, $dto->serviceId);
         $lastPosition = $this->em
             ->getRepository(AttributeCategoryService::class)
-            ->getLastPosition($category, $service, $dto->viewType);
+            ->getLastPositionByType($category, $service, $dto->viewType);
         $attributeCategoryService = (new AttributeCategoryService())
             ->setCategory($category)
             ->setService($service)

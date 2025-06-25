@@ -93,8 +93,10 @@ class AnnouncementController extends AbstractController
     public function show(int $id, GetAnnouncementByIdAction $action): JsonResponse
     {
         $this->existsValidate($id, Announcement::class);
+        /** @var \App\Entity\AbstractUser $user */
+        $user = $this->getUser();
 
-        return $this->successResponse($action($id, $this->getUser()));
+        return $this->successResponse($action($id, $user));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]

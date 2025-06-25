@@ -62,6 +62,9 @@ class ExceptionListener
 
     private function validationException(\Throwable $exception): ErrorResponse
     {
+        /**
+         * @var ValidationFailedException $validationException
+         */
         $validationException = ($exception instanceof ValidationFailedException)
             ? $exception
             : $exception->getPrevious();
@@ -79,6 +82,9 @@ class ExceptionListener
 
     private function errorException(\Throwable $exception, bool $isDebug = false): ErrorResponse
     {
+        /**
+         * @var ErrorException $errorException
+         */
         $errorException = ($exception instanceof ErrorException) ? $exception : $exception->getPrevious();
         $error = $isDebug ? $errorException->getDebugError() : $errorException->getError();
 

@@ -26,7 +26,7 @@ class AppFixtures extends Fixture
         StaffFactory::new()->admin()->create();
         StaffFactory::createMany(
             8,
-            fn($i) => ['login' => "moderator{$i}"]
+            fn ($i) => ['login' => "moderator{$i}"]
         );
         PartnerFactory::createOne();
         IdentificationFactory::createMany(4);

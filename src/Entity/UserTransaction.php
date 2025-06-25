@@ -96,6 +96,7 @@ class UserTransaction
             self::INPUT => ['uz' => 'Kirim', 'ru' => 'Пополнение', 'uzc' => 'Кирим'],
             self::OUTPUT => ['uz' => 'Chiqim', 'ru' => 'Вывод', 'uzc' => 'Чиқим'],
             self::RESERVED => ['uz' => 'Zahiraga olingan', 'ru' => 'Зарезервировано', 'uzc' => 'Захирага олинган'],
+            default => null,
         };
     }
 
@@ -124,6 +125,7 @@ class UserTransaction
             self::INPUT === $this->type => ['uz' => 'Karta orqali', 'ru' => 'По карте', 'uzc' => 'By card'],
             self::OUTPUT === $this->type && null === $this->announcement => ['uz' => 'Tarif', 'ru' => 'Тариф', 'uzc' => 'Tariff'],
             null !== $this->announcement => $this->tariff->getTitle(),
+            default => null,
         };
     }
 
@@ -139,6 +141,7 @@ class UserTransaction
             self::STATUS_FAILED => ['uz' => 'Muvaffaqiyatsiz', 'ru' => 'Неуспешно', 'uzc' => 'Unsuccessful'],
             self::STATUS_PENDING => ['uz' => 'Kutilmoqda', 'ru' => 'В обработке', 'uzc' => 'Pending'],
             self::STATUS_CENCELLED => ['uz' => 'Bekor qilindi', 'ru' => 'Отменено', 'uzc' => 'Cancelled'],
+            default => null,
         };
     }
 
@@ -201,7 +204,7 @@ class UserTransaction
         }
     }
 
-    public static function createInput(User $user, float $amount): static
+    public static function createInput(User $user, float $amount): self
     {
         return (new self())
             ->setUser($user)
@@ -210,7 +213,7 @@ class UserTransaction
             ->setStatus(self::STATUS_PENDING);
     }
 
-    public static function createOutput(User $user, Tariff $tariff, ?Announcement $announcement = null): static
+    public static function createOutput(User $user, Tariff $tariff, ?Announcement $announcement = null): self
     {
         $user->setBalance($user->getBalance() - $tariff->getTotalPrice());
 
@@ -223,7 +226,7 @@ class UserTransaction
             ->setStatus(self::STATUS_SUCCESS);
     }
 
-    public static function createReserved(User $user, Tariff $tariff, Announcement $announcement): static
+    public static function createReserved(User $user, Tariff $tariff, Announcement $announcement): self
     {
         $user->setBalance($user->getBalance() - $tariff->getTotalPrice());
 

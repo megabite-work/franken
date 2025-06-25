@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
-use App\Action\Partner\DeleteStaffAction;
 use App\Action\Staff\CreateModeratorAction;
+use App\Action\Staff\DeleteStaffAction;
 use App\Action\Staff\GetAllModerationsAction;
 use App\Action\Staff\GetAllModeratorsAction;
 use App\Action\Staff\GetStaffByIdAction;
@@ -116,8 +116,8 @@ class ModeratorController extends AbstractController
                             type: 'array',
                             items: new OA\Items(
                                 oneOf: [
-                                    new Model(type: AnnouncementDto::class),
-                                    new Model(type: PartnerServiceRequestItemDto::class),
+                                    new OA\Schema(ref: new Model(type: AnnouncementDto::class)),
+                                    new OA\Schema(ref: new Model(type: PartnerServiceRequestItemDto::class)),
                                 ]
                             )
                         ),

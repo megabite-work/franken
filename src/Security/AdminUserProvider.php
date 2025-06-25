@@ -7,7 +7,8 @@ namespace App\Security;
 use App\Entity\AbstractUser;
 use App\Entity\Partner;
 use App\Entity\Staff;
-use App\Entity\User;
+use App\Repository\PartnerRepository;
+use App\Repository\StaffRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
@@ -16,7 +17,7 @@ use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
 
-class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
+class AdminUserProvider implements UserProviderInterface, PasswordUpgraderInterface
 {
     /**
      * @param \App\Enum\UserRole[] $allowedRoles
@@ -31,7 +32,8 @@ class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
     {
         $user = null;
 
-        foreach ([User::class, Staff::class, Partner::class] as $class) {
+        foreach ([Staff::class, Partner::class] as $class) {
+            /** @var PartnerRepository|StaffRepository $repo */
             $repo = $this->em->getRepository($class);
             $user = $repo->loadUserByIdentifier($identifier);
 
@@ -59,9 +61,11 @@ class UserProvider implements UserProviderInterface, PasswordUpgraderInterface
         return AbstractUser::class === $class || is_subclass_of($class, AbstractUser::class);
     }
 
+    /**
+     * @param AbstractUser $user
+     */
     public function upgradePassword(PasswordAuthenticatedUserInterface $user, string $newHashedPassword): void
     {
-        /* @var AbstractUser $user */
         $user->setPassword($newHashedPassword);
         $this->em->flush();
     }

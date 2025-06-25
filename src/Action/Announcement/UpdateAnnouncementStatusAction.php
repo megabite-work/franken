@@ -9,6 +9,7 @@ use App\Entity\AbstractUser;
 use App\Entity\Announcement;
 use App\Entity\AnnouncementHistory;
 use App\Entity\ModerationHistory;
+use App\Entity\Staff;
 use App\Entity\Tariff;
 use App\Entity\UserTransaction;
 use App\Exception\ErrorException;
@@ -20,7 +21,8 @@ final class UpdateAnnouncementStatusAction
     public function __construct(
         private EntityManagerInterface $em,
         private AnnouncementRepository $repo,
-    ) {}
+    ) {
+    }
 
     public function __invoke(int $id, UpdateAnnouncementStatusDto $dto, ?AbstractUser $moderator = null): void
     {
@@ -40,7 +42,7 @@ final class UpdateAnnouncementStatusAction
                 $this->em->persist($announcementHistory);
             } else {
                 $tariffs = $this->em->getRepository(Tariff::class)->findBy(['id' => $dto->tariffIds]);
-                $totalPrice = \array_reduce($tariffs, fn(int $carry, Tariff $item) => $carry + $item->getTotalPrice(), 0);
+                $totalPrice = \array_reduce($tariffs, fn ($carry, Tariff $item) => $carry + $item->getTotalPrice(), 0);
 
                 if ($user->getBalance() < $totalPrice) {
                     throw new ErrorException('Announcement', 'Not enough balance');
@@ -86,7 +88,7 @@ final class UpdateAnnouncementStatusAction
             $announcement->setDeletedAt(new \DateTime());
         } elseif (Announcement::STATUS_ACTIVE === $dto->status && Announcement::STATUS_NOT_ACTIVE === $announcement->getStatus()) {
             $announcement->setStoppedAt(null);
-        } elseif ($moderator) {
+        } elseif ($moderator && $moderator instanceof Staff) {
             $userTransactions = $this->em
                 ->getRepository(UserTransaction::class)
                 ->findBy([

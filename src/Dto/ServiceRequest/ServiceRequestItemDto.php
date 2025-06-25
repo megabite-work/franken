@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\ServiceRequest;
 
-use App\Dto\User\UserDto;
+use App\Dto\Partner\PartnerDto;
 use App\Entity\ServiceRequestItem;
 use Doctrine\Common\Collections\Collection;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -39,7 +39,7 @@ final readonly class ServiceRequestItemDto
         public ?\DateTimeInterface $endedAt,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $payedAt,
-        #[OA\Property(type: 'object', ref: new Model(type: UserDto::class))]
+        #[OA\Property(type: 'object', ref: new Model(type: PartnerDto::class))]
         public ?object $partner,
     ) {
     }
@@ -61,7 +61,7 @@ final readonly class ServiceRequestItemDto
                 startedAt: $entity->getStartedAt(),
                 endedAt: $entity->getEndedAt(),
                 payedAt: $entity->getPayedAt(),
-                partner: UserDto::fromEntity($entity->getPartner()),
+                partner: PartnerDto::forCreateAction($entity->getPartner()),
             )
             : null;
     }

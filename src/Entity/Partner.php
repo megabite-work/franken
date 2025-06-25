@@ -48,6 +48,10 @@ class Partner extends AbstractUser
 
     public function getUserIdentifier(): string
     {
+        if (!$this->login) {
+            throw new \LogicException('User has no login set.');
+        }
+
         return $this->login;
     }
 

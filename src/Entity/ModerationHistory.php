@@ -20,8 +20,8 @@ class ModerationHistory
     #[ORM\ManyToOne(targetEntity: Announcement::class, inversedBy: 'moderationHistories')]
     private ?Announcement $announcement = null;
 
-    #[ORM\ManyToOne(targetEntity: AbstractUser::class, inversedBy: 'moderationHistories')]
-    private ?AbstractUser $moderator = null;
+    #[ORM\ManyToOne(targetEntity: Staff::class, inversedBy: 'moderationHistories')]
+    private ?Staff $moderator = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $startedAt = null;
@@ -32,7 +32,7 @@ class ModerationHistory
     #[ORM\Column]
     private ?string $status = null;
 
-    public function __construct(Announcement $announcement, AbstractUser $moderator)
+    public function __construct(Announcement $announcement, Staff $moderator)
     {
         $this->startedAt = new \DateTimeImmutable();
         $this->announcement = $announcement;

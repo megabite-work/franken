@@ -131,12 +131,9 @@ class UserTransactionController extends AbstractController
         ]
     )]
     public function createPaymentLink(
-        int $id,
         #[MapRequestPayload] UserTransactionRequestDto $dto,
         CreatePaymentLinkAction $action,
     ): JsonResponse {
-        $this->existsValidate($id, UserTransaction::class);
-
-        return $this->successResponse(['payment_link' => $action($id, $dto, $this->getUser())]);
+        return $this->successResponse(['payment_link' => $action($dto, $this->getUser())]);
     }
 }

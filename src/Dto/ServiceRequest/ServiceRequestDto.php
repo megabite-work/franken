@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\ServiceRequest;
 
+use App\Dto\Staff\StaffDto;
 use App\Dto\User\UserDto;
 use App\Entity\ServiceRequest;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -35,7 +36,7 @@ final readonly class ServiceRequestDto
                 slug: $entity->getSlug(),
                 object: $entity->getObject(),
                 user: UserDto::fromEntity($entity->getUser()),
-                moderator: UserDto::fromEntity($entity->getModerator()),
+                moderator: StaffDto::forAnnouncement($entity->getModerator()),
                 items: ServiceRequestItemDto::fromCollection($entity->getItems())
             )
             : null;

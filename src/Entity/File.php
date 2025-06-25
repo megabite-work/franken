@@ -141,6 +141,7 @@ class File
         return match (true) {
             \in_array($ext, ['jpeg', 'jpg', 'png', 'gif', 'webp', 'svg'], true) => 'image',
             \in_array($ext, ['mp4', 'webm', 'ogg'], true) => 'video',
+            default => 'file',
         };
     }
 

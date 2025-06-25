@@ -9,6 +9,7 @@ use App\Dto\Suggestion\SuggestionRequestDto;
 use App\Entity\Suggestion;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 final class CreateSuggestionAction
 {
@@ -17,7 +18,7 @@ final class CreateSuggestionAction
     ) {
     }
 
-    public function __invoke(SuggestionRequestDto $dto, User $user): SuggestionDto
+    public function __invoke(SuggestionRequestDto $dto, User|UserInterface $user): SuggestionDto
     {
         $suggestion = (new Suggestion())
             ->setMessage($dto->message)

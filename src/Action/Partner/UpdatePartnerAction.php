@@ -22,10 +22,10 @@ final class UpdatePartnerAction
 
     public function __invoke(int $id, PartnerRequestDto $dto): void
     {
-        $partner = $this->repo->findPById($id);
+        $partner = $this->repo->findById($id);
         $partner->setFullName($dto->fullName)
             ->setLogin($dto->login)
-            ->setActive($dto->isActive);
+            ->setIsActive($dto->isActive);
 
         if ($dto->password) {
             $partner->setPassword(

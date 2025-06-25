@@ -28,7 +28,7 @@ final class UserFactory extends PersistentProxyObjectFactory
         return User::class;
     }
 
-    protected function defaults(): array|callable
+    protected function defaults(): array
     {
         return [
             'phone' => '+998901234567',
@@ -49,7 +49,7 @@ final class UserFactory extends PersistentProxyObjectFactory
     protected function initialize(): static
     {
         return $this
-            ->afterInstantiate(function (User $user, array $attributes): void {
+            ->afterInstantiate(function (User $user, array $attributes, UserFactory $factory): void {
                 $user->setPassword($this->passwordHasher->hashPassword($user, $user->getPassword()))
                     ->setPincode(password_hash($user->getPincode(), PASSWORD_DEFAULT));
             });

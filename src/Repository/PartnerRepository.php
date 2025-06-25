@@ -4,13 +4,13 @@ namespace App\Repository;
 
 use App\Doctrine\Paginator\Paginator;
 use App\Dto\Partner\PartnerQueryDto;
+use App\Entity\AbstractUser;
 use App\Entity\Partner;
 use App\Enum\AnnouncementType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface;
-use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * @extends ServiceEntityRepository<Partner>
@@ -22,7 +22,7 @@ class PartnerRepository extends ServiceEntityRepository implements UserLoaderInt
         parent::__construct($registry, Partner::class);
     }
 
-    public function loadUserByIdentifier(string $identifier): ?UserInterface
+    public function loadUserByIdentifier(string $identifier): ?AbstractUser
     {
         return $this
             ->getEntityManager()

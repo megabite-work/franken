@@ -30,7 +30,7 @@ final class StaffFactory extends PersistentProxyObjectFactory
         ]);
     }
 
-    protected function defaults(): array|callable
+    protected function defaults(): array
     {
         return [
             'login' => 'moderator',
