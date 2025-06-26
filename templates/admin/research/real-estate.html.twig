@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Bozorni o\'rganish', 'url': path('research_real_estate')}] } %}
+{% endblock %}
+
+{% block body %}
+	<div>
+		<h2 class="heading-2">
+			Bozorni o’rganish (Ko’chmas mulk)
+		</h2>
+        <div {{ react_component('apps/admin/features/research/components/FilterForm') }} class="mt-6"></div>
+	</div>
+{% endblock %}

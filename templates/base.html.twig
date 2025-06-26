@@ -1,5 +1,6 @@
 {% set currentRoute = app.request.attributes.get('_route') %}
 {% set isActiveAnnouncements = currentRoute starts with 'announcement_' %}
+{% set isActiveResearch = currentRoute starts with 'research_' %}
 
 {% set menus = [
 	{
@@ -118,11 +119,27 @@
 			{
 				label: "Bozorni o'rganish",
 				icon: 'search',
+				active: isActiveResearch,
 				items: [
 					{
-						label: "Bozor",
-						icon: 'stock-market',
-						route: path('home')
+						label: "Ko’chmas mulk sotuvi",
+						route: path('research_real_estate'),
+						active: currentRoute == 'research_real_estate',
+					},
+					{
+						label: "Transport mulk sotuvi",
+						route: path('research_real_estate'),
+						active: currentRoute == 'research_vehicle',
+					},
+					{
+						label: "Ko’chmas mulk ijarasi",
+						route: path('research_real_estate'),
+						active: currentRoute == 'research_real_estate_rent',
+					},
+					{
+						label: "Transport mulk ijarasi",
+						route: path('research_real_estate'),
+						active: currentRoute == 'research_vehicle_rent',
 					},
 				]
 			},
