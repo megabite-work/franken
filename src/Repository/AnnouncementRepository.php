@@ -27,7 +27,7 @@ class AnnouncementRepository extends ServiceEntityRepository
     public function findAllByQuery(AnnouncementQueryDto $dto): Paginator
     {
         $qb = $this->createQueryBuilder('a')
-            ->select('a', 'c', 'u', 'm', 'f', 'ac', 'h')
+            ->select('a', 'c', 'u', 'f', 'ac', 'h')
             ->join('a.category', 'c')
             ->join('a.user', 'u')
             ->leftJoin('a.favorites', 'f')
