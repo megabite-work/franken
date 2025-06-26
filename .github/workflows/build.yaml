@@ -38,6 +38,7 @@ jobs:
           port: ${{ secrets.PORT }}
           password: ${{ secrets.PASSWORD }}
           script: |
+            sudo -l
             cd /var/www/html/mulkim/staging/api
             make deploy
             # make load-fixtures
