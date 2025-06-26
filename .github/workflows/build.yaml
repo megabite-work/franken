@@ -40,7 +40,7 @@ jobs:
           port: ${{ secrets.PORT }}
           password: ${{ secrets.PASSWORD }}
           source: testmulkim.taqsit.uz
-          target: /etc/nginx/sites-available
+          target: /tmp
           overwrite: true
       
       - name: Deploy
@@ -51,6 +51,7 @@ jobs:
           port: ${{ secrets.PORT }}
           password: ${{ secrets.PASSWORD }}
           script: |
+            mv /tmp/testmulkim.taqsit.uz /etc/nginx/sites-available/testmulkim.taqsit.uz
             nginx -t && systemctl reload nginx
             cd /var/www/html/mulkim/staging/api
             make deploy
