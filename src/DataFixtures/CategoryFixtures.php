@@ -3,7 +3,9 @@
 namespace App\DataFixtures;
 
 use App\Entity\Category;
+use App\Entity\CategoryDealType;
 use App\Enum\AnnouncementType;
+use App\Enum\DealType;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -23,6 +25,13 @@ class CategoryFixtures extends Fixture
 
             if (null === $category['parent']) {
                 $this->addReference($category['reference'], $categoryEntity);
+                foreach (DealType::cases() as $dealType) {
+                    $isActive = $category['reference'] === self::TRANSPORT_REFERENCE && $dealType === DealType::RENT ? false : true;
+                    $manager->persist((new CategoryDealType())
+                        ->setCategory($categoryEntity)
+                        ->setDealType($dealType)
+                        ->setActive($isActive));
+                }
             }
         }
 
