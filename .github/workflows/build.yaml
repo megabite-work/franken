@@ -30,19 +30,6 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       
-      - name: Checkout Code
-        uses: actions/checkout@v4
-      - name: Nginx configni yuborish va sozlash
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          port: ${{ secrets.PORT }}
-          password: ${{ secrets.PASSWORD }}
-          source: testmulkim.taqsit.uz
-          target: /tmp
-          overwrite: true
-      
       - name: Deploy
         uses: appleboy/ssh-action@v1.0.3
         with:
@@ -51,8 +38,6 @@ jobs:
           port: ${{ secrets.PORT }}
           password: ${{ secrets.PASSWORD }}
           script: |
-            mv /tmp/testmulkim.taqsit.uz /etc/nginx/sites-available/testmulkim.taqsit.uz
-            nginx -t && systemctl reload nginx
             cd /var/www/html/mulkim/staging/api
             make deploy
             # make load-fixtures
