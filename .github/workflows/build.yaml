@@ -33,14 +33,14 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
       - name: Nginx configni yuborish va sozlash
-        uses: appleboy/scp-action@v0.1.3
+        uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
           port: ${{ secrets.PORT }}
           password: ${{ secrets.PASSWORD }}
-          source: "./.github/testmulkim.taqsit.uz"
-          target: "/etc/nginx/sites-available/"
+          source: testmulkim.taqsit.uz
+          target: /etc/nginx/sites-available
       
       - name: Deploy
         uses: appleboy/ssh-action@v1.0.3
