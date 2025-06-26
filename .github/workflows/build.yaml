@@ -41,6 +41,7 @@ jobs:
           password: ${{ secrets.PASSWORD }}
           source: testmulkim.taqsit.uz
           target: /etc/nginx/sites-available
+          overwrite: true
       
       - name: Deploy
         uses: appleboy/ssh-action@v1.0.3
