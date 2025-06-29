@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250623045528 extends AbstractMigration
+final class Version20250629034946 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -86,7 +86,7 @@ final class Version20250623045528 extends AbstractMigration
         $this->addSql('CREATE TABLE service_request (id SERIAL NOT NULL, user_id INT DEFAULT NULL, moderator_id INT DEFAULT NULL, slug VARCHAR(255) NOT NULL, object TEXT NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_F413DD03A76ED395 ON service_request (user_id)');
         $this->addSql('CREATE INDEX IDX_F413DD03D0AFA354 ON service_request (moderator_id)');
-        $this->addSql('CREATE TABLE service_request_item (id SERIAL NOT NULL, service_id INT DEFAULT NULL, service_request_id INT DEFAULT NULL, partner_id INT DEFAULT NULL, status VARCHAR(255) NOT NULL, message TEXT DEFAULT NULL, price DOUBLE PRECISION DEFAULT NULL, price_option VARCHAR(255) DEFAULT NULL, accepted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, cancelled_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, rejected_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, ended_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, payed_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE service_request_item (id SERIAL NOT NULL, service_id INT DEFAULT NULL, service_request_id INT DEFAULT NULL, partner_id INT DEFAULT NULL, status VARCHAR(255) NOT NULL, message TEXT DEFAULT NULL, price DOUBLE PRECISION DEFAULT NULL, commission DOUBLE PRECISION DEFAULT NULL, price_option VARCHAR(255) DEFAULT NULL, accepted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, cancelled_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, rejected_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, ended_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, payed_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_BF107701ED5CA9E6 ON service_request_item (service_id)');
         $this->addSql('CREATE INDEX IDX_BF107701D42F8111 ON service_request_item (service_request_id)');
         $this->addSql('CREATE INDEX IDX_BF1077019393F8FE ON service_request_item (partner_id)');
@@ -149,7 +149,7 @@ final class Version20250623045528 extends AbstractMigration
         $this->addSql('ALTER TABLE payme_transaction ADD CONSTRAINT FK_35F8096444451456 FOREIGN KEY (user_transaction_id) REFERENCES user_transaction (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE real_estate ADD CONSTRAINT FK_DE4E97A8A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE service_request ADD CONSTRAINT FK_F413DD03A76ED395 FOREIGN KEY (user_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
-        $this->addSql('ALTER TABLE service_request ADD CONSTRAINT FK_F413DD03D0AFA354 FOREIGN KEY (moderator_id) REFERENCES "user" (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
+        $this->addSql('ALTER TABLE service_request ADD CONSTRAINT FK_F413DD03D0AFA354 FOREIGN KEY (moderator_id) REFERENCES staff (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE service_request_item ADD CONSTRAINT FK_BF107701ED5CA9E6 FOREIGN KEY (service_id) REFERENCES service (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE service_request_item ADD CONSTRAINT FK_BF107701D42F8111 FOREIGN KEY (service_request_id) REFERENCES service_request (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE service_request_item ADD CONSTRAINT FK_BF1077019393F8FE FOREIGN KEY (partner_id) REFERENCES partner (id) NOT DEFERRABLE INITIALLY IMMEDIATE');

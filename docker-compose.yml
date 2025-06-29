@@ -48,6 +48,10 @@ services:
     environment:
       MINIO_ROOT_USER: ${MINIO_USER:-admin}
       MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:-secret}
+      MINIO_SERVER_URL: "https://files.mulkiy.uz"
+      MINIO_BROWSER_REDIRECT_URL: "https://files.mulkiy.uz/ui"
+      MINIO_BROWSER: "on"
+      MINIO_DOMAIN: "files.mulkiy.uz"
     command: server /data --console-address ":9001"
     volumes:
       - "minio_data:/data"

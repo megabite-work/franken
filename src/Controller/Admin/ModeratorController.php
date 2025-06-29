@@ -4,17 +4,21 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Action\Staff\AcceptAction;
 use App\Action\Staff\CreateModeratorAction;
 use App\Action\Staff\DeleteStaffAction;
 use App\Action\Staff\GetAllModerationsAction;
 use App\Action\Staff\GetAllModeratorsAction;
 use App\Action\Staff\GetStaffByIdAction;
+use App\Action\Staff\RejectAction;
 use App\Action\Staff\UpdateModeratorAction;
 use App\Controller\AbstractController;
 use App\Dto\Announcement\AnnouncementDto;
 use App\Dto\Partner\PartnerServiceRequestItemDto;
 use App\Dto\Response\ErrorResponse;
+use App\Dto\Staff\AcceptRequestDto;
 use App\Dto\Staff\ModerationsQueryDto;
+use App\Dto\Staff\RejectRequestDto;
 use App\Dto\Staff\StaffDto;
 use App\Dto\Staff\StaffQueryDto;
 use App\Dto\Staff\StaffRequestDto;
@@ -29,78 +33,10 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route(path: '/moderators', format: 'json')]
-#[OA\Tag(name: 'Admin Moderator')]
-#[IsGranted('ROLE_ADMIN')]
+#[OA\Tag(name: 'Moderator')]
+#[IsGranted('ROLE_MODERATOR')]
 class ModeratorController extends AbstractController
 {
-    #[Route(path: '', methods: ['GET'])]
-    #[OA\Get(
-        summary: 'List of partners',
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: 'Successfully.',
-                content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'data',
-                            type: 'array',
-                            items: new OA\Items(
-                                ref: new Model(type: StaffDto::class),
-                            )
-                        ),
-                    ]
-                )
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function list(#[MapQueryString] StaffQueryDto $dto, GetAllModeratorsAction $action): JsonResponse
-    {
-        return $this->indexResponse($action($dto));
-    }
-
-    #[Route(path: "/{id<\d+>}", methods: ['GET'])]
-    #[OA\Get(
-        summary: 'Get moderator',
-        responses: [
-            new OA\Response(
-                response: 200,
-                description: 'Successfully.',
-                content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'data',
-                            type: 'object',
-                            ref: new Model(type: StaffDto::class),
-                        ),
-                    ]
-                )
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function show(int $id, GetStaffByIdAction $action): JsonResponse
-    {
-        $this->existsValidate($id, Staff::class);
-
-        return $this->successResponse($action($id));
-    }
-
     #[Route(path: "/{id<\d+>}/moderations", methods: ['GET'])]
     #[OA\Get(
         summary: 'Get moderation list',
@@ -133,7 +69,7 @@ class ModeratorController extends AbstractController
             ),
         ]
     )]
-    public function getPartnerServiceRequestItems(
+    public function getAllModerations(
         int $id,
         GetAllModerationsAction $action,
         #[MapQueryString] ModerationsQueryDto $dto,
@@ -143,58 +79,14 @@ class ModeratorController extends AbstractController
         return $this->indexResponse($action($id, $dto));
     }
 
-    #[Route(path: '', methods: ['POST'])]
-    #[OA\Post(
-        summary: 'Create Moderator',
-        requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(
-                ref: new Model(type: StaffRequestDto::class, groups: ['create'])
-            ),
-            description: 'Moderator data.',
-            required: true
-        ),
-        responses: [
-            new OA\Response(
-                response: 201,
-                description: 'Successfully.',
-                content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'data',
-                            type: 'object',
-                            ref: new Model(type: StaffDto::class),
-                        ),
-                    ]
-                )
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function create(
-        #[MapRequestPayload(
-            serializationContext: ['groups' => ['create']],
-            validationGroups: ['create'],
-        )] StaffRequestDto $dto,
-        CreateModeratorAction $action,
-    ): JsonResponse {
-        return $this->successResponse($action($dto), Response::HTTP_CREATED);
-    }
-
-    #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
+    #[Route(path: "/reject", methods: ['PATCH'])]
     #[OA\Patch(
-        summary: 'Update Service',
+        summary: 'Reject',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: StaffRequestDto::class, groups: ['update'])
+                ref: new Model(type: RejectRequestDto::class)
             ),
-            description: 'Service data.',
+            description: 'Reject data.',
             required: true
         ),
         responses: [
@@ -211,24 +103,23 @@ class ModeratorController extends AbstractController
             ),
         ]
     )]
-    public function update(
-        #[MapRequestPayload(
-            serializationContext: ['groups' => ['update']],
-            validationGroups: ['update']
-        )]
-        StaffRequestDto $dto,
-        int $id,
-        UpdateModeratorAction $action,
-    ): JsonResponse {
-        $this->existsValidate($id, Staff::class);
-        $action($id, $dto);
+    public function reject(#[MapRequestPayload] RejectRequestDto $dto, RejectAction $action): JsonResponse
+    {
+        $action($dto, $this->getUser());
 
         return $this->emptyResponse();
     }
 
-    #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
-    #[OA\Delete(
-        summary: 'Delete Service',
+    #[Route(path: "/accept", methods: ['PATCH'])]
+    #[OA\Patch(
+        summary: 'Reject',
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(
+                ref: new Model(type: AcceptRequestDto::class)
+            ),
+            description: 'Reject data.',
+            required: true
+        ),
         responses: [
             new OA\Response(
                 response: 204,
@@ -243,10 +134,9 @@ class ModeratorController extends AbstractController
             ),
         ]
     )]
-    public function delete(int $id, DeleteStaffAction $action): JsonResponse
+    public function accept(#[MapRequestPayload] AcceptRequestDto $dto, AcceptAction $action): JsonResponse
     {
-        $this->existsValidate($id, Staff::class);
-        $action($id);
+        $action($dto, $this->getUser());
 
         return $this->emptyResponse();
     }

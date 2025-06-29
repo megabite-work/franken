@@ -8,7 +8,6 @@ enum ModeratorType: string
 {
     case ANNOUNCEMENT = 'announcement';
     case SERVICE = 'service';
-    case ALL = 'all';
 
     public function label(): string
     {

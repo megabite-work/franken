@@ -52,6 +52,9 @@ class ServiceRequestItem
     #[ORM\Column(nullable: true)]
     private ?float $price = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?float $commission = null;
+
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $priceOption = null;
 
@@ -271,5 +274,17 @@ class ServiceRequestItem
         $start = $this->acceptedAt ?? $this->rejectedAt;
 
         return $start->getTimestamp() - $this->createdAt->getTimestamp();
+    }
+
+    public function getCommission(): ?float
+    {
+        return $this->commission ?? $this->getPartner()?->getCommission();
+    }
+
+    public function setCommission(?float $commission): self
+    {
+        $this->commission = $commission ?? $this->getPartner()?->getCommission();
+
+        return $this;
     }
 }

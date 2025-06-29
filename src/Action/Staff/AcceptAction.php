@@ -1,0 +1,104 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Action\Staff;
+
+use App\Dto\Staff\AcceptRequestDto;
+use App\Entity\Announcement;
+use App\Entity\AnnouncementHistory;
+use App\Entity\ModerationHistory;
+use App\Entity\ServiceRequestItem;
+use App\Entity\Staff;
+use App\Entity\Tariff;
+use App\Entity\UserTransaction;
+use App\Enum\ModeratorType;
+use App\Repository\AnnouncementRepository;
+use App\Repository\ServiceRequestItemRepository;
+use Doctrine\ORM\EntityManagerInterface;
+
+final class AcceptAction
+{
+    public function __construct(
+        private EntityManagerInterface $em,
+        private AnnouncementRepository $announcementRepository,
+        private ServiceRequestItemRepository $serviceRequestItemRepository,
+    ) {}
+
+    public function __invoke(AcceptRequestDto $dto, Staff $moderator): void
+    {
+        match (ModeratorType::from($dto->moderatorType)) {
+            ModeratorType::ANNOUNCEMENT => $this->acceptAnnouncement($dto, $moderator),
+            ModeratorType::SERVICE => $this->acceptServiceRequestItem($dto),
+            default => null,
+        };
+
+        $this->em->flush();
+    }
+
+    private function acceptAnnouncement(AcceptRequestDto $dto, Staff $moderator)
+    {
+        $announcement = $this->announcementRepository->findById($dto->id);
+        $announcement->setStatus(Announcement::STATUS_ACCEPTED);
+        $user = $announcement->getUser();
+
+        $userTransactions = $this->em
+            ->getRepository(UserTransaction::class)
+            ->findBy([
+                'type' => UserTransaction::RESERVED,
+                'announcement' => $announcement,
+                'user' => $user,
+                'status' => UserTransaction::STATUS_PENDING,
+            ]);
+        $announcementHistories = $this->em
+            ->getRepository(AnnouncementHistory::class)
+            ->findBy([
+                'announcement' => $announcement,
+                'endedAt' => null,
+            ]);
+        $this->em->persist(new ModerationHistory($announcement, $moderator));
+
+        if (Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
+            $announcement->setAcceptedAt(new \DateTimeImmutable());
+            if ($announcement->getPayedAt()) {
+                foreach ($userTransactions as $userTransaction) {
+                    $expiredDay = $userTransaction->getTariff()->getLimit();
+                    if (Tariff::TYPE_POST === $userTransaction->getTariff()->getType()) {
+                        $announcement->setExpiredAt((new \DateTimeImmutable("+{$expiredDay} day"))->setTime(23, 59, 59));
+                    } elseif (Tariff::TYPE_TOP === $userTransaction->getTariff()->getType()) {
+                        $announcement->setTopExpiredAt((new \DateTimeImmutable("+{$expiredDay} day"))->setTime(23, 59, 59));
+                    }
+                    $userTransaction->updateStatusAndUserBalance(UserTransaction::STATUS_SUCCESS);
+
+                    foreach ($announcementHistories as $announcementHistory) {
+                        if ($userTransaction->getTariff()->getType() === $announcementHistory->getType()) {
+                            $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$expiredDay} day"))->setTime(23, 59, 59));
+                        }
+                    }
+                }
+
+                if (empty($userTransactions)) {
+                    $announcementHistory = $this->em
+                        ->getRepository(AnnouncementHistory::class)
+                        ->findOneBy([
+                            'announcement' => $announcement,
+                            'endedAt' => null,
+                            'price' => 0,
+                        ]);
+                    $defaultExpiredDays = Announcement::DEFAULT_EXPIRED_DAYS;
+                    $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
+                    $announcement->setExpiredAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
+                }
+            }
+        }
+    }
+
+    private function acceptServiceRequestItem(AcceptRequestDto $dto)
+    {
+        $entity = $this->serviceRequestItemRepository->find($dto->id);
+        $entity->setStatus(ServiceRequestItem::STATUS_ACCEPTED)
+            ->setPartner($this->em->getReference(Staff::class, $dto->partnerId))
+            ->setPrice($dto->price)
+            ->setCommission($dto->commission);
+    }
+}

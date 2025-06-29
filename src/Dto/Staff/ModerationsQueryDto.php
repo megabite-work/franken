@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Dto\Staff;
 
 use App\Doctrine\Paginator\Paginator;
+use App\Entity\Service;
 use App\Enum\ModeratorType;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -13,6 +14,8 @@ final readonly class ModerationsQueryDto
     public function __construct(
         #[Assert\Choice(callback: [ModeratorType::class, 'values'])]
         public string $moderatorType,
+        #[Assert\Choice(choices: Service::TYPES)]
+        public ?string $serviceType = null,
         #[Assert\Date]
         public ?string $from = null,
         #[Assert\Date]
@@ -22,6 +25,5 @@ final readonly class ModerationsQueryDto
         public int $page = 1,
         #[Assert\Positive]
         public int $perPage = Paginator::ITEMS_PER_PAGE,
-    ) {
-    }
+    ) {}
 }

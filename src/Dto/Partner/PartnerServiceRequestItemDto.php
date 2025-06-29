@@ -31,6 +31,8 @@ final readonly class PartnerServiceRequestItemDto
         public ?string $message,
         #[OA\Property(type: 'float', example: 10000, nullable: true)]
         public ?float $price,
+        #[OA\Property(type: 'float', example: 20, nullable: true)]
+        public ?float $commision,
         #[OA\Property(type: 'string', example: 'Kelishiladi', nullable: true)]
         public ?string $priceOption,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
@@ -49,8 +51,7 @@ final readonly class PartnerServiceRequestItemDto
         public ?\DateTimeInterface $payedAt,
         #[OA\Property(type: 'float', example: 100)]
         public ?float $commission = 0,
-    ) {
-    }
+    ) {}
 
     public static function fromEntity(?ServiceRequestItem $entity): ?static
     {
@@ -65,6 +66,7 @@ final readonly class PartnerServiceRequestItemDto
                 status: $entity->getStatus(),
                 message: $entity->getMessage(),
                 price: $entity->getPrice(),
+                commision: $entity->getCommission(),
                 priceOption: $entity->getPriceOption(),
                 createdAt: $entity->getCreatedAt(),
                 acceptedAt: $entity->getAcceptedAt(),

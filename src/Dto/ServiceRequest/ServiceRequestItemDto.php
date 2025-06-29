@@ -23,6 +23,8 @@ final readonly class ServiceRequestItemDto
         public ?string $message,
         #[OA\Property(type: 'float', example: 10000, nullable: true)]
         public ?float $price,
+        #[OA\Property(type: 'float', example: 20, nullable: true)]
+        public ?float $commision,
         #[OA\Property(type: 'string', example: 'Kelishiladi', nullable: true)]
         public ?string $priceOption,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
@@ -41,8 +43,7 @@ final readonly class ServiceRequestItemDto
         public ?\DateTimeInterface $payedAt,
         #[OA\Property(type: 'object', ref: new Model(type: PartnerDto::class))]
         public ?object $partner,
-    ) {
-    }
+    ) {}
 
     public static function fromEntity(?ServiceRequestItem $entity): ?static
     {
@@ -53,6 +54,7 @@ final readonly class ServiceRequestItemDto
                 status: $entity->getStatus(),
                 message: $entity->getMessage(),
                 price: $entity->getPrice(),
+                commision: $entity->getCommission(),
                 priceOption: $entity->getPriceOption(),
                 createdAt: $entity->getCreatedAt(),
                 acceptedAt: $entity->getAcceptedAt(),
@@ -68,6 +70,6 @@ final readonly class ServiceRequestItemDto
 
     public static function fromCollection(Collection $items): array
     {
-        return $items->map(fn (ServiceRequestItem $item) => ServiceRequestItemDto::fromEntity($item))->toArray();
+        return $items->map(fn(ServiceRequestItem $item) => ServiceRequestItemDto::fromEntity($item))->toArray();
     }
 }
