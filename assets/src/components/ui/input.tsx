@@ -20,7 +20,6 @@ type RegularProps = {
 
 export type InputProps = BaseProps & (FloatLabelProps | RegularProps);
 
-
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, type, label, error, floatLabel, leftIcon, ...props }, ref) => {
     return (
@@ -41,7 +40,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               "bg-bg-error border-border-error": error,
               "bg-input-disabled border-input-border-disabled": props.disabled,
               "pb-[7px] pt-[23px] focus:pb-[6px] focus:pt-[22px]": floatLabel,
-              "pb-[15px] pt-[15px] focus:pb-[14px] focus:pt-[14px]": !floatLabel,
+              "pb-[15px] pt-[15px] focus:pb-[14px] focus:pt-[14px]":
+                !floatLabel,
               "pl-12 focus:pl-[47px]": leftIcon,
             },
             className
@@ -57,6 +57,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 "text-error": error,
               }
             )}
+            style={{
+              transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+            }}
           >
             {label}
           </label>

@@ -175,6 +175,7 @@ type SelectFieldProps = React.ComponentProps<typeof SelectPrimitive.Root> & {
   options: { label: string; value: string }[];
   placeholder?: string;
   triggerClassName?: string;
+  selectItemClassName?: string;
   searchable?: boolean;
 };
 
@@ -183,6 +184,7 @@ function SelectField({
   placeholder,
   triggerClassName,
   searchable = false,
+  selectItemClassName,
   ...props
 }: SelectFieldProps) {
   const [search, setSearch] = useState<string>("");
@@ -193,7 +195,7 @@ function SelectField({
 
   return (
     <Select {...props}>
-      <SelectTrigger className={cn("w-full", triggerClassName)}>
+      <SelectTrigger className={cn("w-full bg-white", triggerClassName)}>
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>
@@ -210,7 +212,7 @@ function SelectField({
           </div>
         )}
         {filteredOptions.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
+          <SelectItem key={option.value} value={option.value} className={cn("focus:bg-white", selectItemClassName)}>
             {option.label}
           </SelectItem>
         ))}

@@ -1,5 +1,6 @@
 {% set currentRoute = app.request.attributes.get('_route') %}
 {% set isActiveAnnouncements = currentRoute starts with 'announcement_' %}
+{% set isActiveResearch = currentRoute starts with 'research_' %}
 
 {% set menus = [
 	{
@@ -118,11 +119,27 @@
 			{
 				label: "Bozorni o'rganish",
 				icon: 'search',
+				active: isActiveResearch,
 				items: [
 					{
-						label: "Bozor",
-						icon: 'stock-market',
-						route: path('home')
+						label: "Ko’chmas mulk sotuvi",
+						route: path('research_real_estate_search'),
+						active: currentRoute == 'research_real_estate_search' or currentRoute == 'research_real_estate_results',
+					},
+					{
+						label: "Transport mulk sotuvi",
+						route: path('research_real_estate_search'),
+						active: currentRoute starts with 'research_vehicle',
+					},
+					{
+						label: "Ko’chmas mulk ijarasi",
+						route: path('research_real_estate_search'),
+						active: currentRoute starts with 'research_real_estate_rent',
+					},
+					{
+						label: "Transport mulk ijarasi",
+						route: path('research_real_estate_search'),
+						active: currentRoute starts with 'research_vehicle_rent',
 					},
 				]
 			},
@@ -191,7 +208,7 @@
 										</div>
 									{% else %}
 										<div>
-											<a href="{{ item.route | default('#') }}" class="flex items-center gap-3 py-3 pl-4 group text-muted-foreground {% if item.active is defined and item.active %}!text-primary bg-white rounded-md px-4 shadow-card{% endif %}">
+											<a href="{{ item.route | default('#') }}" class="flex items-center gap-3 py-3 pl-4 group {% if item.active is defined and item.active %}!text-primary bg-white rounded-md px-4 shadow-card{% endif %}">
 												<span {{ react_component('components/Icons', { name: item.icon, className: "size-6 link-transition text-inherit group-hover:text-primary" } ) }} class="size-6"></span>
 												<span class="label-sm-regular link-transition text-inherit group-hover:!text-primary {% if item.active is defined and item.active %}!text-primary{% endif %}">{{ item.label }}</span>
 												{% if item.count is defined %}
@@ -204,7 +221,7 @@
 							</li>
 						{% else %}
 							<li>
-								<a href="{{ menu.route }}" class="flex items-center gap-3 py-3 pl-4 group text-muted-foreground {% if menu.active is defined and menu.active %}!text-primary bg-white rounded-md px-4 shadow-card{% endif %}">
+								<a href="{{ menu.route }}" class="flex items-center gap-3 py-3 pl-4 group {% if menu.active is defined and menu.active %}!text-primary bg-white rounded-md px-4 shadow-card{% endif %}">
 									<span {{ react_component('components/Icons', { name: menu.icon, className: "size-6 link-transition text-inherit group-hover:text-primary" } ) }} class="size-6"></span>
 									<span class="label-sm-regular link-transition text-inherit group-hover:!text-primary {% if menu.active is defined and menu.active %}!text-primary{% endif %}">{{ menu.label }}</span>
 								</a>
@@ -214,12 +231,12 @@
 				</ul>
 			</nav>
 		</aside>
-		<main class="flex-1 px-[30px] py-8 ml-[364px]">
+		<main class="flex-1 px-[30px] py-8 ml-[364px] flex flex-col">
 			<header class="mb-8">
 				{% block breadcrumbs %}
 				{% endblock %}
 			</header>
-			<div>
+			<div class="flex-1">
 				{% block body %}{% endblock %}
 			</div>
 		</main>
