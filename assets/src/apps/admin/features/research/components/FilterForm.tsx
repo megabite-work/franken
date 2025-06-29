@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronDownIcon } from "@/components/Icons";
+import { ArrowUpRightIcon, ChevronDownIcon } from "@/components/Icons";
 import { cn } from "@/lib/utils";
 import { SelectField } from "@/components/ui/select";
 import Input from "@/components/ui/input";
@@ -133,12 +133,15 @@ const FilterForm = () => {
                 <Label htmlFor="other">Bozordan arzon</Label>
               </div>
             </div>
-            <h5 className="heading-5 mt-10">
-              Narx diapazoni
-            </h5>
+            <h5 className="heading-5 mt-10">Narx diapazoni</h5>
             <div className="mt-4 flex gap-6 flex-wrap">
               <Input label="Dan" floatLabel name="min_narx" />
               <Input label="Gacha" floatLabel name="max_narx" />
+            </div>
+            <div className="mt-6">
+              <Button className="w-max" size="lg">
+                Tahlil qilish
+              </Button>
             </div>
           </div>
         </div>

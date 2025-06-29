@@ -45,3 +45,7 @@
 .paragraph-sm {
   @apply text-[14px] leading-[150%];
 }
+
+.paragraph-xs {
+  @apply text-[12px] leading-[150%];
+}

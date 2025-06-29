@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+{% set activeTab = app.request.query.get('tabIndex')|default('all') %}
+{% set sort = app.request.query.get('sort')|default(null) %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Bozorni o’rganish', 'url': path('research_real_estate_search')}, {'title': 'Natijalar'}] } %}
+{% endblock %}
+
+{% block body %}
+	<div class="h-full flex flex-col">
+		<div class="mt-8 mb-5 flex items-center justify-between">
+			<h2 class="heading-2">
+				Natijalar
+			</h2>
+		</div>
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Barcha e’lonlar', 'url': path('research_real_estate_results'), 'active': activeTab == 'all'}, {'title': 'Xaritadan ko’rish', 'url': path('research_real_estate_results', {'tabIndex': 'map'}), 'active': activeTab == 'map'}] } %}
+		{% if activeTab == 'all' %}
+			<div class="mt-6 grid grid-cols-3 gap-4">
+				{% for item in [1, 2, 3, 4, 5, 6, 7, 8, 9] %}
+					<div {{ react_component('apps/admin/features/research/components/PropertyCard', { isDetailed: true } ) }} class="mt-8"></div>
+				{% endfor %}
+			</div>
+		{% endif %}
+		{% if activeTab == 'map' %}
+			<div class="mt-6 flex-1">
+				<div {{ react_component('apps/admin/features/research/components/Map') }} class="h-full"></div>
+			</div>
+		{% endif %}
+	</div>
+{% endblock %}
