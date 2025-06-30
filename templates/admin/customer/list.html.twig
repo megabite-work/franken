@@ -1,0 +1,152 @@
+{% extends 'base.html.twig' %}
+{% set activeTab = app.request.query.get('tabIndex')|default('real-estate') %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Mijozlar', 'url': path('customer_list')}] } %}
+{% endblock %}
+
+{% block body %}
+	<div>
+		<div class="mt-8 mb-6 flex items-center justify-between">
+			<h2 class="heading-2">
+				Mijozlar
+			</h2>
+			<div class="flex items-center gap-2 min-h-10">
+				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'} ) }}></div>
+				<div {{ react_component('apps/admin/features/customer/components/FilterButton') }}></div>
+				<div {{ react_component('apps/admin/components/DownloadButton') }}></div>
+			</div>
+		</div>
+		<div class="mt-8">
+			<table class="w-full">
+				<thead class="bg-dark text-white text-left">
+					<tr>
+						<th class="heading-5 py-3 px-3 pl-6 rounded-l">
+							<p>Ism-sharif</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Identifikatsiya</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Joriy balansi</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Ishlatgan puli</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Sotib olingan paketlar/e’lonlar</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Joylashtirgan e’lonlari</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Registratsiya vaqti</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Push bildirishnoma</p>
+						</th>
+						<th class="heading-5 py-3 px-3 pr-6 rounded-r"></th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr class="border-b border-input last:border-transparent bg-accent">
+						<td class="py-6 px-3 pl-6">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular">456 ta</p>
+							</div>
+						</td>
+						<td class="py-6 px-3">
+							<div class="flex items-center gap-4">
+								<div class="flex items-center gap-1">
+									<div {{ react_component('components/Icons', {'name': 'circle-check', 'className': 'size-4 text-muted'}) }} class="size-4"></div>
+									<p class="label-sm-regular font-bold">45</p>
+								</div>
+								<div class="flex items-center gap-1">
+									<div {{ react_component('components/Icons', {'name': 'circle-check', 'className': 'size-4 text-success'}) }} class="size-4"></div>
+									<p class="label-sm-regular font-bold">76</p>
+								</div>
+							</div>
+						</td>
+						<td class="py-6 px-3">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular font-bold">56 983 435</p>
+							</div>
+						</td>
+						<td class="py-6 px-3">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular font-bold">1 344 234</p>
+							</div>
+						</td>
+						<td class="py-6 px-3">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular font-bold">312</p>
+							</div>
+						</td>
+						<td class="py-6 px-3">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular font-bold">654</p>
+							</div>
+						</td>
+						<td class="py-6 px-3">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular font-bold"></p>
+							</div>
+						</td>
+						<td class="py-6 px-3">
+							<div class="flex flex-col gap-2">
+								<p class="label-sm-regular font-bold">232 ta yoqilgan</p>
+							</div>
+						</td>
+						<td class="py-6 px-3 pr-6"></td>
+					</tr>
+					{% for item in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
+						<tr class="border-b border-input last:border-transparent">
+							<td class="py-6 px-3 pl-6">
+								<div class="flex flex-col gap-2">
+									<a href="{{ path('customer_real_estate_list', {'id': item}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Nozima Hamidova</a>
+									<p class="label-sm-regular text-muted">99 877 66 55</p>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex items-center gap-1">
+									<div {{ react_component('components/Icons', {'name': 'circle-check', 'className': 'size-4 text-muted'}) }} class="size-4"></div>
+									<p class="label-sm-regular text-muted">O’tmagan</p>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">50 000</p>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">50 000</p>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">2/32</p>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">21</p>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">12:43, 11.11.2022</p>
+								</div>
+							</td>
+							<td class="py-6 px-3 pr-6">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">Yoqilgan</p>
+								</div>
+							</td>
+						</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+{% endblock %}
