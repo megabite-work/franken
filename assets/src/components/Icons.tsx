@@ -854,6 +854,49 @@ export const MapIcon = (props: IconProps) => {
   );
 };
 
+export const CircleCheckIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="17"
+      height="17"
+      viewBox="0 0 17 17"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M5.41667 8.77778L7.46795 11L12.0833 6M16.25 8.5C16.25 12.6421 12.8921 16 8.75 16C4.60786 16 1.25 12.6421 1.25 8.5C1.25 4.35786 4.60786 1 8.75 1C12.8921 1 16.25 4.35786 16.25 8.5Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const InfoCircleIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="21"
+      viewBox="0 0 20 21"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M9.9987 13.1668V10.2953M9.9987 7.5835C9.9987 7.5835 10.0028 7.5835 10.0054 7.5835M16.6654 10.5002C16.6654 14.1821 13.6806 17.1668 9.9987 17.1668C6.3168 17.1668 3.33203 14.1821 3.33203 10.5002C3.33203 6.81826 6.3168 3.8335 9.9987 3.8335C13.6806 3.8335 16.6654 6.81826 16.6654 10.5002Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
 export type Icons =
   | "arrow-narrow-left"
   | "home"
@@ -892,7 +935,9 @@ export type Icons =
   | "arrow-up-right"
   | "location-pin"
   | "virtual-tour"
-  | "map";
+  | "map"
+  | "circle-check"
+  | "info-circle";
 
 const icons: Record<Icons, React.FC<IconProps>> = {
   "arrow-narrow-left": (props) => <ArrowNarrowLeftIcon {...props} />,
@@ -933,6 +978,8 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   "location-pin": (props) => <LocationPinIcon {...props} />,
   "virtual-tour": (props) => <VirtualTourIcon {...props} />,
   map: (props) => <MapIcon {...props} />,
+  "circle-check": (props) => <CircleCheckIcon {...props} />,
+  "info-circle": (props) => <InfoCircleIcon {...props} />,
 };
 
 export type GetIconProps = IconProps & {
