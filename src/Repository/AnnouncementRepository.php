@@ -258,6 +258,10 @@ class AnnouncementRepository extends ServiceEntityRepository
                 default => $qb,
             };
         }
+        if ($dto->cheap) {
+            $qb->andWhere("JSONB_FLOAT(a.price, :currency) < (SELECT AVG(JSONB_FLOAT(a2.price, :currency)) FROM App\Entity\Announcement a2)")
+                ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS);
+        }
         if ($dto->roomCount) {
             $qb->andWhere('a.roomCount = :roomCount')
                 ->setParameter('roomCount', $dto->roomCount);

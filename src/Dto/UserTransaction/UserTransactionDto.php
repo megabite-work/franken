@@ -51,7 +51,7 @@ final readonly class UserTransactionDto
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),
                 createdAt: $entity->getCreatedAt(),
-                user: null,
+                user: UserDto::forShowContact($entity->getUser()),
                 tariff: TariffDto::fromEntity($entity->getTariff()),
                 announcement: AnnouncementDto::forListAction($entity->getAnnouncement()),
             )

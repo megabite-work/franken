@@ -13,17 +13,17 @@ final class GetAllUserTransactionsAction
 {
     public function __construct(
         private UserTransactionRepository $repo,
-    ) {
-    }
+    ) {}
 
     public function __invoke(UserTransactionQueryDto $dto): ListResponse
     {
-        $data = $this->repo->findAllByQuery($dto);
+        $paginator = $this->repo->findAllByQuery($dto);
+        $data = $paginator->getData();
 
         \array_walk_recursive($data, function (&$entity) {
             $entity = UserTransactionDto::fromEntity($entity);
         });
 
-        return new ListResponse($data);
+        return new ListResponse($data, $paginator->getPagination());
     }
 }

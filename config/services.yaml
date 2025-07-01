@@ -1,4 +1,6 @@
 parameters:
+  api_host: "%env(API_HOST)%"
+  admin_host: "%env(ADMIN_HOST)%"
   minio:
     publicEndpoint: "%env(MINIO_PUBLIC_ENDPOINT)%"
     endpoint: "%env(MINIO_ENDPOINT)%"

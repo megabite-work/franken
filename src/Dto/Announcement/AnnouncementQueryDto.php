@@ -136,6 +136,8 @@ final readonly class AnnouncementQueryDto
         public ?array $buildingMaterials = null,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         public bool $count = false,
+        #[Groups(['admin'])]
+        public bool $cheap = false,
         #[Groups(['car', 'client', 'admin', 'create', 'update'])]
         #[Assert\Positive(groups: ['car', 'client', 'admin', 'create', 'update'])]
         public ?int $manufacturingYear = null,
@@ -145,8 +147,7 @@ final readonly class AnnouncementQueryDto
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[Assert\Positive(groups: ['estate', 'car', 'client', 'admin'])]
         public int $perPage = Paginator::ITEMS_PER_PAGE,
-    ) {
-    }
+    ) {}
 
     public function toArray(): array
     {

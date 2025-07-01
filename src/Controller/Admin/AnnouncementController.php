@@ -137,4 +137,43 @@ class AnnouncementController extends AbstractController
 
         return $this->emptyResponse();
     }
+
+    #[Route(path: '/cheap', methods: ['GET'])]
+    #[OA\Get(
+        summary: 'List of cheap announcements',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'array',
+                            items: new OA\Items(
+                                ref: new Model(type: AnnouncementDto::class, groups: ['admin']),
+                            )
+                        ),
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function cheap(
+        #[MapQueryString(
+            serializationContext: ['groups' => ['admin']],
+            validationGroups: ['admin']
+        )] AnnouncementQueryDto $dto,
+        GetAllAnnouncementsForDashboardAction $action,
+    ): JsonResponse {
+        return $this->indexResponse($action($dto));
+    }
 }

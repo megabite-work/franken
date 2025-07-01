@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Doctrine\Paginator\Paginator;
 use App\Dto\UserTransaction\UserTransactionQueryDto;
 use App\Entity\UserTransaction;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -18,20 +19,16 @@ class UserTransactionRepository extends ServiceEntityRepository
         parent::__construct($registry, UserTransaction::class);
     }
 
-    public function findAllByQuery(UserTransactionQueryDto $dto): array
+    public function findAllByQuery(UserTransactionQueryDto $dto): Paginator
     {
         $qb = $this->createQueryBuilder('ut')
             ->select('ut', 't', 'a')
             ->leftJoin('ut.tariff', 't')
             ->leftJoin('ut.announcement', 'a')
-            ->join('ut.user', 'u')
-            ->where('u.id = :userId')
-            ->setParameter('userId', $dto->userId);
+            ->join('ut.user', 'u');
+        $qb = $this->filter($qb, $dto);
 
-        return $this
-            ->filter($qb, $dto)
-            ->getQuery()
-            ->getResult();
+        return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
     public function findById(int $id): ?UserTransaction
@@ -51,13 +48,27 @@ class UserTransactionRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, UserTransactionQueryDto $dto): QueryBuilder
     {
+        if ($dto->userId) {
+            $qb->andWhere('u.id = :userId')
+                ->setParameter('userId', $dto->userId);
+        }
         if ($dto->type) {
             $qb->andWhere('ut.type = :type')
                 ->setParameter('type', $dto->type);
         }
+        if ($dto->why) {
+            $qb->andWhere('t.type = :why')
+                ->setParameter('why', $dto->why);
+        }
         if ($dto->status) {
             $qb->andWhere('ut.status = :status')
                 ->setParameter('status', $dto->status);
+        }
+        if ($dto->from) {
+            $qb->andWhere('ut.createdAt >= :from')->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
+        }
+        if ($dto->to) {
+            $qb->andWhere('ut.createdAt <= :to')->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
         }
 
         return $qb;
