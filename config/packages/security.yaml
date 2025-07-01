@@ -24,13 +24,11 @@ security:
       pattern: ^/api/doc
       http_basic: ~
       provider: api_doc_basic_auth
-      host: "%api_host%"
 
     api:
       pattern: ^/api
       stateless: true
       provider: api_user_provider
-      host: "%api_host%"
       entry_point: jwt
       custom_authenticators:
         - App\Security\CustomAuthenticator
@@ -42,7 +40,6 @@ security:
       pattern: ^/
       lazy: true
       provider: admin_user_provider
-      host: "%admin_host%"
       form_login:
         login_path: /login
         check_path: /login
@@ -94,8 +91,8 @@ security:
     - { path: ^/api/v1/main($|/.+), roles: PUBLIC_ACCESS, methods: ["GET"] }
     - { path: ^/api/.+, roles: IS_AUTHENTICATED_FULLY }
     # WEB ACCESS
-    - { path: ^/login, roles: PUBLIC_ACCESS, host: "%admin_host%" }
-    - { path: ^/, roles: IS_AUTHENTICATED_FULLY, host: "%admin_host%" }
+    - { path: ^/login, roles: PUBLIC_ACCESS }
+    - { path: ^/, roles: IS_AUTHENTICATED_FULLY }
 
 when@test:
   security:
