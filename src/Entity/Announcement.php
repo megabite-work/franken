@@ -291,7 +291,7 @@ abstract class Announcement
 
     public function setSlug(DealType $dealType, ?string $key): static
     {
-        $this->slug = $key.$dealType->getSlugKey().'-'.date('y').substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
+        $this->slug = $key . $dealType->getSlugKey() . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
 
         return $this;
     }
@@ -509,6 +509,9 @@ abstract class Announcement
     public function getModerator(): ?Staff
     {
         return $this
+            ->getModerationHistories()->isEmpty()
+            ? null
+            : $this
             ->getModerationHistories()
             ->last()
             ?->getModerator();

@@ -4,17 +4,33 @@ declare(strict_types=1);
 
 namespace App\Controller\Web;
 
+use App\Action\Announcement\GetAllAnnouncementsForDashboardAction;
 use App\Controller\AbstractController;
+use App\Dto\Announcement\AnnouncementQueryDto;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route(path: '/announcements', format: 'html', name: 'announcement_')]
 class AnnouncementController extends AbstractController
 {
     #[Route(path: '', methods: ['GET'], name: 'list')]
-    public function viewList(): Response
-    {
-        return $this->render('admin/announcement/list.html.twig');
+    public function viewList(
+        #[MapQueryString(
+            serializationContext: ['groups' => ['admin']],
+            validationGroups: ['admin']
+        )] AnnouncementQueryDto $dto,
+        GetAllAnnouncementsForDashboardAction $action
+    ): Response {
+        $list = $action($dto);
+        
+        return $this->render(
+            'admin/announcement/list.html.twig',
+            [
+                'anouncements' => $list->data,
+                'pagination' => $list->pagination,
+            ]
+        );
     }
 
     #[Route(path: '/real-estates', methods: ['GET'], name: 'real_estates')]
