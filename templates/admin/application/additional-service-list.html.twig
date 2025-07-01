@@ -1,0 +1,105 @@
+{% extends 'base.html.twig' %}
+{% set sort = app.request.query.get('sort')|default(null) %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Arizalar', 'url': path('application_additional_service_list')}] } %}
+{% endblock %}
+
+{% block body %}
+	<div>
+		<h2 class="heading-2 mb-4">
+			Arizalar
+		</h2>
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Qo’shimcha xizmat', 'url': path('application_additional_service_list'), 'active': true}, {'title': 'Takliflar va e’tirozlar', 'url': path('application_feedback_list'), 'active': false}] } %}
+		<div class="mt-6 mb-4 flex items-center justify-between">
+			<div class="flex flex-col gap-2">
+				<h3 class="heading-3">Qo’shimcha xizmat uchun arizalar</h3>
+				<div class="flex items-center gap-4">
+					<p class="label-xs-regular text-muted">Arizalar soni:
+						<b class="!text-foreground">2 131 ta</b>
+					</p>
+					<p class="label-xs-regular text-muted">Xizmatlar soni:
+						<b class="!text-foreground">4 100 (shundan 1 400 ta jarayonda, 2000 ta  bajarildi,   700 ta bekor qilindi)</b>
+					</p>
+				</div>
+			</div>
+			<div class="flex items-center gap-2 min-h-10">
+				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'} ) }}></div>
+				<div {{ react_component('apps/admin/features/application/components/FilterButton') }}></div>
+				<div {{ react_component('apps/admin/components/SortButton', {'options': [{'value': '1', 'label': 'Avval yangilari'} , {'value' : '2' , 'label' : 'Avval eskilari' }, {'value' : '3' , 'label' : 'Ko’p daromadli e’lonlar' }], 'defaultValue' : sort}) }}></div>
+				<div {{ react_component('apps/admin/components/DownloadButton') }}></div>
+			</div>
+		</div>
+		<div class="mt-4">
+			<table class="w-full">
+				<thead class="bg-dark text-white text-left">
+					<tr>
+						<th class="heading-5 py-3 px-3 pl-6 rounded-l">
+							<p>Ariza ID</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Xizmat turi</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Obyekt</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Mijoz</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
+							<p>Status</p>
+						</th>
+						<th class="heading-5 py-3 px-3 pr-6 rounded-r">
+							<p>Narx</p>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for items in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
+						<tr class="border-b border-input last:border-transparent">
+							<td class="py-6 px-3 pl-6">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular font-bold">T5435872</p>
+									<p class="label-sm-regular !text-muted">12:43, 7,11.2023</p>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular font-bold">Fotoobzor</p>
+									<p class="label-sm-regular font-bold">Videobozor</p>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">Gentra Oq, 2023</p>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Hikmatilla R.</a>
+									<p class="label-sm-regular !text-muted">99 877 66 55</p>
+								</div>
+							</td>
+							<td class="py-6 px-3">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular !text-[#D67507] flex items-center gap-2">
+										<span class="inline-block w-3 h-3 rounded-full bg-[#D67507]"></span>Jarayonda (31 kun)</p>
+									<p class="label-sm-regular !text-success flex items-center gap-2">
+										<span class="inline-block w-3 h-3 rounded-full bg-success"></span>Bajarildi (15 kun)</p>
+									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Farrux S.</a>
+									<p class="label-sm-regular !text-muted">Xizmat qimmatlik qildi</p>
+								</div>
+							</td>
+							<td class="py-6 px-3 pr-6">
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">-</p>
+									<p class="label-sm-regular">400 000 so’m</p>
+								</div>
+							</td>
+						</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+{% endblock %}
