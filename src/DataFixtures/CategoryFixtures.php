@@ -41,13 +41,24 @@ class CategoryFixtures extends Fixture
     public function getCategories(): array
     {
         return [
-            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => "Ko'chmas mulk", 'ru' => 'Недвижимость', 'uzc' => 'Real estate'], 'parent' => null, 'reference' => self::REAL_ESTATE_REFERENCE],
+            ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => "Ko'chmas mulk", 'ru' => 'Недвижимость', 'uzc' => 'Real estate'], 'parent' => null, 'reference' => static::REAL_ESTATE_REFERENCE],
             ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => "Ko'p qavatli uy", 'ru' => 'Многоэтажный дом', 'uzc' => 'Multi-storey building'], 'parent' => static::REAL_ESTATE_REFERENCE],
             ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => 'Individual turar joy', 'ru' => 'Индивидуальное размещение', 'uzc' => 'Individual accommodation'], 'parent' => static::REAL_ESTATE_REFERENCE],
             ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => 'Noturar uy-joy', 'ru' => 'Необжитое место', 'uzc' => 'Unsettled place'], 'parent' => static::REAL_ESTATE_REFERENCE],
             ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => "Bo'sh yer", 'ru' => 'Пустое место', 'uzc' => 'Empty space'], 'parent' => static::REAL_ESTATE_REFERENCE],
             ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => 'Boshqa', 'ru' => 'Другое', 'uzc' => 'Other'], 'parent' => static::REAL_ESTATE_REFERENCE],
-            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Transport', 'ru' => 'Транспорт', 'uzc' => 'Transport'], 'parent' => null, 'reference' => self::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Transport', 'ru' => 'Транспорт', 'uzc' => 'Transport'], 'parent' => null, 'reference' => static::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Avtobus', 'ru' => 'Автобус', 'uzc' => 'Автобус'], 'parent' => static::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Yengil mashina', 'ru' => 'Легковой автомобиль', 'uzc' => 'Енгил машина'], 'parent' => static::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Tirkama', 'ru' => 'Прицеп', 'uzc' => 'Тиркама'], 'parent' => static::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Motosikl', 'ru' => 'Мотоцикл', 'uzc' => 'Мотоцикл'], 'parent' => static::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Elektromobil', 'ru' => 'Электромобиль', 'uzc' => 'Электромобиль'], 'parent' => static::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Yuk mashina', 'ru' => 'Грузовой автомобиль', 'uzc' => 'Юк машина'], 'parent' => static::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Mikroavtobus', 'ru' => 'Микроавтобус', 'uzc' => 'Микроавтобус'], 'parent' => static::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Maxsus transport', 'ru' => 'Спецтранспорт', 'uzc' => 'Махсус транспорт'], 'parent' => static::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Boshqa', 'ru' => 'Другой', 'uzc' => 'Бошка'], 'parent' => static::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => "Yuk va yo'lovchi tashuvchi", 'ru' => 'Грузопассажирский', 'uzc' => 'Юк ва йуловчи ташувчи'], 'parent' => static::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => "Yarim tirkama", 'ru' => 'Полуприцеп', 'uzc' => 'Ярим тиркама'], 'parent' => static::TRANSPORT_REFERENCE],
         ];
     }
 }

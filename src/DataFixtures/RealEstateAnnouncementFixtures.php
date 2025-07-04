@@ -52,7 +52,7 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                     ->setPriceOptions($item['priceOptions'])
                     ->setAdditionalFacility($item['additionalFacility'])
                     ->setDealType($dealType)
-                    ->setSlug($dealType, RealEstateAnnouncement::SLUG_KEY)
+                    ->setSlug($dealType)
                     ->setSendModerationAt(new \DateTimeImmutable());
                 $manager->persist($entity);
             }

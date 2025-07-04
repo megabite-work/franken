@@ -7,7 +7,6 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity]
 class UserCarAnnouncement extends Announcement
 {
-    public const SLUG_KEY = 'A';
     public const FUEL_TYPE_GBASPG = 'ГБАСПГ';
     public const FUEL_TYPE_GBASNG = 'ГБАСНГ';
     public const FUEL_TYPE_DIESEL = 'Дизель';

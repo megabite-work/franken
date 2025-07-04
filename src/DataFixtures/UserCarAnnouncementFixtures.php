@@ -46,7 +46,7 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                     ->setDrivenKm($item['drivenKm'])
                     ->setSendModerationAt(new \DateTimeImmutable())
                     ->setDealType($dealType)
-                    ->setSlug($dealType, UserCarAnnouncement::SLUG_KEY);
+                    ->setSlug($dealType);
                 $manager->persist($entity);
             }
         }
@@ -81,7 +81,7 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 ],
                 'user' => 1,
                 'userCarId' => 1,
-                'category' => 7,
+                'category' => 12,
                 'details' => null,
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Gaz'],
@@ -118,7 +118,7 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 ],
                 'user' => 1,
                 'userCarId' => 2,
-                'category' => 7,
+                'category' => 9,
                 'details' => null,
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Gaz'],
@@ -155,7 +155,7 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 ],
                 'user' => 1,
                 'userCarId' => 1,
-                'category' => 7,
+                'category' => 9,
                 'details' => null,
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Elektr'],
@@ -192,7 +192,7 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 ],
                 'user' => 1,
                 'userCarId' => 2,
-                'category' => 7,
+                'category' => 12,
                 'details' => null,
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Gaz'],
@@ -229,7 +229,7 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
                 ],
                 'user' => 1,
                 'userCarId' => 1,
-                'category' => 7,
+                'category' => 9,
                 'details' => null,
                 'priceOptions' => ['Narxi kelishiladi', 'Kredit', 'Nasiya savdo', 'Ayirboshlash mumkin'],
                 'fuelType' => ['Benzin', 'Gaz'],

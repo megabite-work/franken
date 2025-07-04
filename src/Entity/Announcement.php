@@ -229,16 +229,16 @@ abstract class Announcement
         if ($this->status === static::STATUS_SENT_TO_MODERATION) {
             $lastModeration = $this->moderationHistories->last();
             if ($lastModeration) {
-                $add = match(true) {
-                  $lastModeration->getStatus() === ModerationHistory::STATUS_ACCEPTED && $this->expiredAt > new \DateTimeImmutable() => '(Joriy)',
-                  $this->moderationHistories->count() >= 3 && $this->expiredAt < new \DateTimeImmutable() && $lastModeration->getStatus() === ModerationHistory::STATUS_REJECTED => '(Qayta - Rad qilingan)',
-                  $this->expiredAt < new \DateTimeImmutable() => '(Qayta)',
-                  $lastModeration->getStatus() === ModerationHistory::STATUS_REJECTED => '(Birlamchi - Rad qilingan)',
-                  default => 'Birlamchi',
+                $add = match (true) {
+                    $lastModeration->getStatus() === ModerationHistory::STATUS_ACCEPTED && $this->expiredAt > new \DateTimeImmutable() => '(Joriy)',
+                    $this->moderationHistories->count() >= 3 && $this->expiredAt < new \DateTimeImmutable() && $lastModeration->getStatus() === ModerationHistory::STATUS_REJECTED => '(Qayta - Rad qilingan)',
+                    $this->expiredAt < new \DateTimeImmutable() => '(Qayta)',
+                    $lastModeration->getStatus() === ModerationHistory::STATUS_REJECTED => '(Birlamchi - Rad qilingan)',
+                    default => 'Birlamchi',
                 };
             }
         }
-        
+
         $status = match ($this->status) {
             static::STATUS_ACCEPTED => 'Qabul qilindi',
             static::STATUS_REJECTED => 'Qabul qilinmadi',
@@ -320,8 +320,9 @@ abstract class Announcement
         return $this->slug;
     }
 
-    public function setSlug(DealType $dealType, ?string $key): static
+    public function setSlug(DealType $dealType): static
     {
+        $key = $this->category->getType()->getSlugKey();
         $this->slug = $key . $dealType->getSlugKey() . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
 
         return $this;

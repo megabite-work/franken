@@ -7,8 +7,6 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity]
 class RealEstateAnnouncement extends Announcement
 {
-    public const SLUG_KEY = 'M';
-
     #[ORM\Column(nullable: true)]
     private ?float $area = null;
 

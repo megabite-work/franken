@@ -53,7 +53,7 @@ final class CreateUserCarAnnouncementAction
             ->setCategory($category)
             ->setDealType(DealType::from($dto->dealType))
             ->setUser($user)
-            ->setSlug(DealType::from($dto->dealType), UserCarAnnouncement::SLUG_KEY);
+            ->setSlug(DealType::from($dto->dealType));
         $this->em->persist($announcement);
         $this->em->flush();
 
