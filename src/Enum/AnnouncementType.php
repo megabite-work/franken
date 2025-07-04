@@ -25,8 +25,8 @@ enum AnnouncementType: string
     public function getSlugKey(): string
     {
         return match ($this) {
-            self::ESTATE => 'M',
-            self::CAR => 'T',
+            self::ESTATE => 'KM',
+            self::CAR => 'TV',
         };
     }
 }

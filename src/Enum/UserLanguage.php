@@ -14,7 +14,7 @@ enum UserLanguage: string
     {
         return match ($this) {
             self::UZBEK_LATIN => 'Uzbek (Latin)',
-            self::UZBEK_CYRILLIC => 'Uzbek (Cyrillic)',
+            self::UZBEK_CYRILLIC => 'Узбек (Кириллица)',
             self::RUSSIAN => 'Russian',
         };
     }
