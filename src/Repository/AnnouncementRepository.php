@@ -38,6 +38,21 @@ class AnnouncementRepository extends ServiceEntityRepository
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
+    public function findAllByQueryForAdminDashboard(AnnouncementQueryDto $dto): Paginator
+    {
+        $qb = $this->createQueryBuilder('a')
+            ->select('a', 'c', 'u', 'mh', 'h')
+            ->join('a.category', 'c')
+            ->join('a.user', 'u')
+            ->leftJoin('a.moderationHistories', 'mh')
+            ->leftJoin('a.histories', 'h')
+  /*           ->where('a.status != :status')
+            ->setParameter('status', Announcement::STATUS_CREATED) */;
+        $qb = $this->filter($qb, $dto);
+
+        return new Paginator($qb, $dto->page, $dto->perPage);
+    }
+
     public function countByFilter(AnnouncementQueryDto $dto): int
     {
         $qb = $this->createQueryBuilder('a')
@@ -216,7 +231,8 @@ class AnnouncementRepository extends ServiceEntityRepository
                 ->setParameter('priceTo', $dto->priceTo);
         }
         if ($dto->status) {
-            $qb->andWhere('a.status = :status')->setParameter('status', $dto->status);
+            $qb->andWhere('a.status = :status')
+                ->setParameter('status', $dto->status);
         }
         if ($dto->regions) {
             $qb->andWhere("JSONB_TEXT(a.address, 'region') IN (:regions)")

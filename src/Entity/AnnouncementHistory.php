@@ -84,6 +84,16 @@ class AnnouncementHistory
         return $this;
     }
 
+    public function isTop(): bool
+    {
+        return $this->type === self::TYPE_TOP;
+    }
+
+    public function isEnded(): bool
+    {
+        return $this->getEndedAt() === null;
+    }
+
     public function isReserved(): bool
     {
         return $this->isReserved;
@@ -99,6 +109,13 @@ class AnnouncementHistory
     public function getStartedAt(): ?\DateTimeImmutable
     {
         return $this->startedAt;
+    }
+
+    public function getPeriod(): ?string
+    {
+        $format = $this->isEnded() ? 'd.m.y' : 'd.m.y, H:i';
+
+        return $this->startedAt->format($format) . '-' . $this->endedAt?->format($format);
     }
 
     public function setStartedAt(?\DateTimeImmutable $startedAt): self

@@ -16,14 +16,18 @@
 			<div class="flex flex-col gap-2">
 				<h3 class="heading-3">Jami: 2 340 000</h3>
 				<div class="flex items-center gap-12">
-					<p class="label-xs-regular !text-muted">E’lonlar: <b class="!text-foreground">1 340 000</b></p>
-					<p class="label-xs-regular !text-muted">Toplar: <b class="!text-foreground">1 000 000   (564 ta)</b></p>
+					<p class="label-xs-regular !text-muted">E’lonlar:
+						<b class="!text-foreground">1 340 000</b>
+					</p>
+					<p class="label-xs-regular !text-muted">Toplar:
+						<b class="!text-foreground">1 000 000   (564 ta)</b>
+					</p>
 				</div>
 			</div>
 			<div class="flex items-center gap-2">
-				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'}) }}></div>
+				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'} ) }}></div>
 				<div {{ react_component('apps/admin/features/announcement/components/FilterButton') }}></div>
-				<div {{ react_component('apps/admin/components/SortButton', {'options': [{'value': '1', 'label': 'Avval yangilari'}, {'value': '2', 'label': 'Avval eskilari'}, {'value': '3', 'label': 'Ko’p daromadli e’lonlar'}], 'defaultValue': sort}) }}></div>
+				<div {{ react_component('apps/admin/components/SortButton', {'options': [{'value': '1', 'label': 'Avval yangilari'} , {'value' : '2' , 'label' : 'Avval eskilari' }, {'value' : '3' , 'label' : 'Ko’p daromadli e’lonlar' }], 'defaultValue' : sort}) }}></div>
 				<div {{ react_component('apps/admin/components/DownloadButton') }}></div>
 			</div>
 		</div>
@@ -52,65 +56,104 @@
 					</tr>
 				</thead>
 				<tbody>
-					{% for items in [1, 2, 3, 4] %}
+					{% for announcement in announcements %}
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6 align-top">
 								<div class="flex flex-col gap-2">
-									<a href="#" class="table-link">KMS6776542</a>
-									<p class="label-xs-regular !text-muted-foreground">11.02.25, 12:23</p>
+									<a href="#" class="table-link">{{ announcement.slug }}</a>
+									<p class="label-xs-regular !text-muted-foreground">{{ announcement.createdAt|date('d.m.y H:i') }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3 align-top">
 								<div class="flex">
-									<a href="#" class="table-link">Rashidov H.</a>
+									<a href="#" class="table-link">{{ announcement.userFullName }}</a>
 								</div>
 							</td>
 							<td class="py-6 px-3 align-top">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">Ko’chmas mulk</p>
-									<p class="label-sm-regular">Ko’p qavatli turar joy</p>
-									<p class="label-sm-regular">Sotuv</p>
+									<p class="label-sm-regular">{{ announcement.typeLabel }}</p>
+									<p class="label-sm-regular">{{ announcement.categoryTitle }}</p>
+									<p class="label-sm-regular">{{ announcement.dealTypeLabel }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3 align-top">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">Aktiv</p>
-									<div {{ react_component('apps/admin/components/Switch', {'checked': true}) }}></div>
+									<a href="#" class="table-link">{{ announcement.moderatorFullName }}</a>
+									<p class="label-sm-regular">{{ announcement.statusName }}</p>
+									{% if announcement.isActive %}
+										<div {{ react_component('apps/admin/components/Switch', {'checked': announcement.isActive } ) }}></div>
+									{% endif %}
 								</div>
 							</td>
 							<td class="py-6 px-3 align-top">
 								<div class="flex flex-col gap-3">
-									<div class="flex flex-col gap-2">
-										<p class="label-sm-regular">50 000</p>
-										<p class="label-xs-regular !text-muted-foreground">11.02.25, 12:23</p>
-										<div class="flex items-center gap-2">
-											<p class="label-sm-regular">20 000</p>
-											<span class="text-[11px] leading-[100%] font-bold py-[3px] px-2 rounded-full bg-accent-cyan">TOP</span>
+									{% for history in announcement.histories %}
+										<div class="flex flex-col gap-2">
+											<p class="label-sm-regular">{{ history.price }}</p>
+											<p class="label-xs-regular !text-muted-foreground">{{ history.period }}</p>
+											{% if history.isTop %}
+												<span class="text-[11px] leading-[100%] font-bold py-[3px] px-2 rounded-full bg-accent-cyan">TOP</span>
+											{% endif %}
 										</div>
-										<p class="label-xs-regular !text-muted-foreground">11.02.25 - 21.02.25</p>
-									</div>
-									<div class="divider"></div>
-									<div class="flex flex-col gap-2">
-										<p class="label-sm-regular">20 000</p>
-										<p class="label-xs-regular !text-muted-foreground">16.01.25-21.01.25</p>
-									</div>
-									<div class="divider"></div>
-									<div class="flex flex-col gap-2">
-										<p class="label-sm-regular">0</p>
-										<p class="label-xs-regular !text-muted-foreground">01.01.24-11.01.24</p>
-									</div>
+										<div class="divider"></div>
+									{% endfor %}
 								</div>
 							</td>
 							<td class="py-6 px-3 pr-6 align-top">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">Toshkent shaxri</p>
-									<p class="label-sm-regular">M.Ulug’bek tumani</p>
+									<p class="label-sm-regular">{{ announcement.region }}</p>
+									<p class="label-sm-regular">{{ announcement.district }}</p>
 								</div>
 							</td>
 						</tr>
 					{% endfor %}
 				</tbody>
 			</table>
+		</div>
+		<div class="mt-6">
+			{% if pagination.total_pages > 1 %}
+				<nav class="flex justify-center items-center">
+					<ul class="inline-flex items-center gap-1">
+						<li>
+							{% if pagination.has_previous_page %}
+								<a href="?page={{ pagination.current_page - 1 }}" class="px-3 py-1 rounded text-sm border border-muted text-muted-foreground hover:bg-muted transition">
+									←
+								</a>
+							{% else %}
+								<span class="px-3 py-1 rounded text-sm border border-muted text-gray-400 bg-muted cursor-not-allowed">
+									←
+								</span>
+							{% endif %}
+						</li>
+
+						{% for page in 1..pagination.total_pages %}
+							<li>
+								{% if page == pagination.current_page %}
+									<span class="px-3 py-1 rounded text-sm font-semibold bg-primary text-white">
+										{{ page }}
+									</span>
+								{% else %}
+									<a href="?page={{ page }}" class="px-3 py-1 rounded text-sm border border-muted text-muted-foreground hover:bg-muted transition">
+										{{ page }}
+									</a>
+								{% endif %}
+							</li>
+						{% endfor %}
+
+						<li>
+							{% if pagination.has_next_page %}
+								<a href="?page={{ pagination.current_page + 1 }}" class="px-3 py-1 rounded text-sm border border-muted text-muted-foreground hover:bg-muted transition">
+									→
+								</a>
+							{% else %}
+								<span class="px-3 py-1 rounded text-sm border border-muted text-gray-400 bg-muted cursor-not-allowed">
+									→
+								</span>
+							{% endif %}
+						</li>
+					</ul>
+				</nav>
+			{% endif %}
 		</div>
 	</div>
 {% endblock %}

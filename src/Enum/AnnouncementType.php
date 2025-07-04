@@ -12,8 +12,8 @@ enum AnnouncementType: string
     public function label(): string
     {
         return match ($this) {
-            self::ESTATE => 'Estate',
-            self::CAR => 'Car',
+            self::ESTATE => "Ko'chmas mulk",
+            self::CAR => "Transport",
         };
     }
 

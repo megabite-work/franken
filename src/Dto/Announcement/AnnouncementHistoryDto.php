@@ -5,27 +5,19 @@ declare(strict_types=1);
 namespace App\Dto\Announcement;
 
 use App\Entity\AnnouncementHistory;
-use OpenApi\Attributes as OA;
+use Doctrine\Common\Collections\Collection;
 
 final readonly class AnnouncementHistoryDto
 {
     public function __construct(
-        #[OA\Property(type: 'integer', example: 1)]
         public ?int $id,
-        #[OA\Property(type: 'string', example: AnnouncementHistory::TYPE_POST)]
         public ?string $type,
-        #[OA\Property(type: 'numeric', example: 10000.00)]
         public ?float $price,
-        #[OA\Property(type: 'numeric', example: 20)]
         public ?float $percentage,
-        #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isReserved,
-        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
-        public ?\DateTimeInterface $startedAt,
-        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
-        public ?\DateTimeInterface $endedAt,
-    ) {
-    }
+        public ?bool $isTop,
+        public ?string $period,
+    ) {}
 
     public static function forAnnouncementDashboard(?AnnouncementHistory $entity): ?static
     {
@@ -36,8 +28,8 @@ final readonly class AnnouncementHistoryDto
                 price: $entity->getPrice(),
                 percentage: $entity->getPercentage(),
                 isReserved: $entity->isReserved(),
-                startedAt: $entity->getStartedAt(),
-                endedAt: $entity->getEndedAt(),
+                isTop: $entity->isTop(),
+                period: $entity->getPeriod(),
             )
             : null;
     }
@@ -45,8 +37,17 @@ final readonly class AnnouncementHistoryDto
     public static function fromEntities(array $entities = []): array
     {
         return array_map(
-            fn (AnnouncementHistory $entity): AnnouncementHistoryDto => static::forAnnouncementDashboard($entity),
+            fn(AnnouncementHistory $entity): AnnouncementHistoryDto => static::forAnnouncementDashboard($entity),
             $entities
         );
+    }
+
+    public static function fromCollection(Collection $entities): array
+    {
+        return $entities
+            ->map(
+                fn(AnnouncementHistory $entity): AnnouncementHistoryDto => self::forAnnouncementDashboard($entity)
+            )
+            ->toArray();
     }
 }

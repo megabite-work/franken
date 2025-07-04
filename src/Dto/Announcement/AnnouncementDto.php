@@ -37,28 +37,23 @@ final readonly class AnnouncementDto
         public ?string $currency,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[OA\Property(
-            type: 'object',
-            properties: [
-                new OA\Property(property: 'main', type: 'array', items: new OA\Items(type: 'object', properties: [
-                    new OA\Property(property: 'url', type: 'string', format: 'uri', example: 'https://example.com/image.jpg'),
-                    new OA\Property(property: 'title', type: 'string', nullable: true, example: 'Main Image'),
-                ])),
-                new OA\Property(property: 'main_rooms', type: 'array', items: new OA\Items(type: 'object', properties: [
-                    new OA\Property(property: 'url', type: 'string', format: 'uri', example: 'https://example.com/image.jpg'),
-                    new OA\Property(property: 'title', type: 'string', nullable: true, example: 'Room Image'),
-                ])),
-                new OA\Property(property: 'other', type: 'array', items: new OA\Items(type: 'object', properties: [
-                    new OA\Property(property: 'url', type: 'string', format: 'uri', example: 'https://example.com/image.jpg'),
-                    new OA\Property(property: 'title', type: 'string', nullable: true, example: 'Other Image'),
-                ])),
-            ]
+            type: 'array',
+            items: new OA\Items(type: 'object', properties: [
+                new OA\Property(property: 'subtype', type: 'string', nullable: false, description: 'Type of the image', example: 'main', enum: ['main', 'room', 'other']),
+                new OA\Property(property: 'url', type: 'string', format: 'uri', description: 'URL of the image', example: 'https://example.com/image.jpg'),
+                new OA\Property(property: 'title', type: 'string', nullable: true, description: 'Title of the image', example: 'Main Image'),
+            ]),
         )]
         public ?array $images,
         #[Groups(['estate', 'car', 'client', 'admin'])]
-        #[OA\Property(type: 'array', items: new OA\Items(type: 'object', properties: [
-            new OA\Property(property: 'url', type: 'string', format: 'uri', example: 'https://example.com/video.mp4'),
-            new OA\Property(property: 'title', type: 'string', nullable: true, example: 'Main video'),
-        ]))]
+        #[OA\Property(
+            type: 'array',
+            items: new OA\Items(type: 'object', properties: [
+                new OA\Property(property: 'subtype', type: 'string', nullable: true, description: 'Type of the video', example: 'main', enum: ['main', 'room', 'other']),
+                new OA\Property(property: 'url', type: 'string', format: 'uri', description: 'URL of the video', example: 'https://example.com/video.mp4'),
+                new OA\Property(property: 'title', type: 'string', nullable: true, description: 'Title of the video', example: 'Main video'),
+            ])
+        )]
         public ?array $videos,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[OA\Property(type: 'object', properties: [
@@ -513,6 +508,7 @@ final readonly class AnnouncementDto
                 percentage: $entity->getPercentage(),
                 accessCount: $entity->getAnnouncementAccesses()->count(),
                 type: $entity->getType(),
+                createdAt: $entity->getCreatedAt(),
                 price: null,
                 currency: null,
                 images: null,
@@ -537,7 +533,6 @@ final readonly class AnnouncementDto
                 homeDetails: null,
                 homePlan: null,
                 equipment: null,
-                createdAt: null,
                 acceptedAt: null,
                 hasUserAnnouncementAccess: null,
                 isFavorite: null,

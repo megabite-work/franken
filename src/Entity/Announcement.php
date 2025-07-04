@@ -119,6 +119,7 @@ abstract class Announcement
     protected ?Collection $moderationHistories = null;
 
     #[ORM\OneToMany(targetEntity: AnnouncementHistory::class, mappedBy: 'announcement', orphanRemoval: true, cascade: ['remove'])]
+    #[ORM\OrderBy(['id' => 'DESC'])]
     protected Collection $histories;
 
     #[ORM\OneToMany(targetEntity: AnnouncementAccess::class, mappedBy: 'announcement')]
@@ -188,6 +189,16 @@ abstract class Announcement
         return $this->address;
     }
 
+    public function getRegion(): ?string
+    {
+        return $this->address['region'] ?? null;
+    }
+
+    public function getDistrict(): ?string
+    {
+        return $this->address['district'] ?? null;
+    }
+
     public function setAddress(?array $address): static
     {
         $this->address = $address;
@@ -212,19 +223,39 @@ abstract class Announcement
         return $this->status;
     }
 
-    public function getStatusName(): ?array
+    public function getStatusName(): ?string
     {
-        return match ($this->status) {
-            static::STATUS_CREATED => ['uz' => 'Yaratildi', 'ru' => 'Создано', 'uzc' => 'Created'],
-            static::STATUS_ACCEPTED => ['uz' => 'Qabul qilindi', 'ru' => 'Принято', 'uzc' => 'Accepted'],
-            static::STATUS_REJECTED => ['uz' => 'Qabul qilinmadi', 'ru' => 'Не принято', 'uzc' => 'Rejected'],
-            static::STATUS_DELETED => ['uz' => 'O\'chirilgan', 'ru' => 'Удалено', 'uzc' => 'Deleted'],
-            static::STATUS_SENT_TO_MODERATION => ['uz' => 'Moderatsiyaga yuborildi', 'ru' => 'Отправлено на модерацию', 'uzc' => 'Sent to moderation'],
-            static::STATUS_ACTIVE => ['uz' => 'Faol', 'ru' => 'Активно', 'uzc' => 'Active'],
-            static::STATUS_NOT_ACTIVE => ['uz' => 'Nofaol', 'ru' => 'Не активно', 'uzc' => 'Not active'],
-            static::STATUS_EXPIRED => ['uz' => 'Muddati tugagan', 'ru' => 'Срок действия истек', 'uzc' => 'Expired'],
-            default => null,
+        $add = null;
+        if ($this->status === static::STATUS_SENT_TO_MODERATION) {
+            $lastModeration = $this->moderationHistories->last();
+            if ($lastModeration) {
+                $add = match(true) {
+                  $lastModeration->getStatus() === ModerationHistory::STATUS_ACCEPTED && $this->expiredAt > new \DateTimeImmutable() => '(Joriy)',
+                  $this->moderationHistories->count() >= 3 && $this->expiredAt < new \DateTimeImmutable() && $lastModeration->getStatus() === ModerationHistory::STATUS_REJECTED => '(Qayta - Rad qilingan)',
+                  $this->expiredAt < new \DateTimeImmutable() => '(Qayta)',
+                  $lastModeration->getStatus() === ModerationHistory::STATUS_REJECTED => '(Birlamchi - Rad qilingan)',
+                  default => 'Birlamchi',
+                };
+            }
+        }
+        
+        $status = match ($this->status) {
+            static::STATUS_ACCEPTED => 'Qabul qilindi',
+            static::STATUS_REJECTED => 'Qabul qilinmadi',
+            static::STATUS_DELETED => "O'chirilgan",
+            static::STATUS_SENT_TO_MODERATION => 'Moderatsiyada',
+            static::STATUS_ACTIVE => 'Aktiv',
+            static::STATUS_NOT_ACTIVE => 'Nofaol',
+            static::STATUS_EXPIRED => 'Muddati tugagan',
+            default => 'Yaratildi',
         };
+
+        return "$status\n$add";
+    }
+
+    public function isActive(): ?bool
+    {
+        return $this->status === self::STATUS_ACTIVE;
     }
 
     public function setStatus(?string $status): static
@@ -460,9 +491,13 @@ abstract class Announcement
     {
         return match (true) {
             $this instanceof RealEstateAnnouncement => AnnouncementType::ESTATE,
-            $this instanceof UserCarAnnouncement => AnnouncementType::CAR,
-            default => null,
+            default => AnnouncementType::CAR,
         };
+    }
+
+    public function getTypeLabel(): ?string
+    {
+        return $this->getType()->label();
     }
 
     public function getFavorites(): Collection
@@ -494,6 +529,11 @@ abstract class Announcement
         return $this->dealType;
     }
 
+    public function getDealTypeLabel(): string
+    {
+        return $this->dealType->label();
+    }
+
     public function setDealType(DealType $dealType): self
     {
         $this->dealType = $dealType;
@@ -508,12 +548,33 @@ abstract class Announcement
 
     public function getModerator(): ?Staff
     {
-        return $this
-            ->getModerationHistories()->isEmpty()
+        return $this->getModerationHistories()->isEmpty()
             ? null
-            : $this
-            ->getModerationHistories()
-            ->last()
-            ?->getModerator();
+            : $this->getModerationHistories()->last()?->getModerator();
+    }
+
+    public function getUserFullName(): string
+    {
+        return $this->getUser()->getFullName();
+    }
+
+    public function getUserId(): ?int
+    {
+        return $this->getUser()->getId();
+    }
+
+    public function getModeratorFullName(): ?string
+    {
+        return $this->getModerator()?->getFullName();
+    }
+
+    public function getModeratorId(): ?int
+    {
+        return $this->getModerator()?->getId();
+    }
+
+    public function getCategoryTitle(): string
+    {
+        return $this->getCategory()->getTitle()['uz'];
     }
 }

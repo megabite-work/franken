@@ -103,7 +103,7 @@ final readonly class UserCarAnnouncementRequestDto
         #[OA\Property(
             type: 'array',
             items: new OA\Items(type: 'object', properties: [
-                new OA\Property(property: 'subtype', type: 'string', nullable: false, description: 'Type of the image', example: 'main', enum: ['main', 'main_rooms', 'other']),
+                new OA\Property(property: 'subtype', type: 'string', nullable: false, description: 'Type of the image', example: 'main', enum: ['main', 'room', 'other']),
                 new OA\Property(property: 'url', type: 'string', format: 'uri', description: 'URL of the image', example: 'https://example.com/image.jpg'),
                 new OA\Property(property: 'title', type: 'string', nullable: true, description: 'Title of the image', example: 'Main Image'),
             ]),
@@ -115,7 +115,7 @@ final readonly class UserCarAnnouncementRequestDto
                         'subtype' => new Assert\Required([
                             new Assert\NotBlank(groups: ['create', 'update']),
                             new Assert\Length(max: 255, groups: ['create', 'update']),
-                            new Assert\Choice(choices: ['main', 'main_rooms', 'other'], groups: ['create', 'update']),
+                            new Assert\Choice(choices: ['main', 'room', 'other'], groups: ['create', 'update']),
                         ], groups: ['create', 'update']),
                         'url' => new Assert\Required([
                             new Assert\NotBlank(groups: ['create', 'update']),
@@ -135,7 +135,7 @@ final readonly class UserCarAnnouncementRequestDto
         #[OA\Property(
             type: 'array',
             items: new OA\Items(type: 'object', properties: [
-                new OA\Property(property: 'subtype', type: 'string', nullable: true, description: 'Type of the video', example: 'main', enum: ['main', 'main_rooms', 'other']),
+                new OA\Property(property: 'subtype', type: 'string', nullable: true, description: 'Type of the video', example: 'main', enum: ['main', 'room', 'other']),
                 new OA\Property(property: 'url', type: 'string', format: 'uri', description: 'URL of the video', example: 'https://example.com/video.mp4'),
                 new OA\Property(property: 'title', type: 'string', nullable: true, description: 'Title of the video', example: 'Main video'),
             ])
@@ -147,7 +147,7 @@ final readonly class UserCarAnnouncementRequestDto
                         'subtype' => new Assert\Optional([
                             new Assert\NotBlank(allowNull: true, groups: ['create', 'update']),
                             new Assert\Length(max: 255, groups: ['create', 'update']),
-                            new Assert\Choice(choices: ['main', 'main_rooms', 'other'], groups: ['create', 'update']),
+                            new Assert\Choice(choices: ['main', 'room', 'other'], groups: ['create', 'update']),
                         ], groups: ['create', 'update']),
                         'url' => new Assert\Required([
                             new Assert\NotBlank(groups: ['create', 'update']),

@@ -196,4 +196,9 @@ class User extends AbstractUser
 
         return $this;
     }
+
+    public function getFullName()
+    {
+        return "{$this->lastName} {$this->firstName}";
+    }
 }

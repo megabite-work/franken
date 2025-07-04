@@ -23,11 +23,11 @@ class AnnouncementController extends AbstractController
         GetAllAnnouncementsForDashboardAction $action
     ): Response {
         $list = $action($dto);
-        
+
         return $this->render(
             'admin/announcement/list.html.twig',
             [
-                'anouncements' => $list->data,
+                'announcements' => $list->data,
                 'pagination' => $list->pagination,
             ]
         );
