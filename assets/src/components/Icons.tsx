@@ -751,6 +751,28 @@ export const ArrowUpRightIcon = (props: IconProps) => {
   );
 };
 
+export const ArrowRightIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M3.33334 7.99992H12.6667M12.6667 7.99992L8.00001 3.33325M12.6667 7.99992L8.00001 12.6666"
+        stroke="#1E1E1E"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
 export const LocationPinIcon = (props: IconProps) => {
   return (
     <svg
@@ -1068,6 +1090,48 @@ export const UserIdentificationIcon = (props: IconProps) => {
   );
 };
 
+export const EmptyInboxIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="81"
+      height="80"
+      viewBox="0 0 81 80"
+      fill="none"
+      {...props}
+    >
+      <g clipPath="url(#clip0_3587_22338)">
+        <path
+          d="M60.5 40C59.0293 40.0046 57.8379 41.196 57.8333 42.6667V45.3333C57.8333 48.2786 55.4453 50.6667 52.5 50.6667H28.5C25.5547 50.6667 23.1667 48.2786 23.1667 45.3333V42.6667C23.1621 41.196 21.9707 40.0046 20.5 40H1.83333V73.3333C1.83333 76.2786 4.22135 78.6667 7.16666 78.6667H73.8333C76.7786 78.6667 79.1667 76.2786 79.1667 73.3333V40H60.5ZM51.1667 61.3333H29.8333C28.3607 61.3333 27.1667 60.1393 27.1667 58.6667C27.1667 57.194 28.3607 56 29.8333 56H51.1667C52.6393 56 53.8333 57.194 53.8333 58.6667C53.8333 60.1393 52.6393 61.3333 51.1667 61.3333Z"
+          fill="#F4F6F7"
+        />
+        <path
+          d="M80.457 39.7891C80.4603 39.7415 80.4603 39.6934 80.457 39.6452L70.3255 2.93359C69.8425 1.20182 68.2669 0.0032552 66.4694 0H14.5306C12.7331 0.0032552 11.1576 1.20182 10.6745 2.93359L0.541016 39.6426C0.538412 39.6908 0.538412 39.7389 0.541016 39.7865C0.521484 39.8561 0.507161 39.9277 0.5 40V73.3333C0.504557 77.0137 3.48633 79.9954 7.16667 80H73.8333C77.5137 79.9954 80.4954 77.0137 80.5 73.3333V40C80.4922 39.9284 80.4779 39.8581 80.457 39.7891ZM13.2454 3.64518C13.4049 3.06706 13.931 2.66667 14.5306 2.66667H66.4694C67.069 2.66667 67.5951 3.06706 67.7546 3.64518L77.416 38.6667H60.5C58.291 38.6667 56.5 40.4577 56.5 42.6667V45.3333C56.5 47.5423 54.709 49.3333 52.5 49.3333H28.5C26.291 49.3333 24.5 47.5423 24.5 45.3333V42.6667C24.5 40.4577 22.709 38.6667 20.5 38.6667H3.58398L13.2454 3.64518ZM77.8333 73.3333C77.8333 75.5423 76.0423 77.3333 73.8333 77.3333H7.16667C4.95768 77.3333 3.16667 75.5423 3.16667 73.3333V41.3333H20.5C21.2363 41.3333 21.8333 41.9303 21.8333 42.6667V45.3333C21.8379 49.0137 24.8197 51.9954 28.5 52H52.5C56.1803 51.9954 59.1621 49.0137 59.1667 45.3333V42.6667C59.1667 41.9303 59.7637 41.3333 60.5 41.3333H77.8333V73.3333Z"
+          fill="#DADDDE"
+        />
+        <path
+          d="M51.1667 54.6667H29.8333C27.6243 54.6667 25.8333 56.4577 25.8333 58.6667C25.8333 60.8757 27.6243 62.6667 29.8333 62.6667H51.1667C53.3756 62.6667 55.1667 60.8757 55.1667 58.6667C55.1667 56.4577 53.3756 54.6667 51.1667 54.6667ZM51.1667 60H29.8333C29.097 60 28.5 59.403 28.5 58.6667C28.5 57.9304 29.097 57.3334 29.8333 57.3334H51.1667C51.903 57.3334 52.5 57.9304 52.5 58.6667C52.5 59.403 51.903 60 51.1667 60Z"
+          fill="#DADDDE"
+        />
+        <path
+          d="M65.8333 74.6667H71.1667C73.3757 74.6667 75.1667 72.8757 75.1667 70.6667V65.3333C75.1667 64.597 74.5697 64 73.8333 64C73.097 64 72.5 64.597 72.5 65.3333V70.6667C72.5 71.403 71.903 72 71.1667 72H65.8333C65.097 72 64.5 72.597 64.5 73.3333C64.5 74.0697 65.097 74.6667 65.8333 74.6667Z"
+          fill="#DADDDE"
+        />
+      </g>
+      <defs>
+        <clipPath id="clip0_3587_22338">
+          <rect
+            width="80"
+            height="80"
+            fill="white"
+            transform="translate(0.5)"
+          />
+        </clipPath>
+      </defs>
+    </svg>
+  );
+};
+
 export type Icons =
   | "arrow-narrow-left"
   | "home"
@@ -1104,6 +1168,7 @@ export type Icons =
   | "hourglass"
   | "snowflake"
   | "arrow-up-right"
+  | "arrow-right"
   | "location-pin"
   | "virtual-tour"
   | "map"
@@ -1112,7 +1177,8 @@ export type Icons =
   | "document-add"
   | "wallet-chart"
   | "support"
-  | "user-identification";
+  | "user-identification"
+  | "empty-inbox";
 
 const icons: Record<Icons, React.FC<IconProps>> = {
   "arrow-narrow-left": (props) => <ArrowNarrowLeftIcon {...props} />,
@@ -1150,6 +1216,7 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   hourglass: (props) => <HourglassIcon {...props} />,
   snowflake: (props) => <SnowFlakeIcon {...props} />,
   "arrow-up-right": (props) => <ArrowUpRightIcon {...props} />,
+  "arrow-right": (props) => <ArrowRightIcon {...props} />,
   "location-pin": (props) => <LocationPinIcon {...props} />,
   "virtual-tour": (props) => <VirtualTourIcon {...props} />,
   map: (props) => <MapIcon {...props} />,
@@ -1159,6 +1226,7 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   "wallet-chart": (props) => <WalletChartIcon {...props} />,
   support: (props) => <SupportIcon {...props} />,
   "user-identification": (props) => <UserIdentificationIcon {...props} />,
+  "empty-inbox": (props) => <EmptyInboxIcon {...props} />,
 };
 
 export type GetIconProps = IconProps & {

@@ -1,4 +1,7 @@
 import React, { useState } from "react";
+import { DateRange } from "react-day-picker";
+import { Controller, useForm } from "react-hook-form";
+import { getUnixTime } from "date-fns";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,22 +12,58 @@ import { FilterIcon } from "@/components/Icons";
 import { SelectField } from "@/components/ui/select";
 import { MultiSelectField } from "@/apps/admin/components/MultiSelectField";
 import {
-  ANNOUNCEMENT_TYPES,
-  PROPERTY_CATEGORIES,
   PROPERTY_TYPES,
   REGIONS,
   STATUS_TYPES,
 } from "@/apps/admin/constants/options";
-import { DatePickerWithRange } from "@/apps/admin/components/RangeDatepickerField";
-import { DateRange } from "react-day-picker";
-import { addDays } from "date-fns";
+import RangeDatePickerField from "@/apps/admin/components/RangeDatepickerField";
+import { getParamsFromUrl, redirectWithParams } from "@/apps/admin/utils/url";
+import { Node } from "@/apps/admin/types/node";
 
-const FilterButton = () => {
+type FormValues = {
+  date?: DateRange;
+  status?: string;
+  type?: string;
+  categoryIds?: string[];
+  deal_type?: string;
+  regions?: string[];
+  districts?: string[];
+};
+
+type Props = {
+  locations: Node[];
+  categories: Node[];
+  types: Node[];
+};
+
+const FilterButton = ({ locations, categories, types }: Props) => {
   const [open, setOpen] = useState(false);
-  const [date, setDate] = React.useState<DateRange | undefined>({
-    from: new Date(2025, 0, 20),
-    to: addDays(new Date(2025, 0, 20), 20),
+
+  const params = getParamsFromUrl([
+    "type",
+    "status",
+    "categoryIds",
+    "deal_type",
+    "regions",
+    "districts",
+  ]);
+
+  const defaultValues: FormValues = params;
+
+  const { handleSubmit, control, watch } = useForm<FormValues>({
+    defaultValues,
   });
+
+  const onSubmit = (data: FormValues) => {
+    const { date, ...rest } = data;
+    const params = {
+      from: data.date?.from ? getUnixTime(data.date.from) : undefined,
+      to: data.date?.to ? getUnixTime(data.date.to) : undefined,
+      ...rest,
+    };
+
+    redirectWithParams({ params });
+  };
 
   const handleOpenChange = (open: boolean) => {
     setOpen(open);
@@ -38,45 +77,130 @@ const FilterButton = () => {
           <FilterIcon className="size-6 text-primary" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="flex flex-col gap-2">
-        <DatePickerWithRange
-          popoverContentProps={{ align: "end" }}
-          date={date}
-          setDate={setDate}
-        />
-        <MultiSelectField
-          values={[]}
-          onChange={() => {}}
-          options={STATUS_TYPES}
-          placeholder="Status"
-        />
-        <SelectField placeholder="Mulk turi" options={PROPERTY_TYPES} />
-        <MultiSelectField
-          values={[]}
-          onChange={() => {}}
-          placeholder="Mulk kategoriyasi"
-          options={PROPERTY_CATEGORIES}
-        />
-        <SelectField placeholder="E’lon turi" options={ANNOUNCEMENT_TYPES} />
-        <SelectField placeholder="Hudud" options={REGIONS} />
-        <SelectField
-          placeholder="Tuman/Shaxar"
-          options={REGIONS}
-          searchable={true}
-        />
-        <div className="flex gap-2 mt-4">
-          <Button
-            size="lg"
-            variant="secondary"
-            className="w-max"
-            onClick={() => handleOpenChange(false)}
-          >
-            Bekor qilish
-          </Button>
-          <Button size="lg" className="w-max">
-            Filterni qo'llash
-          </Button>
-        </div>
+      <DropdownMenuContent align="end">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2">
+          <Controller
+            control={control}
+            name="date"
+            render={({ field }) => (
+              <RangeDatePickerField
+                popoverContentProps={{ align: "end" }}
+                date={field.value}
+                setDate={(date) => field.onChange(date)}
+                placeholder="Dan - Gacha"
+              />
+            )}
+          />
+          <Controller
+            control={control}
+            name="status"
+            render={({ field }) => (
+              <SelectField
+                placeholder="Status"
+                options={STATUS_TYPES}
+                value={field.value}
+                onValueChange={(value) => field.onChange(value)}
+              />
+            )}
+          />
+          <Controller
+            control={control}
+            name="type"
+            render={({ field }) => (
+              <SelectField
+                placeholder="Mulk turi"
+                options={PROPERTY_TYPES}
+                value={field.value}
+                onValueChange={(value) => field.onChange(value)}
+              />
+            )}
+          />
+          {categories.length > 0 && (
+            <Controller
+              control={control}
+              name="categoryIds"
+              render={({ field }) => (
+                <MultiSelectField
+                  values={field.value ?? []}
+                  onChange={(value) => field.onChange(value)}
+                  options={categories.map((category) => ({
+                    label: category.title.uz,
+                    value: category.id.toString(),
+                  }))}
+                  placeholder="Mulk kategoriyasi"
+                />
+              )}
+            />
+          )}
+          {types.length > 0 && (
+            <Controller
+              control={control}
+              name="deal_type"
+              render={({ field }) => (
+                <SelectField
+                  placeholder="E’lon turi"
+                  options={types.map((type) => ({
+                    label: type.title.uz,
+                    value: type.id.toString(),
+                  }))}
+                  value={field.value}
+                  onValueChange={(value) => field.onChange(value)}
+                />
+              )}
+            />
+          )}
+          {locations.length > 0 && (
+            <Controller
+              control={control}
+              name="regions"
+              render={({ field }) => (
+                <SelectField
+                  placeholder="Hudud"
+                  options={locations.map((location) => ({
+                    label: location.title.uz,
+                    value: location.id.toString(),
+                  }))}
+                  value={field.value?.[0] ?? ""}
+                  onValueChange={(value) => field.onChange([value])}
+                />
+              )}
+            />
+          )}
+          <Controller
+            control={control}
+            name="districts"
+            render={({ field }) => (
+              <SelectField
+                placeholder="Tuman/Shaxar"
+                options={
+                  REGIONS.find(
+                    (region) => region.value === watch("regions")?.[0]
+                  )?.children ?? []
+                }
+                searchable={true}
+                value={field.value?.[0] ?? ""}
+                onValueChange={(value) => field.onChange([value])}
+              />
+            )}
+          />
+          <div className="flex gap-2 mt-4">
+            <Button
+              size="lg"
+              type="button"
+              variant="secondary"
+              className="w-max"
+              onClick={() => {
+                handleOpenChange(false);
+                window.location.href = window.location.pathname;
+              }}
+            >
+              Bekor qilish
+            </Button>
+            <Button type="submit" size="lg" className="w-max">
+              Filterni qo'llash
+            </Button>
+          </div>
+        </form>
       </DropdownMenuContent>
     </DropdownMenu>
   );

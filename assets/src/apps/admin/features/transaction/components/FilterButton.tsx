@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
-import { DatePickerWithRange } from "@/apps/admin/components/RangeDatepickerField";
+import RangeDatepickerField from "@/apps/admin/components/RangeDatepickerField";
 import { Label } from "@/components/ui/label";
 import { SelectField } from "@/components/ui/select";
 import { Controller, useForm } from "react-hook-form";
@@ -59,7 +59,7 @@ const FilterButton = () => {
               name="period"
               control={control}
               render={({ field }) => (
-                <DatePickerWithRange
+                <RangeDatepickerField
                   popoverContentProps={{ align: "end" }}
                   date={field.value}
                   setDate={(val) => {

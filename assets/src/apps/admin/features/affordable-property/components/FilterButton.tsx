@@ -15,7 +15,7 @@ import {
   REGIONS,
   STATUS_TYPES,
 } from "@/apps/admin/constants/options";
-import { DatePickerWithRange } from "@/apps/admin/components/RangeDatepickerField";
+import RangeDatepickerField from "@/apps/admin/components/RangeDatepickerField";
 import { DateRange } from "react-day-picker";
 import { addDays } from "date-fns";
 
@@ -39,7 +39,7 @@ const FilterButton = () => {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="flex flex-col gap-2">
-        <DatePickerWithRange
+        <RangeDatepickerField
           popoverContentProps={{ align: "end" }}
           date={date}
           setDate={setDate}
