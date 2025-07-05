@@ -195,8 +195,10 @@ function SelectField({
 
   return (
     <Select {...props}>
-      <SelectTrigger className={cn("w-full bg-white", triggerClassName)}>
-        <SelectValue placeholder={placeholder} />
+      <SelectTrigger className={cn("w-full bg-white", {
+        "!text-muted-foreground": !props.value,
+      }, triggerClassName)}>
+        <SelectValue placeholder={placeholder}/>
       </SelectTrigger>
       <SelectContent>
         {searchable && (

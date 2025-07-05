@@ -2,10 +2,10 @@ import * as React from "react";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { DateRange, SelectRangeEventHandler } from "react-day-picker";
+import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import * as PopoverPrimitive from "@radix-ui/react-popover";
 import {
   Popover,
   PopoverContent,
@@ -17,15 +17,17 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
   formatStr?: string;
   date?: DateRange;
   setDate?: SelectRangeEventHandler | undefined;
+  placeholder?: string;
 };
 
-export function DatePickerWithRange({
+const RangeDatePickerField = ({
   className,
   popoverContentProps,
   formatStr = "LLL dd, y",
   date,
   setDate,
-}: Props) {
+  placeholder,
+}: Props) => {
   return (
     <div className={cn("grid gap-2", className)}>
       <Popover>
@@ -48,7 +50,7 @@ export function DatePickerWithRange({
                 format(date.from, formatStr)
               )
             ) : (
-              <span>Pick a date</span>
+              <span>{placeholder || "Pick a date"}</span>
             )}
           </Button>
         </PopoverTrigger>
@@ -69,4 +71,6 @@ export function DatePickerWithRange({
       </Popover>
     </div>
   );
-}
+};
+
+export default RangeDatePickerField;
