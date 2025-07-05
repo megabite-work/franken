@@ -10,6 +10,7 @@ use App\Dto\Announcement\AnnouncementQueryDto;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 #[Route(path: '/announcements', format: 'html', name: 'announcement_')]
 class AnnouncementController extends AbstractController
@@ -29,6 +30,9 @@ class AnnouncementController extends AbstractController
             [
                 'announcements' => $list->data,
                 'pagination' => $list->pagination,
+                'locations' => json_decode($this->forward('App\Controller\Admin\LocationController::list')->getContent(), true)['data'],
+                'categories' => json_decode($this->forward('App\Controller\Admin\CategoryController::list')->getContent(), true)['data'],
+                'types' => json_decode($this->forward('App\Controller\Admin\CategoryDealTypeController::list')->getContent(), true)['data'],
             ]
         );
     }

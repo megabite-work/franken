@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { SortIcon } from "@/components/Icons";
 import { Option } from "@/types";
-import { redirectWithQuery } from "@/utils/redirect";
+import { redirectWithParams } from "../utils/url";
 
 type SortButtonProps = {
   options: Option[];
@@ -21,16 +21,17 @@ export default function SortButton({ options, defaultValue }: SortButtonProps) {
 
   const handleValueChange = (value: string) => {
     setValue(value);
-    redirectWithQuery(window.location.pathname, { sort: value });
+    redirectWithParams({
+      params: {
+        sort: value,
+      },
+    });
   };
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          size="lg"
-          variant="secondary"
-        >
+        <Button size="lg" variant="secondary">
           Saralash <SortIcon className="size-6 text-primary" />
         </Button>
       </DropdownMenuTrigger>

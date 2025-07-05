@@ -2,25 +2,18 @@ import getIcon from "@/components/Icons";
 import { Option } from "@/types";
 
 export const STATUS_TYPES: Option[] = [
+  { value: "created", label: "Created" },
+  { value: "sent_to_moderation", label: "Sent to moderation" },
+  { value: "accepted", label: "Accepted" },
+  { value: "rejected", label: "Rejected" },
   {
     value: "active",
     label: "Aktiv",
     icon: getIcon({ name: "check", className: "size-6 text-success" }),
   },
-  { value: "moderation_primary", label: "Moderatsiyada (Birlamchi)" },
-  { value: "moderation_current", label: "Moderatsiyada (Joriy)" },
-  { value: "moderation_retry", label: "Moderatsiyada (Qayta)" },
-  {
-    value: "moderation_primary_rejected",
-    label: "Moderatsiyada (Birlamchi - Rad qilingan)",
-  },
-  {
-    value: "moderation_retry_rejected",
-    label: "Moderatsiyada (Qayta - Rad qilingan)",
-  },
-  { value: "inactive", label: "Noaktiv" },
-  { value: "inactive_suspended", label: "Noaktiv (To’xtatilgan)" },
-  { value: "deleted", label: "O’chirilgan" },
+  { value: "not_active", label: "Noaktiv" },
+  { value: "deleted", label: "Deleted" },
+  { value: "expired", label: "Expired" },
 ];
 
 export const PROPERTY_TYPES: Option[] = [

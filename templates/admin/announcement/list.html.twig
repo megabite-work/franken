@@ -11,7 +11,7 @@
 		<h2 class="heading-2 mb-4">
 			Barcha e’lonlar
 		</h2>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Jami ( 1234 ta)', 'url': path('announcement_list'), 'active': activeTab == ''}, {'title': 'Aktiv (956 ta)', 'url': path('announcement_list', {'status': 'active'}), 'active': activeTab == 'active'}, {'title': 'Moderatsiyada (456 ta)', 'url': path('announcement_list', {'status': 'moderation'}), 'active': activeTab == 'moderation'}, {'title': 'Noaktiv (223 ta)', 'url': path('announcement_list', {'status': 'inactive'}), 'active': activeTab == 'inactive'}, {'title': 'O’chirilgan (323 ta)', 'url': path('announcement_list', {'status': 'deleted'}), 'active': activeTab == 'deleted'}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Jami ( 1234 ta)', 'url': path('announcement_list'), 'active': activeTab == ''}, {'title': 'Aktiv (956 ta)', 'url': path('announcement_list', {'status': 'active'}), 'active': activeTab == 'active'}, {'title': 'Moderatsiyada (456 ta)', 'url': path('announcement_list', {'status': 'sent_to_moderation'}), 'active': activeTab == 'sent_to_moderation'}, {'title': 'Noaktiv (223 ta)', 'url': path('announcement_list', {'status': 'not_active'}), 'active': activeTab == 'not_active'}, {'title': 'O’chirilgan (323 ta)', 'url': path('announcement_list', {'status': 'deleted'}), 'active': activeTab == 'deleted'}] } %}
 		<div class="mt-6 mb-4 flex items-center justify-between">
 			<div class="flex flex-col gap-2">
 				<h3 class="heading-3">Jami: 2 340 000</h3>
@@ -26,8 +26,8 @@
 			</div>
 			<div class="flex items-center gap-2">
 				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'} ) }}></div>
-				<div {{ react_component('apps/admin/features/announcement/components/FilterButton') }}></div>
-				<div {{ react_component('apps/admin/components/SortButton', {'options': [{'value': '1', 'label': 'Avval yangilari'} , {'value' : '2' , 'label' : 'Avval eskilari' }, {'value' : '3' , 'label' : 'Ko’p daromadli e’lonlar' }], 'defaultValue' : sort}) }}></div>
+				<div {{ react_component('apps/admin/features/announcement/components/FilterButton', {'locations': locations, 'categories': categories, 'types': types} ) }}></div>
+				<div {{ react_component('apps/admin/components/SortButton', {'options': [{'value': 'latest', 'label': 'Avval yangilari'} , {'value' : null , 'label' : 'Avval eskilari' }, {'value' : 'expensive_than_avg' , 'label' : 'Ko’p daromadli e’lonlar' }], 'defaultValue' : sort}) }}></div>
 				<div {{ react_component('apps/admin/components/DownloadButton') }}></div>
 			</div>
 		</div>
@@ -56,104 +56,68 @@
 					</tr>
 				</thead>
 				<tbody>
-					{% for announcement in announcements %}
-						<tr class="border-b border-input last:border-transparent">
-							<td class="py-6 px-3 pl-6 align-top">
-								<div class="flex flex-col gap-2">
-									<a href="#" class="table-link">{{ announcement.slug }}</a>
-									<p class="label-xs-regular !text-muted-foreground">{{ announcement.createdAt|date('d.m.y H:i') }}</p>
-								</div>
-							</td>
-							<td class="py-6 px-3 align-top">
-								<div class="flex">
-									<a href="#" class="table-link">{{ announcement.userFullName }}</a>
-								</div>
-							</td>
-							<td class="py-6 px-3 align-top">
-								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">{{ announcement.typeLabel }}</p>
-									<p class="label-sm-regular">{{ announcement.categoryTitle }}</p>
-									<p class="label-sm-regular">{{ announcement.dealTypeLabel }}</p>
-								</div>
-							</td>
-							<td class="py-6 px-3 align-top">
-								<div class="flex flex-col gap-2">
-									<a href="#" class="table-link">{{ announcement.moderatorFullName }}</a>
-									<p class="label-sm-regular">{{ announcement.statusName }}</p>
-									{% if announcement.isActive %}
-										<div {{ react_component('apps/admin/components/Switch', {'checked': announcement.isActive } ) }}></div>
-									{% endif %}
-								</div>
-							</td>
-							<td class="py-6 px-3 align-top">
-								<div class="flex flex-col gap-3">
-									{% for history in announcement.histories %}
-										<div class="flex flex-col gap-2">
-											<p class="label-sm-regular">{{ history.price }}</p>
-											<p class="label-xs-regular !text-muted-foreground">{{ history.period }}</p>
-											{% if history.isTop %}
-												<span class="text-[11px] leading-[100%] font-bold py-[3px] px-2 rounded-full bg-accent-cyan">TOP</span>
-											{% endif %}
-										</div>
-										<div class="divider"></div>
-									{% endfor %}
-								</div>
-							</td>
-							<td class="py-6 px-3 pr-6 align-top">
-								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">{{ announcement.region }}</p>
-									<p class="label-sm-regular">{{ announcement.district }}</p>
-								</div>
+					{% if announcements|length == 0 %}
+						<tr>
+							<td colspan="6">
+								{% include 'partial/no-data.html.twig' %}
 							</td>
 						</tr>
-					{% endfor %}
+					{% else %}
+						{% for announcement in announcements %}
+							<tr class="border-b border-input last:border-transparent">
+								<td class="py-6 px-3 pl-6 align-top">
+									<div class="flex flex-col gap-2">
+										<a href="#" class="table-link">{{ announcement.slug }}</a>
+										<p class="label-xs-regular !text-muted-foreground">{{ announcement.createdAt|date('d.m.y H:i') }}</p>
+									</div>
+								</td>
+								<td class="py-6 px-3 align-top">
+									<div class="flex">
+										<a href="#" class="table-link">{{ announcement.userFullName }}</a>
+									</div>
+								</td>
+								<td class="py-6 px-3 align-top">
+									<div class="flex flex-col gap-2">
+										<p class="label-sm-regular">{{ announcement.typeLabel }}</p>
+										<p class="label-sm-regular">{{ announcement.categoryTitle }}</p>
+										<p class="label-sm-regular">{{ announcement.dealTypeLabel }}</p>
+									</div>
+								</td>
+								<td class="py-6 px-3 align-top">
+									<div class="flex flex-col gap-2">
+										<a href="#" class="table-link">{{ announcement.moderatorFullName }}</a>
+										<p class="label-sm-regular">{{ announcement.statusName }}</p>
+										{% if announcement.isActive %}
+											<div {{ react_component('apps/admin/components/Switch', {'checked': announcement.isActive } ) }}></div>
+										{% endif %}
+									</div>
+								</td>
+								<td class="py-6 px-3 align-top">
+									<div class="flex flex-col gap-3">
+										{% for history in announcement.histories %}
+											<div class="flex flex-col gap-2">
+												<p class="label-sm-regular">{{ history.price }}</p>
+												<p class="label-xs-regular !text-muted-foreground">{{ history.period }}</p>
+												{% if history.isTop %}
+													<span class="text-[11px] leading-[100%] font-bold py-[3px] px-2 rounded-full bg-accent-cyan">TOP</span>
+												{% endif %}
+											</div>
+											<div class="divider"></div>
+										{% endfor %}
+									</div>
+								</td>
+								<td class="py-6 px-3 pr-6 align-top">
+									<div class="flex flex-col gap-2">
+										<p class="label-sm-regular">{{ announcement.region }}</p>
+										<p class="label-sm-regular">{{ announcement.district }}</p>
+									</div>
+								</td>
+							</tr>
+						{% endfor %}
+					{% endif %}
 				</tbody>
 			</table>
 		</div>
-		<div class="mt-6">
-			{% if pagination.total_pages > 1 %}
-				<nav class="flex justify-center items-center">
-					<ul class="inline-flex items-center gap-1">
-						<li>
-							{% if pagination.has_previous_page %}
-								<a href="?page={{ pagination.current_page - 1 }}" class="px-3 py-1 rounded text-sm border border-muted text-muted-foreground hover:bg-muted transition">
-									←
-								</a>
-							{% else %}
-								<span class="px-3 py-1 rounded text-sm border border-muted text-gray-400 bg-muted cursor-not-allowed">
-									←
-								</span>
-							{% endif %}
-						</li>
-
-						{% for page in 1..pagination.total_pages %}
-							<li>
-								{% if page == pagination.current_page %}
-									<span class="px-3 py-1 rounded text-sm font-semibold bg-primary text-white">
-										{{ page }}
-									</span>
-								{% else %}
-									<a href="?page={{ page }}" class="px-3 py-1 rounded text-sm border border-muted text-muted-foreground hover:bg-muted transition">
-										{{ page }}
-									</a>
-								{% endif %}
-							</li>
-						{% endfor %}
-
-						<li>
-							{% if pagination.has_next_page %}
-								<a href="?page={{ pagination.current_page + 1 }}" class="px-3 py-1 rounded text-sm border border-muted text-muted-foreground hover:bg-muted transition">
-									→
-								</a>
-							{% else %}
-								<span class="px-3 py-1 rounded text-sm border border-muted text-gray-400 bg-muted cursor-not-allowed">
-									→
-								</span>
-							{% endif %}
-						</li>
-					</ul>
-				</nav>
-			{% endif %}
-		</div>
+		<div {{ react_component('apps/admin/components/Pagination', {'pagination': pagination} ) }}></div>
 	</div>
 {% endblock %}

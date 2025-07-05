@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { DateRange } from "react-day-picker";
 import { Controller, useForm } from "react-hook-form";
+import { getUnixTime } from "date-fns";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,16 +12,17 @@ import { FilterIcon } from "@/components/Icons";
 import { SelectField } from "@/components/ui/select";
 import { MultiSelectField } from "@/apps/admin/components/MultiSelectField";
 import {
-  ANNOUNCEMENT_TYPES,
   PROPERTY_TYPES,
   REGIONS,
   STATUS_TYPES,
 } from "@/apps/admin/constants/options";
 import RangeDatePickerField from "@/apps/admin/components/RangeDatepickerField";
+import { getParamsFromUrl, redirectWithParams } from "@/apps/admin/utils/url";
+import { Node } from "@/apps/admin/types/node";
 
 type FormValues = {
   date?: DateRange;
-  status?: string[];
+  status?: string;
   type?: string;
   categoryIds?: string[];
   deal_type?: string;
@@ -28,24 +30,39 @@ type FormValues = {
   districts?: string[];
 };
 
-const defaultValues: FormValues = {
-  status: [],
-  type: "",
-  categoryIds: [],
-  deal_type: "",
-  regions: [],
-  districts: [],
+type Props = {
+  locations: Node[];
+  categories: Node[];
+  types: Node[];
 };
 
-const FilterButton = () => {
+const FilterButton = ({ locations, categories, types }: Props) => {
   const [open, setOpen] = useState(false);
+
+  const params = getParamsFromUrl([
+    "type",
+    "status",
+    "categoryIds",
+    "deal_type",
+    "regions",
+    "districts",
+  ]);
+
+  const defaultValues: FormValues = params;
 
   const { handleSubmit, control, watch } = useForm<FormValues>({
     defaultValues,
   });
 
   const onSubmit = (data: FormValues) => {
-    console.log(data);
+    const { date, ...rest } = data;
+    const params = {
+      from: data.date?.from ? getUnixTime(data.date.from) : undefined,
+      to: data.date?.to ? getUnixTime(data.date.to) : undefined,
+      ...rest,
+    };
+
+    redirectWithParams({ params });
   };
 
   const handleOpenChange = (open: boolean) => {
@@ -78,11 +95,11 @@ const FilterButton = () => {
             control={control}
             name="status"
             render={({ field }) => (
-              <MultiSelectField
-                values={field.value ?? []}
-                onChange={(value) => field.onChange(value)}
-                options={STATUS_TYPES}
+              <SelectField
                 placeholder="Status"
+                options={STATUS_TYPES}
+                value={field.value}
+                onValueChange={(value) => field.onChange(value)}
               />
             )}
           />
@@ -98,49 +115,68 @@ const FilterButton = () => {
               />
             )}
           />
-          <Controller
-            control={control}
-            name="categoryIds"
-            render={({ field }) => (
-              <MultiSelectField
-                values={field.value ?? []}
-                onChange={(value) => field.onChange(value)}
-                options={STATUS_TYPES}
-                placeholder="Mulk kategoriyasi"
-              />
-            )}
-          />
-          <Controller
-            control={control}
-            name="deal_type"
-            render={({ field }) => (
-              <SelectField
-                placeholder="E’lon turi"
-                options={ANNOUNCEMENT_TYPES}
-                value={field.value}
-                onValueChange={(value) => field.onChange(value)}
-              />
-            )}
-          />
-          <Controller
-            control={control}
-            name="regions"
-            render={({ field }) => (
-              <SelectField
-                placeholder="Hudud"
-                options={REGIONS}
-                value={field.value?.[0] ?? ""}
-                onValueChange={(value) => field.onChange([value])}
-              />
-            )}
-          />
+          {categories.length > 0 && (
+            <Controller
+              control={control}
+              name="categoryIds"
+              render={({ field }) => (
+                <MultiSelectField
+                  values={field.value ?? []}
+                  onChange={(value) => field.onChange(value)}
+                  options={categories.map((category) => ({
+                    label: category.title.uz,
+                    value: category.id.toString(),
+                  }))}
+                  placeholder="Mulk kategoriyasi"
+                />
+              )}
+            />
+          )}
+          {types.length > 0 && (
+            <Controller
+              control={control}
+              name="deal_type"
+              render={({ field }) => (
+                <SelectField
+                  placeholder="E’lon turi"
+                  options={types.map((type) => ({
+                    label: type.title.uz,
+                    value: type.id.toString(),
+                  }))}
+                  value={field.value}
+                  onValueChange={(value) => field.onChange(value)}
+                />
+              )}
+            />
+          )}
+          {locations.length > 0 && (
+            <Controller
+              control={control}
+              name="regions"
+              render={({ field }) => (
+                <SelectField
+                  placeholder="Hudud"
+                  options={locations.map((location) => ({
+                    label: location.title.uz,
+                    value: location.id.toString(),
+                  }))}
+                  value={field.value?.[0] ?? ""}
+                  onValueChange={(value) => field.onChange([value])}
+                />
+              )}
+            />
+          )}
           <Controller
             control={control}
             name="districts"
             render={({ field }) => (
               <SelectField
                 placeholder="Tuman/Shaxar"
-                options={REGIONS.find((region) => region.value === watch("regions")?.[0])?.children ?? []}
+                options={
+                  REGIONS.find(
+                    (region) => region.value === watch("regions")?.[0]
+                  )?.children ?? []
+                }
                 searchable={true}
                 value={field.value?.[0] ?? ""}
                 onValueChange={(value) => field.onChange([value])}
@@ -150,9 +186,13 @@ const FilterButton = () => {
           <div className="flex gap-2 mt-4">
             <Button
               size="lg"
+              type="button"
               variant="secondary"
               className="w-max"
-              onClick={() => handleOpenChange(false)}
+              onClick={() => {
+                handleOpenChange(false);
+                window.location.href = window.location.pathname;
+              }}
             >
               Bekor qilish
             </Button>
