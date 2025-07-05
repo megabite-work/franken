@@ -10,7 +10,7 @@ import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
 import { MultiSelectField } from "@/apps/admin/components/MultiSelectField";
 import { STATUS_TYPES } from "@/apps/admin/constants/options";
-import { DatePickerWithRange } from "@/apps/admin/components/RangeDatepickerField";
+import RangeDatepickerField from "@/apps/admin/components/RangeDatepickerField";
 import { Label } from "@/components/ui/label";
 
 const FilterButton = () => {
@@ -35,7 +35,7 @@ const FilterButton = () => {
       <DropdownMenuContent align="end" className="flex flex-col gap-2">
         <div className="flex flex-col gap-2">
           <Label className="label-sm-regular font-bold">Davr</Label>
-          <DatePickerWithRange
+          <RangeDatepickerField
             popoverContentProps={{ align: "end" }}
             date={date}
             setDate={setDate}

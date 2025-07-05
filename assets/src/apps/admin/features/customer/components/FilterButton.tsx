@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
-import { DatePickerWithRange } from "@/apps/admin/components/RangeDatepickerField";
+import RangeDatepickerField from "@/apps/admin/components/RangeDatepickerField";
 import { Label } from "@/components/ui/label";
 import { SelectField } from "@/components/ui/select";
 import PriceField from "@/apps/admin/components/PriceField";
@@ -78,14 +78,16 @@ const FilterButton = () => {
         <form className="flex flex-col gap-2" onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-col gap-2">
             <Label className="label-sm-regular font-semibold">Davr</Label>
-            <DatePickerWithRange
+            <RangeDatepickerField
               popoverContentProps={{ align: "end" }}
               date={date}
               setDate={setDate}
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label className="label-sm-regular font-semibold">Ishlatgan puli</Label>
+            <Label className="label-sm-regular font-semibold">
+              Ishlatgan puli
+            </Label>
             <div className="flex items-center gap-2">
               <Controller
                 name="spentBalance.min"
@@ -114,7 +116,9 @@ const FilterButton = () => {
             </div>
           </div>
           <div className="flex flex-col gap-2">
-            <Label className="label-sm-regular font-semibold">Joriy balansi</Label>
+            <Label className="label-sm-regular font-semibold">
+              Joriy balansi
+            </Label>
             <div className="flex items-center gap-2">
               <Controller
                 name="currentBalance.min"

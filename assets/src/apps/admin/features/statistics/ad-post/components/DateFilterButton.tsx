@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Button from "@/components/ui/button";
 import { CalendarIcon } from "@/components/Icons";
-import { DatePickerWithRange } from "@/apps/admin/components/RangeDatepickerField";
+import RangeDatepickerField from "@/apps/admin/components/RangeDatepickerField";
 
 const FilterButton = () => {
   const [open, setOpen] = useState(false);
@@ -29,7 +29,7 @@ const FilterButton = () => {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="flex flex-col gap-2">
-        <DatePickerWithRange
+        <RangeDatepickerField
           popoverContentProps={{ align: "end" }}
           date={date}
           setDate={setDate}
