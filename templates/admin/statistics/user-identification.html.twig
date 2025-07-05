@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Statistika', 'url': path('statistics_index')}, {'title': 'Identifikatsiyadan o’tish bo’yicha'}] } %}
+{% endblock %}
+
+{% block body %}
+	<div>
+		<div class="flex items-center justify-between">
+			<h2 class="heading-2">
+				Identifikatsiyadan o’tish bo’yicha statistika
+			</h2>
+		</div>
+	</div>
+{% endblock %}

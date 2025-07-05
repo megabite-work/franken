@@ -1,10 +1,14 @@
+import React from 'react'
 import { DownloadIcon } from '@/components/Icons'
 import Button from '@/components/ui/button'
-import React from 'react'
 
-const DownloadButton = () => {
+type Props = {
+  className?: string;
+}
+
+const DownloadButton = ({ className }: Props) => {
   return (
-    <Button variant="secondary" size="icon">
+    <Button variant="secondary" size="icon" className={className}>
       <DownloadIcon className="size-6 text-primary" />
     </Button>
   )

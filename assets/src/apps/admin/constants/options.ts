@@ -33,6 +33,13 @@ export const ANNOUNCEMENT_TYPES: Option[] = [
   { value: "rent", label: "Ijara" },
 ];
 
+export const AD_TYPES: Option[] = [
+  { value: "real_estate_sale", label: "Ko’chmas mulk sotuvi" },
+  { value: "vehicle_sale", label: "Transport sotuvi" },
+  { value: "real_estate_rent", label: "Ko’chmas mulk ijarasi" },
+  { value: "vehicle_rent", label: "Transport ijarasi" },
+];
+
 export const PROPERTY_CATEGORIES: Option[] = [
   { value: "multi_storey", label: "Ko’p qavatli turar joy" },
   { value: "individual", label: "Individual turar joy" },
