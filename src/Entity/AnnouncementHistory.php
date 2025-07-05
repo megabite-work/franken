@@ -91,7 +91,7 @@ class AnnouncementHistory
 
     public function isEnded(): bool
     {
-        return $this->getEndedAt() === null;
+        return $this->getEndedAt() !== null;
     }
 
     public function isReserved(): bool
@@ -115,7 +115,9 @@ class AnnouncementHistory
     {
         $format = $this->isEnded() ? 'd.m.y' : 'd.m.y, H:i';
 
-        return $this->startedAt->format($format) . '-' . $this->endedAt?->format($format);
+        return $this->isEnded()
+            ? $this->startedAt->format($format) . '-' . $this->endedAt?->format($format)
+            : $this->startedAt->format($format);
     }
 
     public function setStartedAt(?\DateTimeImmutable $startedAt): self
