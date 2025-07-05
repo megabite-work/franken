@@ -73,7 +73,7 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     public function findById(int $id): ?Announcement
     {
-        $dql = 'SELECT a, c, u, m, f, ac, h
+        $dql = 'SELECT a, c, u, f, ac, h
             FROM App\Entity\Announcement a
             JOIN a.category c
             JOIN a.user u
@@ -256,20 +256,20 @@ class AnnouncementRepository extends ServiceEntityRepository
             $qb->orderBy('a.id', $dto->order);
         }
         if ($dto->priceOrder) {
-            $qb->orderBy('a.price', $dto->priceOrder);
+            $qb->addOrderBy('a.price', $dto->priceOrder);
         }
         if ($dto->sort) {
             $qb = match ($dto->sort) {
-                'latest' => $qb->orderBy('a.createdAt', 'DESC'),
+                'latest' => $qb->addOrderBy('a.createdAt', 'DESC'),
                 'cheaper_than_avg' => $qb
                     ->andWhere("JSONB_FLOAT(a.price, :currency) < (SELECT AVG(JSONB_FLOAT(a2.price, :currency)) FROM App\Entity\Announcement a2)")
                     ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
                 'expensive_than_avg' => $qb
                     ->andWhere("JSONB_FLOAT(a.price, :currency) > (SELECT AVG(JSONB_FLOAT(a2.price, :currency)) FROM App\Entity\Announcement a2)")
                     ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
-                'price_asc' => $qb->orderBy('JSONB_FLOAT(a.price, :currency)', 'ASC')
+                'price_asc' => $qb->addOrderBy('JSONB_FLOAT(a.price, :currency)', 'ASC')
                     ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
-                'price_desc' => $qb->orderBy('JSONB_FLOAT(a.price, :currency)', 'DESC')
+                'price_desc' => $qb->addOrderBy('JSONB_FLOAT(a.price, :currency)', 'DESC')
                     ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
                 default => $qb,
             };

@@ -36,7 +36,7 @@ final readonly class UpdateAnnouncementStatusDto
         #[Groups(['client'])]
         #[Assert\NotBlank(allowNull: true, groups: ['client'])]
         #[Assert\When(
-            expression: 'this.status === '.Announcement::STATUS_SENT_TO_MODERATION,
+            expression: 'this.status === "sent_to_moderation"',
             constraints: [
                 new Assert\All([new Exists(Tariff::class, groups: ['client'])], groups: ['client']),
             ],

@@ -21,8 +21,7 @@ final class UpdateAnnouncementStatusAction
     public function __construct(
         private EntityManagerInterface $em,
         private AnnouncementRepository $repo,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $id, UpdateAnnouncementStatusDto $dto, ?AbstractUser $moderator = null): void
     {
@@ -42,7 +41,7 @@ final class UpdateAnnouncementStatusAction
                 $this->em->persist($announcementHistory);
             } else {
                 $tariffs = $this->em->getRepository(Tariff::class)->findBy(['id' => $dto->tariffIds]);
-                $totalPrice = \array_reduce($tariffs, fn ($carry, Tariff $item) => $carry + $item->getTotalPrice(), 0);
+                $totalPrice = \array_reduce($tariffs, fn($carry, Tariff $item) => $carry + $item->getTotalPrice(), 0);
 
                 if ($user->getBalance() < $totalPrice) {
                     throw new ErrorException('Announcement', 'Not enough balance');
@@ -151,5 +150,6 @@ final class UpdateAnnouncementStatusAction
         }
 
         $announcement->setStatus($dto->status);
+        $this->em->flush();
     }
 }

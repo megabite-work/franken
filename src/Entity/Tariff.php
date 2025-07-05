@@ -102,7 +102,7 @@ class Tariff
 
     public function getTotalPrice(): float
     {
-        return round($this->getPrice() * (100 - $this->getSale() / 100), 2);
+        return round($this->getPrice() * ((100 - $this->getSale()) / 100), 2);
     }
 
     public function setPrice(?float $price): self
