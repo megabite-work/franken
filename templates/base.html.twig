@@ -162,6 +162,12 @@
 	},
 ] %}
 
+{% set roles = {
+	'ROLE_ADMIN': 'Admin',
+	'ROLE_MODERATOR': 'Moderator',
+	'ROLE_PARTNER': 'Partner',
+} %}
+
 <!DOCTYPE html>
 <html>
 	<head>
@@ -235,6 +241,15 @@
 					{% endfor %}
 				</ul>
 			</nav>
+			<a href="{{ path('profile') }}" class="mt-12 flex items-center gap-3">
+				<div class="h-12 w-12 rounded-full flex items-center justify-center bg-primary text-white">
+					{{ app.user.fullName|first|upper }}
+				</div>
+				<div class="flex flex-col gap-1">
+					<p class="leading-none font-semibold truncate">{{ app.user.fullName }}</p>
+					<p class="label-sm-regular text-muted">{{ roles[app.user.role.value] }}</p>
+				</div>
+			</a>
 		</aside>
 		<main class="flex-1 px-[30px] py-8 ml-[364px] flex flex-col">
 			<header class="mb-8">

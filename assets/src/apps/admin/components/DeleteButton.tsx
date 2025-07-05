@@ -1,6 +1,6 @@
+import React from "react";
 import { TrashIcon } from "@/components/Icons";
 import Button from "@/components/ui/button";
-import React from "react";
 
 const DeleteButton = () => {
   return (
