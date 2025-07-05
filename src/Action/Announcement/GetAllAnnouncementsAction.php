@@ -7,6 +7,7 @@ namespace App\Action\Announcement;
 use App\Dto\Announcement\AnnouncementDto;
 use App\Dto\Announcement\AnnouncementQueryDto;
 use App\Dto\Response\ListResponse;
+use App\Entity\Announcement;
 use App\Entity\User;
 use App\Repository\AnnouncementRepository;
 
@@ -28,9 +29,9 @@ final class GetAllAnnouncementsAction
             $data = $paginator->getData();
             $pagination = $paginator->getPagination();
 
-            \array_walk_recursive($data, function (&$entity) use ($user) {
+            \array_walk_recursive($data, function (Announcement &$entity) use ($user) {
                 if ($user instanceof User) {
-                    $entity->setIsFavorite($user);
+                    $entity->setFavorite($user);
                 }
                 $entity = AnnouncementDto::forListAction($entity);
             });

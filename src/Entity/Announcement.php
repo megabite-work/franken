@@ -490,10 +490,7 @@ abstract class Announcement
 
     public function getType(): ?AnnouncementType
     {
-        return match (true) {
-            $this instanceof RealEstateAnnouncement => AnnouncementType::ESTATE,
-            default => AnnouncementType::CAR,
-        };
+        return $this->getCategory()->getType();
     }
 
     public function getTypeLabel(): ?string

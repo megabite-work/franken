@@ -248,8 +248,8 @@ class AuthController extends AbstractController
         return $this->emptyResponse();
     }
 
-    #[Route(path: '/me', methods: ['POST'])]
-    #[OA\Post(
+    #[Route(path: '/me', methods: ['GET'])]
+    #[OA\Get(
         summary: 'Fetch user by token. If user not found, return null.',
         responses: [
             new OA\Response(
