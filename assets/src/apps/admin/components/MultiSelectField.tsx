@@ -10,13 +10,21 @@ import {
 import { ChevronDownIcon } from "@/components/Icons";
 import { Option } from "@/types";
 import { cn } from "@/lib/utils";
+import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 
 type MultiSelectFieldProps = {
   options: Option[];
   placeholder?: string;
   values: string[];
   onChange: (values: string[]) => void;
-  className?: string;
+  classes?: {
+    trigger?: string;
+    icon?: string;
+    content?: string;
+  };
+  dropdownMenuProps?: React.ComponentProps<
+    typeof DropdownMenuPrimitive.Content
+  >;
 };
 
 export function MultiSelectField({
@@ -24,7 +32,8 @@ export function MultiSelectField({
   placeholder,
   values,
   onChange,
-  className,
+  classes,
+  dropdownMenuProps,
 }: MultiSelectFieldProps) {
   const handleValueChange = (value: string) => {
     onChange(
@@ -53,17 +62,23 @@ export function MultiSelectField({
           variant="outline"
           className={cn(
             "justify-between font-normal hover:bg-transparent cursor-auto !px-4",
-            className,
             {
               "!text-muted-foreground": values.length === 0,
-            }
+            },
+            classes?.trigger
           )}
         >
           {getPlaceholder}
-          <ChevronDownIcon className="size-6 shrink-0" />
+          <ChevronDownIcon className={cn("size-6 shrink-0", classes?.icon)} />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)] p-0">
+      <DropdownMenuContent
+        className={cn(
+          "min-w-[var(--radix-dropdown-menu-trigger-width)] p-0",
+          classes?.content
+        )}
+        {...dropdownMenuProps}
+      >
         {options.map((option) => (
           <DropdownMenuCheckboxItem
             key={option.value}
