@@ -1,6 +1,8 @@
 {% extends 'base.html.twig' %}
-{% set activeTab = app.request.query.get('tabIndex')|default('information') %}
+{% set activeTab = app.request.query.get('viewType')|default('main') %}
 {% set sort = app.request.query.get('sort')|default(null) %}
+{% set category_id = app.request.query.get('category_id')|default() %}
+{% set service_id = app.request.query.get('service_id')|default() %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Ko’chmas mulk parametrlari', 'url': path('real_estate_list')}] } %}
@@ -11,14 +13,14 @@
 		<h2 class="heading-2">
 			Ko’chmas mulk parametrlari
 		</h2>
-		<div {{ react_component('apps/admin/features/real-estate/components/FilterButton') }} class="mb-4 mt-6 min-h-12"></div>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ma’lumotlar', 'url': path('real_estate_list'), 'active': activeTab == 'information'}, {'title': 'Joylashuvi', 'url': path('real_estate_list', {'tabIndex': 'location'}), 'active': activeTab == 'location'}, {'title': 'Narx', 'url': path('real_estate_list', {'tabIndex': 'price'}), 'active': activeTab == 'price'}] } %}
+		<div {{ react_component('apps/admin/features/real-estate/components/FilterButton', {'types': types}) }} class="mb-4 mt-6 min-h-12"></div>
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ma’lumotlar', 'url': path('real_estate_list'), 'active': activeTab == 'main'}, {'title': 'Joylashuvi', 'url': path('real_estate_list', {'viewType': 'location'}), 'active': activeTab == 'location'}, {'title': 'Narx', 'url': path('real_estate_list', {'viewType': 'price'}), 'active': activeTab == 'price'}] } %}
 		<div class="my-6 flex items-center justify-between">
 			<div class="flex flex-col gap-2">
 				<h3 class="heading-3">Ma’lumotlar parametrlari</h3>
 			</div>
 			<div class="flex items-center gap-2">
-				<div {{ react_component('apps/admin/features/real-estate/components/CreateButton', {'submitUrl': path('real_estate_list'), 'type': activeTab}) }} class="min-h-10"></div>
+				<div {{ react_component('apps/admin/features/real-estate/components/CreateButton', {'url': {'create': 'api/admin/attributes'}, 'type': activeTab, 'category_id': category_id, 'service_id': service_id}) }} class="min-h-10"></div>
 			</div>
 		</div>
 		<div class="mt-4">

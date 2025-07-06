@@ -27,19 +27,28 @@ class AnnouncementController extends AbstractController
 
         return $this->render(
             'admin/announcement/list.html.twig',
-            [
-                'announcements' => $list->data,
-                'pagination' => $list->pagination,
-                'locations' => json_decode($this->forward('App\Controller\Admin\LocationController::list')->getContent(), true)['data'],
-                'categories' => json_decode($this->forward('App\Controller\Admin\CategoryController::list')->getContent(), true)['data'],
-                'types' => json_decode($this->forward('App\Controller\Admin\CategoryDealTypeController::list')->getContent(), true)['data'],
-            ]
+            array_merge(
+                [
+                    'announcements' => $list->data,
+                    'pagination' => $list->pagination,
+                ],
+                $this->getOptions()
+            )
         );
     }
 
     #[Route(path: '/real-estates', methods: ['GET'], name: 'real_estates')]
     public function viewRealEstatesList(): Response
     {
-        return $this->render('admin/announcement/real-estates.html.twig');
+        return $this->render('admin/announcement/real-estates.html.twig', $this->getOptions());
+    }
+
+    private function getOptions(): array
+    {
+        return [
+            'locations' => json_decode($this->forward('App\Controller\Admin\LocationController::list')->getContent(), true)['data'],
+            'categories' => json_decode($this->forward('App\Controller\Admin\CategoryController::list')->getContent(), true)['data'],
+            'types' => json_decode($this->forward('App\Controller\Admin\CategoryDealTypeController::list')->getContent(), true)['data'],
+        ];
     }
 }
