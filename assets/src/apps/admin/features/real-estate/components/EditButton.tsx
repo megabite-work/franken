@@ -9,8 +9,18 @@ import {
 import Form from "./Form";
 import { PencilIcon } from "@/components/Icons";
 import Button from "@/components/ui/button";
+import { AttributeViewType } from "../types/real-estate.types";
 
-const EditButton = () => {
+type Props = {
+  url: {
+    create: string;
+  };
+  type: AttributeViewType;
+  category_id?: number;
+  service_id?: number;
+};
+
+const EditButton = ({ url, type, category_id, service_id }: Props) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -25,21 +35,11 @@ const EditButton = () => {
           <DialogTitle>Parametr tarkibini o’zgartirish</DialogTitle>
         </DialogHeader>
         <Form
-          footer={
-            <div className="flex justify-end gap-3 mt-6">
-              <Button
-                type="button"
-                variant="secondary"
-                className="w-max"
-                onClick={() => setOpen(false)}
-              >
-                Bekor qilish
-              </Button>
-              <Button type="submit" className="w-max">
-                O’zgarishlarni saqlash
-              </Button>
-            </div>
-          }
+          url={url}
+          type={type}
+          category_id={category_id}
+          service_id={service_id}
+          close={() => setOpen(false)}
         />
       </DialogContent>
     </Dialog>

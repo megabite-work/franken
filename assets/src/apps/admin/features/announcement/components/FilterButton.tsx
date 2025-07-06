@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { DateRange } from "react-day-picker";
 import { Controller, useForm } from "react-hook-form";
-import { getUnixTime } from "date-fns";
+import { format } from "date-fns";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -46,9 +46,17 @@ const FilterButton = ({ locations, categories, types }: Props) => {
     "deal_type",
     "regions",
     "districts",
+    "from",
+    "to",
   ]);
 
-  const defaultValues: FormValues = params;
+  const defaultValues: FormValues = {
+    ...params,
+    date: {
+      from: params.from ? new Date(params.from as string) : undefined,
+      to: params.to ? new Date(params.to as string) : undefined,
+    },
+  };
 
   const { handleSubmit, control, watch } = useForm<FormValues>({
     defaultValues,
@@ -57,9 +65,9 @@ const FilterButton = ({ locations, categories, types }: Props) => {
   const onSubmit = (data: FormValues) => {
     const { date, ...rest } = data;
     const params = {
-      from: data.date?.from ? getUnixTime(data.date.from) : undefined,
-      to: data.date?.to ? getUnixTime(data.date.to) : undefined,
       ...rest,
+      from: data.date?.from ? format(data.date.from, "yyyy-MM-dd") : undefined,
+      to: data.date?.to ? format(data.date.to, "yyyy-MM-dd") : undefined,
     };
 
     redirectWithParams({ params });

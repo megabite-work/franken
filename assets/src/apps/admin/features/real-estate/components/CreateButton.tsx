@@ -9,14 +9,19 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import Form from "./Form";
+import { AttributeViewType } from "../types/real-estate.types";
 
 type Props = {
-  submitUrl: string;
-  type: "information" | "location" | "price";
+  url: {
+    create: string;
+  };
+  type: AttributeViewType;
+  category_id?: number;
+  service_id?: number;
 };
 
-const CreateButton = ({ submitUrl, type }: Props) => {
-  const [open, setOpen] = useState(false);
+const CreateButton = ({ url, type, category_id, service_id }: Props) => {
+  const [open, setOpen] = useState<boolean>(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -31,21 +36,11 @@ const CreateButton = ({ submitUrl, type }: Props) => {
           <DialogTitle>Yangi parametr qo’shish</DialogTitle>
         </DialogHeader>
         <Form
-          footer={
-            <div className="flex justify-end gap-3 mt-6">
-              <Button
-                type="button"
-                variant="secondary"
-                className="w-max"
-                onClick={() => setOpen(false)}
-              >
-                Bekor qilish
-              </Button>
-              <Button type="submit" className="w-max">
-                Tasdiqlash
-              </Button>
-            </div>
-          }
+          url={url}
+          type={type}
+          category_id={category_id}
+          service_id={service_id}
+          close={() => setOpen(false)}
         />
       </DialogContent>
     </Dialog>
