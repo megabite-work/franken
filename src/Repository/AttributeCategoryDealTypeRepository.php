@@ -3,21 +3,21 @@
 namespace App\Repository;
 
 use App\Dto\Attribute\AttributeQueryDto;
-use App\Entity\AttributeCategoryService;
+use App\Entity\AttributeCategoryDealType;
 use App\Entity\Category;
-use App\Entity\Service;
+use App\Enum\DealType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<AttributeCategoryService>
+ * @extends ServiceEntityRepository<AttributeCategoryDealType>
  */
-class AttributeCategoryServiceRepository extends ServiceEntityRepository
+class AttributeCategoryDealTypeRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, AttributeCategoryService::class);
+        parent::__construct($registry, AttributeCategoryDealType::class);
     }
 
     public function findAllByQuery(AttributeQueryDto $dto): array
@@ -34,7 +34,7 @@ class AttributeCategoryServiceRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
-    public function getLastPositionByType(Category $category, Service $service, string $type): ?int
+    public function getLastPositionByType(Category $category, DealType $dealType, string $type): ?int
     {
         $result = $this->createQueryBuilder('acs')
             ->select('MAX(acs.position) as maxPosition')
@@ -42,8 +42,8 @@ class AttributeCategoryServiceRepository extends ServiceEntityRepository
             ->setParameter('type', $type)
             ->andWhere('acs.category = :category')
             ->setParameter('category', $category)
-            ->andWhere('acs.service = :service')
-            ->setParameter('service', $service)
+            ->andWhere('acs.dealType = :dealType')
+            ->setParameter('dealType', $dealType)
             ->getQuery()
             ->getSingleScalarResult();
 
@@ -52,9 +52,9 @@ class AttributeCategoryServiceRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, AttributeQueryDto $dto): QueryBuilder
     {
-        if ($dto->serviceId) {
-            $qb->andWhere('s.id = :sid')
-                ->setParameter('sid', $dto->serviceId);
+        if ($dto->dealType) {
+            $qb->andWhere('acs.dealType = :dealType')
+                ->setParameter('dealType', DealType::from($dto->dealType));
         }
         if ($dto->viewType) {
             $qb->andWhere('acs.type = :viewType')

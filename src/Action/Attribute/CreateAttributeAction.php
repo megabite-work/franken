@@ -6,10 +6,10 @@ namespace App\Action\Attribute;
 
 use App\Dto\Attribute\AttributeRequestDto;
 use App\Entity\Attribute;
-use App\Entity\AttributeCategoryService;
+use App\Entity\AttributeCategoryDealType;
 use App\Entity\AttributeValue;
 use App\Entity\Category;
-use App\Entity\Service;
+use App\Enum\DealType;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class CreateAttributeAction
@@ -30,13 +30,12 @@ final class CreateAttributeAction
         $this->em->persist($attribute);
 
         $category = $this->em->getReference(Category::class, $dto->categoryId);
-        $service = $this->em->getReference(Service::class, $dto->serviceId);
         $lastPosition = $this->em
-            ->getRepository(AttributeCategoryService::class)
-            ->getLastPositionByType($category, $service, $dto->viewType);
-        $attributeCategoryService = (new AttributeCategoryService())
+            ->getRepository(AttributeCategoryDealType::class)
+            ->getLastPositionByType($category, DealType::from($dto->dealType), $dto->viewType);
+        $attributeCategoryService = (new AttributeCategoryDealType())
             ->setCategory($category)
-            ->setService($service)
+            ->setDealType(DealType::from($dto->dealType))
             ->setAttribute($attribute)
             ->setPosition($lastPosition)
             ->setType($dto->viewType)

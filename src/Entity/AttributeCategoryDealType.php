@@ -2,15 +2,16 @@
 
 namespace App\Entity;
 
-use App\Repository\AttributeCategoryServiceRepository;
+use App\Enum\DealType;
+use App\Repository\AttributeCategoryDealTypeRepository;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity(repositoryClass: AttributeCategoryServiceRepository::class)]
+#[ORM\Entity(repositoryClass: AttributeCategoryDealTypeRepository::class)]
 #[ORM\UniqueConstraint(
-    name: 'unique_attribute_category_service',
-    fields: ['category', 'service', 'attribute']
+    name: 'unique_attribute_category_deal_type',
+    fields: ['category', 'dealType', 'attribute']
 )]
-class AttributeCategoryService
+class AttributeCategoryDealType
 {
     public const TYPE_MAIN = 'main';
     public const TYPE_ADDITIONAL = 'additional';
@@ -23,15 +24,14 @@ class AttributeCategoryService
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'attributeCategoryServices')]
+    #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'attributeCategoryDealTypes')]
     #[ORM\JoinColumn(nullable: false)]
     private Category $category;
 
-    #[ORM\ManyToOne(targetEntity: Service::class, inversedBy: 'attributeCategoryServices')]
-    #[ORM\JoinColumn(nullable: false)]
-    private Service $service;
+    #[ORM\Column(enumType: DealType::class)]
+    private DealType $dealType;
 
-    #[ORM\ManyToOne(targetEntity: Attribute::class, inversedBy: 'attributeCategoryServices')]
+    #[ORM\ManyToOne(targetEntity: Attribute::class, inversedBy: 'attributeCategoryDealTypes')]
     #[ORM\JoinColumn(nullable: false)]
     private Attribute $attribute;
 
@@ -57,18 +57,6 @@ class AttributeCategoryService
     public function setCategory(Category $category): self
     {
         $this->category = $category;
-
-        return $this;
-    }
-
-    public function getService(): Service
-    {
-        return $this->service;
-    }
-
-    public function setService(Service $service): self
-    {
-        $this->service = $service;
 
         return $this;
     }
@@ -117,6 +105,18 @@ class AttributeCategoryService
     public function setIsActive(?bool $isActive): self
     {
         $this->isActive = $isActive;
+
+        return $this;
+    }
+
+    public function getDealType(): DealType
+    {
+        return $this->dealType;
+    }
+
+    public function setDealType(DealType $dealType): self
+    {
+        $this->dealType = $dealType;
 
         return $this;
     }

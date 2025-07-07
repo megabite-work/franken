@@ -12,6 +12,7 @@ use App\Entity\ModerationHistory;
 use App\Entity\Staff;
 use App\Entity\Tariff;
 use App\Entity\UserTransaction;
+use App\Enum\ModeratorScope;
 use App\Exception\ErrorException;
 use App\Repository\AnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -53,9 +54,9 @@ final class UpdateAnnouncementStatusAction
                     $this->em->persist($announcementHistory);
                     $this->em->persist($userTransaction);
                 }
-
-                $announcement->setPayedAt(new \DateTimeImmutable());
             }
+            $moderator = $this->getModerator($announcement);
+            $this->em->persist(new ModerationHistory($announcement, $moderator));
             $announcement->setSendModerationAt(new \DateTimeImmutable())->setPayedAt(new \DateTimeImmutable());
         } elseif (Announcement::STATUS_CREATED === $dto->status && Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
             $userTransactions = $this->em
@@ -151,5 +152,32 @@ final class UpdateAnnouncementStatusAction
 
         $announcement->setStatus($dto->status);
         $this->em->flush();
+    }
+
+    private function getModerator(Announcement $announcement): Staff
+    {
+        $type = $announcement->getType();
+        $dealType = $announcement->getDealType();
+        $scope = "{$type->value}_{$dealType->value}";
+        $type = ModeratorScope::from($scope)->type();
+        $moderatorRepo = $this->em->getRepository(Staff::class);
+        $moderators = $moderatorRepo->findByType($type);
+
+        $moderatorWithLeast = null;
+        $minAnnouncements = PHP_INT_MAX;
+
+        foreach ($moderators as $moderator) {
+            $appCount = $this->repo->countByModerator($moderator->getId());
+            if ($appCount < $minAnnouncements) {
+                $minAnnouncements = $appCount;
+                $moderatorWithLeast = $moderator;
+            }
+        }
+
+        if ($moderatorWithLeast !== null) {
+            return $moderatorWithLeast;
+        } else {
+            throw new ErrorException("Announcement", "No moderator found for this category.", 500);
+        }
     }
 }

@@ -38,14 +38,14 @@ class Category
     #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'category')]
     private Collection $announcements;
 
-    #[ORM\OneToMany(targetEntity: AttributeCategoryService::class, mappedBy: 'category')]
-    private Collection $attributeCategoryServices;
+    #[ORM\OneToMany(targetEntity: AttributeCategoryDealType::class, mappedBy: 'category')]
+    private Collection $attributeCategoryDealTypes;
 
     public function __construct()
     {
         $this->childrens = new ArrayCollection();
         $this->announcements = new ArrayCollection();
-        $this->attributeCategoryServices = new ArrayCollection();
+        $this->attributeCategoryDealTypes = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -87,9 +87,9 @@ class Category
         return $this->announcements;
     }
 
-    public function getAttributeCategoryServices(): Collection
+    public function getAttributeCategoryDealTypes(): Collection
     {
-        return $this->attributeCategoryServices;
+        return $this->attributeCategoryDealTypes;
     }
 
     public function getType(): AnnouncementType

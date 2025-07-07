@@ -46,7 +46,7 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->join('a.user', 'u')
             ->leftJoin('a.moderationHistories', 'mh')
             ->leftJoin('a.histories', 'h')
-  /*           ->where('a.status != :status')
+            /*           ->where('a.status != :status')
             ->setParameter('status', Announcement::STATUS_CREATED) */;
         $qb = $this->filter($qb, $dto);
 
@@ -179,6 +179,18 @@ class AnnouncementRepository extends ServiceEntityRepository
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
+    public function countByModerator(int $id): int
+    {
+        return (int) $this->createQueryBuilder('a')
+            ->select('COUNT(a.id)')
+            ->leftJoin('a.moderationHistories', 'mh')
+            ->leftJoin('mh.moderator', 'm')
+            ->where('m.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
     private function moderationsFilter(QueryBuilder $qb, ModerationsQueryDto $dto): QueryBuilder
     {
         if ($dto->status) {
@@ -201,6 +213,9 @@ class AnnouncementRepository extends ServiceEntityRepository
             $qb->andWhere('a INSTANCE OF App\Entity\RealEstateAnnouncement');
         } elseif ($dto->type && $dto->type === AnnouncementType::CAR->value) {
             $qb->andWhere('a INSTANCE OF App\Entity\UserCarAnnouncement');
+        }
+        if($dto->search) {
+            
         }
         if ($dto->userId) {
             $qb->andWhere('u.id = :userId')

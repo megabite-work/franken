@@ -111,4 +111,16 @@ class ModerationHistory
 
         return $this->finishedAt->getTimestamp() - $this->startedAt->getTimestamp();
     }
+
+    public function getStatus(): ?string
+    {
+        return $this->status;
+    }
+
+    public function setStatus(?string $status): self
+    {
+        $this->status = $status;
+
+        return $this;
+    }
 }

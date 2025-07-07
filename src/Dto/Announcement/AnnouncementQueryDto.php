@@ -138,6 +138,8 @@ final readonly class AnnouncementQueryDto
         public bool $count = false,
         #[Groups(['admin'])]
         public bool $cheap = false,
+        #[Groups(['admin'])]
+        public ?string $search = null,
         #[Groups(['car', 'client', 'admin', 'create', 'update'])]
         #[Assert\Positive(groups: ['car', 'client', 'admin', 'create', 'update'])]
         public ?int $manufacturingYear = null,
