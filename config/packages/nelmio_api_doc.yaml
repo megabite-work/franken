@@ -4,15 +4,6 @@ nelmio_api_doc:
             title: Mulkiy API
             description: API for mulkiy.uz
             version: 1.0.0
-        components:
-            securitySchemes:
-                Bearer:
-                    type: http
-                    scheme: bearer
-                    bearerFormat: JWT
-        security:
-            - Bearer: []
-
     areas:
         default:
             path_patterns:
@@ -21,6 +12,14 @@ nelmio_api_doc:
             name_patterns:
                 - ^app_api_
             documentation:
+                components:
+                    securitySchemes:
+                        Bearer:
+                            type: http
+                            scheme: bearer
+                            bearerFormat: JWT
+                security:
+                    - Bearer: []
                 paths:
                     /api/auth/login:
                         post:
@@ -85,69 +84,45 @@ nelmio_api_doc:
                             security: []
         admin:
             path_patterns:
-                - ^/api/admin/
+                - ^/web/admin/
             name_patterns:
                 - ^app_admin_
             documentation:
+                components:
+                    securitySchemes:
+                        SessionAuth:
+                            type: apiKey
+                            in: cookie
+                            name: PHPSESSID 
+                security:
+                    - SessionAuth: []
                 paths:
-                    /api/auth/login:
+                    /login:
                         post:
-                            tags:
-                                - Authorization
-                            summary: Login into the api
+                            tags: [Authentication]
+                            summary: Login into the web
                             requestBody:
                                 content:
-                                    application/json:
+                                    application/x-www-form-urlencoded:
                                         schema:
                                             type: object
                                             properties:
-                                                login:
+                                                _username:
                                                     type: string
-                                                password:
+                                                _password:
                                                     type: string
                             responses:
                                 "200":
-                                    description: OK
-                                    content:
-                                        application/json:
-                                            schema:
-                                                type: object
-                                                properties:
-                                                    token:
-                                                        type: string
-                                                    refresh_token:
-                                                        type: string
+                                    description: "Login muvaffaqiyatli. Session cookie (PHPSESSID) yuboriladi."
                                 "401":
-                                    description: Invalid credentials
-                                "400":
-                                    description: Invalid JSON.
+                                    description: "Login xato. Foydalanuvchi topilmadi yoki parol noto‘g‘ri."
                             security: []
 
-                    /api/auth/refresh-token:
+                    /api/logout:
                         post:
-                            tags:
-                                - Authorization
-                            summary: Login into the api by refresh token
-                            requestBody:
-                                content:
-                                    application/json:
-                                        schema:
-                                            type: object
-                                            properties:
-                                                refresh_token:
-                                                    type: string
+                            tags: [Authentication]
+                            summary: "Foydalanuvchini logout qilish (session tugatish)"
                             responses:
-                                "200":
-                                    description: OK
-                                    content:
-                                        application/json:
-                                            schema:
-                                                type: object
-                                                properties:
-                                                    token:
-                                                        type: string
-                                                    refresh_token:
-                                                        type: string
-                                "401":
-                                    description: An authentication exception occurred.
+                                "204":
+                                    description: "Logout muvaffaqiyatli. Session yakunlandi."
                             security: []

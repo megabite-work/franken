@@ -21,7 +21,7 @@ api_refresh_token:
 admin_routes:
     resource: ../src/Controller/Admin/
     type: attribute
-    prefix: /api/admin
+    prefix: /web/admin
 
 web_routes:
     resource: ../src/Controller/Web/

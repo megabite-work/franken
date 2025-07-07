@@ -23,10 +23,9 @@ class AttributeCategoryDealTypeRepository extends ServiceEntityRepository
     public function findAllByQuery(AttributeQueryDto $dto): array
     {
         $qb = $this->createQueryBuilder('acs')
-            ->select('acs', 'a', 'c', 's')
+            ->select('acs', 'a', 'c')
             ->leftJoin('acs.attribute', 'a')
             ->leftJoin('acs.category', 'c')
-            ->leftJoin('acs.service', 's')
             ->where('c.id = :cid')
             ->setParameter('cid', $dto->categoryId);
         $qb = $this->filter($qb, $dto);
