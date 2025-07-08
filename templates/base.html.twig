@@ -184,6 +184,7 @@
 		{% block javascripts %}
 			{{ encore_entry_script_tags('admin') }}
 		{% endblock %}
+		<meta name="csrf-token" content="{{ csrf_token('authenticate') }}">
 	</head>
 	<body class="flex min-h-screen">
 		<aside class="w-[364px] p-8 bg-accent h-screen overflow-y-auto fixed top-0 left-0">
@@ -252,14 +253,11 @@
 			</a>
 		</aside>
 		<main class="flex-1 px-[30px] py-8 ml-[364px] flex flex-col">
-			<header class="mb-8">
-				{% block breadcrumbs %}
-				{% endblock %}
-			</header>
-			<div class="flex-1">
-				{% block body %}{% endblock %}
-			</div>
-		</main>
-		<div {{ react_component('apps/admin/components/ToastProvider') }}></div>
-	</body>
-</html>
+			<header class="mb-8"> {% block breadcrumbs %}{% endblock %}
+				</header>
+				<div class="flex-1"> {% block body %}{% endblock %}
+					</div>
+				</main>
+				<div {{ react_component('apps/admin/components/ToastProvider') }}></div>
+			</body>
+		</html>

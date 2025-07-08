@@ -30,6 +30,7 @@
 			</div>
 			<div class="flex flex-col items-center justify-center flex-1">
 				<form action="{{ path('login') }}" method="post" class="flex flex-col w-full gap-8 max-w-[330px]">
+					<input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
 					<h2 class="heading-1">Kirish</h2>
 					<div class="flex flex-col gap-4">
 						<div {{ react_component('components/ui/input', { id: 'username', type: 'text', name: '_username', label: 'Login', defaultValue: last_username, floatLabel: true, } ) }} class="min-h-12"></div>

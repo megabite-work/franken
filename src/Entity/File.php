@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Entity\AbstractUser;
+use App\Entity\User;
 use App\Repository\FileRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -50,8 +51,8 @@ class File
     #[ORM\Column(nullable: true)]
     private ?string $subtype = null;
 
-    #[ORM\ManyToOne(targetEntity: AbstractUser::class)]
-    protected ?AbstractUser $createdBy = null;
+    #[ORM\ManyToOne(targetEntity: User::class)]
+    protected ?User $createdBy = null;
 
     public function getId(): ?int
     {
@@ -130,7 +131,7 @@ class File
 
     public function setCreatedBy(?AbstractUser $createdBy): self
     {
-        $this->createdBy = $createdBy;
+        $this->createdBy = $createdBy instanceof User ? $createdBy : null;
 
         return $this;
     }
