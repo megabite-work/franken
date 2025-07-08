@@ -44,6 +44,8 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->leftJoin('a.histories', 'h');
         $qb = $this->filter($qb, $dto);
 
+        $d = $qb->getQuery()->getSQL();
+
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
@@ -231,6 +233,10 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, AnnouncementQueryDto $dto): QueryBuilder
     {
+        if ($dto->excludeIds) {
+            $qb->andWhere('a.id NOT IN (:ids)')
+                ->setParameter('ids', $dto->excludeIds);
+        }
         if ($dto->userId) {
             $qb->andWhere('u.id = :userId')
                 ->setParameter('userId', $dto->userId);
@@ -325,21 +331,21 @@ class AnnouncementRepository extends ServiceEntityRepository
         if ($dto->infrastructures) {
             $qb
                 ->andWhere('JSONB_OR(a.infrastructures, :infrastructures) = true')
-                ->setParameter('infrastructures', $dto->infrastructures);
+                ->setParameter('infrastructures', $dto->infrastructures, \Doctrine\DBAL\ArrayParameterType::STRING);
         }
         if ($dto->homeDetails) {
             $qb
                 ->andWhere('JSONB_OR(a.homeDetails, :homeDetails) = true')
-                ->setParameter('homeDetails', $dto->homeDetails);
+                ->setParameter('homeDetails', $dto->homeDetails, \Doctrine\DBAL\ArrayParameterType::STRING);
         }
         if ($dto->buildingMaterials) {
             $qb
                 ->andWhere('JSONB_OR(a.buildingMaterials, :buildingMaterials) = true')
-                ->setParameter('buildingMaterials', $dto->buildingMaterials);
+                ->setParameter('buildingMaterials', $dto->buildingMaterials, \Doctrine\DBAL\ArrayParameterType::STRING);
         }
         if ($dto->priceOptions) {
             $qb->andWhere('JSONB_OR(a.priceOptions, :priceOptions) = true')
-                ->setParameter('priceOptions', $dto->priceOptions);
+                ->setParameter('priceOptions', $dto->priceOptions, \Doctrine\DBAL\ArrayParameterType::STRING);
         }
 
         return $qb;

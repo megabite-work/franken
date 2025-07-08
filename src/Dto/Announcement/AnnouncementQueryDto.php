@@ -149,6 +149,7 @@ final readonly class AnnouncementQueryDto
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[Assert\Positive(groups: ['estate', 'car', 'client', 'admin'])]
         public int $perPage = Paginator::ITEMS_PER_PAGE,
+        public ?array $excludeIds = null,
     ) {}
 
     public function toArray(): array
