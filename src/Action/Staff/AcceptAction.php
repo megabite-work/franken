@@ -39,7 +39,6 @@ final class AcceptAction
     private function acceptAnnouncement(AcceptRequestDto $dto, Staff $moderator)
     {
         $announcement = $this->announcementRepository->findById($dto->id);
-        $announcement->setStatus(Announcement::STATUS_ACCEPTED);
         $user = $announcement->getUser();
 
         $userTransactions = $this->em
@@ -56,10 +55,14 @@ final class AcceptAction
                 'announcement' => $announcement,
                 'endedAt' => null,
             ]);
-        $this->em->persist(new ModerationHistory($announcement, $moderator));
-
-        if (Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
-            $announcement->setAcceptedAt(new \DateTimeImmutable());
+            
+            if (Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
+            $mhRepo = $this->em->getRepository(ModerationHistory::class);
+            $mh = $mhRepo->findLastPendingByModeratorAndAnnouncement($announcement, $moderator);
+            $announcement->setAcceptedAt(new \DateTimeImmutable())
+                ->setStatus(Announcement::STATUS_ACCEPTED);
+            $mh->setFinishedAt(new \DateTimeImmutable())->setStatus(ModerationHistory::STATUS_ACCEPTED);
+            
             if ($announcement->getPayedAt()) {
                 foreach ($userTransactions as $userTransaction) {
                     $expiredDay = $userTransaction->getTariff()->getLimit();

@@ -52,13 +52,13 @@ class Attribute
     #[ORM\OneToMany(targetEntity: AttributeValue::class, mappedBy: 'attribute')]
     private Collection $attributeValues;
 
-    #[ORM\OneToMany(targetEntity: AttributeCategoryService::class, mappedBy: 'attribute')]
-    private Collection $attributeCategoryServices;
+    #[ORM\OneToMany(targetEntity: AttributeCategoryDealType::class, mappedBy: 'attribute')]
+    private Collection $attributeCategoryDealTypes;
 
     public function __construct()
     {
         $this->attributeValues = new ArrayCollection();
-        $this->attributeCategoryServices = new ArrayCollection();
+        $this->attributeCategoryDealTypes = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -143,8 +143,8 @@ class Attribute
         return $this->attributeValues;
     }
 
-    public function getAttributeCategoryServices(): Collection
+    public function getAttributeCategoryDealTypes(): Collection
     {
-        return $this->attributeCategoryServices;
+        return $this->attributeCategoryDealTypes;
     }
 }

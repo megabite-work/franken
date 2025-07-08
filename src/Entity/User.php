@@ -161,6 +161,11 @@ class User extends AbstractUser
         return null !== $this->identification;
     }
 
+    public function isFirstAnnouncement(): bool
+    {
+        return !empty($this->bonus['post']);
+    }
+
     public function getBonus(): ?array
     {
         return $this->bonus;

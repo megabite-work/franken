@@ -45,7 +45,11 @@ const UploadFile = ({
     formData.append("file", file);
 
     apiClient
-      .post(uploadUrl, formData)
+      .post(uploadUrl, formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      })
       .then((res) => {
         console.log({ res });
       })

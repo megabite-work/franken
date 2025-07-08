@@ -5,7 +5,7 @@ namespace App\Repository;
 use App\Dto\Attribute\AttributeQueryDto;
 use App\Entity\Attribute;
 use App\Entity\Category;
-use App\Entity\Service;
+use App\Enum\DealType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -24,7 +24,7 @@ class AttributeRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('a')
             ->select('a')
-            ->leftJoin('a.attributeCategoryServices', 'acs');
+            ->leftJoin('a.attributeCategoryDealTypes', 'acs');
         $qb = $this->filter($qb, $dto);
 
         return $qb->getQuery()->getResult();
@@ -43,11 +43,11 @@ class AttributeRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
-    public function findByIdWithAttributeCategoryServices(int $id): ?Attribute
+    public function findByIdWithAttributeCategoryDealTypes(int $id): ?Attribute
     {
         $dql = 'SELECT a, acs, c, s
             FROM App\Entity\Attribute a
-            LEFT JOIN a.attributeCategoryServices acs
+            LEFT JOIN a.attributeCategoryDealTypes acs
             LEFT JOIN acs.category c
             LEFT JOIN acs.service s
             WHERE a.id = :id';
@@ -65,10 +65,9 @@ class AttributeRepository extends ServiceEntityRepository
             $qb->andWhere('acs.category = :category')
                 ->setParameter('category', $category);
         }
-        if ($dto->serviceId) {
-            $service = $this->getEntityManager()->getReference(Service::class, $dto->serviceId);
-            $qb->andWhere('acs.service = :service')
-                ->setParameter('service', $service);
+        if ($dto->dealType) {
+            $qb->andWhere('acs.dealType = :dealType')
+                ->setParameter('dealType', DealType::from($dto->dealType));
         }
         if ($dto->title) {
             $qb->andWhere($qb->expr()->orX(

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Dto\Attribute;
 
 use App\Entity\Attribute;
-use App\Entity\AttributeCategoryService;
+use App\Entity\AttributeCategoryDealType;
 use App\Entity\Category;
-use App\Entity\Service;
+use App\Enum\DealType;
 use App\Validator\Exists;
 use OpenApi\Attributes as OA;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -22,8 +22,8 @@ final readonly class AttributeRequestDto
         public ?int $categoryId,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create'])]
-        #[Exists(Service::class, groups: ['create', 'update'])]
-        public ?int $serviceId,
+        #[Assert\Choice(callback: [DealType::class, 'values'], groups: ['create', 'update'])]
+        public ?string $dealType,
         #[Groups(['create', 'update'])]
         #[Assert\Collection(
             fields: [
@@ -50,7 +50,7 @@ final readonly class AttributeRequestDto
         public ?bool $isActive,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Choice(choices: AttributeCategoryService::TYPES, groups: ['create', 'update'])]
+        #[Assert\Choice(choices: AttributeCategoryDealType::TYPES, groups: ['create', 'update'])]
         public ?string $viewType,
         #[Groups(['create'])]
         #[Assert\All(

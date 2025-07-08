@@ -85,7 +85,7 @@ const Form = () => {
           <UploadFile
             uploadedFile={field.value}
             setUploadedFile={field.onChange}
-            uploadUrl="/api/v1/files"
+            uploadUrl="/web/admin/files"
           />
         )}
       />

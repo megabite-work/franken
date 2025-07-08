@@ -3,10 +3,10 @@
 namespace App\DataFixtures;
 
 use App\Entity\Attribute;
-use App\Entity\AttributeCategoryService;
+use App\Entity\AttributeCategoryDealType;
 use App\Entity\AttributeValue;
 use App\Entity\Category;
-use App\Entity\Service;
+use App\Enum\DealType;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\ORM\EntityManagerInterface;
@@ -18,12 +18,10 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
     public function __construct(
         private SluggerInterface $slugger,
         private EntityManagerInterface $em,
-    ) {
-    }
+    ) {}
 
     public function load(ObjectManager $manager): void
     {
-        $serviceIds = [1, 2];
         foreach ($this->getAttributes() as $attribute) {
             $key = $this->slugger->slug($attribute['title']['uz'], '_')->lower();
             $attributeEntity = (new Attribute())
@@ -39,13 +37,12 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 $manager->persist($attributeValue);
             }
 
-            foreach ($serviceIds as $serviceId) {
-                $service = $this->em->getReference(Service::class, $serviceId);
+            foreach (DealType::cases() as $dealType) {
                 foreach ($attribute['category_ids'] as $categoryId) {
                     $category = $this->em->getReference(Category::class, $categoryId);
-                    $manager->persist((new AttributeCategoryService())
+                    $manager->persist((new AttributeCategoryDealType())
                         ->setCategory($category)
-                        ->setService($service)
+                        ->setDealType($dealType)
                         ->setAttribute($attributeEntity));
                 }
             }
@@ -126,22 +123,19 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'title' => ['uz' => 'Necha qavatli', 'ru' => 'Количество этажей', 'uzc' => 'Number of floors'],
                 'type' => 'number',
                 'category_ids' => [2, 3, 4],
-                'values' => [
-                ],
+                'values' => [],
             ],
             [
                 'title' => ['uz' => 'Xonalar soni', 'ru' => 'Количество комнат', 'uzc' => 'Number of rooms'],
                 'type' => 'number',
                 'category_ids' => [2, 3, 4],
-                'values' => [
-                ],
+                'values' => [],
             ],
             [
                 'title' => ['uz' => 'Nechanchi qavat', 'ru' => 'Номер этажа', 'uzc' => 'Floor number'],
                 'type' => 'number',
                 'category_ids' => [2, 3, 4],
-                'values' => [
-                ],
+                'values' => [],
             ],
             [
                 'title' => ['uz' => "Ta'miri va jihozlari", 'ru' => 'Ремонт и оборудование', 'uzc' => 'Repair and equipment'],
@@ -170,8 +164,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'title' => ['uz' => 'Darvozalar soni', 'ru' => 'Количество ворот', 'uzc' => 'Number of gates'],
                 'type' => 'number',
                 'category_ids' => [3, 4],
-                'values' => [
-                ],
+                'values' => [],
             ],
             [
                 'title' => ['uz' => 'Qurilish uslubi', 'ru' => 'Стиль строительства', 'uzc' => 'Construction style'],
@@ -188,15 +181,13 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'title' => ['uz' => 'Uy planirovkasi', 'ru' => 'Планировка дома', 'uzc' => 'House planning'],
                 'type' => 'checkbox',
                 'category_ids' => [2, 3, 4],
-                'values' => [
-                ],
+                'values' => [],
             ],
             [
                 'title' => ['uz' => 'Turi', 'ru' => 'Тип', 'uzc' => 'Type'],
                 'type' => 'checkbox',
                 'category_ids' => [4],
-                'values' => [
-                ],
+                'values' => [],
             ],
         ];
     }

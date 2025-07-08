@@ -25,7 +25,7 @@ enum ModeratorScope: string
         };
     }
 
-    public function scope(): ModeratorType
+    public function type(): ModeratorType
     {
         return match ($this) {
             self::ESTATE_SALE,

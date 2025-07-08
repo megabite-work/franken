@@ -33,10 +33,11 @@ final readonly class UserDto
         public ?array $bonus,
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isIdentified,
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $isFirstAnnouncement,
         #[OA\Property(type: 'object', ref: new Model(type: IdentificationDto::class))]
         public ?object $identification = null,
-    ) {
-    }
+    ) {}
 
     public static function forMe(?User $entity): ?static
     {
@@ -51,6 +52,7 @@ final readonly class UserDto
                 role: $entity->getRole(),
                 bonus: $entity->getBonus(),
                 isIdentified: $entity->isIdentified(),
+                isFirstAnnouncement: $entity->isFirstAnnouncement(),
                 identification: IdentificationDto::fromEntity($entity->getIdentification()),
             )
             : null;
@@ -69,6 +71,7 @@ final readonly class UserDto
                 lang: $entity->getLang(),
                 bonus: $entity->getBonus(),
                 isIdentified: $entity->isIdentified(),
+                isFirstAnnouncement: $entity->isFirstAnnouncement(),
                 identification: null,
             )
             : null;
@@ -88,6 +91,7 @@ final readonly class UserDto
                 bonus: null,
                 isIdentified: null,
                 identification: null,
+                isFirstAnnouncement: null,
             )
             : null;
     }

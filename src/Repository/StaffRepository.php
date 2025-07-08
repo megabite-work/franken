@@ -6,6 +6,7 @@ use App\Doctrine\Paginator\Paginator;
 use App\Dto\Staff\StaffQueryDto;
 use App\Entity\AbstractUser;
 use App\Entity\Staff;
+use App\Enum\ModeratorType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface;
@@ -56,6 +57,19 @@ class StaffRepository extends ServiceEntityRepository implements UserLoaderInter
         return $this->getEntityManager()
             ->createQuery($dql)
             ->setParameter('id', $id)
+            ->getOneOrNullResult();
+    }
+
+    public function findByType(ModeratorType $type): ?Staff
+    {
+        $dql = 'SELECT s
+            FROM App\Entity\Staff s
+            WHERE JSONB_CONTAINS(s.types, :type)';
+
+        return $this
+            ->getEntityManager()
+            ->createQuery($dql)
+            ->setParameter('type', $type)
             ->getOneOrNullResult();
     }
 }
