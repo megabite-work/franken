@@ -29,13 +29,13 @@ class AnnouncementRepository extends ServiceEntityRepository
     public function findAllByQuery(AnnouncementQueryDto $dto): Paginator
     {
         $qb = $this->getEntityManager()->createQueryBuilder();
-        
+
         if ($dto->type && $dto->type === AnnouncementType::ESTATE->value) {
             $qb->from(RealEstateAnnouncement::class, 'a');
         } elseif ($dto->type && $dto->type === AnnouncementType::CAR->value) {
             $qb->from(UserCarAnnouncement::class, 'a');
         }
-        
+
         $qb->select('a', 'c', 'u', 'f', 'ac', 'h')
             ->join('a.category', 'c')
             ->join('a.user', 'u')
@@ -245,11 +245,11 @@ class AnnouncementRepository extends ServiceEntityRepository
         }
         if ($dto->from) {
             $qb->andWhere('a.createdAt >= :from')
-            ->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
+                ->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
         }
         if ($dto->to) {
             $qb->andWhere('a.createdAt <= :to')
-            ->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
+                ->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
         }
         if ($dto->priceFrom) {
             $qb->andWhere('JSONB_NUMERIC(a.price, :key2) >= :priceFrom')
@@ -278,11 +278,6 @@ class AnnouncementRepository extends ServiceEntityRepository
                 ->setParameter('longitude', $dto->longitude)
                 ->setParameter('latitude', $dto->latitude)
                 ->setParameter('radius', $dto->radius);
-        }
-        if ($dto->infrastructures) {
-            $qb
-                ->andWhere('JSONB_OR(a.infrastructures, :infrastructures) = true')
-                ->setParameter('infrastructures', $dto->infrastructures);
         }
         if ($dto->order) {
             $qb->orderBy('a.id', $dto->order);
@@ -326,6 +321,11 @@ class AnnouncementRepository extends ServiceEntityRepository
             $qb
                 ->andWhere('a.floor = :floor')
                 ->setParameter('floor', $dto->floor);
+        }
+        if ($dto->infrastructures) {
+            $qb
+                ->andWhere('JSONB_OR(a.infrastructures, :infrastructures) = true')
+                ->setParameter('infrastructures', $dto->infrastructures);
         }
         if ($dto->homeDetails) {
             $qb
