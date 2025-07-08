@@ -39,7 +39,7 @@ final readonly class AnnouncementQueryDto
         #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\Length(min: 3, max: 4, groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\Choice(choices: ['ASC', 'DESC'], groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
-        public ?string $order = 'ASC',
+        public ?string $order = 'DESC',
         #[Groups(['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\Length(min: 3, max: 4, groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]
         #[Assert\Choice(choices: ['ASC', 'DESC'], groups: ['estate', 'car', 'client', 'admin', 'create', 'update'])]

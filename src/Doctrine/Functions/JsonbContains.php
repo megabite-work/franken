@@ -9,24 +9,24 @@ use Doctrine\ORM\Query\TokenType;
 
 class JsonbContains extends FunctionNode
 {
-    public $jsonField;
-    public $search;
+    public $field;
+    public $value;
 
     public function parse(Parser $parser): void
     {
         $parser->match(TokenType::T_IDENTIFIER);
         $parser->match(TokenType::T_OPEN_PARENTHESIS);
-        $this->jsonField = $parser->ArithmeticPrimary();
+        $this->field = $parser->ArithmeticPrimary();
         $parser->match(TokenType::T_COMMA);
-        $this->search = $parser->ArithmeticPrimary();
+        $this->value = $parser->ArithmeticPrimary();
         $parser->match(TokenType::T_CLOSE_PARENTHESIS);
     }
 
     public function getSql(SqlWalker $sqlWalker): string
     {
-        $jsonField = $this->jsonField->dispatch($sqlWalker);
-        $search = $this->search->dispatch($sqlWalker);
+        $field = $this->field->dispatch($sqlWalker);
+        $value = $this->value->dispatch($sqlWalker);
 
-        return "{$jsonField} @> {$search}";
+        return "{$field} @> {$value}";
     }
 }

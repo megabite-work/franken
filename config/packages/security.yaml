@@ -45,6 +45,7 @@ security:
         check_path: /login
         form_only: true
         post_only: true
+        enable_csrf: true
       logout:
         path: /logout
         target: /
@@ -68,7 +69,7 @@ security:
         methods: ["GET"],
       }
     - {
-        path: ^/api/v1/announcements($|/\d+$),
+        path: ^/api/v1/announcements($|/\d+$|/\d+/similar$),
         roles: PUBLIC_ACCESS,
         methods: ["GET"],
       }

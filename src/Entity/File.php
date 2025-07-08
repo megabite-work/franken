@@ -2,6 +2,8 @@
 
 namespace App\Entity;
 
+use App\Entity\AbstractUser;
+use App\Entity\User;
 use App\Repository\FileRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -122,14 +124,14 @@ class File
         return $this;
     }
 
-    public function getCreatedBy(): ?User
+    public function getCreatedBy(): ?AbstractUser
     {
         return $this->createdBy;
     }
 
-    public function setCreatedBy(?User $createdBy): self
+    public function setCreatedBy(?AbstractUser $createdBy): self
     {
-        $this->createdBy = $createdBy;
+        $this->createdBy = $createdBy instanceof User ? $createdBy : null;
 
         return $this;
     }

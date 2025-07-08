@@ -9,24 +9,24 @@ use Doctrine\ORM\Query\TokenType;
 
 class JsonbFloat extends FunctionNode
 {
-    public $jsonField;
-    public $key;
+    public $field;
+    public $value;
 
     public function parse(Parser $parser): void
     {
         $parser->match(TokenType::T_IDENTIFIER);
         $parser->match(TokenType::T_OPEN_PARENTHESIS);
-        $this->jsonField = $parser->ArithmeticPrimary();
+        $this->field = $parser->ArithmeticPrimary();
         $parser->match(TokenType::T_COMMA);
-        $this->key = $parser->ArithmeticPrimary();
+        $this->value = $parser->ArithmeticPrimary();
         $parser->match(TokenType::T_CLOSE_PARENTHESIS);
     }
 
     public function getSql(SqlWalker $sqlWalker): string
     {
-        $jsonField = $this->jsonField->dispatch($sqlWalker);
-        $key = $this->key->dispatch($sqlWalker);
+        $field = $this->field->dispatch($sqlWalker);
+        $value = $this->value->dispatch($sqlWalker);
 
-        return "CAST({$jsonField} ->> {$key} AS double precision)";
+        return "CAST({$field} ->> {$value} AS double precision)";
     }
 }
