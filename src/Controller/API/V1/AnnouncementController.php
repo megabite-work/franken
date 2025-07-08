@@ -9,6 +9,7 @@ use App\Action\Announcement\CreateUserCarAnnouncementAction;
 use App\Action\Announcement\DeleteAnnouncementAction;
 use App\Action\Announcement\GetAllAnnouncementsAction;
 use App\Action\Announcement\GetAnnouncementByIdAction;
+use App\Action\Announcement\GetSimilarAnnouncementAction;
 use App\Action\Announcement\UpdateAnnouncementStatusAction;
 use App\Action\Announcement\UpdateRealEstateAnnouncementAction;
 use App\Action\Announcement\UpdateUserCarAnnouncementAction;
@@ -26,7 +27,6 @@ use App\Entity\Announcement;
 use App\Entity\UserDevice;
 use App\Exception\ErrorException;
 use Nelmio\ApiDocBundle\Attribute\Model;
-use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -69,7 +69,6 @@ class AnnouncementController extends AbstractController
             ),
         ]
     )]
-    #[Security(name: null)]
     public function list(
         #[MapQueryString(
             serializationContext: ['groups' => ['client']],
@@ -129,6 +128,43 @@ class AnnouncementController extends AbstractController
         }
 
         return $this->successResponse($action($id, $deviceToken));
+    }
+
+    #[Route(path: "/{id<\d+>}/similar", methods: ['GET'])]
+    #[OA\Get(
+        summary: 'List of similar announcements',
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'data',
+                            type: 'array',
+                            items: new OA\Items(
+                                ref: new Model(type: AnnouncementDto::class, groups: ['client']),
+                            )
+                        ),
+                    ]
+                )
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function similar(int $id, GetSimilarAnnouncementAction $similarAction, GetAllAnnouncementsAction $action): JsonResponse
+    {
+        $this->existsValidate($id, Announcement::class);
+        $dto = $similarAction($id);
+
+        return $this->indexResponse($action($dto, $this->getUser()));
     }
 
     #[Route(path: '/estate', methods: ['POST'])]

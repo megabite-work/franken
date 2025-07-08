@@ -7,6 +7,8 @@ use App\Dto\Announcement\AnnouncementQueryDto;
 use App\Dto\Staff\ModerationsQueryDto;
 use App\Entity\Announcement;
 use App\Entity\CurrencyRate;
+use App\Entity\RealEstateAnnouncement;
+use App\Entity\UserCarAnnouncement;
 use App\Entity\UserFavorite;
 use App\Enum\AnnouncementType;
 use App\Enum\DealType;
@@ -26,8 +28,15 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     public function findAllByQuery(AnnouncementQueryDto $dto): Paginator
     {
-        $qb = $this->createQueryBuilder('a')
-            ->select('a', 'c', 'u', 'f', 'ac', 'h')
+        $qb = $this->getEntityManager()->createQueryBuilder();
+        
+        if ($dto->type && $dto->type === AnnouncementType::ESTATE->value) {
+            $qb->from(RealEstateAnnouncement::class, 'a');
+        } elseif ($dto->type && $dto->type === AnnouncementType::CAR->value) {
+            $qb->from(UserCarAnnouncement::class, 'a');
+        }
+        
+        $qb->select('a', 'c', 'u', 'f', 'ac', 'h')
             ->join('a.category', 'c')
             ->join('a.user', 'u')
             ->leftJoin('a.favorites', 'f')
@@ -80,6 +89,19 @@ class AnnouncementRepository extends ServiceEntityRepository
             LEFT JOIN a.favorites f
             LEFT JOIN a.announcementAccesses ac
             LEFT JOIN a.histories h
+            WHERE a.id = :id';
+
+        return $this->getEntityManager()
+            ->createQuery($dql)
+            ->setParameter('id', $id)
+            ->getOneOrNullResult();
+    }
+
+    public function findByIdForSimilar(int $id): ?Announcement
+    {
+        $dql = 'SELECT a, c
+            FROM App\Entity\Announcement a
+            JOIN a.category c
             WHERE a.id = :id';
 
         return $this->getEntityManager()
@@ -209,14 +231,6 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, AnnouncementQueryDto $dto): QueryBuilder
     {
-        if ($dto->type && $dto->type === AnnouncementType::ESTATE->value) {
-            $qb->andWhere('a INSTANCE OF App\Entity\RealEstateAnnouncement');
-        } elseif ($dto->type && $dto->type === AnnouncementType::CAR->value) {
-            $qb->andWhere('a INSTANCE OF App\Entity\UserCarAnnouncement');
-        }
-        if($dto->search) {
-            
-        }
         if ($dto->userId) {
             $qb->andWhere('u.id = :userId')
                 ->setParameter('userId', $dto->userId);
@@ -230,19 +244,21 @@ class AnnouncementRepository extends ServiceEntityRepository
                 ->setParameter('dealType', DealType::from($dto->dealType));
         }
         if ($dto->from) {
-            $qb->andWhere('a.createdAt >= :from')->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
+            $qb->andWhere('a.createdAt >= :from')
+            ->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
         }
         if ($dto->to) {
-            $qb->andWhere('a.createdAt <= :to')->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
+            $qb->andWhere('a.createdAt <= :to')
+            ->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
         }
         if ($dto->priceFrom) {
-            $qb->andWhere('JSONB_NUMERIC(a.price, :key) >= :priceFrom')
-                ->setParameter('key', $dto->currency)
+            $qb->andWhere('JSONB_NUMERIC(a.price, :key2) >= :priceFrom')
+                ->setParameter('key2', $dto->currency)
                 ->setParameter('priceFrom', $dto->priceFrom);
         }
         if ($dto->priceTo) {
-            $qb->andWhere('JSONB_NUMERIC(a.price, :key) <= :priceTo')
-                ->setParameter('key', $dto->currency)
+            $qb->andWhere('JSONB_NUMERIC(a.price, :key1) <= :priceTo')
+                ->setParameter('key1', $dto->currency)
                 ->setParameter('priceTo', $dto->priceTo);
         }
         if ($dto->status) {
@@ -264,8 +280,9 @@ class AnnouncementRepository extends ServiceEntityRepository
                 ->setParameter('radius', $dto->radius);
         }
         if ($dto->infrastructures) {
-            $qb->andWhere('JSONB_OR(a.infrastructures, :infrastructures) = true')
-                ->setParameter('infrastructures', json_encode($dto->infrastructures, JSON_UNESCAPED_UNICODE));
+            $qb
+                ->andWhere('JSONB_OR(a.infrastructures, :infrastructures) = true')
+                ->setParameter('infrastructures', $dto->infrastructures);
         }
         if ($dto->order) {
             $qb->orderBy('a.id', $dto->order);
@@ -277,24 +294,28 @@ class AnnouncementRepository extends ServiceEntityRepository
             $qb = match ($dto->sort) {
                 'latest' => $qb->addOrderBy('a.createdAt', 'DESC'),
                 'cheaper_than_avg' => $qb
-                    ->andWhere("JSONB_FLOAT(a.price, :currency) < (SELECT AVG(JSONB_FLOAT(a2.price, :currency)) FROM App\Entity\Announcement a2)")
-                    ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
+                    ->andWhere("JSONB_FLOAT(a.price, :currency1) < (SELECT AVG(JSONB_FLOAT(a2.price, :currency2)) FROM App\Entity\Announcement a2)")
+                    ->setParameter('currency1', $dto->currency ?? CurrencyRate::UZS)
+                    ->setParameter('currency2', $dto->currency ?? CurrencyRate::UZS),
                 'expensive_than_avg' => $qb
-                    ->andWhere("JSONB_FLOAT(a.price, :currency) > (SELECT AVG(JSONB_FLOAT(a2.price, :currency)) FROM App\Entity\Announcement a2)")
-                    ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
-                'price_asc' => $qb->addOrderBy('JSONB_FLOAT(a.price, :currency)', 'ASC')
-                    ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
-                'price_desc' => $qb->addOrderBy('JSONB_FLOAT(a.price, :currency)', 'DESC')
-                    ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS),
+                    ->andWhere("JSONB_FLOAT(a.price, :currency3) > (SELECT AVG(JSONB_FLOAT(a2.price, :currency4)) FROM App\Entity\Announcement a2)")
+                    ->setParameter('currency3', $dto->currency ?? CurrencyRate::UZS)
+                    ->setParameter('currency4', $dto->currency ?? CurrencyRate::UZS),
+                'price_asc' => $qb->addOrderBy('JSONB_FLOAT(a.price, :currency5)', 'ASC')
+                    ->setParameter('currency5', $dto->currency ?? CurrencyRate::UZS),
+                'price_desc' => $qb->addOrderBy('JSONB_FLOAT(a.price, :currency6)', 'DESC')
+                    ->setParameter('currency6', $dto->currency ?? CurrencyRate::UZS),
                 default => $qb,
             };
         }
         if ($dto->cheap) {
-            $qb->andWhere("JSONB_FLOAT(a.price, :currency) < (SELECT AVG(JSONB_FLOAT(a2.price, :currency)) FROM App\Entity\Announcement a2)")
-                ->setParameter('currency', $dto->currency ?? CurrencyRate::UZS);
+            $qb->andWhere("JSONB_FLOAT(a.price, :currency7) < (SELECT AVG(JSONB_FLOAT(a2.price, :currency8)) FROM App\Entity\Announcement a2)")
+                ->setParameter('currency7', $dto->currency ?? CurrencyRate::UZS)
+                ->setParameter('currency8', $dto->currency ?? CurrencyRate::UZS);
         }
         if ($dto->roomCount) {
-            $qb->andWhere('a.roomCount = :roomCount')
+            $qb
+                ->andWhere('a.roomCount = :roomCount')
                 ->setParameter('roomCount', $dto->roomCount);
         }
         if ($dto->floorCount) {
@@ -302,20 +323,23 @@ class AnnouncementRepository extends ServiceEntityRepository
                 ->setParameter('floorCount', $dto->floorCount);
         }
         if ($dto->floor) {
-            $qb->andWhere('a.floor = :floor')
+            $qb
+                ->andWhere('a.floor = :floor')
                 ->setParameter('floor', $dto->floor);
         }
         if ($dto->homeDetails) {
-            $qb->andWhere('JSONB_OR(a.homeDetails, :homeDetails) = true')
-                ->setParameter('homeDetails', json_encode($dto->homeDetails, JSON_UNESCAPED_UNICODE));
+            $qb
+                ->andWhere('JSONB_OR(a.homeDetails, :homeDetails) = true')
+                ->setParameter('homeDetails', $dto->homeDetails);
         }
         if ($dto->buildingMaterials) {
-            $qb->andWhere('JSONB_OR(a.buildingMaterials, :buildingMaterials) = true')
-                ->setParameter('buildingMaterials', json_encode($dto->buildingMaterials, JSON_UNESCAPED_UNICODE));
+            $qb
+                ->andWhere('JSONB_OR(a.buildingMaterials, :buildingMaterials) = true')
+                ->setParameter('buildingMaterials', $dto->buildingMaterials);
         }
         if ($dto->priceOptions) {
             $qb->andWhere('JSONB_OR(a.priceOptions, :priceOptions) = true')
-                ->setParameter('priceOptions', json_encode($dto->priceOptions, JSON_UNESCAPED_UNICODE));
+                ->setParameter('priceOptions', $dto->priceOptions);
         }
 
         return $qb;

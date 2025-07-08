@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Action\File;
 
+use App\Entity\AbstractUser;
 use App\Entity\File;
-use App\Entity\User;
 use App\Exception\ErrorException;
 use App\Service\MinioService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -19,7 +19,7 @@ final class CreateFileAction
     ) {
     }
 
-    public function __invoke(array $files, User $user): array
+    public function __invoke(array $files, AbstractUser $user): array
     {
         $data = \array_map(function (UploadedFile $uploadedFile) use ($user) {
             $key = uniqid();

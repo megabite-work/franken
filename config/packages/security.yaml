@@ -68,7 +68,7 @@ security:
         methods: ["GET"],
       }
     - {
-        path: ^/api/v1/announcements($|/\d+$),
+        path: ^/api/v1/announcements($|/\d+$|/\d+/similar$),
         roles: PUBLIC_ACCESS,
         methods: ["GET"],
       }
