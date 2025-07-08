@@ -5,31 +5,29 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import Button from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ImageIcon, Trash2Icon } from "@/components/Icons";
+import apiClient from "@/utils/api";
 
-type UploadedFile = {
-  url: string;
-  name: string;
-  size: number;
-  type: string;
-};
+type UploadedFile = string;
 
 type Props = {
   className?: string;
   aspect?: number;
   uploadedFile?: UploadedFile;
+  setUploadedFile?: (file: string | null) => void;
+  uploadUrl?: string;
 };
 
 const UploadFile = ({
   className = "h-[600px] aspect-square",
   aspect = 1,
-  uploadedFile: initialUploadedFile,
+  uploadedFile,
+  setUploadedFile,
+  uploadUrl,
 }: Props) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [showCropper, setShowCropper] = useState<boolean>(false);
   const [imageSrc, setImageSrc] = useState<string | null>(null);
-  const [uploadedFile, setUploadedFile] = useState<UploadedFile | null>(
-    initialUploadedFile || null
-  );
+
   const [crop, setCrop] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [zoom, setZoom] = useState<number>(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<{
@@ -41,16 +39,24 @@ const UploadFile = ({
   const [croppedImage, setCroppedImage] = useState<string | null>(null);
 
   const uploadFile = async (file: string) => {
-    setUploadedFile({
-      url: file,
-      name: "image.jpg",
-      size: 100,
-      type: "image/jpeg",
-    });
+    console.log({ file });
+    if (!uploadUrl) return;
+    const formData = new FormData();
+    formData.append("file", file);
+
+    apiClient
+      .post(uploadUrl, formData)
+      .then((res) => {
+        console.log({ res });
+      })
+      .catch((err) => {
+        console.log({ err });
+      });
+    // setUploadedFile?.(response.data.url);
   };
 
   const onDelete = () => {
-    setUploadedFile(null);
+    setUploadedFile?.(null);
   };
 
   const onCropComplete = (
@@ -204,12 +210,12 @@ const UploadFile = ({
           </Dialog>
         </>
       )}
-      {uploadedFile || initialUploadedFile ? (
+      {uploadedFile ? (
         <div className="flex flex-col gap-3">
           <div className="relative w-[374px] h-30 rounded-[8px] overflow-hidden">
             <img
-              src={uploadedFile?.url || initialUploadedFile?.url}
-              alt={uploadedFile?.name || initialUploadedFile?.name}
+              src={uploadedFile}
+              alt="Uploaded file"
               className="h-full w-full object-cover"
             />
             <Button

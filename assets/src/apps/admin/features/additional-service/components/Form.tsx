@@ -1,27 +1,103 @@
+import React from "react";
 import RichTextEditor from "@/apps/admin/components/RichTextEditor";
 import UploadFile from "@/apps/admin/components/UploadFile";
-import { PROPERTY_TYPES } from "@/apps/admin/constants/options";
+import { PROPERTY_TYPES, SERVICE_TYPES } from "@/apps/admin/constants/options";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select";
-import React from "react";
+import { AdditionalServiceCreateType } from "../types/additional-service.types";
+import { Controller, useForm } from "react-hook-form";
+
+type FormValues = AdditionalServiceCreateType;
+
+const defaultValues: FormValues = {
+  announcement_type: "estate",
+  title: {
+    uz: "",
+    ru: "",
+    uzc: "",
+  },
+  description: {
+    uz: "",
+    ru: "",
+    uzc: "",
+  },
+  image: "",
+  price: "",
+  type: "management",
+  is_active: false,
+};
 
 const Form = () => {
+  const { control, handleSubmit } = useForm<FormValues>({
+    defaultValues,
+  });
+
+  const onSubmit = (data: FormValues) => {
+    console.log(data);
+  };
+
   return (
-    <form>
+    <form onSubmit={handleSubmit(onSubmit)}>
       <div className="max-w-[374px] flex flex-col gap-4">
-        <SelectField placeholder="Mulk turi" options={PROPERTY_TYPES} />
-        <SelectField placeholder="Xizmat turi" options={[]} />
-        <Input placeholder="Xizmat nomi" />
-        <Input placeholder="Joylashuv tartibi" />
+        <Controller
+          name="announcement_type"
+          control={control}
+          render={({ field }) => (
+            <SelectField
+              placeholder="Mulk turi"
+              options={PROPERTY_TYPES}
+              value={field.value}
+              onValueChange={field.onChange}
+            />
+          )}
+        />
+        <Controller
+          name="type"
+          control={control}
+          render={({ field }) => (
+            <SelectField
+              placeholder="Xizmat turi"
+              options={SERVICE_TYPES}
+              value={field.value}
+              onValueChange={field.onChange}
+            />
+          )}
+        />
+        <Controller
+          name="title.uz"
+          control={control}
+          render={({ field }) => <Input placeholder="Xizmat nomi" {...field} />}
+        />
+        <Controller
+          name="sort"
+          control={control}
+          render={({ field }) => (
+            <Input placeholder="Joylashuv tartibi" {...field} />
+          )}
+        />
       </div>
       <h3 className="heading-3 mb-4 mt-8">Xizmat rasmi</h3>
-      <UploadFile />
+      <Controller
+        name="image"
+        control={control}
+        render={({ field }) => (
+          <UploadFile
+            uploadedFile={field.value}
+            setUploadedFile={field.onChange}
+            uploadUrl="/api/v1/files"
+          />
+        )}
+      />
       <h3 className="heading-3 mb-4 mt-8">Xizmat tavsifi</h3>
       <RichTextEditor />
       <div className="flex gap-4 mt-8">
-        <Button className="w-max">Tasdiqlash</Button>
-        <Button className="w-max" variant="secondary">Bekor qilish</Button>
+        <Button type="submit" className="w-max">
+          Tasdiqlash
+        </Button>
+        <Button type="button" className="w-max" variant="secondary">
+          Bekor qilish
+        </Button>
       </div>
     </form>
   );

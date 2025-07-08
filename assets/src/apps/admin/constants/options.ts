@@ -26,6 +26,11 @@ export const ANNOUNCEMENT_TYPES: Option[] = [
   { value: "rent", label: "Ijara" },
 ];
 
+export const SERVICE_TYPES: Option[] = [
+  { value: "sale", label: "Sotuv" },
+  { value: "management", label: "Boshqaruv" },
+];
+
 export const AD_TYPES: Option[] = [
   { value: "real_estate_sale", label: "Ko’chmas mulk sotuvi" },
   { value: "vehicle_sale", label: "Transport sotuvi" },

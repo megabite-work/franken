@@ -21,14 +21,7 @@ const Form = () => {
         <Input placeholder="Havola" />
       </div>
       <h3 className="heading-3 mb-4 mt-8">Rasmi</h3>
-      <UploadFile
-        uploadedFile={{
-          url: "https://images.pexels.com/photos/32633540/pexels-photo-32633540.jpeg?auto=compress&cs=tinysrgb&w=1200&lazy=load",
-          name: "image.jpg",
-          size: 100,
-          type: "image/jpeg",
-        }}
-      />
+      <UploadFile />
       <h3 className="heading-3 mb-4 mt-8">Xabar matni</h3>
       <RichTextEditor />
       <div className="flex gap-4 mt-8">
@@ -49,7 +42,13 @@ const Form = () => {
             <DialogTitle>Xabarni jo’natmoqchimisiz?</DialogTitle>
           </DialogHeader>
           <div className="flex items-center justify-end gap-4 mt-10">
-            <Button type="button" variant="secondary" size="lg" className="w-max" onClick={() => setAgreeDialog(false)}>
+            <Button
+              type="button"
+              variant="secondary"
+              size="lg"
+              className="w-max"
+              onClick={() => setAgreeDialog(false)}
+            >
               Bekor qilish
             </Button>
             <Button type="button" size="lg" className="w-max">
