@@ -6,6 +6,7 @@ use App\Doctrine\Paginator\Paginator;
 use App\Dto\Announcement\AnnouncementQueryDto;
 use App\Dto\Staff\ModerationsQueryDto;
 use App\Entity\Announcement;
+use App\Entity\AnnouncementHistory;
 use App\Entity\CurrencyRate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserCarAnnouncement;
@@ -211,6 +212,54 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->leftJoin('mh.moderator', 'm')
             ->where('m.id = :id')
             ->setParameter('id', $id)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countByStatus(string $status): int
+    {
+        if ($status == Announcement::STATUS_DELETED && $this->getEntityManager()->getFilters()->isEnabled('softdeleteable')) {
+            $this->getEntityManager()->getFilters()->disable('softdeleteable');
+        }
+
+        return $this->createQueryBuilder('a')
+            ->select('COUNT(a.id)')
+            ->andWhere('a.status = :status')
+            ->setParameter('status', $status)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function totalCount(): int
+    {
+        return $this->createQueryBuilder('a')
+            ->select('COUNT(a.id)')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function totalPriceSumByType(string $type): float
+    {
+        if (! \in_array($type, [AnnouncementHistory::TYPE_POST, AnnouncementHistory::TYPE_TOP], true)) {
+            return 0;
+        }
+
+        return (float) $this->createQueryBuilder('a')
+            ->select('SUM(h.price)')
+            ->leftJoin('a.histories', 'h')
+            ->where('h.type = :type')
+            ->setParameter('type', $type)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function topCount(): int
+    {
+        return (int) $this->createQueryBuilder('a')
+            ->select('COUNT(h.id)')
+            ->leftJoin('a.histories', 'h')
+            ->where('h.type = :type')
+            ->setParameter('type', AnnouncementHistory::TYPE_TOP)
             ->getQuery()
             ->getSingleScalarResult();
     }

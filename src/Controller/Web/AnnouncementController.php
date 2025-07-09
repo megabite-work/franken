@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Controller\Web;
 
 use App\Action\Announcement\GetAllAnnouncementsForDashboardAction;
+use App\Action\Announcement\GetCountAndPriceAnnouncementsForDashboardAction;
 use App\Controller\AbstractController;
 use App\Dto\Announcement\AnnouncementQueryDto;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\HttpFoundation\JsonResponse;
 
 #[Route(path: '/announcements', format: 'html', name: 'announcement_')]
 class AnnouncementController extends AbstractController
@@ -21,7 +22,8 @@ class AnnouncementController extends AbstractController
             serializationContext: ['groups' => ['admin']],
             validationGroups: ['admin']
         )] AnnouncementQueryDto $dto,
-        GetAllAnnouncementsForDashboardAction $action
+        GetAllAnnouncementsForDashboardAction $action,
+        GetCountAndPriceAnnouncementsForDashboardAction $countAndPriceAction
     ): Response {
         $list = $action($dto);
 
@@ -32,7 +34,8 @@ class AnnouncementController extends AbstractController
                     'announcements' => $list->data,
                     'pagination' => $list->pagination,
                 ],
-                $this->getOptions()
+                $this->getOptions(),
+                $countAndPriceAction()
             )
         );
     }
