@@ -66,6 +66,21 @@ class AttributeCategoryDealType
         return $this->attribute;
     }
 
+    public function getAttributeId(): ?int
+    {
+        return $this->attribute?->getId();
+    }
+
+    public function getAttributeNameUz(): ?string
+    {
+        return $this->attribute?->getTitleUz();
+    }
+
+    public function getAttributeValuesImplodedTitlesUz(): ?string
+    {
+        return $this->attribute?->getAttributeValuesImplodedTitlesUz();
+    }
+
     public function setAttribute(Attribute $attribute): self
     {
         $this->attribute = $attribute;
@@ -88,6 +103,17 @@ class AttributeCategoryDealType
     public function getType(): ?string
     {
         return $this->type;
+    }
+
+    public function getTypeName(): ?string
+    {
+        return match ($this->type) {
+            self::TYPE_ADDITIONAL => "Qo'shimcha",
+            self::TYPE_LOCATION => 'Joylashuv',
+            self::TYPE_PRICE => 'Narx',
+            self::TYPE_MAIN => 'Asosiy',
+            default => null
+        };
     }
 
     public function setType(?string $type): self

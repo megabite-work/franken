@@ -22,11 +22,12 @@ class AttributeCategoryDealTypeRepository extends ServiceEntityRepository
 
     public function findAllByQuery(AttributeQueryDto $dto): array
     {
-        $qb = $this->createQueryBuilder('acs')
-            ->select('acs', 'a', 'c')
-            ->leftJoin('acs.attribute', 'a')
-            ->leftJoin('acs.category', 'c')
-            ->where('c.id = :cid')
+        $qb = $this->createQueryBuilder('acd')
+            ->select('acd', 'a', 'c')
+            ->leftJoin('acd.attribute', 'a')
+            ->leftJoin('acd.category', 'c')
+            ->leftJoin('c.parent', 'cp')
+            ->where('c.id = :cid OR cp.id = :cid')
             ->setParameter('cid', $dto->categoryId);
         $qb = $this->filter($qb, $dto);
 
@@ -35,13 +36,13 @@ class AttributeCategoryDealTypeRepository extends ServiceEntityRepository
 
     public function getLastPositionByType(Category $category, DealType $dealType, string $type): ?int
     {
-        $result = $this->createQueryBuilder('acs')
-            ->select('MAX(acs.position) as maxPosition')
-            ->where('acs.type = :type')
+        $result = $this->createQueryBuilder('acd')
+            ->select('MAX(acd.position) as maxPosition')
+            ->where('acd.type = :type')
             ->setParameter('type', $type)
-            ->andWhere('acs.category = :category')
+            ->andWhere('acd.category = :category')
             ->setParameter('category', $category)
-            ->andWhere('acs.dealType = :dealType')
+            ->andWhere('acd.dealType = :dealType')
             ->setParameter('dealType', $dealType)
             ->getQuery()
             ->getSingleScalarResult();
@@ -52,15 +53,18 @@ class AttributeCategoryDealTypeRepository extends ServiceEntityRepository
     private function filter(QueryBuilder $qb, AttributeQueryDto $dto): QueryBuilder
     {
         if ($dto->dealType) {
-            $qb->andWhere('acs.dealType = :dealType')
+            $qb->andWhere('acd.dealType = :dealType')
                 ->setParameter('dealType', DealType::from($dto->dealType));
         }
-        if ($dto->viewType) {
-            $qb->andWhere('acs.type = :viewType')
+        if ($dto->viewType && in_array($dto->viewType, [AttributeCategoryDealType::TYPE_PRICE, AttributeCategoryDealType::TYPE_LOCATION], true)) {
+            $qb->andWhere('acd.type = :viewType')
                 ->setParameter('viewType', $dto->viewType);
+        } else {
+            $qb->andWhere('acd.type IN (:viewTypes)')
+                ->setParameter('viewTypes', [AttributeCategoryDealType::TYPE_MAIN, AttributeCategoryDealType::TYPE_ADDITIONAL]);
         }
         if (null !== $dto->isActive) {
-            $qb->andWhere('acs.isActive = :isActive')
+            $qb->andWhere('acd.isActive = :isActive')
                 ->setParameter('isActive', $dto->isActive);
         }
         if ($dto->title) {

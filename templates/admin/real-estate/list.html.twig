@@ -1,5 +1,5 @@
 {% extends 'base.html.twig' %}
-{% set activeTab = app.request.query.get('viewType')|default('main') %}
+{% set activeTab = app.request.query.get('view_type')|default('main') %}
 {% set sort = app.request.query.get('sort')|default(null) %}
 {% set category_id = app.request.query.get('category_id')|default() %}
 {% set service_id = app.request.query.get('service_id')|default() %}
@@ -14,7 +14,7 @@
 			Ko’chmas mulk parametrlari
 		</h2>
 		<div {{ react_component('apps/admin/features/real-estate/components/FilterButton', {'types': types}) }} class="mb-4 mt-6 min-h-12"></div>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ma’lumotlar', 'url': path('real_estate_list'), 'active': activeTab == 'main'}, {'title': 'Joylashuvi', 'url': path('real_estate_list', {'viewType': 'location'}), 'active': activeTab == 'location'}, {'title': 'Narx', 'url': path('real_estate_list', {'viewType': 'price'}), 'active': activeTab == 'price'}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ma’lumotlar', 'url': path('real_estate_list', { 'category_id': 1 }), 'active': activeTab == 'main'}, {'title': 'Joylashuvi', 'url': path('real_estate_list', {'category_id': 1, 'view_type': 'location'}), 'active': activeTab == 'location'}, {'title': 'Narx', 'url': path('real_estate_list', {'category_id': 1, 'view_type': 'price'}), 'active': activeTab == 'price'}] } %}
 		<div class="my-6 flex items-center justify-between">
 			<div class="flex flex-col gap-2">
 				<h3 class="heading-3">Ma’lumotlar parametrlari</h3>
@@ -44,31 +44,31 @@
 					</tr>
 				</thead>
 				<tbody>
-					{% for items in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
+					{% for attribute in attributes %}
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
 								<div class="flex flex-col gap-2">
-									<p class="paragraph-sm">Turar joy qavatlar soni</p>
+									<p class="paragraph-sm">{{ attribute.nameUz }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="paragraph-sm">Torets, podval, mansarda , bog’, avto uchun joy</p>
+									<p class="paragraph-sm">{{ attribute.values }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">“Boshqa” parametri, bir vaqtda bir nechta tanlovy</p>
+									<p class="label-sm-regular">{{ attribute.hasOther ? '“Boshqa” parametri' : null }}{{ attribute.isMultipleSelect ? ', bir vaqtda bir nechta tanlov' : null }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">Asosiy - 3</p>
+									<p class="label-sm-regular">{{ attribute.type }} - {{ attribute.position }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-6 min-w-[152px] min-h-8">
-									<div {{ react_component('apps/admin/components/Switch', {'checked': true}) }} class="h-6 w-10"></div>
+									<div {{ react_component('apps/admin/components/Switch', {'checked': attribute.isActive}) }} class="h-6 w-10"></div>
 									<div {{ react_component('apps/admin/features/real-estate/components/EditButton') }}></div>
 									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
 								</div>

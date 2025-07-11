@@ -71,6 +71,11 @@ class Attribute
         return $this->title;
     }
 
+    public function getTitleUz(): string
+    {
+        return $this->getTitle()['uz'];
+    }
+
     public function setTitle(?array $title): self
     {
         $this->title = $title;
@@ -141,6 +146,13 @@ class Attribute
     public function getAttributeValues(): Collection
     {
         return $this->attributeValues;
+    }
+
+    public function getAttributeValuesImplodedTitlesUz(): string
+    {
+        return join(', ', $this->attributeValues
+            ->map(fn(AttributeValue $attributeValue) => $attributeValue->getTitle()['uz'])
+            ->toArray());
     }
 
     public function getAttributeCategoryDealTypes(): Collection
