@@ -34,7 +34,7 @@ class AnnouncementController extends AbstractController
                     'pagination' => $list->pagination,
                 ],
                 $this->getOptions(),
-                $countAndPriceAction()
+                $countAndPriceAction($dto)
             )
         );
     }
