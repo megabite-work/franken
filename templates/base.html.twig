@@ -1,6 +1,8 @@
 {% set currentRoute = app.request.attributes.get('_route') %}
 {% set isActiveAnnouncements = currentRoute starts with 'announcement_' %}
 {% set isActiveResearch = currentRoute starts with 'research_' %}
+{% set currentType = app.request.query.get('type') %}
+{% set currentDealType = app.request.query.get('deal_type') %}
 
 {% set menus = [
 	{
@@ -20,27 +22,27 @@
 					{
 						label: "Barcha e’lonlar",
 						route: path('announcement_list'),
-						active: currentRoute == 'announcement_list',
+						active: not currentType and not currentDealType,
 					},
 					{
 						label: "Ko'chmas mulk sotuvi",
-						route: path('announcement_real_estates'),
-						active: currentRoute == 'announcement_real_estates',
+						route: path('announcement_list', {'type': 'estate', 'deal_type' : 'sale'}),
+						active: currentType == 'estate' and currentDealType == 'sale',
 					},
 					{
 						label: "Transport sotuvi",
-						route: path('home'),
-						active: currentRoute == 'announcement_list_user_cars',
+						route: path('announcement_list', {'type': 'car', 'deal_type' : 'sale'}),
+						active: currentType == 'car' and currentDealType == 'sale',
 					},
 					{
 						label: "Ko'chmas mulk ijarasi",
-						route: path('home'),
-						active: currentRoute == 'announcement_list_real_estates_rent',
+						route: path('announcement_list', {'type': 'estate', 'deal_type' : 'rent'}),
+						active: currentType == 'estate' and currentDealType == 'rent',
 					},
 					{
 						label: "Transport sotuvi",
-						route: path('home'),
-						active: currentRoute == 'announcement_list_user_cars_rent',
+						route: path('announcement_list', {'type': 'car', 'deal_type' : 'rent'}),
+						active: currentType == 'car' and currentDealType == 'rent',
 					},
 				]
 			},

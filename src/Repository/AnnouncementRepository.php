@@ -52,8 +52,15 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     public function findAllByQueryForAdminDashboard(AnnouncementQueryDto $dto): Paginator
     {
-        $qb = $this->createQueryBuilder('a')
-            ->select('a', 'c', 'u', 'mh', 'h')
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        if ($dto->type && $dto->type === AnnouncementType::ESTATE->value) {
+            $qb->from(RealEstateAnnouncement::class, 'a');
+        } elseif ($dto->type && $dto->type === AnnouncementType::CAR->value) {
+            $qb->from(UserCarAnnouncement::class, 'a');
+        }
+        
+        $qb->select('a', 'c', 'u', 'mh', 'h')
             ->join('a.category', 'c')
             ->join('a.user', 'u')
             ->leftJoin('a.moderationHistories', 'mh')

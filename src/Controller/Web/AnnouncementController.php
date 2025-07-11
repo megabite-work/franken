@@ -8,7 +8,6 @@ use App\Action\Announcement\GetAllAnnouncementsForDashboardAction;
 use App\Action\Announcement\GetCountAndPriceAnnouncementsForDashboardAction;
 use App\Controller\AbstractController;
 use App\Dto\Announcement\AnnouncementQueryDto;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
