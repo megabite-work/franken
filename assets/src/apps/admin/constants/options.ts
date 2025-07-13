@@ -21,10 +21,10 @@ export const PROPERTY_TYPES: Option[] = [
   { value: "car", label: "Transport vositasi" },
 ];
 
-export const ANNOUNCEMENT_TYPES: Option[] = [
-  { value: "sale", label: "Sotuv" },
-  { value: "rent", label: "Ijara" },
-];
+export const ANNOUNCEMENT_TYPES = {
+  sale: "Sotuv",
+  rent: "Ijara",
+} as const;
 
 export const SERVICE_TYPES: Option[] = [
   { value: "sale", label: "Sotuv" },

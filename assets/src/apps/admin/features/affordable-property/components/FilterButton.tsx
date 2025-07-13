@@ -57,7 +57,7 @@ const FilterButton = () => {
           placeholder="Mulk kategoriyasi"
           options={PROPERTY_CATEGORIES}
         />
-        <SelectField placeholder="E’lon turi" options={ANNOUNCEMENT_TYPES} />
+        <SelectField placeholder="E’lon turi" options={[]} />
         <SelectField placeholder="Hudud" options={REGIONS} />
         <SelectField
           placeholder="Tuman/Shaxar"

@@ -14,13 +14,14 @@ import { AttributeViewType } from "../types/real-estate.types";
 type Props = {
   url: {
     create: string;
+    redirect: string;
   };
-  type: AttributeViewType;
-  category_id?: number;
-  service_id?: number;
+  view_type: AttributeViewType;
+  category_id: string;
+  deal_type?: string;
 };
 
-const CreateButton = ({ url, type, category_id, service_id }: Props) => {
+const CreateButton = ({ url, view_type, category_id, deal_type }: Props) => {
   const [open, setOpen] = useState<boolean>(false);
 
   return (
@@ -37,9 +38,9 @@ const CreateButton = ({ url, type, category_id, service_id }: Props) => {
         </DialogHeader>
         <Form
           url={url}
-          type={type}
+          view_type={view_type}
           category_id={category_id}
-          service_id={service_id}
+          deal_type={deal_type}
           close={() => setOpen(false)}
         />
       </DialogContent>

@@ -1,8 +1,8 @@
 {% extends 'base.html.twig' %}
-{% set activeTab = app.request.query.get('viewType')|default('main') %}
+{% set active_tab = app.request.query.get('viewType')|default('main') %}
 {% set sort = app.request.query.get('sort')|default(null) %}
-{% set category_id = app.request.query.get('category_id')|default() %}
-{% set service_id = app.request.query.get('service_id')|default() %}
+{% set category_id = app.request.query.get('category_id')|default('1') %}
+{% set deal_type = app.request.query.get('deal_type')|default() %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Ko’chmas mulk parametrlari', 'url': path('real_estate_list')}] } %}
@@ -13,14 +13,14 @@
 		<h2 class="heading-2">
 			Ko’chmas mulk parametrlari
 		</h2>
-		<div {{ react_component('apps/admin/features/real-estate/components/FilterButton', {'types': types}) }} class="mb-4 mt-6 min-h-12"></div>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ma’lumotlar', 'url': path('real_estate_list'), 'active': activeTab == 'main'}, {'title': 'Joylashuvi', 'url': path('real_estate_list', {'viewType': 'location'}), 'active': activeTab == 'location'}, {'title': 'Narx', 'url': path('real_estate_list', {'viewType': 'price'}), 'active': activeTab == 'price'}] } %}
+		<div {{ react_component('apps/admin/features/real-estate/components/FilterButton', {'deal_types': deal_types, 'categories': categories} ) }} class="mb-4 mt-6 min-h-12"></div>
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ma’lumotlar', 'url': path('real_estate_list'), 'active': active_tab == 'main'}, {'title': 'Joylashuvi', 'url': path('real_estate_list', {'viewType': 'location'}), 'active': active_tab == 'location'}, {'title': 'Narx', 'url': path('real_estate_list', {'viewType': 'price'}), 'active': active_tab == 'price'}] } %}
 		<div class="my-6 flex items-center justify-between">
 			<div class="flex flex-col gap-2">
 				<h3 class="heading-3">Ma’lumotlar parametrlari</h3>
 			</div>
 			<div class="flex items-center gap-2">
-				<div {{ react_component('apps/admin/features/real-estate/components/CreateButton', {'url': {'create': 'api/admin/attributes'}, 'type': activeTab, 'category_id': category_id, 'service_id': service_id}) }} class="min-h-10"></div>
+				<div {{ react_component('apps/admin/features/real-estate/components/CreateButton', {'url': {'create': 'web/admin/attributes', 'redirect': path('real_estate_list')} , 'view_type' : active_tab, 'category_id' : category_id, 'deal_type' : deal_type}) }} class="min-h-10"></div>
 			</div>
 		</div>
 		<div class="mt-4">
@@ -39,8 +39,7 @@
 						<th class="heading-5 py-3 px-3">
 							<p>Joylashuv tartibi</p>
 						</th>
-						<th class="heading-5 py-3 px-3 pr-6 rounded-r">
-						</th>
+						<th class="heading-5 py-3 px-3 pr-6 rounded-r"></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -68,8 +67,8 @@
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-6 min-w-[152px] min-h-8">
-									<div {{ react_component('apps/admin/components/Switch', {'checked': true}) }} class="h-6 w-10"></div>
-									<div {{ react_component('apps/admin/features/real-estate/components/EditButton') }}></div>
+									<div {{ react_component('apps/admin/components/Switch', {'checked': true} ) }} class="h-6 w-10"></div>
+									<div {{ react_component('apps/admin/features/real-estate/components/EditButton', {'url': {'edit': 'web/admin/attributes/16', 'redirect': path('real_estate_list')} , 'attribute' : { "id" : 92, "attribute" : { "id" : 16, "title" : { "ru" : "test" , "uz" : "test" , "uzc" : "test" }, "key" : "key_16" , "type" : "text" , "has_other" : false, "has_comment" : false, "is_multiple_select" : false, "attribute_values" : [ { "id" : 45, "title" : { "ru" : "p1" , "uz" : "p1" , "uzc" : "p1" } } ] }, "deal_type" : "sale" , "position" : 2, "type" : "main" , "is_active" : true }, 'category_id' : category_id }) }}></div>
 									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
 								</div>
 							</td>

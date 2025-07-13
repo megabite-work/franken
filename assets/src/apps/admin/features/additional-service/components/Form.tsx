@@ -7,6 +7,7 @@ import Input from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select";
 import { AdditionalServiceCreateType } from "../types/additional-service.types";
 import { Controller, useForm } from "react-hook-form";
+import apiClient from "@/utils/api";
 
 type FormValues = AdditionalServiceCreateType;
 
@@ -28,13 +29,24 @@ const defaultValues: FormValues = {
   is_active: false,
 };
 
-const Form = () => {
-  const { control, handleSubmit } = useForm<FormValues>({
+type Props = {
+  submitUrl: string;
+};
+
+const Form = ({ submitUrl }: Props) => {
+  const { control, handleSubmit, watch } = useForm<FormValues>({
     defaultValues,
   });
 
   const onSubmit = (data: FormValues) => {
-    console.log(data);
+    apiClient
+      .post(submitUrl, data)
+      .then((res) => {
+        console.log(res);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   };
 
   return (
@@ -83,9 +95,9 @@ const Form = () => {
         control={control}
         render={({ field }) => (
           <UploadFile
-            uploadedFile={field.value}
-            setUploadedFile={field.onChange}
+            initialUploadedFile={field.value}
             uploadUrl="/web/admin/files"
+            onUploadedFileChange={field.onChange}
           />
         )}
       />
