@@ -9,18 +9,18 @@ import {
 import Form from "./Form";
 import { PencilIcon } from "@/components/Icons";
 import Button from "@/components/ui/button";
-import { AttributeViewType } from "../types/real-estate.types";
+import { AttributeType } from "../types/real-estate.types";
 
 type Props = {
   url: {
-    create: string;
+    edit: string;
+    redirect: string;
   };
-  type: AttributeViewType;
-  category_id?: number;
-  service_id?: number;
+  category_id?: string;
+  attribute: AttributeType;
 };
 
-const EditButton = ({ url, type, category_id, service_id }: Props) => {
+const EditButton = ({ url, attribute, category_id }: Props) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -36,10 +36,9 @@ const EditButton = ({ url, type, category_id, service_id }: Props) => {
         </DialogHeader>
         <Form
           url={url}
-          type={type}
-          category_id={category_id}
-          service_id={service_id}
           close={() => setOpen(false)}
+          category_id={category_id}
+          attribute={attribute}
         />
       </DialogContent>
     </Dialog>

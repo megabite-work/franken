@@ -7,7 +7,7 @@ export enum AttributeViewType {
 
 export type AttributeCreateType = {
   category_id?: number | string;
-  service_id?: number | string;
+  deal_type?: string;
   title: {
     uz: string;
     ru?: string;
@@ -25,4 +25,33 @@ export type AttributeCreateType = {
   has_other?: boolean;
   has_comment?: boolean;
   is_multiple_select?: boolean;
+};
+
+export type AttributeType = {
+  id: number;
+  attribute: {
+    id: number;
+    title: {
+      ru: string;
+      uz: string;
+      uzc: string;
+    };
+    key: string;
+    type: string;
+    has_other: boolean;
+    has_comment: boolean;
+    is_multiple_select: boolean;
+    attribute_values: Array<{
+      id: number;
+      title: {
+        ru: string;
+        uz: string;
+        uzc: string;
+      };
+    }>;
+  };
+  deal_type: string;
+  position: number;
+  type: AttributeViewType;
+  is_active: boolean;
 };

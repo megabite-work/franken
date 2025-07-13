@@ -5,31 +5,27 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import Button from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ImageIcon, Trash2Icon } from "@/components/Icons";
-
-type UploadedFile = {
-  url: string;
-  name: string;
-  size: number;
-  type: string;
-};
+import apiClient from "@/utils/api";
 
 type Props = {
   className?: string;
   aspect?: number;
-  uploadedFile?: UploadedFile;
+  uploadUrl?: string;
+  initialUploadedFile?: string;
+  onUploadedFileChange?: (file: string) => void;
 };
 
 const UploadFile = ({
   className = "h-[600px] aspect-square",
   aspect = 1,
-  uploadedFile: initialUploadedFile,
+  uploadUrl,
+  initialUploadedFile,
+  onUploadedFileChange,
 }: Props) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [showCropper, setShowCropper] = useState<boolean>(false);
   const [imageSrc, setImageSrc] = useState<string | null>(null);
-  const [uploadedFile, setUploadedFile] = useState<UploadedFile | null>(
-    initialUploadedFile || null
-  );
+
   const [crop, setCrop] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [zoom, setZoom] = useState<number>(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<{
@@ -39,18 +35,35 @@ const UploadFile = ({
     height: number;
   } | null>(null);
   const [croppedImage, setCroppedImage] = useState<string | null>(null);
+  const [croppedBlob, setCroppedBlob] = useState<Blob | null>(null);
+  const [uploadedFile, setUploadedFile] = useState<string | null>(
+    initialUploadedFile || null
+  );
 
-  const uploadFile = async (file: string) => {
-    setUploadedFile({
-      url: file,
-      name: "image.jpg",
-      size: 100,
-      type: "image/jpeg",
-    });
-  };
+  const uploadFile = async (fileBlob: Blob) => {
+    if (!uploadUrl) return;
 
-  const onDelete = () => {
-    setUploadedFile(null);
+    const formData = new FormData();
+    formData.append(
+      "files[]",
+      new File([fileBlob], "image.png", { type: "image/png" })
+    );
+
+    try {
+      const res = await apiClient.post<{ data: string[] }>(
+        uploadUrl,
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+        }
+      );
+      const { data } = res.data;
+      const file = data[0];
+      onUploadedFileChange?.(file);
+      setUploadedFile(file);
+    } catch (err) {
+      console.error("Upload error:", err);
+    }
   };
 
   const onCropComplete = (
@@ -71,21 +84,18 @@ const UploadFile = ({
   };
 
   const showCroppedImage = async () => {
-    try {
-      const croppedImage = await getCroppedImg(
-        imageSrc as string,
-        croppedAreaPixels
-      );
-      setCroppedImage(croppedImage as string);
-    } catch (e) {
-      console.error(e);
-    }
-  };
+    if (!imageSrc || !croppedAreaPixels) return;
 
-  const onClose = () => {
-    setCroppedImage(null);
-    setImageSrc(null);
-    setIsModalOpen(false);
+    try {
+      const croppedBlob = await getCroppedImg(imageSrc, croppedAreaPixels);
+      if (croppedBlob) {
+        const previewUrl = URL.createObjectURL(croppedBlob);
+        setCroppedImage(previewUrl);
+        setCroppedBlob(croppedBlob);
+      }
+    } catch (e) {
+      console.error("Crop error:", e);
+    }
   };
 
   const onFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -97,11 +107,26 @@ const UploadFile = ({
     }
   };
 
-  const onComplete = (image: string) => {
-    uploadFile(image);
+  const onComplete = (blob: Blob) => {
+    uploadFile(blob)
+      .then(() => {
+        setIsModalOpen(false);
+      })
+      .catch(() => {});
+  };
+
+  const onCancel = () => {
     setIsModalOpen(false);
+  };
+
+  const onDelete = () => {
+    setUploadedFile?.(null);
+  };
+
+  const onClear = () => {
+    setCroppedAreaPixels(null);
     setCroppedImage(null);
-    setImageSrc(null);
+    setCroppedBlob(null);
   };
 
   useEffect(() => {
@@ -143,7 +168,11 @@ const UploadFile = ({
                       <Button
                         type="button"
                         size="lg"
-                        onClick={() => onComplete(croppedImage)}
+                        onClick={() => {
+                          if (croppedBlob) {
+                            onComplete(croppedBlob);
+                          }
+                        }}
                       >
                         Tasdiqlash
                       </Button>
@@ -153,7 +182,7 @@ const UploadFile = ({
                         type="button"
                         variant="secondary"
                         size="lg"
-                        onClick={onClose}
+                        onClick={onClear}
                       >
                         Tozalash
                       </Button>
@@ -192,7 +221,7 @@ const UploadFile = ({
                         type="button"
                         variant="secondary"
                         size="lg"
-                        onClick={onClose}
+                        onClick={onCancel}
                       >
                         Bekor qilish
                       </Button>
@@ -204,12 +233,12 @@ const UploadFile = ({
           </Dialog>
         </>
       )}
-      {uploadedFile || initialUploadedFile ? (
+      {uploadedFile ? (
         <div className="flex flex-col gap-3">
           <div className="relative w-[374px] h-30 rounded-[8px] overflow-hidden">
             <img
-              src={uploadedFile?.url || initialUploadedFile?.url}
-              alt={uploadedFile?.name || initialUploadedFile?.name}
+              src={uploadedFile}
+              alt="Uploaded file"
               className="h-full w-full object-cover"
             />
             <Button
@@ -224,7 +253,13 @@ const UploadFile = ({
           <UploadButton
             label="O'zgartirish"
             onFileChange={(e) => {
-              onFileChange(e);
+              const file = e.target.files?.[0];
+
+              if (file) {
+                onFileChange(e);
+              }
+
+              e.target.value = "";
             }}
           />
         </div>
@@ -316,7 +351,7 @@ export async function getCroppedImg(
   pixelCrop: any,
   rotation = 0,
   flip = { horizontal: false, vertical: false }
-) {
+): Promise<Blob | null> {
   const image = await createImage(imageSrc);
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
@@ -377,8 +412,12 @@ export async function getCroppedImg(
 
   // As a blob
   return new Promise((resolve, reject) => {
-    croppedCanvas.toBlob((file) => {
-      resolve(URL.createObjectURL(file as Blob));
+    croppedCanvas.toBlob((blob) => {
+      if (!blob) {
+        reject(new Error("Canvas is empty"));
+        return;
+      }
+      resolve(blob);
     }, "image/png");
   });
 }

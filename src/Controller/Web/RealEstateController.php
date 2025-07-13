@@ -19,7 +19,8 @@ final class RealEstateController extends AbstractController
         // dd($list->data);
 
         return $this->render('admin/real-estate/list.html.twig', [
-            'types' => json_decode($this->forward('App\Controller\Admin\CategoryDealTypeController::list')->getContent(), true)['data'],
+            'categories' => json_decode($this->forward('App\Controller\Admin\CategoryController::list')->getContent(), true)['data'],
+            'deal_types' => json_decode($this->forward('App\Controller\Admin\CategoryDealTypeController::list')->getContent(), true)['data'],
             'attributes' => $list->data,
         ]);
     }

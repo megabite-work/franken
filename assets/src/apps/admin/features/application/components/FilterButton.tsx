@@ -48,7 +48,7 @@ const FilterButton = () => {
           options={STATUS_TYPES}
           placeholder="Status"
         />
-        <SelectField placeholder="Xizmat turi" options={ANNOUNCEMENT_TYPES} />
+        <SelectField placeholder="Xizmat turi" options={[]} />
         <SelectField placeholder="Mulk turi" options={PROPERTY_TYPES} />
         <div className="flex gap-2 mt-4">
           <Button

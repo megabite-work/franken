@@ -1,7 +1,5 @@
 import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { z, ZodType } from "zod";
-import { toast } from "sonner";
 import { Checkbox } from "@/components/ui/checkbox";
 import Input from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,97 +10,113 @@ import Button from "@/components/ui/button";
 import Chip from "@/apps/admin/components/Chip";
 import {
   AttributeCreateType,
+  AttributeType,
   AttributeViewType,
 } from "../types/real-estate.types";
 import apiClient from "@/utils/api";
+import { Loader2Icon } from "lucide-react";
+import { getDefaultValues, validationSchema } from "../utils/form";
 
 type Props = {
   url: {
-    create: string;
+    create?: string;
+    edit?: string;
+    redirect: string;
   };
-  type: AttributeViewType;
-  category_id?: number;
-  service_id?: number;
+  view_type?: AttributeViewType;
+  category_id?: string;
+  deal_type?: string;
   close: () => void;
+  attribute?: AttributeType;
 };
 
-type FormValues = AttributeCreateType & {
+export type FormValues = AttributeCreateType & {
   parameter?: string;
 };
 
-const validationSchema: ZodType<FormValues> = z.object({
-  view_type: z.nativeEnum(AttributeViewType),
-  title: z.object({
-    uz: z.string().min(1),
-    ru: z.string().optional(),
-    uzc: z.string().optional(),
-  }),
-  parameter: z.string().optional(),
-  attribute_values: z
-    .array(
-      z.object({
-        uz: z.string().min(1),
-        ru: z.string().optional(),
-        uzc: z.string().optional(),
-      })
-    )
-    .min(1),
-  has_other: z.boolean().optional(),
-  has_comment: z.boolean().optional(),
-  is_multiple_select: z.boolean().optional(),
-  category_id: z.number().optional().or(z.string().optional()),
-  service_id: z.number().optional().or(z.string().optional()),
-  type: z.string().optional(),
-  position: z.number().optional(),
-  is_active: z.boolean().optional(),
-});
-
-const Form = ({ url, type, category_id, service_id, close }: Props) => {
+const Form = ({
+  url,
+  view_type,
+  category_id,
+  deal_type,
+  close,
+  attribute,
+}: Props) => {
+  const isEdit = Boolean(attribute);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const form = useForm<FormValues>({
-    defaultValues: {
-      view_type: AttributeViewType.MAIN,
-      title: {
-        uz: "",
-        ru: "",
-        uzc: "",
-      },
-      attribute_values: [],
-      category_id,
-      service_id,
-      type,
-    },
-    resolver: zodResolver(validationSchema),
-  });
+  const { control, handleSubmit, setValue, setFocus, getValues, watch, ...form } =
+    useForm<FormValues>({
+      defaultValues: getDefaultValues({
+        view_type,
+        category_id,
+        deal_type,
+        attribute,
+      }),
+      resolver: zodResolver(validationSchema),
+    });
 
-  const { control, register, handleSubmit } = form;
+  const values = watch();
+
+  console.log(form.formState.errors, "errors");
 
   const onSubmit = (data: FormValues) => {
     setIsLoading(true);
 
-    toast.promise(apiClient.post(url.create, data), {
-      loading: "Creating...",
-      success: () => {
-        return "Created successfully";
+    const { parameter, ...body } = data;
+
+    const newBody = {
+      ...body,
+      category_id: Number(body.category_id),
+      title: {
+        uz: body.title.uz,
+        ru: body.title.uz,
+        uzc: body.title.uz,
       },
-      error: (error) => {
-        return error.response.data.message || "Something went wrong";
-      },
-      finally: () => {
-        setIsLoading(false);
-      },
-    });
+      attribute_values: body.attribute_values.map((item) => ({
+        uz: item.uz,
+        ru: item.uz,
+        uzc: item.uz,
+      })),
+    };
+
+    if (url.create) {
+      apiClient
+        .post(url.create, [newBody])
+        .then(() => {
+          window.location.href = url.redirect;
+        })
+        .catch(() => {})
+        .finally(() => {
+          setIsLoading(false);
+        });
+
+      return;
+    }
+
+    if (url.edit) {
+      apiClient
+        .patch(url.edit, newBody)
+        .then(() => {
+          window.location.href = url.redirect;
+        })
+        .catch(() => {})
+        .finally(() => {
+          setIsLoading(false);
+        });
+
+      return;
+    }
   };
 
   const onAdd = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
 
-    const currentValues = form.getValues("attribute_values") || [];
-    const newValue = form.getValues("parameter");
+    const currentValues = getValues("attribute_values") || [];
+    const newValue = getValues("parameter");
 
     if (newValue && newValue.trim()) {
-      form.setValue("attribute_values", [
+      setValue("attribute_values", [
         ...currentValues,
         {
           uz: newValue.trim(),
@@ -110,15 +124,15 @@ const Form = ({ url, type, category_id, service_id, close }: Props) => {
           uzc: "",
         },
       ]);
-      form.setValue("parameter", "");
-      form.setFocus("parameter");
+      setValue("parameter", "");
+      setFocus("parameter");
     }
   };
 
   const onClose = (index: number) => {
-    const current = form.getValues("attribute_values") || [];
+    const current = getValues("attribute_values") || [];
     current.splice(index, 1);
-    form.setValue("attribute_values", current);
+    setValue("attribute_values", current);
   };
 
   return (
@@ -126,90 +140,102 @@ const Form = ({ url, type, category_id, service_id, close }: Props) => {
       onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col gap-6 mt-2"
     >
+      {values.view_type === AttributeViewType.MAIN && (
+        <Controller
+          name="view_type"
+          control={control}
+          render={({ field }) => (
+            <RadioGroup
+              value={field.value}
+              onValueChange={field.onChange}
+              className="flex gap-6"
+              disabled={isEdit}
+            >
+              <div className="flex items-center gap-2">
+                <RadioGroupItem
+                  id={AttributeViewType.MAIN}
+                  value={AttributeViewType.MAIN}
+                />
+                <Label htmlFor={AttributeViewType.MAIN}>Asosiy</Label>
+              </div>
+              <div className="flex items-center gap-2">
+                <RadioGroupItem
+                  id={AttributeViewType.ADDITIONAL}
+                  value={AttributeViewType.ADDITIONAL}
+                />
+                <Label htmlFor={AttributeViewType.ADDITIONAL}>Qo'shimcha</Label>
+              </div>
+            </RadioGroup>
+          )}
+        />
+      )}
       <Controller
-        name="view_type"
+        name="title.uz"
         control={control}
-        render={({ field }) => (
-          <RadioGroup
-            value={field.value}
-            onValueChange={field.onChange}
-            className="flex gap-6"
-          >
-            <div className="flex items-center gap-2">
-              <RadioGroupItem
-                id={AttributeViewType.MAIN}
-                value={AttributeViewType.MAIN}
-              />
-              <Label htmlFor={AttributeViewType.MAIN}>Asosiy</Label>
-            </div>
-            <div className="flex items-center gap-2">
-              <RadioGroupItem
-                id={AttributeViewType.ADDITIONAL}
-                value={AttributeViewType.ADDITIONAL}
-              />
-              <Label htmlFor={AttributeViewType.ADDITIONAL}>Qo'shimcha</Label>
-            </div>
-          </RadioGroup>
-        )}
+        render={({ field }) => <Input placeholder="Nomi" {...field} />}
       />
-      <Input placeholder="Nomi" {...register("title.uz")} />
       <div className="flex gap-4">
         <div className="flex-1">
-          <Input
-            placeholder="Parametr turini yozing"
-            {...register("parameter")}
+          <Controller
+            name="parameter"
+            control={control}
+            render={({ field }) => (
+              <Input placeholder="Parametr turini yozing" {...field} />
+            )}
           />
         </div>
         <Button
           size="icon"
           className="h-12 w-12"
           onClick={onAdd}
-          disabled={!form.watch("parameter")}
+          disabled={!watch("parameter")}
         >
           <PlusIcon className="size-6 text-white" />
         </Button>
       </div>
-      {form.watch("attribute_values").length > 0 && (
+      {watch("attribute_values").length > 0 && (
         <ul className="flex flex-wrap gap-2">
-          {form.watch("attribute_values").map((item, index) => (
+          {watch("attribute_values").map((item, index) => (
             <li key={index}>
               <Chip label={item.uz} onClose={() => onClose(index)} />
             </li>
           ))}
         </ul>
       )}
-      <div className="flex flex-col gap-2">
-        <Controller
-          name="has_other"
-          control={control}
-          render={({ field }) => (
-            <div className="flex items-center gap-3">
-              <Checkbox
-                id="has_other"
-                checked={field.value}
-                onCheckedChange={field.onChange}
-              />
-              <Label htmlFor="has_other">"Boshqa" parametri</Label>
-            </div>
-          )}
-        />
-        <Controller
-          name="is_multiple_select"
-          control={control}
-          render={({ field }) => (
-            <div className="flex items-center gap-3">
-              <Checkbox
-                id="is_multiple_select"
-                checked={field.value}
-                onCheckedChange={field.onChange}
-              />
-              <Label htmlFor="is_multiple_select">
-                Bir vaqtda bir nechta tanlov
-              </Label>
-            </div>
-          )}
-        />
-      </div>
+      {values.view_type === AttributeViewType.MAIN && (
+        <div className="flex flex-col gap-2">
+          <Controller
+            name="has_other"
+            control={control}
+            render={({ field }) => (
+              <div className="flex items-center gap-3">
+                <Checkbox
+                  id="has_other"
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+                <Label htmlFor="has_other">"Boshqa" parametri</Label>
+              </div>
+            )}
+          />
+          <Controller
+            name="is_multiple_select"
+            control={control}
+            render={({ field }) => (
+              <div className="flex items-center gap-3">
+                <Checkbox
+                  id="is_multiple_select"
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+                <Label htmlFor="is_multiple_select">
+                  Bir vaqtda bir nechta tanlov
+                </Label>
+              </div>
+            )}
+          />
+        </div>
+      )}
       <div className="flex justify-end gap-3 mt-6">
         <Button
           type="button"
@@ -221,6 +247,7 @@ const Form = ({ url, type, category_id, service_id, close }: Props) => {
         </Button>
         <Button type="submit" className="w-max" disabled={isLoading}>
           Tasdiqlash
+          {isLoading && <Loader2Icon className="animate-spin size-6" />}
         </Button>
       </div>
     </form>
