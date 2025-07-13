@@ -25,7 +25,7 @@ class JsonbOr extends FunctionNode
     public function getSql(SqlWalker $sqlWalker): string
     {
         return sprintf(
-            '%s ?| %s::text[]',
+            'jsonb_exists_any(%s, ARRAY[%s]::text[])',
             $this->field->dispatch($sqlWalker),
             $this->value->dispatch($sqlWalker)
         );

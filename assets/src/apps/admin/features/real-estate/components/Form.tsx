@@ -45,7 +45,7 @@ const Form = ({
   const isEdit = Boolean(attribute);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const { control, handleSubmit, setValue, setFocus, getValues, watch } =
+  const { control, handleSubmit, setValue, setFocus, getValues, watch, ...form } =
     useForm<FormValues>({
       defaultValues: getDefaultValues({
         view_type,
@@ -57,6 +57,8 @@ const Form = ({
     });
 
   const values = watch();
+
+  console.log(form.formState.errors, "errors");
 
   const onSubmit = (data: FormValues) => {
     setIsLoading(true);

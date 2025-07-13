@@ -40,7 +40,7 @@ export const getDefaultValues = ({
   deal_type?: string;
   attribute?: AttributeType;
 }): FormValues => {
-  if (!!attribute) {
+  if (attribute) {
     return {
       view_type: attribute?.type,
       title: attribute?.attribute.title,

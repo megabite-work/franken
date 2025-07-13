@@ -31,6 +31,7 @@ final class GetSimilarAnnouncementAction
             buildingMaterials: $announcement->getBuildingMaterials(),
             infrastructures: $announcement->getInfrastructures(),
             homeDetails: $announcement->getHomeDetails(),
+            excludeIds: [$id],
         );
     }
 }

@@ -11,16 +11,22 @@
 		<h2 class="heading-2 mb-4">
 			Barcha e’lonlar
 		</h2>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Jami ( 1234 ta)', 'url': path('announcement_list'), 'active': activeTab == ''}, {'title': 'Aktiv (956 ta)', 'url': path('announcement_list', {'status': 'active'}), 'active': activeTab == 'active'}, {'title': 'Moderatsiyada (456 ta)', 'url': path('announcement_list', {'status': 'sent_to_moderation'}), 'active': activeTab == 'sent_to_moderation'}, {'title': 'Noaktiv (223 ta)', 'url': path('announcement_list', {'status': 'not_active'}), 'active': activeTab == 'not_active'}, {'title': 'O’chirilgan (323 ta)', 'url': path('announcement_list', {'status': 'deleted'}), 'active': activeTab == 'deleted'}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [
+				{'title': 'Jami (' ~ count ~ ' ta)', 'url': path('announcement_list'), 'active': activeTab == ''}, 
+				{'title': 'Aktiv (' ~ activeCount ~ ' ta)', 'url': path('announcement_list', {'status': 'active'}), 'active': activeTab == 'active'}, 
+				{'title': 'Moderatsiyada (' ~ moderationCount ~ ' ta)', 'url': path('announcement_list', {'status': 'sent_to_moderation'}), 'active': activeTab == 'sent_to_moderation'}, 
+				{'title': 'Noaktiv (' ~ noActiveCount ~ ' ta)', 'url': path('announcement_list', {'status': 'not_active'}), 'active': activeTab == 'not_active'}, 
+				{'title': 'O’chirilgan (' ~ deletedCount ~ ' ta)', 'url': path('announcement_list', {'status': 'deleted'}), 'active': activeTab == 'deleted'}
+			] } %}
 		<div class="mt-6 mb-4 flex items-center justify-between">
 			<div class="flex flex-col gap-2">
-				<h3 class="heading-3">Jami: 2 340 000</h3>
+				<h3 class="heading-3">Jami: {{ price + topPrice }}</h3>
 				<div class="flex items-center gap-12">
 					<p class="label-xs-regular !text-muted">E’lonlar:
-						<b class="!text-foreground">1 340 000</b>
+						<b class="!text-foreground">{{ price }}</b>
 					</p>
 					<p class="label-xs-regular !text-muted">Toplar:
-						<b class="!text-foreground">1 000 000   (564 ta)</b>
+						<b class="!text-foreground">{{ topPrice }} ({{ topCount }} ta)</b>
 					</p>
 				</div>
 			</div>

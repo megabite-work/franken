@@ -6,6 +6,7 @@ use App\Doctrine\Paginator\Paginator;
 use App\Dto\Announcement\AnnouncementQueryDto;
 use App\Dto\Staff\ModerationsQueryDto;
 use App\Entity\Announcement;
+use App\Entity\AnnouncementHistory;
 use App\Entity\CurrencyRate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserCarAnnouncement;
@@ -13,6 +14,7 @@ use App\Entity\UserFavorite;
 use App\Enum\AnnouncementType;
 use App\Enum\DealType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -29,13 +31,13 @@ class AnnouncementRepository extends ServiceEntityRepository
     public function findAllByQuery(AnnouncementQueryDto $dto): Paginator
     {
         $qb = $this->getEntityManager()->createQueryBuilder();
-        
+
         if ($dto->type && $dto->type === AnnouncementType::ESTATE->value) {
             $qb->from(RealEstateAnnouncement::class, 'a');
         } elseif ($dto->type && $dto->type === AnnouncementType::CAR->value) {
             $qb->from(UserCarAnnouncement::class, 'a');
         }
-        
+
         $qb->select('a', 'c', 'u', 'f', 'ac', 'h')
             ->join('a.category', 'c')
             ->join('a.user', 'u')
@@ -44,21 +46,47 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->leftJoin('a.histories', 'h');
         $qb = $this->filter($qb, $dto);
 
+        if ($dto->order) {
+            $qb->orderBy('a.id', $dto->order);
+        }
+        if ($dto->priceOrder) {
+            $qb->addOrderBy('a.price', $dto->priceOrder);
+        }
+        if ($dto->sort) {
+            $qb = match ($dto->sort) {
+                'latest' => $qb->addOrderBy('a.createdAt', 'DESC'),
+                'cheaper_than_avg' => $qb
+                    ->andWhere("JSONB_FLOAT(a.price, :currency1) < (SELECT AVG(JSONB_FLOAT(a2.price, :currency2)) FROM App\Entity\Announcement a2)")
+                    ->setParameter('currency1', $dto->currency ?? CurrencyRate::UZS)
+                    ->setParameter('currency2', $dto->currency ?? CurrencyRate::UZS),
+                'expensive_than_avg' => $qb
+                    ->andWhere("JSONB_FLOAT(a.price, :currency3) > (SELECT AVG(JSONB_FLOAT(a2.price, :currency4)) FROM App\Entity\Announcement a2)")
+                    ->setParameter('currency3', $dto->currency ?? CurrencyRate::UZS)
+                    ->setParameter('currency4', $dto->currency ?? CurrencyRate::UZS),
+                'price_asc' => $qb->addOrderBy('JSONB_FLOAT(a.price, :currency5)', 'ASC')
+                    ->setParameter('currency5', $dto->currency ?? CurrencyRate::UZS),
+                'price_desc' => $qb->addOrderBy('JSONB_FLOAT(a.price, :currency6)', 'DESC')
+                    ->setParameter('currency6', $dto->currency ?? CurrencyRate::UZS),
+                default => $qb,
+            };
+        }
+
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
     public function findAllByQueryForAdminDashboard(AnnouncementQueryDto $dto): Paginator
     {
-        $qb = $this->createQueryBuilder('a')
-            ->select('a', 'c', 'u', 'mh', 'h')
-            ->join('a.category', 'c')
-            ->join('a.user', 'u')
-            ->leftJoin('a.moderationHistories', 'mh')
-            ->leftJoin('a.histories', 'h')
+        $qb = $this->getQueryForAdminDashboard($dto)
+
             /*           ->where('a.status != :status')
             ->setParameter('status', Announcement::STATUS_CREATED) */;
-        $qb = $this->filter($qb, $dto);
 
+        $qb = $this->filter($qb, $dto);
+        
+        if ($dto->order) {
+            $qb->orderBy('a.id', $dto->order);
+        }
+        
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
@@ -213,6 +241,52 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->getSingleScalarResult();
     }
 
+    public function countByStatus(string $status, AnnouncementQueryDto $dto): int
+    {
+        if ($status == Announcement::STATUS_DELETED && $this->getEntityManager()->getFilters()->isEnabled('softdeleteable')) {
+            $this->getEntityManager()->getFilters()->disable('softdeleteable');
+        }
+
+        return (int) $this->getQueryForAdminDashboard($dto)
+            ->select('COUNT(a.id)')
+            ->andWhere('a.status = :status')
+            ->setParameter('status', $status)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function totalCount(AnnouncementQueryDto $dto): int
+    {
+        return (int) $this->getQueryForAdminDashboard($dto)
+            ->select('COUNT(a.id)')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function totalPriceSumByType(string $type, AnnouncementQueryDto $dto): float
+    {
+        if (! \in_array($type, [AnnouncementHistory::TYPE_POST, AnnouncementHistory::TYPE_TOP], true)) {
+            return 0;
+        }
+
+        return (float) $this->getQueryForAdminDashboard($dto)
+            ->select('SUM(h.price)')
+            ->andWhere('h.type = :htype')
+            ->setParameter('htype', $type)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function topCount(AnnouncementQueryDto $dto): int
+    {
+        return (int) $this->getQueryForAdminDashboard($dto)
+            ->select('COUNT(h.id)')
+            ->andWhere('h.type = :htype')
+            ->setParameter('htype', AnnouncementHistory::TYPE_TOP)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
     private function moderationsFilter(QueryBuilder $qb, ModerationsQueryDto $dto): QueryBuilder
     {
         if ($dto->status) {
@@ -231,6 +305,10 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     private function filter(QueryBuilder $qb, AnnouncementQueryDto $dto): QueryBuilder
     {
+        if ($dto->excludeIds) {
+            $qb->andWhere('a.id NOT IN (:ids)')
+                ->setParameter('ids', $dto->excludeIds);
+        }
         if ($dto->userId) {
             $qb->andWhere('u.id = :userId')
                 ->setParameter('userId', $dto->userId);
@@ -245,11 +323,11 @@ class AnnouncementRepository extends ServiceEntityRepository
         }
         if ($dto->from) {
             $qb->andWhere('a.createdAt >= :from')
-            ->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
+                ->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
         }
         if ($dto->to) {
             $qb->andWhere('a.createdAt <= :to')
-            ->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
+                ->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
         }
         if ($dto->priceFrom) {
             $qb->andWhere('JSONB_NUMERIC(a.price, :key2) >= :priceFrom')
@@ -279,35 +357,6 @@ class AnnouncementRepository extends ServiceEntityRepository
                 ->setParameter('latitude', $dto->latitude)
                 ->setParameter('radius', $dto->radius);
         }
-        if ($dto->infrastructures) {
-            $qb
-                ->andWhere('JSONB_OR(a.infrastructures, :infrastructures) = true')
-                ->setParameter('infrastructures', $dto->infrastructures);
-        }
-        if ($dto->order) {
-            $qb->orderBy('a.id', $dto->order);
-        }
-        if ($dto->priceOrder) {
-            $qb->addOrderBy('a.price', $dto->priceOrder);
-        }
-        if ($dto->sort) {
-            $qb = match ($dto->sort) {
-                'latest' => $qb->addOrderBy('a.createdAt', 'DESC'),
-                'cheaper_than_avg' => $qb
-                    ->andWhere("JSONB_FLOAT(a.price, :currency1) < (SELECT AVG(JSONB_FLOAT(a2.price, :currency2)) FROM App\Entity\Announcement a2)")
-                    ->setParameter('currency1', $dto->currency ?? CurrencyRate::UZS)
-                    ->setParameter('currency2', $dto->currency ?? CurrencyRate::UZS),
-                'expensive_than_avg' => $qb
-                    ->andWhere("JSONB_FLOAT(a.price, :currency3) > (SELECT AVG(JSONB_FLOAT(a2.price, :currency4)) FROM App\Entity\Announcement a2)")
-                    ->setParameter('currency3', $dto->currency ?? CurrencyRate::UZS)
-                    ->setParameter('currency4', $dto->currency ?? CurrencyRate::UZS),
-                'price_asc' => $qb->addOrderBy('JSONB_FLOAT(a.price, :currency5)', 'ASC')
-                    ->setParameter('currency5', $dto->currency ?? CurrencyRate::UZS),
-                'price_desc' => $qb->addOrderBy('JSONB_FLOAT(a.price, :currency6)', 'DESC')
-                    ->setParameter('currency6', $dto->currency ?? CurrencyRate::UZS),
-                default => $qb,
-            };
-        }
         if ($dto->cheap) {
             $qb->andWhere("JSONB_FLOAT(a.price, :currency7) < (SELECT AVG(JSONB_FLOAT(a2.price, :currency8)) FROM App\Entity\Announcement a2)")
                 ->setParameter('currency7', $dto->currency ?? CurrencyRate::UZS)
@@ -327,21 +376,47 @@ class AnnouncementRepository extends ServiceEntityRepository
                 ->andWhere('a.floor = :floor')
                 ->setParameter('floor', $dto->floor);
         }
+        if ($dto->infrastructures) {
+            $qb
+                ->andWhere('JSONB_OR(a.infrastructures, :infrastructures) = true')
+                ->setParameter('infrastructures', $dto->infrastructures, \Doctrine\DBAL\ArrayParameterType::STRING);
+        }
         if ($dto->homeDetails) {
             $qb
                 ->andWhere('JSONB_OR(a.homeDetails, :homeDetails) = true')
-                ->setParameter('homeDetails', $dto->homeDetails);
+                ->setParameter('homeDetails', $dto->homeDetails, \Doctrine\DBAL\ArrayParameterType::STRING);
         }
         if ($dto->buildingMaterials) {
             $qb
                 ->andWhere('JSONB_OR(a.buildingMaterials, :buildingMaterials) = true')
-                ->setParameter('buildingMaterials', $dto->buildingMaterials);
+                ->setParameter('buildingMaterials', $dto->buildingMaterials, \Doctrine\DBAL\ArrayParameterType::STRING);
         }
         if ($dto->priceOptions) {
             $qb->andWhere('JSONB_OR(a.priceOptions, :priceOptions) = true')
-                ->setParameter('priceOptions', $dto->priceOptions);
+                ->setParameter('priceOptions', $dto->priceOptions, \Doctrine\DBAL\ArrayParameterType::STRING);
         }
 
         return $qb;
+    }
+
+    private function getQueryForAdminDashboard(AnnouncementQueryDto $dto): QueryBuilder
+    {
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        if ($dto->type && $dto->type === AnnouncementType::ESTATE->value) {
+            $qb->from(RealEstateAnnouncement::class, 'a');
+        } elseif ($dto->type && $dto->type === AnnouncementType::CAR->value) {
+            $qb->from(UserCarAnnouncement::class, 'a');
+        } else {
+            $qb->from(Announcement::class, 'a');
+        }
+
+        $qb->select('a', 'c', 'u', 'mh', 'h')
+            ->join('a.category', 'c')
+            ->join('a.user', 'u')
+            ->leftJoin('a.moderationHistories', 'mh')
+            ->leftJoin('a.histories', 'h');
+
+        return $this->filter($qb, $dto);
     }
 }
