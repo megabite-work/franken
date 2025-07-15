@@ -2,7 +2,7 @@
 
 namespace App\Controller\Web;
 
-use App\Action\Attribute\GetAllAttributesAction;
+use App\Action\Attribute\GetAllAttributesForAdminAction;
 use App\Controller\AbstractController;
 use App\Dto\Attribute\AttributeQueryDto;
 use Symfony\Component\HttpFoundation\Response;
@@ -13,10 +13,9 @@ use Symfony\Component\Routing\Attribute\Route;
 final class RealEstateController extends AbstractController
 {
     #[Route('', name: 'list', methods: ['GET'])]
-    public function list(#[MapQueryString] AttributeQueryDto $dto, GetAllAttributesAction $action): Response
+    public function list(#[MapQueryString] AttributeQueryDto $dto, GetAllAttributesForAdminAction $action): Response
     {
         $list = $action($dto);
-        // dd($list->data);
 
         return $this->render('admin/real-estate/list.html.twig', [
             'categories' => json_decode($this->forward('App\Controller\Admin\CategoryController::list')->getContent(), true)['data'],

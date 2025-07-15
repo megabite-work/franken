@@ -6,7 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Action\Attribute\CreateManyAttributesAction;
 use App\Action\Attribute\DeleteAttributeAction;
-use App\Action\Attribute\GetAllAttributesAction;
+use App\Action\Attribute\GetAllAttributesForAdminAction;
 use App\Action\Attribute\GetAttributeByIdAction;
 use App\Action\Attribute\UpdateAttributeAction;
 use App\Controller\AbstractController;
@@ -57,7 +57,7 @@ class AttributeController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] AttributeQueryDto $dto, GetAllAttributesAction $action): JsonResponse
+    public function list(#[MapQueryString] AttributeQueryDto $dto, GetAllAttributesForAdminAction $action): JsonResponse
     {
         return $this->indexResponse($action($dto));
     }
