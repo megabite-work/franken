@@ -49,10 +49,10 @@ class Attribute
     #[ORM\Column]
     private bool $isMultipleSelect = false;
 
-    #[ORM\OneToMany(targetEntity: AttributeValue::class, mappedBy: 'attribute')]
+    #[ORM\OneToMany(targetEntity: AttributeValue::class, mappedBy: 'attribute', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $attributeValues;
 
-    #[ORM\OneToMany(targetEntity: AttributeCategoryDealType::class, mappedBy: 'attribute')]
+    #[ORM\OneToMany(targetEntity: AttributeCategoryDealType::class, mappedBy: 'attribute', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $attributeCategoryDealTypes;
 
     public function __construct()

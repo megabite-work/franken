@@ -24,7 +24,7 @@ class AttributeRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('a')
             ->select('a')
-            ->leftJoin('a.attributeCategoryDealTypes', 'acs');
+            ->leftJoin('a.attributeCategoryDealTypes', 'acd');
         $qb = $this->filter($qb, $dto);
 
         return $qb->getQuery()->getResult();
@@ -45,11 +45,10 @@ class AttributeRepository extends ServiceEntityRepository
 
     public function findByIdWithAttributeCategoryDealTypes(int $id): ?Attribute
     {
-        $dql = 'SELECT a, acs, c, s
+        $dql = 'SELECT a, acd, c
             FROM App\Entity\Attribute a
-            LEFT JOIN a.attributeCategoryDealTypes acs
-            LEFT JOIN acs.category c
-            LEFT JOIN acs.service s
+            LEFT JOIN a.attributeCategoryDealTypes acd
+            LEFT JOIN acd.category c
             WHERE a.id = :id';
 
         return $this->getEntityManager()

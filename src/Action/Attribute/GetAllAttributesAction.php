@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Action\Attribute;
 
-use App\Dto\Attribute\AttributeCategoryDealTypeForAdminDashboardDto;
+use App\Dto\Attribute\AttributeCategoryDealTypeDto;
 use App\Dto\Attribute\AttributeQueryDto;
 use App\Dto\Response\ListResponse;
 use App\Repository\AttributeCategoryDealTypeRepository;
@@ -17,13 +17,13 @@ final class GetAllAttributesAction
 
     public function __invoke(AttributeQueryDto $dto): ListResponse
     {
-        // dd($dto);
-        $data = $this->repo->findAllByQuery($dto);
+        $paginator = $this->repo->findAllByQuery($dto);
+        $data = $paginator->getData();
 
         \array_walk_recursive($data, function (&$entity) {
-            $entity = AttributeCategoryDealTypeForAdminDashboardDto::fromEntity($entity);
+            $entity = AttributeCategoryDealTypeDto::fromEntity($entity);
         });
 
-        return new ListResponse($data);
+        return new ListResponse($data, $paginator->getPagination());
     }
 }

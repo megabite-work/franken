@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Doctrine\Paginator\Paginator;
 use App\Dto\Attribute\AttributeQueryDto;
 use App\Entity\AttributeCategoryDealType;
 use App\Entity\Category;
@@ -20,7 +21,7 @@ class AttributeCategoryDealTypeRepository extends ServiceEntityRepository
         parent::__construct($registry, AttributeCategoryDealType::class);
     }
 
-    public function findAllByQuery(AttributeQueryDto $dto): array
+    public function findAllByQuery(AttributeQueryDto $dto): Paginator
     {
         $qb = $this->createQueryBuilder('acd')
             ->select('acd', 'a', 'c')
@@ -31,7 +32,7 @@ class AttributeCategoryDealTypeRepository extends ServiceEntityRepository
             ->setParameter('cid', $dto->categoryId);
         $qb = $this->filter($qb, $dto);
 
-        return $qb->getQuery()->getResult();
+        return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
     public function getLastPositionByType(Category $category, DealType $dealType, string $type): ?int

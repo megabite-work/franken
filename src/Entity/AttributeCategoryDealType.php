@@ -32,7 +32,7 @@ class AttributeCategoryDealType
     private DealType $dealType;
 
     #[ORM\ManyToOne(targetEntity: Attribute::class, inversedBy: 'attributeCategoryDealTypes')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private Attribute $attribute;
 
     #[ORM\Column(nullable: true)]
