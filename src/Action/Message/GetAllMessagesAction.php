@@ -13,17 +13,17 @@ final class GetAllMessagesAction
 {
     public function __construct(
         private MessageRepository $repo,
-    ) {
-    }
+    ) {}
 
     public function __invoke(MessageQueryDto $dto): ListResponse
     {
-        $data = $this->repo->findAllByQuery($dto);
+        $paginator = $this->repo->findAllByQuery($dto);
+        $data = $paginator->getData();
 
         \array_walk_recursive($data, function (&$entity) {
             $entity = MessageDto::fromEntity($entity);
         });
 
-        return new ListResponse($data);
+        return new ListResponse($data, $paginator->getPagination());
     }
 }
