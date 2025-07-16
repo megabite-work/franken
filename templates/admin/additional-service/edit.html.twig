@@ -3,7 +3,7 @@
 {% set sort = app.request.query.get('sort')|default(null) %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_service_list')}, {'title': 'Xizmatni tahrirlash', 'url': path('additional_service_edit', { id: id })}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_service_list', { 'announcement_type': 'estate' })}, {'title': 'Xizmatni tahrirlash', 'url': path('additional_service_edit', { id: id })}] } %}
 {% endblock %}
 
 {% block body %}

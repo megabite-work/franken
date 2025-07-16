@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Doctrine\Paginator\Paginator;
 use App\Dto\Service\ServiceQueryDto;
 use App\Entity\Service;
 use App\Enum\AnnouncementType;
@@ -19,15 +20,13 @@ class ServiceRepository extends ServiceEntityRepository
         parent::__construct($registry, Service::class);
     }
 
-    public function findAllByQuery(ServiceQueryDto $dto): array
+    public function findAllByQuery(ServiceQueryDto $dto): Paginator
     {
         $qb = $this->createQueryBuilder('s')
             ->select('s');
+        $qb = $this->filter($qb, $dto);
 
-        return $this
-            ->filter($qb, $dto)
-            ->getQuery()
-            ->getResult();
+        return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
     public function findById(int $id): ?Service

@@ -13,17 +13,17 @@ final class GetAllServiceEntitiesAction
 {
     public function __construct(
         private ServiceRepository $repo,
-    ) {
-    }
+    ) {}
 
     public function __invoke(ServiceQueryDto $dto): ListResponse
     {
-        $data = $this->repo->findAllByQuery($dto);
+        $paginator = $this->repo->findAllByQuery($dto);
+        $data = $paginator->getData();
 
         \array_walk_recursive($data, function (&$entity) {
             $entity = ServiceDto::fromEntity($entity);
         });
 
-        return new ListResponse($data);
+        return new ListResponse($data, $paginator->getPagination());
     }
 }
