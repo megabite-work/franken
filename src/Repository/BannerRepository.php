@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Doctrine\Paginator\Paginator;
 use App\Dto\Banner\BannerQueryDto;
 use App\Entity\Banner;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -18,13 +19,13 @@ class BannerRepository extends ServiceEntityRepository
         parent::__construct($registry, Banner::class);
     }
 
-    public function findAllByQuery(BannerQueryDto $dto): array
+    public function findAllByQuery(BannerQueryDto $dto): Paginator
     {
         $qb = $this->createQueryBuilder('b')
             ->select('b');
         $qb = $this->filter($qb, $dto);
 
-        return $qb->getQuery()->getResult();
+        return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
     private function filter(QueryBuilder $qb, BannerQueryDto $dto): QueryBuilder
