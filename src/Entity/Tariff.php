@@ -117,6 +117,15 @@ class Tariff
         return $this->billingCycle;
     }
 
+    public function getBillingCycleName(): array
+    {
+        return match ($this->billingCycle) {
+            self::MONTHLY => ['uz' => 'oy', 'ru' => 'месяц', 'uzc' => 'ой'],
+            self::YEARLY => ['uz' => 'yil', 'ru' => 'год', 'uzc' => 'йил'],
+            default => ['uz' => 'kun', 'ru' => 'день', 'uzc' => 'кун'],
+        };
+    }
+
     public function setBillingCycle(?string $billingCycle): self
     {
         $this->billingCycle = $billingCycle;

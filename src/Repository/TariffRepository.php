@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Doctrine\Paginator\Paginator;
 use App\Dto\Tariff\TariffQueryDto;
 use App\Entity\Tariff;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -18,13 +19,25 @@ class TariffRepository extends ServiceEntityRepository
         parent::__construct($registry, Tariff::class);
     }
 
-    public function findAllByQuery(TariffQueryDto $dto): array
+    public function markExpiredTariffsAsInactive(): void
+    {
+        $this->getEntityManager()->createQueryBuilder()
+            ->update('App\Entity\Tariff', 't')
+            ->set('t.used', 0)
+            ->where('ut.expiresAt IS NOT NULL')
+            ->andWhere('ut.expiresAt < :now')
+            ->setParameter('now', new \DateTimeImmutable())
+            ->getQuery()
+            ->execute();
+    }
+
+    public function findAllByQuery(TariffQueryDto $dto): Paginator
     {
         $qb = $this->createQueryBuilder('t')
             ->select('t');
         $qb = $this->filter($qb, $dto);
 
-        return $qb->getQuery()->getResult();
+        return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
     private function filter(QueryBuilder $qb, TariffQueryDto $dto): QueryBuilder
@@ -37,28 +50,11 @@ class TariffRepository extends ServiceEntityRepository
             $qb->andWhere('t.billingCycle = :billingCycle')
                 ->setParameter('billingCycle', $dto->billingCycle);
         }
-        if ($dto->type) {
-            if (\in_array($dto->type, [Tariff::TYPE_POST, Tariff::TYPE_TOP], true)) {
-                $qb->andWhere('t.type IN (:type)')
-                    ->setParameter('type', [Tariff::TYPE_POST, Tariff::TYPE_TOP]);
-            } else {
-                $qb->andWhere('t.type = :type')
-                    ->setParameter('type', $dto->type);
-            }
+        if ($dto->types) {
+            $qb->andWhere('t.type IN (:type)')
+                ->setParameter('type', $dto->types);
         }
 
         return $qb;
-    }
-
-    public function markExpiredTariffsAsInactive(): void
-    {
-        $this->getEntityManager()->createQueryBuilder()
-            ->update('App\Entity\Tariff', 't')
-            ->set('t.used', 0)
-            ->where('ut.expiresAt IS NOT NULL')
-            ->andWhere('ut.expiresAt < :now')
-            ->setParameter('now', new \DateTimeImmutable())
-            ->getQuery()
-            ->execute();
     }
 }

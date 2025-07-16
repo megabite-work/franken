@@ -65,7 +65,7 @@
 			{
 				label: "Tariflar",
 				icon: 'wallet',
-				route: path('tariff_list'),
+				route: path('tariff_list', { 'types[]': 'base' }),
 				active: currentRoute starts with 'tariff_',
 			},
 			{

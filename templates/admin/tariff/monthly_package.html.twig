@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Tariflar', 'url': path('tariff_list')}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Tariflar', 'url': path('tariff_list', { 'types[]': 'base' })}] } %}
 {% endblock %}
 
 {% block body %}
@@ -14,7 +14,7 @@
 				<div {{ react_component('apps/admin/features/tariff/features/monthly-package/components/CreateButton', {'submitUrl': path('tariff_list')} ) }} class="min-h-10"></div>
 			</div>
 		</div>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Oylik paketlar', 'url': path('tariff_list'), 'active': true}, {'title': 'Paketsiz', 'url': path('tariff_without_package'), 'active': false}, {'title': 'E’lonni joylashtirish', 'url': path('tariff_post_ad'), 'active': false}, {'title': 'Topga ko’tarish', 'url': path('tariff_boost'), 'active': false}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Oylik paketlar', 'url': path('tariff_list', { 'types[]': 'base' }), 'active': true}, {'title': 'Paketsiz', 'url': path('tariff_list', { 'types[]': 'view' }), 'active': false}, {'title': 'E’lonni joylashtirish', 'url': path('tariff_list', { 'types[]': 'post' }), 'active': false}, {'title': 'Topga ko’tarish', 'url': path('tariff_list', { 'types[]': 'top' }), 'active': false}] } %}
 		<div class="mt-4">
 			<table class="w-full">
 				<thead class="bg-dark text-white text-left">
@@ -38,36 +38,36 @@
 					</tr>
 				</thead>
 				<tbody>
-					{% for items in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
+					{% for tariff in tariffs %}
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
 								<div class="flex flex-col gap-2">
-									<p class="paragraph-sm">Essential</p>
+									<p class="paragraph-sm">{{ tariff.title.uz }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="paragraph-sm">75</p>
+									<p class="paragraph-sm">{{ tariff.limit }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">100 000 </p>
+									<p class="label-sm-regular">{{ tariff.price }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">0%</p>
+									<p class="label-sm-regular">{{ tariff.sale }}%</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">31.12.2099</p>
+									<p class="label-sm-regular">{{ tariff.expiresAt|date('d.m.Y') }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center justify-end gap-6 min-w-[152px] min-h-8">
-									<div {{ react_component('apps/admin/components/Switch', {'checked': true} ) }} class="h-6 w-10"></div>
+									<div {{ react_component('apps/admin/components/Switch', {'checked': tariff.isActive } ) }} class="h-6 w-10"></div>
 									<div {{ react_component('apps/admin/features/tariff/features/monthly-package/components/EditButton') }}></div>
 									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
 								</div>
