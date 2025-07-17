@@ -27,8 +27,12 @@ final readonly class StaffDto
         public ?bool $isActive,
         #[OA\Property(type: 'array', items: new OA\Items(type: 'object', example: ['value' => 'announement', 'name' => "E'lon joylashtirish"]))]
         public ?array $types,
+        #[OA\Property(type: 'string', enum: ModeratorType::class)]
+        public ?ModeratorType $type,
         #[OA\Property(type: 'array', items: new OA\Items(type: 'object', example: ['value' => 'estate_rent', 'name' => 'Mulk sotuvi']))]
         public ?array $scopes,
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'object', example: ['value' => 'estate_rent', 'name' => 'Mulk sotuvi']))]
+        public ?string $scopesName,
         #[OA\Property(type: 'integer', example: 10)]
         public ?int $acceptedCount,
         #[OA\Property(type: 'integer', example: 10)]
@@ -37,8 +41,7 @@ final readonly class StaffDto
         public ?int $count,
         #[OA\Property(type: 'integer', example: 10)]
         public ?int $avgModerationTime,
-    ) {
-    }
+    ) {}
 
     public static function fromEntity(?Staff $entity, ?ModeratorType $type = null): ?static
     {
@@ -59,6 +62,11 @@ final readonly class StaffDto
             $count = $entity->getRequestCount();
         }
 
+        $types = array_column(array_map(fn($t) => $t->forDto(), $entity->getTypes()), 'label', 'value');
+        $scopes = array_column(array_map(fn($s) => $s->forDto(), $entity->getScopes()), 'label', 'value');
+        $scopesName = join(', ', $scopes);
+        $type = $type ??= $entity->getTypes()[0];
+        
         return $entity
             ? new static(
                 id: $entity->getId(),
@@ -67,8 +75,10 @@ final readonly class StaffDto
                 lang: $entity->getLang(),
                 role: $entity->getRole(),
                 isActive: $entity->isActive(),
-                types: array_map(fn ($t) => $t->forDto(), $entity->getTypes()),
-                scopes: array_map(fn ($s) => $s->forDto(), $entity->getScopes()),
+                types: $types,
+                type: $type,
+                scopes: $scopes,
+                scopesName: $scopesName,
                 acceptedCount: $acceptedCount,
                 rejectedCount: $rejectedCount,
                 count: $count,
@@ -88,7 +98,9 @@ final readonly class StaffDto
                 role: null,
                 isActive: null,
                 types: null,
+                type: null,
                 scopes: null,
+                scopesName: null,
                 acceptedCount: null,
                 rejectedCount: null,
                 count: null,

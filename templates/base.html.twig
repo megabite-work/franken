@@ -77,7 +77,7 @@
 			{
 				label: "Moderatorlar",
 				icon: 'user-check',
-				route: path('moderator_list'),
+				route: path('moderator_list', { 'moderator_type': 'announcement' }),
 				active: currentRoute starts with 'moderator_',
 			},
 			{

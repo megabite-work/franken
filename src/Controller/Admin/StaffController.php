@@ -189,12 +189,12 @@ class StaffController extends AbstractController
 
     #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
-        summary: 'Update Service',
+        summary: 'Update Moderator',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: StaffRequestDto::class, groups: ['update'])
             ),
-            description: 'Service data.',
+            description: 'Moderator data.',
             required: true
         ),
         responses: [
@@ -228,7 +228,7 @@ class StaffController extends AbstractController
 
     #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
-        summary: 'Delete Service',
+        summary: 'Delete Moderator',
         responses: [
             new OA\Response(
                 response: 204,

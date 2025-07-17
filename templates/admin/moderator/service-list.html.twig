@@ -1,14 +1,25 @@
 {% extends 'base.html.twig' %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar', 'url': path('moderator_list')}, {'title': 'Holida Ravshanova', 'url': path('moderator_service_list', {'id': id})}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar', 'url': path('moderator_list', { 'moderator_type': moderator.type.value })}, {'title': moderator.fullName, 'url': path('moderator_service_list', {'id': id, 'moderator_type': moderator.type.value })}] } %}
 {% endblock %}
+
+{% set statusColor = {
+    'pending': 'warning',
+    'accepted': 'secondary',
+    'cancelled': 'success',
+    'rejected': 'danger',
+    'in_progress': '[#D67507]',
+    'completed': 'success',
+    'payed': 'info',
+    }
+%}
 
 {% block body %}
 	<div>
 		<div class="mt-8 mb-6 flex items-center justify-between">
 			<h2 class="heading-2">
-				Holida Ravshanova
+				{{ moderator.fullName }}
 			</h2>
 		</div>
 		<div class="my-6 flex items-center justify-between">
@@ -45,43 +56,54 @@
 					</tr>
 				</thead>
 				<tbody>
-					{% for items in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
+					{% for moderation in moderations %}
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular font-bold">T5435872</p>
-									<p class="label-sm-regular !text-muted">12:43, 7,11.2023</p>
+									<p class="label-sm-regular font-bold">{{ moderation.slug }}</p>
+									<p class="label-sm-regular !text-muted">{{ moderation.createdAt|date('H:i d.m.Y') }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular font-bold">Fotoobzor</p>
-									<p class="label-sm-regular font-bold">Videobozor</p>
+									{% for item in moderation.items %}
+										<p class="label-sm-regular font-bold">{{ item.serviceTitle }}</p>
+									{% endfor %}
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">Gentra Oq, 2023</p>
+									<p class="label-sm-regular">{{ moderation.object }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Hikmatilla R.</a>
-									<p class="label-sm-regular !text-muted">99 877 66 55</p>
+									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ moderation.user.fullName }}</a>
+									<p class="label-sm-regular !text-muted">{{ moderation.user.phone }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular !text-[#D67507] flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-[#D67507]"></span>Jarayonda (31 kun)</p>
-									<p class="label-sm-regular !text-success flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full bg-success"></span>Bajarildi (15 kun)</p>
-									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Farrux S.</a>
-									<p class="label-sm-regular !text-muted">Xizmat qimmatlik qildi</p>
+									{% for item in moderation.items %}
+										<p class="label-sm-regular !text-{{ statusColor[item.status] }} flex items-center gap-2">
+											<span class="inline-block w-3 h-3 rounded-full bg-{{ statusColor[item.status] }}"></span>
+											{{ item.statusName }}
+											(31 kun)
+										</p>
+										{% if item.partner %}
+											<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ item.partner.fullName }}</a>
+										{% endif %}
+										{% if item.message %}
+											<p class="label-sm-regular !text-muted">{{ item.message }}</p>
+										{% endif %}
+									{% endfor %}
 								</div>
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">-</p>
-									<p class="label-sm-regular">400 000 so’m</p>
+									{% for item in moderation.items %}
+										<p class="label-sm-regular">{{ item.price ? item.price ~ " so'm" : item.priceOption|default('-') }}</p>
+									{% endfor %}
 								</div>
 							</td>
 						</tr>

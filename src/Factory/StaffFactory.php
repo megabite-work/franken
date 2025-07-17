@@ -32,13 +32,16 @@ final class StaffFactory extends PersistentProxyObjectFactory
 
     protected function defaults(): array
     {
+        $type = self::faker()->randomElement(ModeratorType::cases());
+        $scopes = $type->scopes();
+        
         return [
             'login' => 'moderator',
             'fullName' => self::faker()->firstName().' '.self::faker()->lastName(),
             'password' => 'P@assword25',
             'role' => UserRole::MODERATOR,
-            'types' => [self::faker()->randomElement(ModeratorType::cases())],
-            'scopes' => [self::faker()->randomElement(ModeratorScope::cases())],
+            'types' => [$type],
+            'scopes' => [self::faker()->randomElement($scopes)],
             'lang' => self::faker()->randomElement(UserLanguage::cases()),
             'createdAt' => self::faker()->dateTime(),
             'updatedAt' => self::faker()->dateTime(),
