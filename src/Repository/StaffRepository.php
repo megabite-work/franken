@@ -39,11 +39,11 @@ class StaffRepository extends ServiceEntityRepository implements UserLoaderInter
         $qb = $this->createQueryBuilder('s')
             ->select('s, mh, sr, sri')
             ->leftJoin('s.moderationHistories', 'mh')
-            ->leftJoin('s.serviceRequest', 'sr')
+            ->leftJoin('s.serviceRequests', 'sr')
             ->leftJoin('sr.items', 'sri')
-            ->where('JSONB_CONTAINS(s.types, :moderatorType)')
+            ->andWhere('JSONB_CONTAINS(s.types, :moderatorType) = true')
             ->setParameter('moderatorType', json_encode([$dto->moderatorType], JSON_UNESCAPED_UNICODE))
-            ->orderBy('s.createdAt', $dto->sort ?? 'DESC');
+            ->orderBy('s.id', $dto->sort);
 
         return new Paginator($qb, $dto->page, $dto->perPage);
     }

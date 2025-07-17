@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\Banner;
 
+use App\Doctrine\Paginator\Paginator;
 use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class BannerQueryDto
@@ -12,6 +13,9 @@ final readonly class BannerQueryDto
         #[Assert\Length(max: 255)]
         public ?string $title = null,
         public ?bool $isActive = null,
-    ) {
-    }
+        #[Assert\Positive]
+        public int $page = 1,
+        #[Assert\Positive]
+        public int $perPage = Paginator::ITEMS_PER_PAGE,
+    ) {}
 }

@@ -14,25 +14,9 @@ import apiClient from "@/utils/api";
 import NumericField from "@/apps/admin/components/NumericField";
 import PriceField from "@/apps/admin/components/PriceField";
 import { cn } from "@/lib/utils";
+import { redirectWithParams } from "@/apps/admin/utils/url";
 
 type FormValues = AdditionalServiceCreateType;
-
-const defaultValues: FormValues = {
-  announcement_type: "estate",
-  type: "management",
-  title: {
-    uz: "",
-    ru: "",
-    uzc: "",
-  },
-  description: {
-    uz: "",
-    ru: "",
-    uzc: "",
-  },
-  image: "",
-  price: "",
-};
 
 export const validationSchema: ZodType<FormValues> = z.object({
   type: z.string().min(1),
@@ -48,18 +32,40 @@ export const validationSchema: ZodType<FormValues> = z.object({
     uzc: z.string().optional(),
   }),
   image: z.string().optional(),
-  price: z.string().min(1),
+  price: z.union([z.string().min(1), z.number().min(1)]),
   sort: z.number(),
 });
 
 type Props = {
   url: {
     submit: string;
+    list: string;
   };
+  service?: any;
+  announcement_type?: string;
 };
 
-const Form = ({ url }: Props) => {
+const Form = ({ url, service, announcement_type = "estate" }: Props) => {
+  console.log({ service, url });
   const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const defaultValues: FormValues = {
+    announcement_type: service?.announcementType || announcement_type,
+    type: service?.type || "management",
+    title: {
+      uz: service?.title?.uz || "",
+      ru: service?.title?.ru || "",
+      uzc: service?.title?.uzc || "",
+    },
+    description: {
+      uz: service?.description?.uz || "",
+      ru: service?.description?.ru || "",
+      uzc: service?.description?.uzc || "",
+    },
+    image: service?.image || "",
+    price: service?.price || "",
+    sort: service?.sort,
+  };
 
   const { control, handleSubmit, ...form } = useForm<FormValues>({
     defaultValues,
@@ -84,20 +90,23 @@ const Form = ({ url }: Props) => {
       price: `${data.price}`,
     };
 
-    apiClient
-      .post(url.submit, body)
-      .then((res) => {
-        console.log(res);
+    apiClient({
+      url: url.submit,
+      method: Boolean(service?.id) ? "PATCH" : "POST",
+      data: body,
+    })
+      .then(() => {
+        window.location.href = url.list;
       })
-      .catch((err) => {
-        console.log(err);
-      })
+      .catch(() => {})
       .finally(() => {
         setIsLoading(false);
       });
   };
 
-  console.log({ errors: form.formState.errors });
+  const onCancel = () => {
+    window.history.back();
+  };
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -191,7 +200,12 @@ const Form = ({ url }: Props) => {
         <Button type="submit" className="w-max" disabled={isLoading}>
           {isLoading ? "Yuklanmoqda..." : "Tasdiqlash"}
         </Button>
-        <Button type="button" className="w-max" variant="secondary">
+        <Button
+          type="button"
+          className="w-max"
+          variant="secondary"
+          onClick={onCancel}
+        >
           Bekor qilish
         </Button>
       </div>

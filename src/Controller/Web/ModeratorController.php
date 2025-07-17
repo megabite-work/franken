@@ -2,32 +2,83 @@
 
 namespace App\Controller\Web;
 
+use App\Action\Staff\GetAllModerationsAction;
+use App\Action\Staff\GetAllModeratorsAction;
+use App\Action\Staff\GetStaffByIdAction;
+use App\Dto\Staff\ModerationsQueryDto;
+use App\Dto\Staff\StaffQueryDto;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route(path: '/moderators', name: 'moderator_')]
 class ModeratorController extends AbstractController
 {
     #[Route('', name: 'list', methods: ['GET'])]
-    public function list(): Response
+    public function list(#[MapQueryString] StaffQueryDto $dto, GetAllModeratorsAction $action): Response
     {
-        return $this->render('admin/moderator/list.html.twig');
+        $list = $action($dto);
+        $moderators = $list->data;
+        $count = 0;
+        $acceptedCount = 0;
+        $rejectedCount = 0;
+        $avgModerationTime = 0;
+        $moderatorsCount = count($moderators);
+
+        foreach ($moderators as $moderator) {
+            $count += $moderator->count;
+            $acceptedCount += $moderator->acceptedCount;
+            $rejectedCount += $moderator->rejectedCount;
+            $avgModerationTime += $moderator->avgModerationTime;
+        }
+
+        if ($moderatorsCount > 0) {
+            $avgModerationTime = round($avgModerationTime / $moderatorsCount);
+        }
+
+        return $this->render('admin/moderator/list.html.twig', [
+            'moderators' => $list->data,
+            'pagination' => $list->pagination,
+            'count' => $count,
+            'acceptedCount' => $acceptedCount,
+            'rejectedCount' => $rejectedCount,
+            'avgModerationTime' => $avgModerationTime,
+            'moderatorsCount' => $moderatorsCount
+        ]);
     }
 
-    #[Route('/{id}/ad-posting', name: 'ad_posting_list', methods: ['GET'])]
-    public function adPostingList(int $id): Response
-    {
+    #[Route('/{id<\d+>}/ad-posting', name: 'ad_posting_list', methods: ['GET'])]
+    public function adPostingList(
+        #[MapQueryString] ModerationsQueryDto $dto,
+        int $id,
+        GetAllModerationsAction $action,
+        GetStaffByIdAction $getStaffByIdAction
+    ): Response {
+        $list = $action($id, $dto);
+
         return $this->render('admin/moderator/ad-posting-list.html.twig', [
             'id' => $id,
+            'moderator' => $getStaffByIdAction($id),
+            'moderations' => $list->data,
+            'pagination' => $list->pagination,
         ]);
     }
 
     #[Route('/{id}/services', name: 'service_list', methods: ['GET'])]
-    public function serviceList(int $id): Response
-    {
+    public function serviceList(
+        #[MapQueryString] ModerationsQueryDto $dto,
+        int $id,
+        GetAllModerationsAction $action,
+        GetStaffByIdAction $getStaffByIdAction
+    ): Response {
+        $list = $action($id, $dto);
+
         return $this->render('admin/moderator/service-list.html.twig', [
             'id' => $id,
+            'moderator' => $getStaffByIdAction($id),
+            'moderations' => $list->data,
+            'pagination' => $list->pagination,
         ]);
     }
 

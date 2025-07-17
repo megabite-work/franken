@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Enum;
 
+use App\Enum\ModeratorScope;
+
 enum ModeratorType: string
 {
     case ANNOUNCEMENT = 'announcement';
@@ -29,5 +31,13 @@ enum ModeratorType: string
             'value' => $this->value,
             'label' => $this->label(),
         ];
+    }
+
+    public function scopes(): array
+    {
+        return match ($this) {
+            self::ANNOUNCEMENT => [ModeratorScope::ESTATE_SALE, ModeratorScope::ESTATE_RENT, ModeratorScope::CAR_SALE, ModeratorScope::CAR_RENT],
+            self::SERVICE => [ModeratorScope::ESTATE_SERVICE, ModeratorScope::CAR_SERVICE],
+        };
     }
 }

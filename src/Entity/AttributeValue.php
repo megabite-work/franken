@@ -20,6 +20,7 @@ class AttributeValue
     private ?array $title = null;
 
     #[ORM\ManyToOne(targetEntity: Attribute::class, inversedBy: 'attributeValues')]
+    #[ORM\JoinColumn(onDelete: 'CASCADE')]
     private ?Attribute $attribute = null;
 
     public function getId(): ?int

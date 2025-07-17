@@ -6,11 +6,11 @@ namespace App\Controller\Admin;
 
 use App\Action\Attribute\CreateManyAttributesAction;
 use App\Action\Attribute\DeleteAttributeAction;
-use App\Action\Attribute\GetAllAttributesAction;
+use App\Action\Attribute\GetAllAttributesForAdminAction;
 use App\Action\Attribute\GetAttributeByIdAction;
 use App\Action\Attribute\UpdateAttributeAction;
 use App\Controller\AbstractController;
-use App\Dto\Attribute\AttributeCategoryDealTypeDto;
+use App\Dto\Attribute\AttributeCategoryDealTypeForAdminDashboardDto;
 use App\Dto\Attribute\AttributeDto;
 use App\Dto\Attribute\AttributeQueryDto;
 use App\Dto\Attribute\AttributeRequestDto;
@@ -42,7 +42,7 @@ class AttributeController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: AttributeCategoryDealTypeDto::class),
+                                ref: new Model(type: AttributeCategoryDealTypeForAdminDashboardDto::class),
                             )
                         ),
                     ]
@@ -57,7 +57,7 @@ class AttributeController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] AttributeQueryDto $dto, GetAllAttributesAction $action): JsonResponse
+    public function list(#[MapQueryString] AttributeQueryDto $dto, GetAllAttributesForAdminAction $action): JsonResponse
     {
         return $this->indexResponse($action($dto));
     }

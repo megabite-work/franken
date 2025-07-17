@@ -11,8 +11,30 @@ export type AdditionalServiceCreateType = {
     uzc?: string;
   };
   image?: string;
-  price: string;
+  price: string | number;
   type: string;
   sort?: number;
   is_active?: boolean;
+};
+
+export type AdditionalServiceType = {
+  id: number;
+  announcementType: string;
+  title: {
+    uz: string;
+    ru?: string;
+    uzc?: string;
+  };
+  image: string;
+  description: {
+    uz: string;
+    ru?: string;
+    uzc?: string;
+  };
+  price: number;
+  priceOption: string | null;
+  type: string;
+  typeName: string;
+  sort: number;
+  isActive: boolean;
 };

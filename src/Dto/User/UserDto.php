@@ -21,6 +21,8 @@ final readonly class UserDto
         public ?string $firstName,
         #[OA\Property(type: 'string', example: 'lastName')]
         public ?string $lastName,
+        #[OA\Property(type: 'string', example: 'fullName')]
+        public ?string $fullName,
         #[OA\Property(type: 'string', example: '+998901234567')]
         public ?string $phone,
         #[OA\Property(type: 'float', example: 10000)]
@@ -46,6 +48,7 @@ final readonly class UserDto
                 id: $entity->getId(),
                 firstName: $entity->getFirstName(),
                 lastName: $entity->getLastName(),
+                fullName: $entity->getFullName(),
                 phone: $entity->getPhone(),
                 balance: $entity->getBalance(),
                 lang: $entity->getLang(),
@@ -65,6 +68,7 @@ final readonly class UserDto
                 id: $entity->getId(),
                 firstName: $entity->getFirstName(),
                 lastName: $entity->getLastName(),
+                fullName: $entity->getFullName(),
                 phone: $entity->getPhone(),
                 balance: $entity->getBalance(),
                 role: $entity->getRole(),
@@ -84,6 +88,7 @@ final readonly class UserDto
                 id: $entity->getId(),
                 firstName: $entity->getFirstName(),
                 lastName: $entity->getLastName(),
+                fullName: $entity->getFullName(),
                 phone: $entity->getPhone(),
                 balance: null,
                 role: null,

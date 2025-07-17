@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Switch as SwitchPrimitive } from "@/components/ui/switch";
 
 type Props = {
@@ -6,9 +6,7 @@ type Props = {
 };
 
 const Switch = ({ checked }: Props) => {
-  const [isChecked, setIsChecked] = useState(checked);
-
-  return <SwitchPrimitive checked={isChecked} onCheckedChange={setIsChecked} />;
+  return <SwitchPrimitive checked={checked} />;
 };
 
 export default Switch;

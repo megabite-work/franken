@@ -101,6 +101,20 @@ class ServiceRequestItem
         return $this->status;
     }
 
+    public function getStatusName(): string
+    {
+        return match($this->status) {
+            self::STATUS_ACCEPTED => 'Qabul qilindi',
+            self::STATUS_CANCELLED => 'Bekor qilindi',
+            self::STATUS_REJECTED => 'Rad etildi',
+            self::STATUS_IN_PROGRESS => 'Jarayonda',
+            self::STATUS_COMPLETED => 'Bajarildi',
+            self::STATUS_PAYED => "To'landi",
+            default => "Kutilmoqda"
+            
+        };
+    }
+
     public function setStatus(string $status): self
     {
         $this->status = $status;

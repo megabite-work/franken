@@ -13,17 +13,17 @@ final class GetAllTariffsAction
 {
     public function __construct(
         private TariffRepository $repo,
-    ) {
-    }
+    ) {}
 
     public function __invoke(TariffQueryDto $dto): ListResponse
     {
-        $data = $this->repo->findAllByQuery($dto);
+        $paginator = $this->repo->findAllByQuery($dto);
+        $data = $paginator->getData();
 
         \array_walk_recursive($data, function (&$entity) {
             $entity = TariffDto::fromEntity($entity);
         });
 
-        return new ListResponse($data);
+        return new ListResponse($data, $paginator->getPagination());
     }
 }

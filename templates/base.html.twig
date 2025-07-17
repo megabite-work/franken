@@ -59,13 +59,13 @@
 			{
 				label: "Qo'shimcha xizmatlar",
 				icon: 'money-paper',
-				route: path('additional_service_list'),
+				route: path('additional_service_list', { 'announcement_type': 'estate' }),
 				active: currentRoute starts with 'additional_service_',
 			},
 			{
 				label: "Tariflar",
 				icon: 'wallet',
-				route: path('tariff_list'),
+				route: path('tariff_list', { 'types[]': 'base' }),
 				active: currentRoute starts with 'tariff_',
 			},
 			{
@@ -77,7 +77,7 @@
 			{
 				label: "Moderatorlar",
 				icon: 'user-check',
-				route: path('moderator_list'),
+				route: path('moderator_list', { 'moderator_type': 'announcement' }),
 				active: currentRoute starts with 'moderator_',
 			},
 			{

@@ -19,6 +19,8 @@ final readonly class ServiceRequestItemDto
         public ?array $serviceTitle,
         #[OA\Property(type: 'string', enum: ServiceRequestItem::STATUSES, example: ServiceRequestItem::STATUS_IN_PROGRESS)]
         public ?string $status,
+        #[OA\Property(type: 'string', example: 'Jarayonda')]
+        public ?string $statusName,
         #[OA\Property(type: 'string', example: 'Xizmat qimmatlik qildi', nullable: true)]
         public ?string $message,
         #[OA\Property(type: 'float', example: 10000, nullable: true)]
@@ -52,6 +54,7 @@ final readonly class ServiceRequestItemDto
                 id: $entity->getId(),
                 serviceTitle: $entity->getServiceTitle(),
                 status: $entity->getStatus(),
+                statusName: $entity->getStatusName(),
                 message: $entity->getMessage(),
                 price: $entity->getPrice(),
                 commision: $entity->getCommission(),

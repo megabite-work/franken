@@ -1,9 +1,8 @@
 {% extends 'base.html.twig' %}
-{% set activeTab = app.request.query.get('tabIndex')|default('real-estate') %}
-{% set sort = app.request.query.get('sort')|default(null) %}
+{% set announcement_type = app.request.query.get('announcement_type')|default('estate') %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_service_list')}, {'title': 'Yangi xizmat qo’shish', 'url': path('additional_service_create')}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_service_list', { 'announcement_type': announcement_type })}, {'title': 'Yangi xizmat qo’shish'}] } %}
 {% endblock %}
 
 {% block body %}
@@ -13,10 +12,6 @@
 				Yangi xizmat qo’shish
 			</h2>
 		</div>
-        <div {{ react_component('apps/admin/features/additional-service/components/Form', {
-            url: {
-                submit: '/web/admin/services'
-            }
-        }) }}></div>
+		<div {{ react_component('apps/admin/features/additional-service/components/Form', { url: { submit: '/web/admin/services', list: path('additional_service_list', { 'announcement_type': announcement_type }) }, 'announcement_type': announcement_type }) }}></div>
 	</div>
 {% endblock %}

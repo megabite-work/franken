@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Entity\ModerationHistory;
 use App\Enum\ModeratorScope;
 use App\Enum\ModeratorType;
 use App\Repository\StaffRepository;
@@ -27,7 +28,7 @@ class Staff extends AbstractUser
     #[ORM\Column(type: 'json_unicode', options: ['jsonb' => true], nullable: true)]
     private ?array $scopes = null;
 
-    #[ORM\OneToMany(targetEntity: Announcement::class, mappedBy: 'moderator')]
+    #[ORM\OneToMany(targetEntity: ModerationHistory::class, mappedBy: 'moderator')]
     private Collection $moderationHistories;
 
     #[ORM\OneToMany(targetEntity: ServiceRequest::class, mappedBy: 'moderator')]

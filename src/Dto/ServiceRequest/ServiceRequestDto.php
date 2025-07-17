@@ -25,8 +25,9 @@ final readonly class ServiceRequestDto
         public ?object $moderator,
         #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: ServiceRequestItemDto::class)))]
         public ?array $items,
-    ) {
-    }
+        #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
+        public ?\DateTimeInterface $createdAt,
+    ) {}
 
     public static function fromEntity(?ServiceRequest $entity): ?static
     {
@@ -35,9 +36,10 @@ final readonly class ServiceRequestDto
                 id: $entity->getId(),
                 slug: $entity->getSlug(),
                 object: $entity->getObject(),
-                user: UserDto::fromEntity($entity->getUser()),
+                user: UserDto::forShowContact($entity->getUser()),
                 moderator: StaffDto::forAnnouncement($entity->getModerator()),
-                items: ServiceRequestItemDto::fromCollection($entity->getItems())
+                items: ServiceRequestItemDto::fromCollection($entity->getItems()),
+                createdAt: $entity->getCreatedAt(),
             )
             : null;
     }

@@ -1,14 +1,14 @@
 {% extends 'base.html.twig' %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar', 'url': path('moderator_list')}, {'title': 'Nozima Hamidova', 'url': path('moderator_ad_posting_list', {'id': id})}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar', 'url': path('moderator_list', { 'moderator_type': moderator.type.value })}, {'title': moderator.fullName, 'url': path('moderator_ad_posting_list', {'id': id, 'moderator_type': moderator.type.value })}] } %}
 {% endblock %}
 
 {% block body %}
 	<div>
 		<div class="mt-8 mb-6 flex items-center justify-between">
 			<h2 class="heading-2">
-				Nozima Hamidova
+				{{ moderator.fullName }}
 			</h2>
 		</div>
 		<div class="my-6 flex items-center justify-between">
@@ -42,7 +42,7 @@
 					<tr class="border-b border-input last:border-transparent bg-accent">
 						<td class="py-6 px-3 pl-6">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular">3 ta</p>
+								<p class="label-sm-regular">{{ moderators|length }} ta</p>
 							</div>
 						</td>
 						<td class="py-6 px-3">
@@ -61,26 +61,26 @@
 							</div>
 						</td>
 					</tr>
-					{% for items in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
+					{% for moderation in moderations %}
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
 								<div class="flex flex-col gap-2">
-									<a href="{{ path('moderator_ad_posting_detail', {'id': id, 'announcementId': items}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">KMS3444123</a>
+									<a href="{{ path('moderator_ad_posting_detail', {'id': id, 'announcementId': moderation.id}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ moderation.slug }}</a>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">12:33, 12.05.2024</p>
+									<p class="label-sm-regular">{{ moderation.sendModerationAt|date('H:i d.m.Y') }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">14:33, 12.05.2024</p>
+									<p class="label-sm-regular">{{ moderation.acceptedAt ? moderation.acceptedAt|date('H:i d.m.Y') : '-' }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex flex-col gap-2">
-									<div {{ react_component('apps/admin/components/StatusBadge', {'status': 'active'}) }} class="min-h-6"></div>
+									<div {{ react_component('apps/admin/components/StatusBadge', {'status': moderation.status}) }} class="min-h-6"></div>
 								</div>
 							</td>
 						</tr>

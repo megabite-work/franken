@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\Attribute;
 
+use App\Doctrine\Paginator\Paginator;
 use App\Entity\AttributeCategoryDealType;
 use App\Entity\Category;
 use App\Enum\DealType;
@@ -24,6 +25,9 @@ final readonly class AttributeQueryDto
         public ?string $viewType = null,
         #[Assert\Type(type: ['bool', 'null'])]
         public ?bool $isActive = null,
-    ) {
-    }
+        #[Assert\Positive]
+        public int $page = 1,
+        #[Assert\Positive]
+        public int $perPage = Paginator::ITEMS_PER_PAGE,
+    ) {}
 }

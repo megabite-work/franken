@@ -7,6 +7,7 @@ namespace App\Action\Staff;
 use App\Dto\Announcement\AnnouncementDto;
 use App\Dto\Partner\PartnerServiceRequestItemDto;
 use App\Dto\Response\ListResponse;
+use App\Dto\ServiceRequest\ServiceRequestDto;
 use App\Dto\Staff\ModerationsQueryDto;
 use App\Entity\Announcement;
 use App\Entity\ServiceRequest;
@@ -17,16 +18,13 @@ final class GetAllModerationsAction
 {
     public function __construct(
         private EntityManagerInterface $em,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $id, ModerationsQueryDto $dto): ListResponse
     {
-        if (ModeratorType::ANNOUNCEMENT === ModeratorType::from($dto->moderatorType)) {
-            $class = Announcement::class;
-        } else {
-            $class = ServiceRequest::class;
-        }
+        $class = ModeratorType::ANNOUNCEMENT === ModeratorType::from($dto->moderatorType)
+            ? Announcement::class
+            : ServiceRequest::class;
 
         $paginator = $this->em->getRepository($class)->findAllByModerator($id, $dto);
         $data = $paginator->getData();
@@ -34,7 +32,7 @@ final class GetAllModerationsAction
         \array_walk_recursive($data, function (&$entity) use ($class) {
             $entity = Announcement::class === $class
                 ? AnnouncementDto::forModerator($entity)
-                : PartnerServiceRequestItemDto::fromEntity($entity);
+                : ServiceRequestDto::fromEntity($entity);
         });
 
         return new ListResponse($data, $paginator->getPagination());

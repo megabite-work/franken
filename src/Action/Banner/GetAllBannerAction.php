@@ -13,17 +13,17 @@ final class GetAllBannerAction
 {
     public function __construct(
         private BannerRepository $repo,
-    ) {
-    }
+    ) {}
 
     public function __invoke(BannerQueryDto $dto): ListResponse
     {
-        $data = $this->repo->findAllByQuery($dto);
+        $paginator = $this->repo->findAllByQuery($dto);
+        $data = $paginator->getData();
 
         \array_walk_recursive($data, function (&$entity) {
             $entity = BannerDto::fromEntity($entity);
         });
 
-        return new ListResponse($data);
+        return new ListResponse($data, $paginator->getPagination());
     }
 }
