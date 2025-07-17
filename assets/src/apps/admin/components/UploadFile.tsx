@@ -22,6 +22,7 @@ const UploadFile = ({
   initialUploadedFile,
   onUploadedFileChange,
 }: Props) => {
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [showCropper, setShowCropper] = useState<boolean>(false);
   const [imageSrc, setImageSrc] = useState<string | null>(null);
@@ -40,7 +41,7 @@ const UploadFile = ({
     initialUploadedFile || null
   );
 
-  const uploadFile = async (fileBlob: Blob) => {
+  const uploadFile = (fileBlob: Blob) => {
     if (!uploadUrl) return;
 
     const formData = new FormData();
@@ -49,21 +50,24 @@ const UploadFile = ({
       new File([fileBlob], "image.png", { type: "image/png" })
     );
 
-    try {
-      const res = await apiClient.post<{ data: string[] }>(
-        uploadUrl,
-        formData,
-        {
-          headers: { "Content-Type": "multipart/form-data" },
-        }
-      );
-      const { data } = res.data;
-      const file = data[0];
-      onUploadedFileChange?.(file);
-      setUploadedFile(file);
-    } catch (err) {
-      console.error("Upload error:", err);
-    }
+    setIsLoading(true);
+
+    apiClient
+      .post<{ data: string[] }>(uploadUrl, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      })
+      .then((res) => {
+        const { data } = res.data;
+        const file = data[0];
+        onUploadedFileChange?.(file);
+        setUploadedFile(file);
+        setIsModalOpen(false);
+        setCroppedImage(null);
+      })
+      .catch(() => {})
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   const onCropComplete = (
@@ -108,11 +112,7 @@ const UploadFile = ({
   };
 
   const onComplete = (blob: Blob) => {
-    uploadFile(blob)
-      .then(() => {
-        setIsModalOpen(false);
-      })
-      .catch(() => {});
+    uploadFile(blob);
   };
 
   const onCancel = () => {
@@ -173,8 +173,9 @@ const UploadFile = ({
                             onComplete(croppedBlob);
                           }
                         }}
+                        disabled={isLoading}
                       >
-                        Tasdiqlash
+                        {isLoading ? "Yuklanmoqda..." : "Tasdiqlash"}
                       </Button>
                     </div>
                     <div className="flex-1">
@@ -255,9 +256,9 @@ const UploadFile = ({
             onFileChange={(e) => {
               const file = e.target.files?.[0];
 
-              if (file) {
-                onFileChange(e);
-              }
+              // if (file) {
+              // }
+              onFileChange(e);
 
               e.target.value = "";
             }}

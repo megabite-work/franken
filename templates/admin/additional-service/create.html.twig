@@ -13,6 +13,10 @@
 				Yangi xizmat qo’shish
 			</h2>
 		</div>
-        <div {{ react_component('apps/admin/features/additional-service/components/Form') }}></div>
+        <div {{ react_component('apps/admin/features/additional-service/components/Form', {
+            url: {
+                submit: '/web/admin/services'
+            }
+        }) }}></div>
 	</div>
 {% endblock %}

@@ -1,5 +1,5 @@
 export type AdditionalServiceCreateType = {
-  announcement_type: "estate";
+  announcement_type: string;
   title: {
     uz: string;
     ru?: string;
@@ -10,9 +10,9 @@ export type AdditionalServiceCreateType = {
     ru?: string;
     uzc?: string;
   };
-  image: string;
+  image?: string;
   price: string;
-  type: "management";
+  type: string;
   sort?: number;
   is_active?: boolean;
 };

@@ -1,4 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { z, ZodType } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+
 import RichTextEditor from "@/apps/admin/components/RichTextEditor";
 import UploadFile from "@/apps/admin/components/UploadFile";
 import { PROPERTY_TYPES, SERVICE_TYPES } from "@/apps/admin/constants/options";
@@ -6,13 +10,16 @@ import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select";
 import { AdditionalServiceCreateType } from "../types/additional-service.types";
-import { Controller, useForm } from "react-hook-form";
 import apiClient from "@/utils/api";
+import NumericField from "@/apps/admin/components/NumericField";
+import PriceField from "@/apps/admin/components/PriceField";
+import { cn } from "@/lib/utils";
 
 type FormValues = AdditionalServiceCreateType;
 
 const defaultValues: FormValues = {
   announcement_type: "estate",
+  type: "management",
   title: {
     uz: "",
     ru: "",
@@ -25,29 +32,72 @@ const defaultValues: FormValues = {
   },
   image: "",
   price: "",
-  type: "management",
-  is_active: false,
 };
+
+export const validationSchema: ZodType<FormValues> = z.object({
+  type: z.string().min(1),
+  announcement_type: z.string().min(1),
+  title: z.object({
+    uz: z.string().min(1),
+    ru: z.string().optional(),
+    uzc: z.string().optional(),
+  }),
+  description: z.object({
+    uz: z.string().min(1),
+    ru: z.string().optional(),
+    uzc: z.string().optional(),
+  }),
+  image: z.string().optional(),
+  price: z.string().min(1),
+  sort: z.number(),
+});
 
 type Props = {
-  submitUrl: string;
+  url: {
+    submit: string;
+  };
 };
 
-const Form = ({ submitUrl }: Props) => {
-  const { control, handleSubmit, watch } = useForm<FormValues>({
+const Form = ({ url }: Props) => {
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const { control, handleSubmit, ...form } = useForm<FormValues>({
     defaultValues,
+    resolver: zodResolver(validationSchema),
   });
 
   const onSubmit = (data: FormValues) => {
+    setIsLoading(true);
+
+    const body: FormValues = {
+      ...data,
+      title: {
+        uz: data.title.uz,
+        ru: data.title.uz,
+        uzc: data.title.uz,
+      },
+      description: {
+        uz: data.description.uz,
+        ru: data.description.uz,
+        uzc: data.description.uz,
+      },
+      price: `${data.price}`,
+    };
+
     apiClient
-      .post(submitUrl, data)
+      .post(url.submit, body)
       .then((res) => {
         console.log(res);
       })
       .catch((err) => {
         console.log(err);
+      })
+      .finally(() => {
+        setIsLoading(false);
       });
   };
+
+  console.log({ errors: form.formState.errors });
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -82,30 +132,64 @@ const Form = ({ submitUrl }: Props) => {
           render={({ field }) => <Input placeholder="Xizmat nomi" {...field} />}
         />
         <Controller
+          name="price"
+          control={control}
+          render={({ field: { onChange, ...field } }) => (
+            <PriceField
+              placeholder="Narxi"
+              {...field}
+              onValueChange={(value) => onChange(value.value)}
+            />
+          )}
+        />
+        <Controller
           name="sort"
           control={control}
-          render={({ field }) => (
-            <Input placeholder="Joylashuv tartibi" {...field} />
+          render={({ field: { onChange, ...field } }) => (
+            <NumericField
+              placeholder="Joylashuv tartibi"
+              {...field}
+              onValueChange={(value) => onChange(value.floatValue)}
+            />
           )}
         />
       </div>
       <h3 className="heading-3 mb-4 mt-8">Xizmat rasmi</h3>
+      <div>
+        <Controller
+          name="image"
+          control={control}
+          render={({ field }) => (
+            <UploadFile
+              initialUploadedFile={field.value}
+              uploadUrl="/web/admin/files"
+              onUploadedFileChange={field.onChange}
+            />
+          )}
+        />
+        <p className="text-sm text-red-500">
+          {form.formState.errors.image?.message}
+        </p>
+      </div>
+      <h3 className="heading-3 mb-4 mt-8">Xizmat tavsifi</h3>
       <Controller
-        name="image"
+        name="description.uz"
         control={control}
         render={({ field }) => (
-          <UploadFile
-            initialUploadedFile={field.value}
-            uploadUrl="/web/admin/files"
-            onUploadedFileChange={field.onChange}
+          <RichTextEditor
+            {...field}
+            classes={{
+              container: cn({
+                "border-[2px] border-primary ring-[4px] ring-primary/30":
+                  !!form.formState.errors.description?.uz,
+              }),
+            }}
           />
         )}
       />
-      <h3 className="heading-3 mb-4 mt-8">Xizmat tavsifi</h3>
-      <RichTextEditor />
       <div className="flex gap-4 mt-8">
-        <Button type="submit" className="w-max">
-          Tasdiqlash
+        <Button type="submit" className="w-max" disabled={isLoading}>
+          {isLoading ? "Yuklanmoqda..." : "Tasdiqlash"}
         </Button>
         <Button type="button" className="w-max" variant="secondary">
           Bekor qilish
