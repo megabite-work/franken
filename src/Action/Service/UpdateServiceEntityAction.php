@@ -7,6 +7,7 @@ namespace App\Action\Service;
 use App\Dto\Service\ServiceRequestDto;
 use App\Entity\File;
 use App\Entity\Service;
+use App\Enum\AnnouncementType;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class UpdateServiceEntityAction
@@ -21,6 +22,7 @@ final class UpdateServiceEntityAction
         $service = $this->em->find(Service::class, $id);
 
         $service
+            ->setAnnouncementType(AnnouncementType::from($dto->announcementType))
             ->setTitle($dto->title)
             ->setImage($dto->image)
             ->setDescription($dto->description)

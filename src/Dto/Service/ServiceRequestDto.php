@@ -15,9 +15,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 final readonly class ServiceRequestDto
 {
     public function __construct(
-        #[Groups(['create'])]
-        #[Assert\NotBlank(groups: ['create'])]
-        #[Assert\Choice(callback: [AnnouncementType::class, 'values'])]
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\Choice(callback: [AnnouncementType::class, 'values'], groups: ['create', 'update'])]
         #[OA\Property(type: 'string', enum: AnnouncementType::class)]
         public ?string $announcementType,
         #[Groups(['create', 'update'])]
