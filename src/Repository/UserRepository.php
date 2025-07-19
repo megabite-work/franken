@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Doctrine\Paginator\Paginator;
 use App\Dto\User\UserQueryDto;
 use App\Entity\User;
+use App\Service\PhoneNumberSanitizer;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface;
@@ -28,7 +29,7 @@ class UserRepository extends ServiceEntityRepository implements UserLoaderInterf
                 FROM App\Entity\User u 
                 WHERE u.phone = :identifier'
             )
-            ->setParameter('identifier', $identifier)
+            ->setParameter('identifier', PhoneNumberSanitizer::sanitize($identifier))
             ->getOneOrNullResult();
     }
 
