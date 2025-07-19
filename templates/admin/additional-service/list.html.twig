@@ -1,6 +1,5 @@
 {% extends 'base.html.twig' %}
-{% set activeTab = app.request.query.get('tabIndex')|default('real-estate') %}
-{% set sort = app.request.query.get('sort')|default(null) %}
+{% set activeTab = app.request.query.get('announcement_type')|default('estate') %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Qo’shimcha xizmatlar', 'url': path('additional_service_list', { 'announcement_type': 'estate' })}] } %}
@@ -12,9 +11,9 @@
 			<h2 class="heading-2">
 				Qo’shimcha xizmatlar
 			</h2>
-			<div {{ react_component('apps/admin/components/LinkButton', {'href': path('additional_service_create'), 'label': 'Yangi xizmat qo’shish'}) }} class="min-h-10"></div>
+			<div {{ react_component('apps/admin/components/LinkButton', {'href': path('additional_service_create', { 'announcement_type': activeTab } ), 'label' : 'Yangi xizmat qo’shish' }) }} class="min-h-10"></div>
 		</div>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ko’chmas mulkka oid', 'url': path('additional_service_list', { 'announcement_type': 'estate' }), 'active': activeTab == 'real-estate'}, {'title': 'Transport vositalariga oid', 'url': path('additional_service_list', { 'announcement_type': 'car', 'tabIndex': 'transport' }), 'active': activeTab == 'transport'}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ko’chmas mulkka oid', 'url': path('additional_service_list', { 'announcement_type': 'estate' }), 'active': activeTab == 'estate'}, {'title': 'Transport vositalariga oid', 'url': path('additional_service_list', { 'announcement_type': 'car' }), 'active': activeTab == 'car'}] } %}
 		<div class="mt-6">
 			<table class="w-full">
 				<thead class="bg-dark text-white text-left">
@@ -37,8 +36,7 @@
 						<th class="heading-5 py-3 px-3">
 							<p>Narx</p>
 						</th>
-						<th class="heading-5 py-3 px-3 pr-6 rounded-r">
-						</th>
+						<th class="heading-5 py-3 px-3 pr-6 rounded-r"></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -78,8 +76,8 @@
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-6 min-w-[152px] min-h-8">
-									<div {{ react_component('apps/admin/components/Switch', {'checked': service.isActive}) }} class="h-6 w-10"></div>
-									<div {{ react_component('apps/admin/components/LinkButton', {'href': path('additional_service_edit', { id: service.id }), 'size': 'icon-sm', 'variant': 'secondary', 'icon': {'name': 'pencil', 'className': 'text-primary'}}) }}></div>
+									<div {{ react_component('apps/admin/components/Switch', {'checked': service.isActive} ) }} class="h-6 w-10"></div>
+									<div {{ react_component('apps/admin/components/LinkButton', {'href': path('additional_service_edit', { id: service.id, announcement_type: activeTab } ), 'size' : 'icon-sm' , 'variant' : 'secondary' , 'icon' : {'name' : 'pencil' , 'className' : 'text-primary' }}) }}></div>
 									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
 								</div>
 							</td>
