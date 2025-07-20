@@ -13,6 +13,7 @@ use App\Dto\Attribute\AttributeQueryDto;
 use App\Dto\Response\ErrorResponse;
 use App\Entity\Attribute;
 use Nelmio\ApiDocBundle\Attribute\Model;
+use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
@@ -20,6 +21,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 #[Route(path: '/attributes', format: 'json')]
 #[OA\Tag(name: 'Attribute')]
+#[Security(name: null)]
 class AttributeController extends AbstractController
 {
     #[Route(path: '', methods: ['GET'])]
