@@ -17,8 +17,7 @@ final class UpsertRealEstateAction
         private RealEstateRepository $repo,
         private EntityManagerInterface $em,
         private LocationRepository $locationRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(array $items, User $user): array
     {
@@ -39,6 +38,7 @@ final class UpsertRealEstateAction
                         'street' => $item['address'],
                     ];
                     $realEstate = (new RealEstate())
+                        ->setCategoryId($item['categoryId'])
                         ->setTitle($item['obj_name'])
                         ->setCadastreCode($item['obj_code'])
                         ->setAddress($address)

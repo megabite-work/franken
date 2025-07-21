@@ -32,10 +32,10 @@ class AnnouncementRepository extends ServiceEntityRepository
     {
         $qb = $this->getEntityManager()->createQueryBuilder();
 
-        if ($dto->type && $dto->type === AnnouncementType::ESTATE->value) {
-            $qb->from(RealEstateAnnouncement::class, 'a');
-        } elseif ($dto->type && $dto->type === AnnouncementType::CAR->value) {
+        if ($dto->type && $dto->type === AnnouncementType::CAR->value) {
             $qb->from(UserCarAnnouncement::class, 'a');
+        } else {
+            $qb->from(RealEstateAnnouncement::class, 'a');
         }
 
         $qb->select('a', 'c', 'u', 'f', 'ac', 'h')

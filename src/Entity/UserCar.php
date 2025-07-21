@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Entity\Category;
 use App\Repository\UserCarRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
@@ -76,6 +77,9 @@ class UserCar
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'userCars')]
     private ?User $user = null;
+
+    #[ORM\Column(nullable: false)]
+    protected ?int $categoryId = null;
 
     public function getId(): ?int
     {
@@ -234,6 +238,18 @@ class UserCar
     public function setDivision(?string $division): self
     {
         $this->division = $division;
+
+        return $this;
+    }
+
+    public function getCategoryId(): ?int
+    {
+        return $this->categoryId;
+    }
+
+    public function setCategoryId(?int $categoryId): self
+    {
+        $this->categoryId = $categoryId;
 
         return $this;
     }

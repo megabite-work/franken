@@ -15,8 +15,7 @@ final class UpsertUserCarAction
     public function __construct(
         private UserCarRepository $repo,
         private EntityManagerInterface $em,
-    ) {
-    }
+    ) {}
 
     public function __invoke(array $items, User $user): array
     {
@@ -30,6 +29,7 @@ final class UpsertUserCarAction
                     $userCar->setUpdatedAt(new \DateTime());
                 } else {
                     $userCar = (new UserCar())
+                        ->setCategoryId($item['categoryId'])
                         ->setModel($item['MODEL'])
                         ->setColor($item['COLOR'])
                         ->setManufacturingYear($item['YEAR'])

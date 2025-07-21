@@ -12,6 +12,8 @@ final readonly class UserCarDto
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
         public ?int $id,
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $categoryId,
         #[OA\Property(type: 'string', example: 'Cobalt')]
         public ?string $model,
         #[OA\Property(type: 'string', example: 'Oq')]
@@ -36,14 +38,14 @@ final readonly class UserCarDto
         public ?string $owner,
         #[OA\Property(type: 'string', example: 'Toshkent shahar Yunusobod tumani Yunusobod ko\'chasi 45 uy')]
         public ?string $ownerAddress,
-    ) {
-    }
+    ) {}
 
     public static function fromEntity(?UserCar $entity): ?static
     {
         return $entity
             ? new static(
                 id: $entity->getId(),
+                categoryId: $entity->getCategoryId(),
                 model: $entity->getModel(),
                 color: $entity->getColor(),
                 manufacturingYear: $entity->getManufacturingYear(),
@@ -64,7 +66,7 @@ final readonly class UserCarDto
     {
         return $entities
             ? \array_map(
-                fn (UserCar $entity) => self::fromEntity($entity),
+                fn(UserCar $entity) => self::fromEntity($entity),
                 $entities
             )
             : null;
