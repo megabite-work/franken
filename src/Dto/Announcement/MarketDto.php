@@ -13,28 +13,41 @@ final readonly class MarketDto
         public ?int $key = null,
         #[OA\Property(type: 'object', example: ['uz' => 'Bozor', 'uzc' => 'Бозор'])]
         public ?array $title = null,
-    ) {
-    }
+    ) {}
 
-    public static function farmerMarkets(): array
+    public static function farmerMarkets(?string $search = null): array
     {
+        $search = mb_strtolower(trim($search ?? ''));
+
         return \array_map(
-            static fn (array $item) => new self(
+            static fn(array $item) => new self(
                 key: $item['key'],
                 title: $item['title']
             ),
-            self::getFarmerMarkets()
+            array_values(
+                array_filter(
+                    self::getFarmerMarkets(),
+                    fn($item) => str_contains(mb_strtolower($item['title']['uz']), $search) || str_contains(mb_strtolower($item['title']['uzc']), $search)
+                )
+            )
         );
     }
 
-    public static function constructionMarkets(): array
+    public static function constructionMarkets(?string $search = null): array
     {
+        $search = mb_strtolower(trim($search ?? ''));
+
         return \array_map(
-            static fn (array $item) => new self(
+            static fn(array $item) => new self(
                 key: $item['key'],
                 title: $item['title']
             ),
-            self::getConstructionMarkets()
+            array_values(
+                array_filter(
+                    self::getConstructionMarkets(),
+                    fn($item) => str_contains(mb_strtolower($item['title']['uz']), $search) || str_contains(mb_strtolower($item['title']['uzc']), $search)
+                )
+            )
         );
     }
 

@@ -13,17 +13,23 @@ final readonly class MetroStationDto
         public ?int $key = null,
         #[OA\Property(type: 'object', example: ['uz' => 'Beruniy', 'uzc' => 'Беруний'])]
         public ?array $title = null,
-    ) {
-    }
+    ) {}
 
-    public static function fromArray(): array
+    public static function fromArray(?string $search = null): array
     {
+        $search = mb_strtolower(trim($search ?? ''));
+
         return \array_map(
-            static fn (array $item) => new self(
+            static fn(array $item) => new self(
                 key: $item['key'],
                 title: $item['title']
             ),
-            self::getMetroStations()
+            array_values(
+                array_filter(
+                    self::getMetroStations(),
+                    fn($item) => str_contains(mb_strtolower($item['title']['uz']), $search) || str_contains(mb_strtolower($item['title']['uzc']), $search)
+                )
+            )
         );
     }
 
