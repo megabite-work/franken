@@ -27,31 +27,42 @@ export type AttributeCreateType = {
   is_multiple_select?: boolean;
 };
 
+// export type AttributeType = {
+//   id: number;
+//   attribute: {
+//     id: number;
+//     title: {
+//       ru: string;
+//       uz: string;
+//       uzc: string;
+//     };
+//     key: string;
+//     type: string;
+//     has_other: boolean;
+//     has_comment: boolean;
+//     is_multiple_select: boolean;
+//     attribute_values: Array<{
+//       id: number;
+//       title: {
+//         ru: string;
+//         uz: string;
+//         uzc: string;
+//       };
+//     }>;
+//   };
+//   deal_type: string;
+//   position: number;
+//   type: AttributeViewType;
+//   is_active: boolean;
+// };
+
 export type AttributeType = {
   id: number;
-  attribute: {
-    id: number;
-    title: {
-      ru: string;
-      uz: string;
-      uzc: string;
-    };
-    key: string;
-    type: string;
-    has_other: boolean;
-    has_comment: boolean;
-    is_multiple_select: boolean;
-    attribute_values: Array<{
-      id: number;
-      title: {
-        ru: string;
-        uz: string;
-        uzc: string;
-      };
-    }>;
-  };
-  deal_type: string;
+  nameUz: string;
+  values: string;
+  hasOther: boolean;
+  isMultipleSelect: boolean;
   position: number;
-  type: AttributeViewType;
-  is_active: boolean;
+  type: string;
+  isActive: boolean;
 };

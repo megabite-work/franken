@@ -29,6 +29,8 @@ type Props = {
 };
 
 const Pagination = ({ pagination, className }: Props) => {
+  if (!pagination || pagination.total_pages <= 1) return null;
+
   const pages = getPaginationRange(pagination);
 
   const onPageChange = (page: number) => {
@@ -38,8 +40,6 @@ const Pagination = ({ pagination, className }: Props) => {
 
     redirectWithParams({ params });
   };
-
-  if (pagination.total_pages <= 1) return null;
 
   return (
     <div className={cn("mt-7", className)}>
