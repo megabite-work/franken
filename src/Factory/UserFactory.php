@@ -31,7 +31,7 @@ final class UserFactory extends PersistentProxyObjectFactory
     protected function defaults(): array
     {
         return [
-            'phone' => '+998901234567',
+            'phone' => '998901234567',
             'firstName' => self::faker()->firstName(),
             'lastName' => self::faker()->lastName(),
             'password' => 'P@assword25',

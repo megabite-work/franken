@@ -6,6 +6,7 @@ namespace App\Dto\Tariff;
 
 use App\Doctrine\Paginator\Paginator;
 use App\Entity\Tariff;
+use OpenApi\Attributes as OA;
 use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class TariffQueryDto
@@ -18,6 +19,7 @@ final readonly class TariffQueryDto
         #[Assert\All(
             constraints: [new Assert\Choice(choices: Tariff::TYPES)]
         )]
+        #[OA\Property(type: 'string', enum: Tariff::TYPES)]
         public ?array $types = null,
         #[Assert\Positive]
         public int $page = 1,

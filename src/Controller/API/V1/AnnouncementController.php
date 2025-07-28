@@ -461,9 +461,9 @@ class AnnouncementController extends AbstractController
             ),
         ]
     )]
-    public function metroStations(): JsonResponse
+    public function metroStations(#[MapQueryParameter] ?string $search = null): JsonResponse
     {
-        return $this->successResponse(MetroStationDto::fromArray());
+        return $this->successResponse(MetroStationDto::fromArray($search));
     }
 
     #[Route(path: '/markets', methods: ['GET'])]
@@ -495,12 +495,12 @@ class AnnouncementController extends AbstractController
             ),
         ]
     )]
-    public function market(#[MapQueryParameter] bool $isFarmer = true): JsonResponse
+    public function market(#[MapQueryParameter] bool $isFarmer = true, #[MapQueryParameter] ?string $search = null): JsonResponse
     {
         return $this->successResponse(
             $isFarmer
-                ? MarketDto::farmerMarkets()
-                : MarketDto::constructionMarkets()
+                ? MarketDto::farmerMarkets($search)
+                : MarketDto::constructionMarkets($search)
         );
     }
 }

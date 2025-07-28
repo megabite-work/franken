@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250707104803 extends AbstractMigration
+final class Version20250721014131 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -77,7 +77,7 @@ final class Version20250707104803 extends AbstractMigration
         $this->addSql('CREATE INDEX IDX_2677F9CFED5CA9E6 ON partner_service (service_id)');
         $this->addSql('CREATE TABLE payme_transaction (id SERIAL NOT NULL, user_transaction_id INT NOT NULL, transaction_id VARCHAR(255) NOT NULL, state INT DEFAULT NULL, amount INT DEFAULT NULL, reason INT DEFAULT NULL, payme_time INT DEFAULT NULL, cancel_time INT DEFAULT NULL, create_time INT DEFAULT NULL, perform_time INT DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_35F8096444451456 ON payme_transaction (user_transaction_id)');
-        $this->addSql('CREATE TABLE real_estate (id SERIAL NOT NULL, user_id INT DEFAULT NULL, cadastre_code VARCHAR(255) NOT NULL, title VARCHAR(255) NOT NULL, address JSONB NOT NULL, inv_cost INT DEFAULT NULL, total_area DOUBLE PRECISION DEFAULT NULL, land_area DOUBLE PRECISION DEFAULT NULL, extra_land_area DOUBLE PRECISION DEFAULT NULL, percentage DOUBLE PRECISION DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE real_estate (id SERIAL NOT NULL, user_id INT DEFAULT NULL, cadastre_code VARCHAR(255) NOT NULL, title VARCHAR(255) NOT NULL, address JSONB NOT NULL, inv_cost INT DEFAULT NULL, total_area DOUBLE PRECISION DEFAULT NULL, land_area DOUBLE PRECISION DEFAULT NULL, extra_land_area DOUBLE PRECISION DEFAULT NULL, percentage DOUBLE PRECISION DEFAULT NULL, category_id INT NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_DE4E97A8A76ED395 ON real_estate (user_id)');
         $this->addSql('CREATE TABLE refresh_tokens (id SERIAL NOT NULL, refresh_token VARCHAR(128) NOT NULL, username VARCHAR(255) NOT NULL, valid TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_9BACE7E1C74F2195 ON refresh_tokens (refresh_token)');
@@ -104,7 +104,7 @@ final class Version20250707104803 extends AbstractMigration
         $this->addSql('CREATE UNIQUE INDEX UNIQ_8D93D6494DFE3A85 ON "user" (identification_id)');
         $this->addSql('CREATE TABLE user_activity (id SERIAL NOT NULL, user_id INT NOT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, ended_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, duration_in_seconds INT NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_4CF9ED5AA76ED395 ON user_activity (user_id)');
-        $this->addSql('CREATE TABLE user_car (id SERIAL NOT NULL, user_id INT DEFAULT NULL, model VARCHAR(255) NOT NULL, color VARCHAR(255) NOT NULL, manufacturing_year INT NOT NULL, autotype VARCHAR(255) NOT NULL, body_number VARCHAR(255) DEFAULT NULL, engine_number VARCHAR(255) DEFAULT NULL, shassi_number VARCHAR(255) DEFAULT NULL, reg_number VARCHAR(255) NOT NULL, reg_date VARCHAR(255) NOT NULL, division VARCHAR(255) NOT NULL, owner VARCHAR(255) NOT NULL, owner_address VARCHAR(255) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE user_car (id SERIAL NOT NULL, user_id INT DEFAULT NULL, model VARCHAR(255) NOT NULL, color VARCHAR(255) NOT NULL, manufacturing_year INT NOT NULL, autotype VARCHAR(255) NOT NULL, body_number VARCHAR(255) DEFAULT NULL, engine_number VARCHAR(255) DEFAULT NULL, shassi_number VARCHAR(255) DEFAULT NULL, reg_number VARCHAR(255) NOT NULL, reg_date VARCHAR(255) NOT NULL, division VARCHAR(255) NOT NULL, owner VARCHAR(255) NOT NULL, owner_address VARCHAR(255) NOT NULL, category_id INT NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_9C2B8716A76ED395 ON user_car (user_id)');
         $this->addSql('CREATE TABLE user_device (id SERIAL NOT NULL, user_id INT DEFAULT NULL, device_token VARCHAR(255) NOT NULL, device_type VARCHAR(255) NOT NULL, os_version VARCHAR(255) DEFAULT NULL, app_version VARCHAR(255) DEFAULT NULL, last_active_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, bonus INT DEFAULT NULL, lang VARCHAR(255) DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_6C7DADB399B2415C ON user_device (device_token)');
@@ -133,8 +133,8 @@ final class Version20250707104803 extends AbstractMigration
         $this->addSql('ALTER TABLE announcement_access ADD CONSTRAINT FK_1EBC9D0F913AEA17 FOREIGN KEY (announcement_id) REFERENCES announcement (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE announcement_history ADD CONSTRAINT FK_DB1B2D81913AEA17 FOREIGN KEY (announcement_id) REFERENCES announcement (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE attribute_category_deal_type ADD CONSTRAINT FK_8B423A6012469DE2 FOREIGN KEY (category_id) REFERENCES category (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
-        $this->addSql('ALTER TABLE attribute_category_deal_type ADD CONSTRAINT FK_8B423A60B6E62EFA FOREIGN KEY (attribute_id) REFERENCES attribute (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
-        $this->addSql('ALTER TABLE attribute_value ADD CONSTRAINT FK_FE4FBB82B6E62EFA FOREIGN KEY (attribute_id) REFERENCES attribute (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
+        $this->addSql('ALTER TABLE attribute_category_deal_type ADD CONSTRAINT FK_8B423A60B6E62EFA FOREIGN KEY (attribute_id) REFERENCES attribute (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
+        $this->addSql('ALTER TABLE attribute_value ADD CONSTRAINT FK_FE4FBB82B6E62EFA FOREIGN KEY (attribute_id) REFERENCES attribute (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE category ADD CONSTRAINT FK_64C19C1727ACA70 FOREIGN KEY (parent_id) REFERENCES category (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE category_deal_type ADD CONSTRAINT FK_FDC3E0B612469DE2 FOREIGN KEY (category_id) REFERENCES category (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE click_transaction ADD CONSTRAINT FK_D664FBB44451456 FOREIGN KEY (user_transaction_id) REFERENCES user_transaction (id) NOT DEFERRABLE INITIALLY IMMEDIATE');

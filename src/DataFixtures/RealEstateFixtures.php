@@ -10,14 +10,13 @@ use Doctrine\Persistence\ObjectManager;
 
 class RealEstateFixtures extends Fixture
 {
-    public function __construct(private EntityManagerInterface $em)
-    {
-    }
+    public function __construct(private EntityManagerInterface $em) {}
 
     public function load(ObjectManager $manager): void
     {
         foreach ($this->getData() as $item) {
             $entity = (new RealEstate())
+                ->setCategoryId($item['categoryId'])
                 ->setCadastreCode($item['cadastreCode'])
                 ->setTitle($item['title'])
                 ->setInvCost($item['invCost'])
@@ -37,6 +36,7 @@ class RealEstateFixtures extends Fixture
     {
         return [
             [
+                'categoryId' => 1,
                 'cadastreCode' => '17:15:02:04:03:0043:0001:045',
                 'title' => 'Kvartira',
                 'invCost' => 54_766_660,
@@ -54,6 +54,7 @@ class RealEstateFixtures extends Fixture
                 'user' => 1,
             ],
             [
+                'categoryId' => 1,
                 'cadastreCode' => '17:10:04:03:01:0324',
                 'title' => 'Индивидуальный дом',
                 'invCost' => 103_407_496,

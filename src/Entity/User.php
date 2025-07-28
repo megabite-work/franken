@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use App\Service\PhoneNumberSanitizer;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -71,7 +72,7 @@ class User extends AbstractUser
 
     public function setPhone(string $phone): static
     {
-        $this->phone = $phone;
+        $this->phone = PhoneNumberSanitizer::sanitize($phone);
 
         return $this;
     }

@@ -12,6 +12,8 @@ final readonly class RealEstateDto
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
         public ?int $id,
+        #[OA\Property(type: 'integer', example: 1)]
+        public ?int $categoryId,
         #[OA\Property(type: 'string', example: 'cadastreCode')]
         public ?string $cadastreCode,
         #[OA\Property(type: 'string', example: 'title')]
@@ -36,14 +38,14 @@ final readonly class RealEstateDto
         public ?bool $isActive,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $createdAt,
-    ) {
-    }
+    ) {}
 
     public static function fromEntity(?RealEstate $entity): ?static
     {
         return $entity
             ? new static(
                 id: $entity->getId(),
+                categoryId: $entity->getCategoryId(),
                 cadastreCode: $entity->getCadastreCode(),
                 title: $entity->getTitle(),
                 address: $entity->getAddress(),
@@ -62,7 +64,7 @@ final readonly class RealEstateDto
     {
         return $entities
             ? \array_map(
-                fn (RealEstate $entity) => self::fromEntity($entity),
+                fn(RealEstate $entity) => self::fromEntity($entity),
                 $entities,
             )
             : null;

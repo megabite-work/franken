@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Entity\Category;
 use App\Repository\RealEstateRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
@@ -45,6 +46,9 @@ class RealEstate
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'realEstates')]
     private ?User $user = null;
+
+    #[ORM\Column(nullable: false)]
+    protected ?int $categoryId = null;
 
     public function getId(): ?int
     {
@@ -160,6 +164,18 @@ class RealEstate
     public function setExtraLandArea(?float $extraLandArea): self
     {
         $this->extraLandArea = $extraLandArea;
+
+        return $this;
+    }
+
+    public function getCategoryId(): ?int
+    {
+        return $this->categoryId;
+    }
+
+    public function setCategoryId(?int $categoryId): self
+    {
+        $this->categoryId = $categoryId;
 
         return $this;
     }

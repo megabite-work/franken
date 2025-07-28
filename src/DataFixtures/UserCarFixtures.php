@@ -10,14 +10,13 @@ use Doctrine\Persistence\ObjectManager;
 
 class UserCarFixtures extends Fixture
 {
-    public function __construct(private EntityManagerInterface $em)
-    {
-    }
+    public function __construct(private EntityManagerInterface $em) {}
 
     public function load(ObjectManager $manager): void
     {
         foreach ($this->getData() as $item) {
             $entity = (new UserCar())
+                ->setCategoryId($item['categoryId'])
                 ->setUser($this->em->getReference(User::class, $item['user']))
                 ->setModel($item['model'])
                 ->setColor($item['color'])
@@ -41,6 +40,7 @@ class UserCarFixtures extends Fixture
     {
         return [
             [
+                'categoryId' => 7,
                 'user' => 1,
                 'model' => 'DAMAS',
                 'color' => 'OQ',
@@ -56,6 +56,7 @@ class UserCarFixtures extends Fixture
                 'ownerAddress' => 'ANDIJON VILOYATI, PAXTAOBOD TUMANI, ПАХТАКОР КФЙ ТЎРАОБОД МФЙ, 45-UY',
             ],
             [
+                'categoryId' => 7,
                 'user' => 1,
                 'model' => 'COBALT',
                 'color' => 'JIGARRANG',
