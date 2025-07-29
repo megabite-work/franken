@@ -2,6 +2,7 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Category;
 use App\Entity\User;
 use App\Entity\UserCar;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -15,8 +16,9 @@ class UserCarFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         foreach ($this->getData() as $item) {
+            $categoryId = $this->em->getRepository(Category::class)->getCategoryIdByCarType($item['autotype'])->getId();
             $entity = (new UserCar())
-                ->setCategoryId($item['categoryId'])
+                ->setCategoryId($categoryId)
                 ->setUser($this->em->getReference(User::class, $item['user']))
                 ->setModel($item['model'])
                 ->setColor($item['color'])
@@ -40,7 +42,6 @@ class UserCarFixtures extends Fixture
     {
         return [
             [
-                'categoryId' => 7,
                 'user' => 1,
                 'model' => 'DAMAS',
                 'color' => 'OQ',
@@ -56,7 +57,6 @@ class UserCarFixtures extends Fixture
                 'ownerAddress' => 'ANDIJON VILOYATI, PAXTAOBOD TUMANI, ПАХТАКОР КФЙ ТЎРАОБОД МФЙ, 45-UY',
             ],
             [
-                'categoryId' => 7,
                 'user' => 1,
                 'model' => 'COBALT',
                 'color' => 'JIGARRANG',

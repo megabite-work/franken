@@ -49,7 +49,7 @@ class CategoryFixtures extends Fixture
             ['type' => AnnouncementType::ESTATE, 'title' => ['uz' => 'Boshqa', 'ru' => 'Другое', 'uzc' => 'Бошқа'], 'parent' => static::REAL_ESTATE_REFERENCE],
             ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Transport', 'ru' => 'Транспорт', 'uzc' => 'Transport'], 'parent' => null, 'reference' => static::TRANSPORT_REFERENCE],
             ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Avtobus', 'ru' => 'Автобус', 'uzc' => 'Автобус'], 'parent' => static::TRANSPORT_REFERENCE],
-            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Yengil mashina', 'ru' => 'Легковой автомобиль', 'uzc' => 'Енгил машина'], 'parent' => static::TRANSPORT_REFERENCE],
+            ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Yengil mashina', 'ru' => 'Легковой автомобиль', 'uzc' => 'Енгил машина'], 'parent' => static::TRANSPORT_REFERENCE],
             ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Tirkama', 'ru' => 'Прицеп', 'uzc' => 'Тиркама'], 'parent' => static::TRANSPORT_REFERENCE],
             ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Motosikl', 'ru' => 'Мотоцикл', 'uzc' => 'Мотоцикл'], 'parent' => static::TRANSPORT_REFERENCE],
             ['type' => AnnouncementType::CAR, 'title' => ['uz' => 'Elektromobil', 'ru' => 'Электротранспорт', 'uzc' => 'Электромобиль'], 'parent' => static::TRANSPORT_REFERENCE],

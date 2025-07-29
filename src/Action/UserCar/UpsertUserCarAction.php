@@ -29,7 +29,7 @@ final class UpsertUserCarAction
                     $userCar = $car;
                     $userCar->setUpdatedAt(new \DateTime());
                 } else {
-                    $categoryId = $this->em->getRepository(Category::class)->getCategoryIdByCarType($item['AUTOTYPE'])->getCategoryId();
+                    $categoryId = $this->em->getRepository(Category::class)->getCategoryIdByCarType($item['AUTOTYPE'])->getId();
                     $userCar = (new UserCar())
                         ->setCategoryId($categoryId)
                         ->setModel($item['MODEL'])

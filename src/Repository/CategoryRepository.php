@@ -49,41 +49,55 @@ class CategoryRepository extends ServiceEntityRepository
         $qb = $this->createQueryBuilder('c');
 
         return $qb->select('c')
-            ->where($qb->expr()->orX(
-                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uz', :title)", 'TRUE'),
-                $qb->expr()->eq("JSONB_ILIKE(c.title, 'ru', :title)", 'TRUE'),
-                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uzc', :title)", 'TRUE')
+            ->where($qb->expr()->andX(
+                $qb->expr()->eq('c.type', ':type'),
+                $qb->expr()->orX(
+                    $qb->expr()->eq("JSONB_ILIKE(c.title, 'uz', :title)", 'TRUE'),
+                    $qb->expr()->eq("JSONB_ILIKE(c.title, 'ru', :title)", 'TRUE'),
+                    $qb->expr()->eq("JSONB_ILIKE(c.title, 'uzc', :title)", 'TRUE')
+                )
             ))
             ->setParameter('title', "%{$name}%")
-            ->orWhere($qb->expr()->orX(
-                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uz', :title2)", 'TRUE'),
-                $qb->expr()->eq("JSONB_ILIKE(c.title, 'ru', :title2)", 'TRUE'),
-                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uzc', :title2)", 'TRUE')
+            ->orWhere($qb->expr()->andX(
+                $qb->expr()->eq('c.type', ':type'),
+                $qb->expr()->orX(
+                    $qb->expr()->eq("JSONB_TEXT(c.title, 'uz')", ':title2'),
+                    $qb->expr()->eq("JSONB_TEXT(c.title, 'ru')", ':title2'),
+                    $qb->expr()->eq("JSONB_TEXT(c.title, 'uzc')", ':title2')
+                )
             ))
-            ->setParameter('title2', "%boshqa%")
+            ->setParameter('title2', "boshqa")
+            ->setParameter('type', 'estate')
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();
-    }    
-    
+    }
+
     public function getCategoryIdByCarType(int $type): ?Category
     {
         $qb = $this->createQueryBuilder('c');
         $name = UserCar::YHXBB_AUTO_TYPES[$type];
 
         return $qb->select('c')
-            ->where($qb->expr()->orX(
-                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uz', :title)", 'TRUE'),
-                $qb->expr()->eq("JSONB_ILIKE(c.title, 'ru', :title)", 'TRUE'),
-                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uzc', :title)", 'TRUE')
+            ->where($qb->expr()->andX(
+                $qb->expr()->eq('c.type', ':type'),
+                $qb->expr()->orX(
+                    $qb->expr()->eq("JSONB_ILIKE(c.title, 'uz', :title)", 'TRUE'),
+                    $qb->expr()->eq("JSONB_ILIKE(c.title, 'ru', :title)", 'TRUE'),
+                    $qb->expr()->eq("JSONB_ILIKE(c.title, 'uzc', :title)", 'TRUE')
+                )
             ))
             ->setParameter('title', "%{$name}%")
-            ->orWhere($qb->expr()->orX(
-                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uz', :title2)", 'TRUE'),
-                $qb->expr()->eq("JSONB_ILIKE(c.title, 'ru', :title2)", 'TRUE'),
-                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uzc', :title2)", 'TRUE')
+            ->orWhere($qb->expr()->andX(
+                $qb->expr()->eq('c.type', ':type'),
+                $qb->expr()->orX(
+                    $qb->expr()->eq("JSONB_TEXT(c.title, 'uz')", ':title2'),
+                    $qb->expr()->eq("JSONB_TEXT(c.title, 'ru')", ':title2'),
+                    $qb->expr()->eq("JSONB_TEXT(c.title, 'uzc')", ':title2')
+                )
             ))
-            ->setParameter('title2', "%boshqa%")
+            ->setParameter('title2', "boshqa")
+            ->setParameter('type', 'car')
             ->setMaxResults(1)
             ->getQuery()
             ->getOneOrNullResult();

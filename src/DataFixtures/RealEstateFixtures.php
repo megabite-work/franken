@@ -2,6 +2,7 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Category;
 use App\Entity\RealEstate;
 use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -15,8 +16,9 @@ class RealEstateFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         foreach ($this->getData() as $item) {
+            $categoryId = $this->em->getRepository(Category::class)->getCategoryIdByRealEstateName($item['title'])->getId();
             $entity = (new RealEstate())
-                ->setCategoryId($item['categoryId'])
+                ->setCategoryId($categoryId)
                 ->setCadastreCode($item['cadastreCode'])
                 ->setTitle($item['title'])
                 ->setInvCost($item['invCost'])
@@ -36,9 +38,8 @@ class RealEstateFixtures extends Fixture
     {
         return [
             [
-                'categoryId' => 1,
                 'cadastreCode' => '17:15:02:04:03:0043:0001:045',
-                'title' => 'Kvartira',
+                'title' => 'Квартира',
                 'invCost' => 54_766_660,
                 'address' => [
                     'region' => 'Toshkent shahri',
@@ -54,7 +55,6 @@ class RealEstateFixtures extends Fixture
                 'user' => 1,
             ],
             [
-                'categoryId' => 1,
                 'cadastreCode' => '17:10:04:03:01:0324',
                 'title' => 'Индивидуальный дом',
                 'invCost' => 103_407_496,

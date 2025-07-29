@@ -38,7 +38,7 @@ final class UpsertRealEstateAction
                         'district' => $location->getTitle()['uz'],
                         'street' => $item['address'],
                     ];
-                    $categoryId = $this->em->getRepository(Category::class)->getCategoryIdByRealEstateName()->getCategoryId();
+                    $categoryId = $this->em->getRepository(Category::class)->getCategoryIdByRealEstateName()->getId();
                     $realEstate = (new RealEstate())
                         ->setCategoryId($categoryId)
                         ->setTitle($item['obj_name'])
