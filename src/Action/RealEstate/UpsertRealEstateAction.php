@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Action\RealEstate;
 
 use App\Dto\RealEstate\RealEstateDto;
+use App\Entity\Category;
 use App\Entity\RealEstate;
 use App\Entity\User;
 use App\Repository\LocationRepository;
@@ -37,8 +38,9 @@ final class UpsertRealEstateAction
                         'district' => $location->getTitle()['uz'],
                         'street' => $item['address'],
                     ];
+                    $categoryId = $this->em->getRepository(Category::class)->getCategoryIdByRealEstateName()->getCategoryId();
                     $realEstate = (new RealEstate())
-                        ->setCategoryId($item['categoryId'])
+                        ->setCategoryId($categoryId)
                         ->setTitle($item['obj_name'])
                         ->setCadastreCode($item['obj_code'])
                         ->setAddress($address)

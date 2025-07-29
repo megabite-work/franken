@@ -66,7 +66,6 @@ final class SynchronizeUserRealEstateAndCarsAction
     {
         return [
             [
-                'categoryId' => 1,
                 'ns10_code' => 10,
                 'ns11_code' => 1010,
                 'tin' => null,
@@ -81,7 +80,6 @@ final class SynchronizeUserRealEstateAndCarsAction
                 'land_extra_area' => 0,
             ],
             [
-                'categoryId' => 1,
                 'ns10_code' => 10,
                 'ns11_code' => 1010,
                 'tin' => '526271964',
@@ -102,7 +100,6 @@ final class SynchronizeUserRealEstateAndCarsAction
     {
         return [
             [
-                'categoryId' => 7,
                 'MODEL' => 'DAMAS',
                 'COLOR' => 'OQ',
                 'YEAR' => 2023,
@@ -121,7 +118,6 @@ final class SynchronizeUserRealEstateAndCarsAction
                 'MODEL' => 'COBALT',
                 'COLOR' => 'JIGARRANG',
                 'YEAR' => 2023,
-                'AUTOTYPE' => 2,
                 'KUZOV' => null,
                 'MOTOR' => 'XWBJF69VEPA122818',
                 'SHASSI' => '-',

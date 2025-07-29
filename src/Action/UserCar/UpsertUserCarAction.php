@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Action\UserCar;
 
 use App\Dto\UserCar\UserCarDto;
+use App\Entity\Category;
 use App\Entity\User;
 use App\Entity\UserCar;
 use App\Repository\UserCarRepository;
@@ -28,8 +29,9 @@ final class UpsertUserCarAction
                     $userCar = $car;
                     $userCar->setUpdatedAt(new \DateTime());
                 } else {
+                    $categoryId = $this->em->getRepository(Category::class)->getCategoryIdByCarType($item['AUTOTYPE'])->getCategoryId();
                     $userCar = (new UserCar())
-                        ->setCategoryId($item['categoryId'])
+                        ->setCategoryId($categoryId)
                         ->setModel($item['MODEL'])
                         ->setColor($item['COLOR'])
                         ->setManufacturingYear($item['YEAR'])

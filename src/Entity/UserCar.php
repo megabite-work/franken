@@ -2,7 +2,6 @@
 
 namespace App\Entity;
 
-use App\Entity\Category;
 use App\Repository\UserCarRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;

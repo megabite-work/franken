@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Dto\Category\CategoryQueryDto;
 use App\Entity\Category;
+use App\Entity\UserCar;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -40,6 +41,51 @@ class CategoryRepository extends ServiceEntityRepository
         return $this->getEntityManager()
             ->createQuery($dql)
             ->setParameter('id', $id)
+            ->getOneOrNullResult();
+    }
+
+    public function getCategoryIdByRealEstateName(string $name): ?Category
+    {
+        $qb = $this->createQueryBuilder('c');
+
+        return $qb->select('c')
+            ->where($qb->expr()->orX(
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uz', :title)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'ru', :title)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uzc', :title)", 'TRUE')
+            ))
+            ->setParameter('title', "%{$name}%")
+            ->orWhere($qb->expr()->orX(
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uz', :title2)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'ru', :title2)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uzc', :title2)", 'TRUE')
+            ))
+            ->setParameter('title2', "%boshqa%")
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }    
+    
+    public function getCategoryIdByCarType(int $type): ?Category
+    {
+        $qb = $this->createQueryBuilder('c');
+        $name = UserCar::YHXBB_AUTO_TYPES[$type];
+
+        return $qb->select('c')
+            ->where($qb->expr()->orX(
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uz', :title)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'ru', :title)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uzc', :title)", 'TRUE')
+            ))
+            ->setParameter('title', "%{$name}%")
+            ->orWhere($qb->expr()->orX(
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uz', :title2)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'ru', :title2)", 'TRUE'),
+                $qb->expr()->eq("JSONB_ILIKE(c.title, 'uzc', :title2)", 'TRUE')
+            ))
+            ->setParameter('title2', "%boshqa%")
+            ->setMaxResults(1)
+            ->getQuery()
             ->getOneOrNullResult();
     }
 
