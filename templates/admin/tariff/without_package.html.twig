@@ -11,7 +11,7 @@
 				Tariflar
 			</h2>
 			<div class="flex items-center gap-2">
-				<div {{ react_component('apps/admin/features/tariff/features/without-package/components/CreateButton', {'submitUrl': path('tariff_list')} ) }} class="min-h-10"></div>
+				<div {{ react_component('apps/admin/features/tariff/components/CreateButton', {'submitUrl': 'web/admin/tariffs', 'type': 'view'} ) }} class="min-h-10"></div>
 			</div>
 		</div>
 		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Oylik paketlar', 'url': path('tariff_list', { 'types[]': 'base' }), 'active': false}, {'title': 'Paketsiz', 'url': path('tariff_list', { 'types[]': 'view' }), 'active': true}, {'title': 'E’lonni joylashtirish', 'url': path('tariff_list', { 'types[]': 'post' }), 'active': false}, {'title': 'Topga ko’tarish', 'url': path('tariff_list', { 'types[]': 'top' }), 'active': false}] } %}
@@ -43,7 +43,7 @@
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center justify-end gap-6 min-w-6 min-h-8">
-									<div {{ react_component('apps/admin/features/tariff/features/without-package/components/EditButton') }}></div>
+									<div {{ react_component('apps/admin/features/tariff/components/EditButton', {'tariff': tariff, 'submitUrl': 'web/admin/tariffs/' ~ tariff.id} ) }}></div>
 								</div>
 							</td>
 						</tr>

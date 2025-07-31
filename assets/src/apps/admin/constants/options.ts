@@ -109,3 +109,9 @@ export const VEHICLE_SERVICES: Option[] = [
   { label: "Elektr xizmatlari", value: "electrical" },
   { label: "O’t o'chdirish xizmati", value: "fire_service" },
 ];
+
+export const BILLING_CYCLE_TYPES: Option[] = [
+  { label: "Oylik", value: "monthly" },
+  { label: "Yillik", value: "year" },
+  { label: "Kunlik", value: "day" },
+];

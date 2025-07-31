@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { PlusIcon } from "@/components/Icons";
+import Button from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -7,25 +9,37 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import Form from "./Form";
-import { PencilIcon } from "@/components/Icons";
-import Button from "@/components/ui/button";
+import { TariffType } from "../types/tariff.types";
+import { getFormDialogTitle } from "../utils/form";
 
-const EditButton = () => {
+type Props = {
+  submitUrl: string;
+  type: TariffType;
+};
+
+const CreateButton = ({ submitUrl, type }: Props) => {
   const [open, setOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="secondary" size="icon-sm" className="w-8 h-8">
-          <PencilIcon className="size-4 text-primary" />
+        <Button size="lg" className="rounded-[8px]">
+          <PlusIcon className="size-6 text-white" />
+          Qo'shish
         </Button>
       </DialogTrigger>
       <DialogContent aria-describedby={undefined}>
         <DialogHeader>
-          <DialogTitle>Joriy tarifni o’zgartirish</DialogTitle>
+          <DialogTitle>{getFormDialogTitle(type).create}</DialogTitle>
         </DialogHeader>
         <Form
           className="mt-6"
+          defaultValues={{
+            type,
+          }}
+          submitUrl={submitUrl}
+          setIsLoading={setIsLoading}
           footer={
             <div className="flex justify-end gap-3 mt-6">
               <Button
@@ -36,8 +50,8 @@ const EditButton = () => {
               >
                 Bekor qilish
               </Button>
-              <Button type="submit" className="w-max">
-                O’zgarishlarni saqlash
+              <Button type="submit" className="w-max" disabled={isLoading}>
+                Tasdiqlash
               </Button>
             </div>
           }
@@ -47,4 +61,4 @@ const EditButton = () => {
   );
 };
 
-export default EditButton;
+export default CreateButton;
