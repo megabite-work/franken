@@ -26,11 +26,11 @@ type Props = {
   date?: Date;
   setDate?: (date?: Date) => void;
   floatLabel?: boolean;
+  error?: boolean;
 };
 
-// ForwardRef version
 const DatepickerField = React.forwardRef<HTMLInputElement, Props>(
-  ({ name, label, date, setDate, floatLabel }, ref) => {
+  ({ name, label, date, setDate, floatLabel, error }, ref) => {
     const [open, setOpen] = React.useState(false);
     const [month, setMonth] = React.useState<Date | undefined>(date);
     const [value, setValue] = React.useState(formatDate(date));
@@ -44,6 +44,7 @@ const DatepickerField = React.forwardRef<HTMLInputElement, Props>(
           label={label}
           className="pr-10"
           floatLabel={floatLabel}
+          error={error}
           onChange={(e) => {
             const inputDate = new Date(e.target.value);
             setValue(e.target.value);

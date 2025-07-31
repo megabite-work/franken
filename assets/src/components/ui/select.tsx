@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
-import { ChevronUpIcon } from "lucide-react";
+import { ChevronUpIcon, SpaceIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { ChevronDownIcon, CheckIcon, SearchIcon } from "../Icons";
@@ -177,6 +177,7 @@ type SelectFieldProps = React.ComponentProps<typeof SelectPrimitive.Root> & {
   triggerClassName?: string;
   selectItemClassName?: string;
   searchable?: boolean;
+  error?: boolean;
 };
 
 function SelectField({
@@ -185,6 +186,7 @@ function SelectField({
   triggerClassName,
   searchable = false,
   selectItemClassName,
+  error,
   ...props
 }: SelectFieldProps) {
   const [search, setSearch] = useState<string>("");
@@ -194,32 +196,47 @@ function SelectField({
   );
 
   return (
-    <Select {...props}>
-      <SelectTrigger className={cn("w-full bg-white", {
-        "!text-muted-foreground": !props.value,
-      }, triggerClassName)}>
-        <SelectValue placeholder={placeholder}/>
-      </SelectTrigger>
-      <SelectContent>
-        {searchable && (
-          <div className="px-2 pt-4 pb-2">
-            <Input
-              placeholder="Qidiruv"
-              className="rounded-full bg-accent border-accent"
-              leftIcon={<SearchIcon className="size-5" />}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              onKeyDown={(e) => e.stopPropagation()}
-            />
-          </div>
-        )}
-        {filteredOptions.map((option) => (
-          <SelectItem key={option.value} value={option.value} className={cn("focus:bg-white", selectItemClassName)}>
-            {option.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+    <div>
+      <Select {...props}>
+        <SelectTrigger
+          className={cn(
+            "w-full bg-white",
+            {
+              "!text-muted-foreground": !props.value,
+            },
+            {
+              "border-border-error bg-bg-error": error,
+            },
+            triggerClassName
+          )}
+        >
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent>
+          {searchable && (
+            <div className="px-2 pt-4 pb-2">
+              <Input
+                placeholder="Qidiruv"
+                className="rounded-full bg-accent border-accent"
+                leftIcon={<SearchIcon className="size-5" />}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                onKeyDown={(e) => e.stopPropagation()}
+              />
+            </div>
+          )}
+          {filteredOptions.map((option) => (
+            <SelectItem
+              key={option.value}
+              value={option.value}
+              className={cn("focus:bg-white", selectItemClassName)}
+            >
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
   );
 }
 
