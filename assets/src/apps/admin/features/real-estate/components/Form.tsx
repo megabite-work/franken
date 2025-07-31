@@ -58,8 +58,6 @@ const Form = ({
 
   const values = watch();
 
-  console.log(form.formState.errors, "errors");
-
   const onSubmit = (data: FormValues) => {
     setIsLoading(true);
 
