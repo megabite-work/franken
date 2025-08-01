@@ -136,6 +136,8 @@ class TariffController extends AbstractController
         )] TariffRequestDto $dto,
         CreateTariffAction $action,
     ): JsonResponse {
+        $this->addFlash('success', 'Tariff created');
+
         return $this->successResponse($action($dto), Response::HTTP_CREATED);
     }
 
@@ -174,6 +176,7 @@ class TariffController extends AbstractController
     ): JsonResponse {
         $this->existsValidate($id, Tariff::class);
         $action($id, $dto);
+        $this->addFlash('success', 'Tariff updated');
 
         return $this->emptyResponse();
     }

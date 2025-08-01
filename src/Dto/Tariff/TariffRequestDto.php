@@ -37,7 +37,7 @@ final readonly class TariffRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\Choice(choices: Tariff::BILLING_CYCLES, groups: ['create', 'update'])]
-        #[OA\Property(type: 'string', example: Tariff::MONTHLY)]
+        #[OA\Property(type: 'string', example: Tariff::MONTHLY, nullable: true)]
         public ?string $billingCycle,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
