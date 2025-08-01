@@ -9,17 +9,22 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import Form from "./Form";
-import { TariffType } from "../types/tariff.types";
+import { TariffBillingCycle, TariffType } from "../types/tariff.types";
 import { getFormDialogTitle } from "../utils/form";
+import { Loader2 } from "lucide-react";
 
 type Props = {
-  submitUrl: string;
+  url: {
+    submit: string;
+    redirect: string;
+  };
   type: TariffType;
+  billing_cycle: TariffBillingCycle;
 };
 
-const CreateButton = ({ submitUrl, type }: Props) => {
+const CreateButton = ({ url, type, billing_cycle }: Props) => {
   const [open, setOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -37,8 +42,9 @@ const CreateButton = ({ submitUrl, type }: Props) => {
           className="mt-6"
           defaultValues={{
             type,
+            billingCycle: billing_cycle,
           }}
-          submitUrl={submitUrl}
+          url={url}
           setIsLoading={setIsLoading}
           footer={
             <div className="flex justify-end gap-3 mt-6">
@@ -51,7 +57,14 @@ const CreateButton = ({ submitUrl, type }: Props) => {
                 Bekor qilish
               </Button>
               <Button type="submit" className="w-max" disabled={isLoading}>
-                Tasdiqlash
+                {isLoading ? (
+                  <>
+                    <Loader2 className="size-5 animate-spin" />
+                    Yuklanmoqda...
+                  </>
+                ) : (
+                  "Tasdiqlash"
+                )}
               </Button>
             </div>
           }

@@ -9,32 +9,30 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { toast } from "sonner";
 import apiClient from "@/utils/api";
 
 type Props = {
-  url: string;
-  redirectUrl?: string;
+  url: {
+    submit: string;
+    redirect: string;
+  };
 };
 
-const DeleteButton = ({ url, redirectUrl }: Props) => {
+const DeleteButton = ({ url }: Props) => {
   const [open, setOpen] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const handleDelete = () => {
-    toast.promise(apiClient.delete(url), {
-      loading: "O'chirilmoqda...",
-      success: () => {
-        if (redirectUrl) {
-          window.location.href = redirectUrl ?? window.location.pathname;
-        }
-
-        return "O'chirildi";
-      },
-      error: (error) => {
-        console.log(error);
-        return "Xatolik yuz berdi";
-      },
-    });
+    setIsLoading(true);
+    apiClient
+      .delete(url.submit)
+      .then(() => {
+        window.location.href = url.redirect;
+      })
+      .catch(() => {})
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   return (
@@ -58,7 +56,11 @@ const DeleteButton = ({ url, redirectUrl }: Props) => {
           >
             Bekor qilish
           </Button>
-          <Button className="w-max" onClick={handleDelete}>
+          <Button
+            className="w-max"
+            onClick={handleDelete}
+            isLoading={isLoading}
+          >
             Tasdiqlash
           </Button>
         </div>

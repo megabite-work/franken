@@ -11,15 +11,19 @@ import { PencilIcon } from "@/components/Icons";
 import Button from "@/components/ui/button";
 import { Tariff } from "../types/tariff.types";
 import { getFormDialogTitle } from "../utils/form";
+import { Loader2 } from "lucide-react";
 
 type Props = {
   tariff?: Tariff;
-  submitUrl: string;
+  url: {
+    submit: string;
+    redirect: string;
+  };
 };
 
-const EditButton = ({ tariff, submitUrl }: Props) => {
+const EditButton = ({ tariff, url }: Props) => {
   const [open, setOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -35,7 +39,7 @@ const EditButton = ({ tariff, submitUrl }: Props) => {
         <Form
           className="mt-6"
           defaultValues={tariff}
-          submitUrl={submitUrl}
+          url={url}
           setIsLoading={setIsLoading}
           footer={
             <div className="flex justify-end gap-3 mt-6">
@@ -48,7 +52,14 @@ const EditButton = ({ tariff, submitUrl }: Props) => {
                 Bekor qilish
               </Button>
               <Button type="submit" className="w-max" disabled={isLoading}>
-                O’zgarishlarni saqlash
+                {isLoading ? (
+                  <>
+                    <Loader2 className="size-5 animate-spin" />
+                    Yuklanmoqda...
+                  </>
+                ) : (
+                  "O’zgarishlarni saqlash"
+                )}
               </Button>
             </div>
           }
