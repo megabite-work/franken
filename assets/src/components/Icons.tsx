@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Loader2 } from "lucide-react";
 import React from "react";
 
 type IconProps = React.SVGProps<SVGSVGElement>;
@@ -1132,6 +1133,15 @@ export const EmptyInboxIcon = (props: IconProps) => {
   );
 };
 
+export const LoaderIcon = (props: IconProps) => {
+  return (
+    <Loader2
+      {...props}
+      className={cn("size-5 animate-spin text-inherit", props.className)}
+    />
+  );
+};
+
 export type Icons =
   | "arrow-narrow-left"
   | "home"
@@ -1178,7 +1188,8 @@ export type Icons =
   | "wallet-chart"
   | "support"
   | "user-identification"
-  | "empty-inbox";
+  | "empty-inbox"
+  | "loader";
 
 const icons: Record<Icons, React.FC<IconProps>> = {
   "arrow-narrow-left": (props) => <ArrowNarrowLeftIcon {...props} />,
@@ -1227,6 +1238,7 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   support: (props) => <SupportIcon {...props} />,
   "user-identification": (props) => <UserIdentificationIcon {...props} />,
   "empty-inbox": (props) => <EmptyInboxIcon {...props} />,
+  loader: (props) => <LoaderIcon {...props} />,
 };
 
 export type GetIconProps = IconProps & {

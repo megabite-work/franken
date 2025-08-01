@@ -41,14 +41,11 @@ export const validationSchema: ZodType<FormValues> = z
     type: z.nativeEnum(TariffType).optional(),
     price: z.number().min(1),
     sale: z.number().optional(),
-    expires_at: z.string().optional(),
+    expires_at: z.number().optional(),
     is_active: z.boolean().optional(),
   })
   .superRefine((data, ctx) => {
-    if (
-      data.type === TariffType.BASE &&
-      (!data.title || data.title.trim() === "")
-    ) {
+    if (data.type === TariffType.BASE && !data.title) {
       ctx.addIssue({
         path: ["title"],
         code: z.ZodIssueCode.custom,
@@ -65,21 +62,10 @@ export const validationSchema: ZodType<FormValues> = z
     }
 
     if (
-      (data.type === TariffType.POST || data.type === TariffType.TOP) &&
-      (!data.billing_cycle || data.billing_cycle === undefined)
-    ) {
-      ctx.addIssue({
-        path: ["billing_cycle"],
-        code: z.ZodIssueCode.custom,
-        message: "Required",
-      });
-    }
-
-    if (
       (data.type === TariffType.BASE ||
         data.type === TariffType.POST ||
         data.type === TariffType.TOP) &&
-      (!data.expires_at || data.expires_at.trim() === "")
+      !data.expires_at
     ) {
       ctx.addIssue({
         path: ["expires_at"],

@@ -1,7 +1,9 @@
+import { NullToOptional } from "@/apps/admin/types/node";
+
 export enum TariffBillingCycle {
   MONTHLY = "month",
-  YEARLY = "yearl",
-  DAILY = "dail",
+  YEARLY = "year",
+  DAILY = "day",
 }
 
 export enum TariffType {
@@ -21,21 +23,34 @@ export type Tariff = {
   limit: number;
   price: number;
   sale: number;
-  billing_cycle: TariffBillingCycle;
+  billingCycle: TariffBillingCycle;
   type: TariffType;
-  is_active: boolean;
-  expires_at: string;
+  isActive: boolean;
+  expiresAt: {
+    date: string;
+    timezone_type: number;
+    timezone: string;
+  };
 };
 
 export type TariffCreateType = {
-  title: string;
-  limit: number;
+  title: string | null;
+  limit: number | null;
   price: number;
-  sale: number;
-  billing_cycle?: TariffBillingCycle;
+  sale: number | null;
+  billing_cycle?: TariffBillingCycle | null;
   type: TariffType;
-  expires_at: string;
-  is_active: boolean;
+  expires_at: string | null;
+  is_active: boolean | null;
 };
 
-export type FormValues = Partial<TariffCreateType>;
+export type FormValues = Omit<
+  Partial<NullToOptional<TariffCreateType>>,
+  "expires_at"
+> & {
+  expires_at?: number;
+};
+
+// export type FormValues = Omit<Partial<TariffCreateType>, "expires_at"> & {
+//   expires_at?: number;
+// };
