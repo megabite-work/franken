@@ -1,5 +1,5 @@
+import { showToast } from "@/apps/admin/components/ToastProvider";
 import axios from "axios";
-import { toast } from "sonner";
 
 const csrfToken =
   document.querySelector('meta[name="csrf-token"]')?.getAttribute("content") ||
@@ -21,7 +21,12 @@ apiClient.interceptors.response.use(
     return response;
   },
   (error) => {
-    toast.error(error.response.data.message ?? "Xatolik yuz berdi");
+    if (error.response.data.message) {
+      showToast({
+        message: error.response.data.message,
+        variant: "error",
+      });
+    }
 
     return Promise.reject(error);
   }

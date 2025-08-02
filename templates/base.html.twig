@@ -255,11 +255,14 @@
 			</a>
 		</aside>
 		<main class="flex-1 px-[30px] py-8 ml-[364px] flex flex-col">
-			<header class="mb-8"> {% block breadcrumbs %}{% endblock %}
-				</header>
-				<div class="flex-1"> {% block body %}{% endblock %}
-					</div>
-				</main>
-				<div {{ react_component('apps/admin/components/ToastProvider') }}></div>
-			</body>
-		</html>
+			<header class="mb-8"> {% block breadcrumbs %}{% endblock %}</header>
+			<div class="flex-1"> {% block body %}{% endblock %}</div>
+		</main>
+		<div {{ react_component('apps/admin/components/ToastProvider', { message: {
+			error: app.flashes('error'),
+			success: app.flashes('success'),
+			info: app.flashes('info'),
+			warning: app.flashes('warning'),
+		} }) }}></div>
+	</body>
+</html>
