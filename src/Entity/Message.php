@@ -113,6 +113,6 @@ class Message
 
     public function getPercentage(): string
     {
-        return round($this->getClickCount() / $this->getDeviceCount()).'%';
+        return $this->getDeviceCount() ? round($this->getClickCount() / $this->getDeviceCount()).' %' : '0 %';
     }
 }
