@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Ilova bannerlar', 'url': path('banner_list')}, {'title': 'Ilova banneri ma’lumotlarini o’zgartirish', 'url': path('banner_edit', { id: id })}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Ilova bannerlari', 'url': path('banner_list')}, {'title': 'Ilova banneri ma’lumotlarini o’zgartirish', 'url': path('banner_edit', { id: id })}] } %}
 {% endblock %}
 
 {% block body %}
@@ -11,6 +11,6 @@
 				Ilova banneri ma’lumotlarini o’zgartirish
 			</h2>
 		</div>
-        <div {{ react_component('apps/admin/features/banner/components/Form') }}></div>
+        <div {{ react_component('apps/admin/features/banner/components/Form', { 'banner': banner, 'url': { 'submit': '/web/admin/banners/' ~ id, 'redirect': path('banner_list') }, 'banner': banner }) }}></div>
 	</div>
 {% endblock %}
