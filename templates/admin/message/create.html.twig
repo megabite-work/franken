@@ -11,6 +11,6 @@
 				Yangi xabar qo’shish
 			</h2>
 		</div>
-        <div {{ react_component('apps/admin/features/message/components/Form') }}></div>
+        <div {{ react_component('apps/admin/features/message/components/Form', { 'url': { 'submit': '/web/admin/messages', 'redirect': path('message_list') } }) }}></div>
 	</div>
 {% endblock %}

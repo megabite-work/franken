@@ -11,6 +11,6 @@
 				Xabar ma’lumotlarini o’zgartirish
 			</h2>
 		</div>
-        <div {{ react_component('apps/admin/features/message/components/Form') }}></div>
+        <div {{ react_component('apps/admin/features/message/components/Form', { 'message': message, 'url': { 'submit': '/web/admin/messages/' ~ id, 'redirect': path('message_list') } }) }}></div>
 	</div>
 {% endblock %}

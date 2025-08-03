@@ -18,7 +18,7 @@ type Props = {
 const UploadFile = ({
   className = "h-[600px] aspect-square",
   aspect = 1,
-  uploadUrl,
+  uploadUrl = "/web/admin/files",
   initialUploadedFile,
   onUploadedFileChange,
 }: Props) => {
