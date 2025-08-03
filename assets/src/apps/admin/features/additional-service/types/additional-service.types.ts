@@ -10,7 +10,7 @@ export type AdditionalServiceCreateType = {
     ru?: string;
     uzc?: string;
   };
-  image?: string;
+  image: string;
   price: string | number;
   type: string;
   sort?: number;
@@ -38,3 +38,5 @@ export type AdditionalServiceType = {
   sort: number;
   isActive: boolean;
 };
+
+export type FormValues = AdditionalServiceCreateType;

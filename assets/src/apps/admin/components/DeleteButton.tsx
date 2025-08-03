@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import apiClient from "@/utils/api";
 import { Loader2 } from "lucide-react";
+import { redirectWithParams } from "../utils/url";
 
 type Props = {
   url: {
@@ -28,7 +29,10 @@ const DeleteButton = ({ url }: Props) => {
     apiClient
       .delete(url.submit)
       .then(() => {
-        window.location.href = url.redirect;
+        redirectWithParams({
+          params: {},
+          pathname: url.redirect,
+        });
       })
       .catch(() => {})
       .finally(() => {
