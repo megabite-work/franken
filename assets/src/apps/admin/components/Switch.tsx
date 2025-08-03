@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Switch as SwitchPrimitive } from "@/components/ui/switch";
 import apiClient from "@/utils/api";
+import { redirectWithParams } from "../utils/url";
 
 type Props = {
   data?: { [key: string]: any };
@@ -25,7 +26,10 @@ const Switch = ({ data, url, fields }: Props) => {
         [submitKey]: checked,
       })
       .then(() => {
-        window.location.href = url.redirect;
+        redirectWithParams({
+          params: {},
+          pathname: url.redirect,
+        });
       })
       .catch(() => {
         setChecked(!checked);
