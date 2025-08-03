@@ -10,6 +10,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import apiClient from "@/utils/api";
+import { Loader2 } from "lucide-react";
 
 type Props = {
   url: {
@@ -56,11 +57,8 @@ const DeleteButton = ({ url }: Props) => {
           >
             Bekor qilish
           </Button>
-          <Button
-            className="w-max"
-            onClick={handleDelete}
-            isLoading={isLoading}
-          >
+          <Button className="w-max" onClick={handleDelete}>
+            {isLoading && <Loader2 className="size-5 animate-spin" />}
             Tasdiqlash
           </Button>
         </div>
