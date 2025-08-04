@@ -95,15 +95,12 @@ class Staff extends AbstractUser
      */
     public function getScopes(): array
     {
-        return array_map(fn ($s) => ModeratorScope::from($s), $this->scopes);
+        return array_map(fn($s) => ModeratorScope::tryFrom($s), $this->scopes);
     }
 
-    /**
-     * @param ModeratorScope[] $scopes
-     */
     public function setScopes(array $scopes): static
     {
-        $this->scopes = array_map(fn ($s) => $s->value, $scopes);
+        $this->scopes = array_map(fn($s) => ModeratorScope::tryFrom($s)->value, $scopes);
 
         return $this;
     }
@@ -113,15 +110,12 @@ class Staff extends AbstractUser
      */
     public function getTypes(): array
     {
-        return array_map(fn ($t) => ModeratorType::from($t), $this->types);
+        return array_map(fn($t) => ModeratorType::tryFrom($t), $this->types);
     }
 
-    /**
-     * @param ModeratorType[] $types
-     */
     public function setTypes(array $types): static
     {
-        $this->types = array_map(fn ($t) => $t->value, $types);
+        $this->types = array_map(fn($t) => ModeratorType::tryFrom($t)->value, $types);
 
         return $this;
     }
@@ -133,12 +127,12 @@ class Staff extends AbstractUser
 
     public function getAcceptedAnnouncementCount(): int
     {
-        return $this->moderationHistories->filter(fn (ModerationHistory $mh) => $mh->isAccepted())->count();
+        return $this->moderationHistories->filter(fn(ModerationHistory $mh) => $mh->isAccepted())->count();
     }
 
     public function getRejectedAnnouncementCount(): int
     {
-        return $this->moderationHistories->filter(fn (ModerationHistory $mh) => $mh->isRejected())->count();
+        return $this->moderationHistories->filter(fn(ModerationHistory $mh) => $mh->isRejected())->count();
     }
 
     public function getAnnouncementCount(): int
@@ -151,7 +145,7 @@ class Staff extends AbstractUser
         return $this
             ->serviceRequests
             ->filter(
-                fn (ServiceRequest $sr) => $sr->getAcceptedItemCount()
+                fn(ServiceRequest $sr) => $sr->getAcceptedItemCount()
             )
             ->count();
     }
@@ -161,7 +155,7 @@ class Staff extends AbstractUser
         return $this
             ->serviceRequests
             ->filter(
-                fn (ServiceRequest $sr) => $sr->getRejectedItemCount()
+                fn(ServiceRequest $sr) => $sr->getRejectedItemCount()
             )
             ->count();
     }
@@ -179,9 +173,9 @@ class Staff extends AbstractUser
 
         $d = $this
             ->moderationHistories
-            ->filter(fn (ModerationHistory $mh) => $mh->isAccepted() || $mh->isRejected());
+            ->filter(fn(ModerationHistory $mh) => $mh->isAccepted() || $mh->isRejected());
         $count = $d->count();
-        $avg = round($d->reduce(fn ($acc, ModerationHistory $mh) => $acc + $mh->getModerationTime(), 0) / $count);
+        $avg = round($d->reduce(fn($acc, ModerationHistory $mh) => $acc + $mh->getModerationTime(), 0) / $count);
 
         return (int) $avg;
     }
@@ -194,10 +188,10 @@ class Staff extends AbstractUser
 
         $d = $this
             ->serviceRequests
-            ->filter(fn (ServiceRequest $sr) => $sr->getAcceptedItemCount() || $sr->getRejectedItemCount());
+            ->filter(fn(ServiceRequest $sr) => $sr->getAcceptedItemCount() || $sr->getRejectedItemCount());
 
         $count = $d->count();
-        $avg = round($d->reduce(fn ($acc, ServiceRequest $sr) => $acc + $sr->getModerationTime(), 0) / $count);
+        $avg = round($d->reduce(fn($acc, ServiceRequest $sr) => $acc + $sr->getModerationTime(), 0) / $count);
 
         return (int) $avg;
     }

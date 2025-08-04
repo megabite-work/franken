@@ -13,6 +13,15 @@ enum ModeratorScope: string
     case ESTATE_SERVICE = 'estate_service';
     case CAR_SERVICE = 'car_service';
 
+    public const VALUES = [
+        self::ESTATE_SALE->value,
+        self::ESTATE_RENT->value,
+        self::CAR_SALE->value,
+        self::CAR_RENT->value,
+        self::ESTATE_SERVICE->value,
+        self::CAR_SERVICE->value,
+    ];
+
     public function label(): string
     {
         return match ($this) {

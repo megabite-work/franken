@@ -36,6 +36,7 @@ final readonly class StaffRequestDto
         #[Assert\All([
             new Assert\Choice(callback: [ModeratorType::class, 'values']),
         ])]
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'string', enum: ModeratorType::VALUES, example: ModeratorType::SERVICE->value))]
         public array $types,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
@@ -43,6 +44,7 @@ final readonly class StaffRequestDto
         #[Assert\All([
             new Assert\Choice(callback: [ModeratorScope::class, 'values']),
         ])]
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'string', enum: ModeratorScope::VALUES, example: ModeratorScope::CAR_RENT->value))]
         public array $scopes,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
@@ -62,6 +64,5 @@ final readonly class StaffRequestDto
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive = true,
-    ) {
-    }
+    ) {}
 }

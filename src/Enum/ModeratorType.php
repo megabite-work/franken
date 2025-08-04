@@ -11,6 +11,11 @@ enum ModeratorType: string
     case ANNOUNCEMENT = 'announcement';
     case SERVICE = 'service';
 
+    public const VALUES = [
+        self::ANNOUNCEMENT->value,
+        self::SERVICE->value
+    ];
+    
     public function label(): string
     {
         return match ($this) {
