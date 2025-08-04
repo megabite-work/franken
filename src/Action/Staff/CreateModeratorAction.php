@@ -26,8 +26,8 @@ final class CreateModeratorAction
         $moderator->setPassword($this->passwordHasher->hashPassword($moderator, $dto->password))
             ->setLogin($dto->login)
             ->setFullName($dto->fullName)
-            ->setTypes($dto->types)
-            ->setScopes($dto->scopes)
+            ->setTypes($dto->types())
+            ->setScopes($dto->scopes())
             ->setLang(UserLanguage::UZBEK_LATIN)
             ->setRole(UserRole::MODERATOR);
         $this->em->persist($moderator);

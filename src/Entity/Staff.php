@@ -100,7 +100,7 @@ class Staff extends AbstractUser
 
     public function setScopes(array $scopes): static
     {
-        $this->scopes = array_map(fn($s) => ModeratorScope::tryFrom($s)->value, $scopes);
+        $this->scopes = array_map(fn($s) => $s->value, $scopes);
 
         return $this;
     }
@@ -115,7 +115,7 @@ class Staff extends AbstractUser
 
     public function setTypes(array $types): static
     {
-        $this->types = array_map(fn($t) => ModeratorType::tryFrom($t)->value, $types);
+        $this->types = array_map(fn($t) => $t->value, $types);
 
         return $this;
     }

@@ -24,8 +24,8 @@ final class UpdateModeratorAction
         $staff->setFullName($dto->fullName)
             ->setLogin($dto->login)
             ->setActive($dto->isActive)
-            ->setScopes($dto->scopes)
-            ->setTypes($dto->types);
+            ->setScopes($dto->scopes())
+            ->setTypes($dto->types());
 
         if ($dto->password) {
             $staff->setPassword(
