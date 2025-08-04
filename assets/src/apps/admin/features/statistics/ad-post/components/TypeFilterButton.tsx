@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { MultiSelectField } from "@/apps/admin/components/MultiSelectField";
-import { AD_TYPES } from "@/apps/admin/constants/options";
+import { ANNOUNCEMENT_TYPES } from "@/apps/admin/constants/options";
 
 const TypeFilterButton = () => {
   const [values, setValues] = useState<string[]>(() => {
@@ -25,7 +25,7 @@ const TypeFilterButton = () => {
       values={values}
       onChange={onSelect}
       placeholder="E’lon turlari"
-      options={AD_TYPES}
+      options={ANNOUNCEMENT_TYPES}
       classes={{
         trigger:
           "bg-primary-foreground hover:bg-primary-foreground hover:cursor-pointer !text-primary font-semibold",

@@ -93,8 +93,6 @@ const Form = ({
       });
   };
 
-  console.log({ errors });
-
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
