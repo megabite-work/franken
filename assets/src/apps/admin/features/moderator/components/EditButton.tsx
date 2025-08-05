@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import Form from "./Form";
 import { FormValues, Moderator } from "../types/moderator.types";
+import { Loader2Icon } from "lucide-react";
 
 type Props = {
   url: {
@@ -23,11 +24,8 @@ const CreateButton = ({ url, moderator }: Props) => {
   const [open, setOpen] = useState<boolean>(false);
 
   const defaultValues: FormValues = {
-    type: moderator.type,
-    types: [],
-    scopes: [],
-    // types: moderator.types.map((type) => type.value),
-    // scopes: moderator.scopes.map((scope) => scope.value),
+    types: [moderator.type],
+    scopes: Object.keys(moderator.scopes),
     full_name: moderator.fullName,
     login: moderator.login,
     is_active: moderator.isActive,
@@ -59,6 +57,7 @@ const CreateButton = ({ url, moderator }: Props) => {
                 Bekor qilish
               </Button>
               <Button type="submit" className="w-max" disabled={isLoading}>
+                {isLoading && <Loader2Icon className="size-5 animate-spin" />}
                 O’zgarishlarni saqlash
               </Button>
             </div>

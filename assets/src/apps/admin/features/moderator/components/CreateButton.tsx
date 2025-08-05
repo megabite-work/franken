@@ -38,7 +38,7 @@ const CreateButton = ({ url, type }: Props) => {
         <Form
           url={url}
           defaultValues={{
-            type,
+            types: [type],
           }}
           renderFooter={({ isLoading }) => (
             <div className="flex justify-end gap-3 mt-6">

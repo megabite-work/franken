@@ -32,6 +32,8 @@ export const ANNOUNCEMENT_TYPES: Option[] = [
   { value: "car_sale", label: "Transport sotuvi" },
   { value: "estate_rent", label: "Ko’chmas mulk ijarasi" },
   { value: "car_rent", label: "Transport ijarasi" },
+  { value: "estate_service", label: "Ko’chmas mulk xizmatlari" },
+  { value: "car_service", label: "Transport xizmatlari" },
 ];
 
 export const PROPERTY_CATEGORIES: Option[] = [

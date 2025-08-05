@@ -3,8 +3,7 @@ import { FormValues, ModeratorType } from "../types/moderator.types";
 
 export const validationSchema: ZodType<FormValues> = z
   .object({
-    type: z.enum([ModeratorType.ANNOUNCEMENT, ModeratorType.SERVICE]),
-    types: z.array(z.string().min(1)),
+    types: z.array(z.enum([ModeratorType.ANNOUNCEMENT, ModeratorType.SERVICE])),
     scopes: z.array(z.string().min(1)),
     full_name: z.string().min(1),
     login: z.string().min(1),

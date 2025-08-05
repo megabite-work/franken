@@ -10,13 +10,9 @@ export type Moderator = {
   lang: string;
   role: string;
   isActive: boolean;
-  types: {
-    service: string;
-  };
+  types: Record<string, string>;
   type: ModeratorType;
-  scopes: {
-    estate_service: string;
-  };
+  scopes: Record<string, string>;
   scopesName: string;
   acceptedCount: number;
   rejectedCount: number;
@@ -27,13 +23,11 @@ export type Moderator = {
 export type ModeratorCreateType = {
   full_name: string;
   login: string;
-  types: string[];
+  types: ModeratorType[];
   scopes: string[];
   password?: string;
   password_confirmation?: string;
   is_active: boolean;
 };
 
-export type FormValues = ModeratorCreateType & {
-  type: ModeratorType;
-};
+export type FormValues = ModeratorCreateType;
