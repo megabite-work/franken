@@ -12,6 +12,7 @@ import { FilterIcon } from "@/components/Icons";
 import { SelectField } from "@/components/ui/select";
 import { MultiSelectField } from "@/apps/admin/components/MultiSelectField";
 import {
+  ANNOUNCEMENT_TYPES,
   PROPERTY_TYPES,
   REGIONS,
   STATUS_TYPES,
@@ -19,6 +20,8 @@ import {
 import RangeDatePickerField from "@/apps/admin/components/RangeDatepickerField";
 import { getParamsFromUrl, redirectWithParams } from "@/apps/admin/utils/url";
 import { Node } from "@/apps/admin/types/node";
+import { DealType } from "@/apps/admin/types/deal-type";
+import { Category } from "@/apps/admin/types/category";
 
 type FormValues = {
   date?: DateRange;
@@ -32,8 +35,8 @@ type FormValues = {
 
 type Props = {
   locations: Node[];
-  categories: Node[];
-  types: Node[];
+  categories: Category[];
+  types: DealType[];
 };
 
 const FilterButton = ({ locations, categories, types }: Props) => {
@@ -140,17 +143,24 @@ const FilterButton = ({ locations, categories, types }: Props) => {
               )}
             />
           )}
-          {types.length > 0 && (
+          {watch("type") && (
             <Controller
               control={control}
               name="deal_type"
               render={({ field }) => (
                 <SelectField
                   placeholder="E’lon turi"
-                  options={types.map((type) => ({
-                    label: type.title.uz,
-                    value: type.id.toString(),
-                  }))}
+                  options={types
+                    .filter((type) => type.category.type === watch("type"))
+                    .map((type) => ({
+                      label:
+                        ANNOUNCEMENT_TYPES.find(
+                          (item) =>
+                            item.value ===
+                            `${type.category.type}_${type.deal_type}`
+                        )?.label ?? "",
+                      value: type.deal_type,
+                    }))}
                   value={field.value}
                   onValueChange={(value) => field.onChange(value)}
                 />
