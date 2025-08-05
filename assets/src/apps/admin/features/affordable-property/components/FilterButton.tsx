@@ -9,7 +9,6 @@ import { FilterIcon } from "@/components/Icons";
 import { SelectField } from "@/components/ui/select";
 import { MultiSelectField } from "@/apps/admin/components/MultiSelectField";
 import {
-  ANNOUNCEMENT_TYPES,
   PROPERTY_CATEGORIES,
   PROPERTY_TYPES,
   REGIONS,

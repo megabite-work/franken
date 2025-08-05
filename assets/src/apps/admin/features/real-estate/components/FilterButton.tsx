@@ -3,7 +3,7 @@ import { SelectField } from "@/components/ui/select";
 import { getParamsFromUrl, redirectWithParams } from "@/apps/admin/utils/url";
 import { DealType } from "@/apps/admin/types/deal-type";
 import { Category } from "@/apps/admin/types/category";
-import { ANNOUNCEMENT_TYPES } from "@/apps/admin/constants/options";
+import { SERVICE_TYPES } from "@/apps/admin/constants/options";
 
 type Props = {
   categories: Category[];
@@ -77,9 +77,8 @@ const FilterButton = ({ deal_types, categories }: Props) => {
             placeholder="E’lon turi"
             options={filteredDealTypes.map((type) => ({
               label:
-                ANNOUNCEMENT_TYPES[
-                  type.deal_type as keyof typeof ANNOUNCEMENT_TYPES
-                ],
+                SERVICE_TYPES.find((item) => item.value === type.deal_type)
+                  ?.label ?? "",
               value: type.deal_type,
             }))}
             value={values.deal_type}

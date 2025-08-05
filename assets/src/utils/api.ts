@@ -1,5 +1,5 @@
 import { showToast } from "@/apps/admin/components/ToastProvider";
-import axios from "axios";
+import axios, { AxiosError } from "axios";
 
 const csrfToken =
   document.querySelector('meta[name="csrf-token"]')?.getAttribute("content") ||
@@ -20,13 +20,14 @@ apiClient.interceptors.response.use(
   (response) => {
     return response;
   },
-  (error) => {
-    if (error.response.data.message) {
-      showToast({
-        message: error.response.data.message,
-        variant: "error",
-      });
-    }
+  (error: AxiosError) => {
+    showToast({
+      message:
+        error.response?.statusText ??
+        error?.message ??
+        "Something went wrong, please try again later",
+      variant: "error",
+    });
 
     return Promise.reject(error);
   }

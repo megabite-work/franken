@@ -1,8 +1,8 @@
 {% extends 'base.html.twig' %}
-{% set activeTab = app.request.query.get('tabIndex')|default('ad-posting') %}
+{% set activeTab = app.request.query.get('moderator_type')|default('announcement') %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar', 'url': path('moderator_list', { 'moderator_type': 'announcement' })}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar'}] } %}
 {% endblock %}
 
 {% block body %}
@@ -11,9 +11,9 @@
 			<h2 class="heading-2">
 				Moderatorlar
 			</h2>
-			<div {{ react_component('apps/admin/features/moderator/components/CreateButton') }} class="min-h-10"></div>
+			<div {{ react_component('apps/admin/features/moderator/components/CreateButton', {'url': {'submit': '/web/admin/staffs', 'redirect': path('moderator_list', {'moderator_type': activeTab})}, 'type': activeTab}) }} class="min-h-10"></div>
 		</div>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'E’lonni joylashtirish bo’yicha', 'url': path('moderator_list', { 'moderator_type': 'announcement' }), 'active': activeTab == 'ad-posting'}, {'title': 'Xizmatlar bo’yicha', 'url': path('moderator_list', {'tabIndex': 'service', 'moderator_type': 'service' }), 'active': activeTab == 'service'}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'E’lonni joylashtirish bo’yicha', 'url': path('moderator_list', { 'moderator_type': 'announcement' }), 'active': activeTab == 'announcement'}, {'title': 'Xizmatlar bo’yicha', 'url': path('moderator_list', { 'moderator_type': 'service' }), 'active': activeTab == 'service'}] } %}
 		<div class="mt-6">
 			<table class="w-full">
 				<thead class="bg-dark text-white text-left">
@@ -85,9 +85,9 @@
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center justify-end gap-6 min-w-[152px] min-h-8">
-									<div {{ react_component('apps/admin/components/Switch', {'checked': moderator.isActive} ) }} class="h-6 w-10"></div>
-									<div {{ react_component('apps/admin/features/moderator/components/EditButton', {'submitUrl': ''}) }}></div>
-									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
+									<div {{ react_component('apps/admin/features/moderator/components/Switch', { moderator: moderator, url: { submit: '/web/admin/staffs/' ~ moderator.id, redirect: path('moderator_list', {'moderator_type': activeTab}) } } ) }} class="h-6 w-10"></div>
+									<div {{ react_component('apps/admin/features/moderator/components/EditButton', { url: {'submit': '/web/admin/staffs/' ~ moderator.id, 'redirect': path('moderator_list', {'moderator_type': activeTab}) }, moderator: moderator }) }}></div>
+									<div {{ react_component('apps/admin/components/DeleteButton', { url: {'submit': '/web/admin/staffs/' ~ moderator.id, 'redirect': path('moderator_list') } }) }}></div>
 								</div>
 							</td>
 						</tr>
@@ -95,5 +95,6 @@
 				</tbody>
 			</table>
 		</div>
+		<div {{ react_component('apps/admin/components/Pagination', {'pagination': pagination} ) }}></div>
 	</div>
 {% endblock %}

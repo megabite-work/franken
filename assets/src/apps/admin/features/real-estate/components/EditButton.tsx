@@ -21,7 +21,6 @@ type Props = {
 };
 
 const EditButton = ({ url, attribute, category_id }: Props) => {
-  console.log({ attribute });
   const [open, setOpen] = useState(false);
 
   return (

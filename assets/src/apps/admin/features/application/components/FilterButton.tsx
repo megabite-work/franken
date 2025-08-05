@@ -8,11 +8,7 @@ import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
 import { SelectField } from "@/components/ui/select";
 import { MultiSelectField } from "@/apps/admin/components/MultiSelectField";
-import {
-  ANNOUNCEMENT_TYPES,
-  PROPERTY_TYPES,
-  STATUS_TYPES,
-} from "@/apps/admin/constants/options";
+import { PROPERTY_TYPES, STATUS_TYPES } from "@/apps/admin/constants/options";
 import RangeDatepickerField from "@/apps/admin/components/RangeDatepickerField";
 import { DateRange } from "react-day-picker";
 import { addDays } from "date-fns";

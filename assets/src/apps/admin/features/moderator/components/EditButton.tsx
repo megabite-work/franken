@@ -9,13 +9,27 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import Form from "./Form";
+import { FormValues, Moderator } from "../types/moderator.types";
+import { Loader2Icon } from "lucide-react";
 
 type Props = {
-  submitUrl: string;
+  url: {
+    submit: string;
+    redirect: string;
+  };
+  moderator: Moderator;
 };
 
-const CreateButton = ({ submitUrl }: Props) => {
+const CreateButton = ({ url, moderator }: Props) => {
   const [open, setOpen] = useState<boolean>(false);
+
+  const defaultValues: FormValues = {
+    types: [moderator.type],
+    scopes: Object.keys(moderator.scopes),
+    full_name: moderator.fullName,
+    login: moderator.login,
+    is_active: moderator.isActive,
+  };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -29,7 +43,10 @@ const CreateButton = ({ submitUrl }: Props) => {
           <DialogTitle>Moderator ma’lumotlarini o’zgartirish</DialogTitle>
         </DialogHeader>
         <Form
-          footer={
+          url={url}
+          defaultValues={defaultValues}
+          isEdit
+          renderFooter={({ isLoading }) => (
             <div className="flex justify-end gap-3 mt-6">
               <Button
                 type="button"
@@ -39,11 +56,12 @@ const CreateButton = ({ submitUrl }: Props) => {
               >
                 Bekor qilish
               </Button>
-              <Button type="submit" className="w-max">
+              <Button type="submit" className="w-max" disabled={isLoading}>
+                {isLoading && <Loader2Icon className="size-5 animate-spin" />}
                 O’zgarishlarni saqlash
               </Button>
             </div>
-          }
+          )}
         />
       </DialogContent>
     </Dialog>

@@ -25,7 +25,6 @@ type Props = {
 };
 
 const Form = ({ url, service, announcement_type = "estate" }: Props) => {
-  console.log({ service });
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const defaultValues: FormValues = {

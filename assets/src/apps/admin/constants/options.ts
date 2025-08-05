@@ -21,21 +21,19 @@ export const PROPERTY_TYPES: Option[] = [
   { value: "car", label: "Transport vositasi" },
 ];
 
-export const ANNOUNCEMENT_TYPES = {
-  sale: "Sotuv",
-  rent: "Ijara",
-} as const;
-
 export const SERVICE_TYPES: Option[] = [
   { value: "sale", label: "Sotuv" },
+  { value: "rent", label: "Ijara" },
   { value: "management", label: "Boshqaruv" },
 ];
 
-export const AD_TYPES: Option[] = [
-  { value: "real_estate_sale", label: "Ko’chmas mulk sotuvi" },
-  { value: "vehicle_sale", label: "Transport sotuvi" },
-  { value: "real_estate_rent", label: "Ko’chmas mulk ijarasi" },
-  { value: "vehicle_rent", label: "Transport ijarasi" },
+export const ANNOUNCEMENT_TYPES: Option[] = [
+  { value: "estate_sale", label: "Ko’chmas mulk sotuvi" },
+  { value: "car_sale", label: "Transport sotuvi" },
+  { value: "estate_rent", label: "Ko’chmas mulk ijarasi" },
+  { value: "car_rent", label: "Transport ijarasi" },
+  { value: "estate_service", label: "Ko’chmas mulk xizmatlari" },
+  { value: "car_service", label: "Transport xizmatlari" },
 ];
 
 export const PROPERTY_CATEGORIES: Option[] = [
