@@ -65,4 +65,14 @@ final readonly class StaffRequestDto
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive = true,
     ) {}
+
+    public function scopes()
+    {
+        return array_map(fn(string $scope) => ModeratorScope::tryFrom($scope), $this->scopes);
+    }
+
+    public function types()
+    {
+        return array_map(fn(string $type) => ModeratorType::tryFrom($type), $this->types);
+    }
 }
