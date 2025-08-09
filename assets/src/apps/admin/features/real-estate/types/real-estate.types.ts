@@ -1,3 +1,5 @@
+import { PROPERTY_TYPES } from "@/apps/admin/constants/options";
+
 export enum AttributeViewType {
   MAIN = "main",
   ADDITIONAL = "additional",
@@ -7,7 +9,7 @@ export enum AttributeViewType {
 
 export type AttributeCreateType = {
   category_id?: number | string;
-  deal_type?: string;
+  deal_type?: (typeof PROPERTY_TYPES)[number]["value"];
   title: {
     uz: string;
     ru?: string;
