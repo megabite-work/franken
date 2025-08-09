@@ -53,9 +53,10 @@ RUN composer install --no-progress --no-scripts --no-interaction --optimize-auto
 COPY ./ ./
 
 RUN php bin/console lexik:jwt:generate-keypair --skip-if-exists && \
-  chown -R www-data:www-data /var/www/html && \
   npm run build && \
-  rm -rf /var/www/html/node_modules
+  chown -R www-data:www-data /var/www/html && \
+  rm -rf /var/www/html/node_modules && \
+  apk del nodejs npm
 
 ENTRYPOINT ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]
 
