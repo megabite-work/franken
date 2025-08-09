@@ -15,7 +15,7 @@ final readonly class ServiceDto
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
         public ?int $id,
-        #[OA\Property(type: 'string', enum: AnnouncementType::class)]
+        #[OA\Property(type: 'string', enum: AnnouncementType::class, example: AnnouncementType::ESTATE->value)]
         public ?AnnouncementType $announcementType,
         #[OA\Property(type: 'object', example: ['uz' => 'xizmat', 'ru' => 'сервис', 'uzc' => 'хизмат'])]
         public ?array $title,

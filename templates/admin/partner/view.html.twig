@@ -1,14 +1,14 @@
 {% extends 'base.html.twig' %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Hamkorlar', 'url': path('partner_list')}, {'title': 'Obid S.', 'url': path('partner_view', {'id': id})}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Hamkorlar', 'url': path('partner_list', { 'service_type': 'estate' })}, {'title': partner.fullName, 'url': path('partner_view', {'id': partner.id})}] } %}
 {% endblock %}
 
 {% block body %}
 	<div>
 		<div class="mt-8 mb-6 flex items-center justify-between">
 			<h2 class="heading-2">
-				Obid S.
+				{{ partner.fullName }}
 			</h2>
 		</div>
 		<div class="my-6 flex items-center justify-between">
@@ -53,7 +53,8 @@
 					<tr class="border-b border-input last:border-transparent bg-accent">
 						<td class="py-6 px-3 pl-6">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular">3 ta</p>
+								<p class="label-sm-regular">{{ count|default(0) }}
+									ta</p>
 							</div>
 						</td>
 						<td class="py-6 px-3">
@@ -83,60 +84,65 @@
 						</td>
 						<td class="py-6 px-3">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular font-bold">9 000 000</p>
+								<p class="label-sm-regular font-bold">{{ summ|default(0) }}</p>
 							</div>
 						</td>
 						<td class="py-6 px-3 pr-6">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular font-bold">900 000</p>
+								<p class="label-sm-regular font-bold">{{ commission|default(0) }}</p>
 							</div>
 						</td>
 					</tr>
-					{% for items in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
+					{% for serviceRequestItem in serviceRequestItems %}
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular font-bold">KMS3444123</p>
-									<p class="label-sm-regular !text-muted">12:43, 7,11.2023</p>
+									<p class="label-sm-regular font-bold">{{ serviceRequestItem.slug }}</p>
+									<p class="label-sm-regular !text-muted">{{ serviceRequestItem.createdAt }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular font-bold">Avto remont</p>
-									<p class="label-sm-regular font-bold">Videobozor</p>
+									{% for item in serviceRequestItem.items %}
+										<p class="label-sm-regular font-bold">{{ item.serviceTitle }}</p>
+									{% endfor %}
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">Gentra Oq, 2023</p>
+									<p class="label-sm-regular">{{ serviceRequestItem.object }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Hikmatilla T.</a>
-									<p class="label-sm-regular !text-muted">99 877 66 55</p>
+									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ serviceRequestItem.user.fullName }}</a>
+									<p class="label-sm-regular !text-muted">{{ serviceRequestItem.user.phone }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Nozima X.</a>
+									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ serviceRequestItem.moderator.fullName }}</a>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">12:43, 07.12.2023</p>
+									{% for item in serviceRequestItem.items %}
+										<p class="label-sm-regular">{{ item.endedAt }}</p>
+									{% endfor %}
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">3 000 000</p>
-									<p class="label-sm-regular !text-muted">400 000</p>
+									{% for item in serviceRequestItem.items %}
+										<p class="label-sm-regular">{{ item.price ? item.price : item.priceOption }}</p>
+									{% endfor %}
 								</div>
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">3 000 000</p>
-									<p class="label-sm-regular !text-muted">400 000</p>
+									{% for item in serviceRequestItem.items %}
+										<p class="label-sm-regular">{{ item.commission }}</p>
+									{% endfor %}
 								</div>
 							</td>
 						</tr>

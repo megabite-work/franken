@@ -19,9 +19,9 @@ final class UserFactory extends PersistentProxyObjectFactory
         null,
     ];
 
-    public function __construct(private UserPasswordHasherInterface $passwordHasher)
-    {
-    }
+    public function __construct(
+        private UserPasswordHasherInterface $passwordHasher
+    ) {}
 
     public static function class(): string
     {

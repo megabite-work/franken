@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\Partner;
 
+use App\Dto\Partner\PartnerDto;
 use App\Dto\Staff\StaffDto;
 use App\Dto\User\UserDto;
 use App\Entity\ServiceRequestItem;
@@ -32,7 +33,7 @@ final readonly class PartnerServiceRequestItemDto
         #[OA\Property(type: 'float', example: 10000, nullable: true)]
         public ?float $price,
         #[OA\Property(type: 'float', example: 20, nullable: true)]
-        public ?float $commision,
+        public ?float $commission,
         #[OA\Property(type: 'string', example: 'Kelishiladi', nullable: true)]
         public ?string $priceOption,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
@@ -49,8 +50,6 @@ final readonly class PartnerServiceRequestItemDto
         public ?\DateTimeInterface $endedAt,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $payedAt,
-        #[OA\Property(type: 'float', example: 100)]
-        public ?float $commission = 0,
     ) {}
 
     public static function fromEntity(?ServiceRequestItem $entity): ?static
@@ -66,7 +65,7 @@ final readonly class PartnerServiceRequestItemDto
                 status: $entity->getStatus(),
                 message: $entity->getMessage(),
                 price: $entity->getPrice(),
-                commision: $entity->getCommission(),
+                commission: $entity->getCommission(),
                 priceOption: $entity->getPriceOption(),
                 createdAt: $entity->getCreatedAt(),
                 acceptedAt: $entity->getAcceptedAt(),
@@ -75,7 +74,6 @@ final readonly class PartnerServiceRequestItemDto
                 startedAt: $entity->getStartedAt(),
                 endedAt: $entity->getEndedAt(),
                 payedAt: $entity->getPayedAt(),
-                commission: $entity->getPartner()->getCommission(),
             )
             : null;
     }

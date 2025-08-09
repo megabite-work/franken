@@ -6,8 +6,8 @@ namespace App\Controller\Admin;
 
 use App\Action\Partner\CreatePartnerAction;
 use App\Action\Partner\DeletePartnerAction;
-use App\Action\Partner\GetAllPartnersAction;
 use App\Action\Partner\GetAllPartnerServiceRequestItemsAction;
+use App\Action\Partner\GetAllPartnersAction;
 use App\Action\Partner\GetPartnerByIdAction;
 use App\Action\Partner\UpdatePartnerAction;
 use App\Controller\AbstractController;
@@ -15,6 +15,7 @@ use App\Dto\Partner\PartnerDto;
 use App\Dto\Partner\PartnerQueryDto;
 use App\Dto\Partner\PartnerRequestDto;
 use App\Dto\Partner\PartnerServiceRequestItemDto;
+use App\Dto\Partner\PartnerServiceRequestItemListDto;
 use App\Dto\Partner\PartnerServiceRequestItemQueryDto;
 use App\Dto\Response\ErrorResponse;
 use App\Entity\User;
@@ -114,7 +115,7 @@ class PartnerController extends AbstractController
                             property: 'data',
                             type: 'array',
                             items: new OA\Items(
-                                ref: new Model(type: PartnerServiceRequestItemDto::class),
+                                ref: new Model(type: PartnerServiceRequestItemListDto::class),
                             )
                         ),
                     ]

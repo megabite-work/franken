@@ -2,24 +2,75 @@
 
 namespace App\Controller\Web;
 
+use App\Action\Partner\GetAllPartnerServiceRequestItemsAction;
+use App\Action\Partner\GetAllPartnersAction;
+use App\Action\Partner\GetPartnerByIdAction;
+use App\Dto\Partner\PartnerQueryDto;
+use App\Dto\Partner\PartnerServiceRequestItemQueryDto;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route(path: '/partners', name: 'partner_')]
 class PartnerController extends AbstractController
 {
     #[Route('', name: 'list', methods: ['GET'])]
-    public function list(): Response
+    public function list(#[MapQueryString] PartnerQueryDto $dto, GetAllPartnersAction $action): Response
     {
-        return $this->render('admin/partner/list.html.twig');
+        $list = $action($dto);
+        $partners = $list->data;
+        $count = 0;
+        $acceptedCount = 0;
+        $rejectedCount = 0;
+        $partnerCount = count($partners);
+        $summ = 0;
+        $commission = 0;
+
+        foreach ($partners as $partner) {
+            $count += $partner->count;
+            $acceptedCount += $partner->acceptedCount;
+            $rejectedCount += $partner->rejectedCount;
+            $summ += $partner->sum;
+            $commission += $partner->commission;
+        }
+
+        return $this->render('admin/partner/list.html.twig', [
+            'partners' => $partners,
+            'count' => $count,
+            'acceptedCount' => $acceptedCount,
+            'rejectedCount' => $rejectedCount,
+            'partnerCount' => $partnerCount,
+            'summ' => $summ,
+            'commission' => $commission,
+            'pagination' => $list->pagination
+        ]);
     }
 
     #[Route('/{id}', name: 'view', methods: ['GET'])]
-    public function view(int $id): Response
+    public function view(int $id, GetAllPartnerServiceRequestItemsAction $action, #[MapQueryString] PartnerServiceRequestItemQueryDto $dto, GetPartnerByIdAction $getPartnerByIdAction): Response
     {
+        $list = $action($id, $dto);
+        $partner = $getPartnerByIdAction($id);
+        $serviceRequestItems = $list->data;
+        $count = count($serviceRequestItems);
+        $summ = 0;
+        $commission = 0;
+
+        foreach ($serviceRequestItems as $serviceRequestItem) {
+            foreach ($serviceRequestItem->items as $item) {
+                $summ += $item->price;
+                $commission += $item->commission;
+            }
+        }
+
         return $this->render('admin/partner/view.html.twig', [
-            'id' => $id,
+            'partner' => $partner,
+            'serviceRequestItems' => $serviceRequestItems,
+            'count' => $count,
+            'summ' => $summ,
+            'commission' => $commission,
+            'pagination' => $list->pagination
         ]);
     }
 }
