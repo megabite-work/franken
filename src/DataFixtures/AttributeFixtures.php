@@ -24,10 +24,9 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
     {
         $i = 1;
         foreach ($this->getAttributes() as $attribute) {
-            $key = $this->slugger->slug($attribute['title']['uz'], '_')->lower();
             $attributeEntity = (new Attribute())
                 ->setTitle($attribute['title'])
-                ->setKey($key)
+                ->setKey($attribute['key'])
                 ->setType($attribute['type']);
             $manager->persist($attributeEntity);
 
@@ -69,6 +68,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                     ['uz' => 'Boshqa', 'ru' => 'Другое', 'uzc' => 'Other'],
                 ],
                 'viewType' => AttributeCategoryDealType::TYPE_MAIN,
+                'key' => 'building_materials',
             ],
             [
                 'title' => ['uz' => 'Honadon tafsilotlari', 'ru' => 'Основные характеристики', 'uzc' => 'Main characteristics'],
@@ -86,6 +86,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                     ['uz' => 'Boshqa', 'ru' => 'Другое', 'uzc' => 'Other'],
                 ],
                 'viewType' => AttributeCategoryDealType::TYPE_MAIN,
+                'key' => 'home_details',
             ],
             [
                 'title' => ['uz' => 'Atrofdagi obyektlar', 'ru' => 'Объекты на территории', 'uzc' => 'Objects on the territory'],
@@ -101,6 +102,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                     ['uz' => 'Boshqa', 'ru' => 'Другое', 'uzc' => 'Other'],
                 ],
                 'viewType' => AttributeCategoryDealType::TYPE_LOCATION,
+                'key' => 'surrounding_objects',
             ],
             [
                 'title' => ['uz' => "Narx ma'lumotlari", 'ru' => 'Цены', 'uzc' => 'Prices'],
@@ -113,6 +115,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                     ['uz' => 'Ipoteka', 'ru' => 'Ипотека', 'uzc' => 'Mortgage'],
                 ],
                 'viewType' => AttributeCategoryDealType::TYPE_PRICE,
+                'key' => 'price_options',
             ],
             [
                 'title' => ['uz' => 'Infratuzilma', 'ru' => 'Инфраструктура', 'uzc' => 'Infrastructure'],
@@ -127,6 +130,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                     ['uz' => 'Telefon aloqa', 'ru' => 'Телефонная связь', 'uzc' => 'Telephone communication'],
                 ],
                 'viewType' => AttributeCategoryDealType::TYPE_MAIN,
+                'key' => 'infrastructures',
             ],
             [
                 'title' => ['uz' => 'Necha qavatli', 'ru' => 'Количество этажей', 'uzc' => 'Number of floors'],
@@ -134,6 +138,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'category_ids' => [2, 3, 4],
                 'values' => [],
                 'viewType' => AttributeCategoryDealType::TYPE_MAIN,
+                'key' => 'floor_count',
             ],
             [
                 'title' => ['uz' => 'Xonalar soni', 'ru' => 'Количество комнат', 'uzc' => 'Number of rooms'],
@@ -141,6 +146,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'category_ids' => [2, 3, 4],
                 'values' => [],
                 'viewType' => AttributeCategoryDealType::TYPE_MAIN,
+                'key' => 'room_count',
             ],
             [
                 'title' => ['uz' => 'Nechanchi qavat', 'ru' => 'Номер этажа', 'uzc' => 'Floor number'],
@@ -148,6 +154,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'category_ids' => [2, 3, 4],
                 'values' => [],
                 'viewType' => AttributeCategoryDealType::TYPE_MAIN,
+                'key' => 'floor',
             ],
             [
                 'title' => ['uz' => "Ta'miri va jihozlari", 'ru' => 'Ремонт и оборудование', 'uzc' => 'Repair and equipment'],
@@ -160,6 +167,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                     ['uz' => 'Boshqa', 'ru' => 'Другое', 'uzc' => 'Other'],
                 ],
                 'viewType' => AttributeCategoryDealType::TYPE_MAIN,
+                'key' => 'equipment',
             ],
             [
                 'title' => ['uz' => "Qo'shimcha qulayliklar", 'ru' => 'Дополнительные удобства', 'uzc' => 'Additional comforts'],
@@ -173,6 +181,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                     ['uz' => 'Yopiq hovli', 'ru' => 'Закрытый двор', 'uzc' => 'Closed yard'],
                 ],
                 'viewType' => AttributeCategoryDealType::TYPE_ADDITIONAL,
+                'key' => 'additional_facility',
             ],
             [
                 'title' => ['uz' => 'Darvozalar soni', 'ru' => 'Количество ворот', 'uzc' => 'Number of gates'],
@@ -180,6 +189,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'category_ids' => [3, 4],
                 'values' => [],
                 'viewType' => AttributeCategoryDealType::TYPE_MAIN,
+                'key' => 'gate_count',
             ],
             [
                 'title' => ['uz' => 'Qurilish uslubi', 'ru' => 'Стиль строительства', 'uzc' => 'Construction style'],
@@ -192,6 +202,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                     ['uz' => 'Boshqa', 'ru' => 'Другое', 'uzc' => 'Other'],
                 ],
                 'viewType' => AttributeCategoryDealType::TYPE_MAIN,
+                'key' => 'building_style',
             ],
             [
                 'title' => ['uz' => 'Uy planirovkasi', 'ru' => 'Планировка дома', 'uzc' => 'House planning'],
@@ -199,6 +210,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'category_ids' => [2, 3, 4],
                 'values' => [],
                 'viewType' => AttributeCategoryDealType::TYPE_MAIN,
+                'key' => 'home_plan',
             ],
             [
                 'title' => ['uz' => 'Turi', 'ru' => 'Тип', 'uzc' => 'Type'],
@@ -206,6 +218,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'category_ids' => [4],
                 'values' => [],
                 'viewType' => AttributeCategoryDealType::TYPE_MAIN,
+                'key' => 'business_type',
             ],
         ];
     }
