@@ -37,7 +37,7 @@ export const getDefaultValues = ({
 }: {
   view_type?: AttributeViewType;
   category_id?: string;
-  deal_type?: string;
+  deal_type: string;
   attribute?: AttributeType;
 }): FormValues => {
   if (attribute) {
@@ -53,7 +53,7 @@ export const getDefaultValues = ({
         ru: item,
         uzc: item,
       })),
-      category_id,
+      category_id: Number(category_id),
       deal_type: deal_type,
       parameter: "",
       type: "text",
@@ -73,7 +73,7 @@ export const getDefaultValues = ({
       uzc: "",
     },
     attribute_values: [],
-    category_id,
+    category_id: Number(category_id),
     deal_type: deal_type,
     parameter: "",
     type: "text",
