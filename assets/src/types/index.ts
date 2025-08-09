@@ -4,3 +4,9 @@ export type Option = {
   icon?: React.ReactNode;
   children?: Option[];
 };
+
+export type Translation = {
+  uz: string;
+  ru: string;
+  en: string;
+};
