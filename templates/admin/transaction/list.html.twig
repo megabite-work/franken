@@ -44,7 +44,8 @@
 					<tr class="border-b border-input last:border-transparent bg-accent">
 						<td class="py-6 px-3 pl-6">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular">3 ta</p>
+								<p class="label-sm-regular">{{ count|default(0) }}
+									ta</p>
 							</div>
 						</td>
 						<td class="py-6 px-3">
@@ -59,12 +60,12 @@
 						</td>
 						<td class="py-6 px-3">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular font-bold">90 000</p>
+								<p class="label-sm-regular font-bold">{{ input|default(0) }}</p>
 							</div>
 						</td>
 						<td class="py-6 px-3">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular font-bold">9 000 000</p>
+								<p class="label-sm-regular font-bold">{{ output|default(0) }}</p>
 							</div>
 						</td>
 						<td class="py-6 px-3 pr-6">
@@ -73,37 +74,37 @@
 							</div>
 						</td>
 					</tr>
-					{% for items in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
+					{% for transaction in transactions %}
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular font-bold">Kirim</p>
+									<p class="label-sm-regular font-bold">{{ transaction.typeName.uz }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Hikmatilla R.</a>
+									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ transaction.user.fullName }}</a>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">Balans to’ldirish</p>
-									<p class="label-sm-regular text-primary font-semibold">ID75984353</p>
+									<p class="label-sm-regular">{{ transaction.whyName.uz }}</p>
+									<p class="label-sm-regular text-primary font-semibold">{{ transation.tariff.id ??  transation.announcement.slug ?? '' }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">90 000</p>
+									<p class="label-sm-regular">{{ transaction.type == 'input' ? transaction.amount : '' }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">3 000 000</p>
+									<p class="label-sm-regular">{{ transaction.type != 'input' ? transaction.amount : '' }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">12:43, 11.2.2023</p>
+									<p class="label-sm-regular">{{ transaction.createdAt }}</p>
 								</div>
 							</td>
 						</tr>
