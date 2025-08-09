@@ -19,13 +19,13 @@ export const STATUS_TYPES: Option[] = [
 export const PROPERTY_TYPES: Option[] = [
   { value: "estate", label: "Ko’chmas mulk" },
   { value: "car", label: "Transport vositasi" },
-];
+] as const;
 
 export const SERVICE_TYPES: Option[] = [
   { value: "sale", label: "Sotuv" },
   { value: "rent", label: "Ijara" },
   { value: "management", label: "Boshqaruv" },
-];
+] as const;
 
 export const ANNOUNCEMENT_TYPES: Option[] = [
   { value: "estate_sale", label: "Ko’chmas mulk sotuvi" },
@@ -34,7 +34,7 @@ export const ANNOUNCEMENT_TYPES: Option[] = [
   { value: "car_rent", label: "Transport ijarasi" },
   { value: "estate_service", label: "Ko’chmas mulk xizmatlari" },
   { value: "car_service", label: "Transport xizmatlari" },
-];
+] as const;
 
 export const PROPERTY_CATEGORIES: Option[] = [
   { value: "multi_storey", label: "Ko’p qavatli turar joy" },
@@ -42,7 +42,7 @@ export const PROPERTY_CATEGORIES: Option[] = [
   { value: "non_residential", label: "Noturar joy" },
   { value: "empty_land", label: "Bo’sh yer" },
   { value: "other", label: "Boshqa" },
-];
+] as const;
 
 export const REGIONS: Option[] = [
   {
@@ -112,4 +112,4 @@ export const BILLING_CYCLE_TYPES: Option[] = [
   { label: "Oylik", value: "monthly" },
   { label: "Yillik", value: "year" },
   { label: "Kunlik", value: "day" },
-];
+] as const;

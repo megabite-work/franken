@@ -7,15 +7,18 @@ export function redirectWithParams({
   params: Record<string, string | number | string[] | number[] | undefined>;
   keepQuery?: boolean;
 }) {
-  // Start with current params if keep=true, else start fresh
+  const base = pathname
+    ? new URL(pathname, window.location.origin)
+    : new URL(window.location.href);
+
+  // Merge with existing params if keepQuery is true
   const searchParams = keepQuery
-    ? new URLSearchParams(window.location.search)
+    ? new URLSearchParams(base.search || window.location.search)
     : new URLSearchParams();
 
   Object.entries(params).forEach(([key, value]) => {
-    if (value === undefined) return; // skip undefined
+    if (value === undefined) return;
 
-    // remove existing keys to avoid duplicates
     searchParams.delete(key);
     searchParams.delete(`${key}[]`);
 
@@ -30,10 +33,8 @@ export function redirectWithParams({
     }
   });
 
-  const newUrl = `${
-    pathname ?? window.location.pathname
-  }?${searchParams.toString()}`;
-  window.location.href = newUrl;
+  base.search = searchParams.toString();
+  window.location.href = base.toString();
 }
 
 export function getParamsFromUrl(

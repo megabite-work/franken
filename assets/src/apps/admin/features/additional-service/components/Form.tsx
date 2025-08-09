@@ -12,15 +12,19 @@ import apiClient from "@/utils/api";
 import NumericField from "@/apps/admin/components/NumericField";
 import PriceField from "@/apps/admin/components/PriceField";
 import { cn } from "@/lib/utils";
-import { FormValues } from "../types/additional-service.types";
+import {
+  AdditionalServiceType,
+  FormValues,
+} from "../types/additional-service.types";
 import { validationSchema } from "../utils/form";
+import { redirectWithParams } from "@/apps/admin/utils/url";
 
 type Props = {
   url: {
     submit: string;
-    list: string;
+    redirect: string;
   };
-  service?: any;
+  service?: AdditionalServiceType;
   announcement_type?: string;
 };
 
@@ -41,9 +45,9 @@ const Form = ({ url, service, announcement_type = "estate" }: Props) => {
       uzc: service?.description?.uzc || "",
     },
     image: service?.image || "",
-    price: service?.price || "",
+    price: `${service?.price ?? ""}`,
     sort: service?.sort,
-    is_active: service?.is_active ?? true,
+    is_active: service?.isActive ?? true,
   };
 
   const {
@@ -79,7 +83,10 @@ const Form = ({ url, service, announcement_type = "estate" }: Props) => {
       data: body,
     })
       .then(() => {
-        window.location.href = url.list;
+        redirectWithParams({
+          pathname: url.redirect,
+          params: {},
+        });
       })
       .catch(() => {})
       .finally(() => {
@@ -113,7 +120,7 @@ const Form = ({ url, service, announcement_type = "estate" }: Props) => {
             <SelectField
               placeholder="Xizmat turi"
               options={SERVICE_TYPES}
-              value={field.value}
+              value={field.value || undefined}
               onValueChange={field.onChange}
             />
           )}

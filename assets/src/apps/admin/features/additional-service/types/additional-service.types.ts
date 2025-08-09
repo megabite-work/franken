@@ -1,5 +1,10 @@
+import { PROPERTY_TYPES, SERVICE_TYPES } from "@/apps/admin/constants/options";
+
+export type AnnouncementType = (typeof PROPERTY_TYPES)[number]["value"];
+export type ServiceType = (typeof SERVICE_TYPES)[number]["value"];
+
 export type AdditionalServiceCreateType = {
-  announcement_type: string;
+  announcement_type: AnnouncementType;
   title: {
     uz: string;
     ru?: string;
@@ -11,15 +16,15 @@ export type AdditionalServiceCreateType = {
     uzc?: string;
   };
   image: string;
-  price: string | number;
-  type: string;
+  price: string;
+  type: ServiceType | null;
   sort?: number;
   is_active?: boolean;
 };
 
 export type AdditionalServiceType = {
   id: number;
-  announcementType: string;
+  announcementType: AnnouncementType;
   title: {
     uz: string;
     ru?: string;
@@ -31,12 +36,14 @@ export type AdditionalServiceType = {
     ru?: string;
     uzc?: string;
   };
-  price: number;
+  price: string;
   priceOption: string | null;
-  type: string;
+  type: ServiceType | null;
   typeName: string;
   sort: number;
   isActive: boolean;
 };
+
+export type AdditionalServiceUpdateType = AdditionalServiceCreateType;
 
 export type FormValues = AdditionalServiceCreateType;

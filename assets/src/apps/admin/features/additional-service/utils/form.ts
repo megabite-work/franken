@@ -15,6 +15,6 @@ export const validationSchema: ZodType<FormValues> = z.object({
     uzc: z.string().optional(),
   }),
   image: z.string().min(1),
-  price: z.union([z.string().min(1), z.number().min(1)]),
+  price: z.string().min(1),
   sort: z.number(),
 });

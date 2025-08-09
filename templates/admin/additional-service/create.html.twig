@@ -12,6 +12,6 @@
 				Yangi xizmat qo’shish
 			</h2>
 		</div>
-		<div {{ react_component('apps/admin/features/additional-service/components/Form', { url: { submit: '/web/admin/services', list: path('additional_service_list', { 'announcement_type': announcement_type }) }, 'announcement_type': announcement_type }) }}></div>
+		<div {{ react_component('apps/admin/features/additional-service/components/Form', { url: { submit: '/web/admin/services', redirect: path('additional_service_list', { 'announcement_type': announcement_type }) }, 'announcement_type': announcement_type }) }}></div>
 	</div>
 {% endblock %}

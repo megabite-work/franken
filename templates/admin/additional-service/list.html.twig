@@ -78,7 +78,7 @@
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-6 min-w-[152px] min-h-8">
-									<div {{ react_component('apps/admin/components/Switch', { data: service, fields: ['isActive', 'is_active'], url: { submit: '/web/admin/services/' ~ service.id, redirect: path('additional_service_list', { 'announcement_type': announcement_type }) } } ) }} class="h-6 w-10"></div>
+									<div {{ react_component('apps/admin/features/additional-service/components/Switch', { service: service, url: { submit: '/web/admin/services/' ~ service.id, redirect: path('additional_service_list', { 'announcement_type': announcement_type }) } } ) }} class="h-6 w-10"></div>
 									<div {{ react_component('apps/admin/components/LinkButton', {'href': path('additional_service_edit', { id: service.id, announcement_type: activeTab } ), 'size' : 'icon-sm' , 'variant' : 'secondary' , 'icon' : {'name' : 'pencil' , 'className' : 'text-primary' }}) }}></div>
 									<div {{ react_component('apps/admin/components/DeleteButton', { url: { submit: '/web/admin/services/' ~ service.id, redirect: path('additional_service_list', { 'announcement_type': announcement_type }) } }) }}></div>
 								</div>
