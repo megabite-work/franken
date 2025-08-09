@@ -3,11 +3,11 @@ export type Message = {
   title: string;
   image: string;
   body: string;
-  is_published: boolean;
-  device_count: number;
-  click_count: number;
+  isPublished: boolean;
+  deviceCount: number;
+  clickCount: number;
   percentage: string;
-  created_at: string;
+  createdAt: string;
 };
 
 export type MessageCreateType = {

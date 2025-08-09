@@ -44,13 +44,11 @@ export type TariffCreateType = {
   is_active: boolean | null;
 };
 
+export type TariffUpdateType = TariffCreateType;
+
 export type FormValues = Omit<
   Partial<NullToOptional<TariffCreateType>>,
   "expires_at"
 > & {
   expires_at?: number;
 };
-
-// export type FormValues = Omit<Partial<TariffCreateType>, "expires_at"> & {
-//   expires_at?: number;
-// };

@@ -22,7 +22,7 @@ type Props = {
 };
 
 const EditButton = ({ tariff, url }: Props) => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   return (

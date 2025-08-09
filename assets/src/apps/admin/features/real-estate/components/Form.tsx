@@ -16,6 +16,7 @@ import {
 import apiClient from "@/utils/api";
 import { Loader2Icon } from "lucide-react";
 import { getDefaultValues, validationSchema } from "../utils/form";
+import { redirectWithParams } from "@/apps/admin/utils/url";
 
 type Props = {
   url: {
@@ -45,23 +46,16 @@ const Form = ({
   const isEdit = Boolean(attribute);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const {
-    control,
-    handleSubmit,
-    setValue,
-    setFocus,
-    getValues,
-    watch,
-    ...form
-  } = useForm<FormValues>({
-    defaultValues: getDefaultValues({
-      view_type,
-      category_id,
-      deal_type,
-      attribute,
-    }),
-    resolver: zodResolver(validationSchema),
-  });
+  const { control, handleSubmit, setValue, setFocus, getValues, watch } =
+    useForm<FormValues>({
+      defaultValues: getDefaultValues({
+        view_type,
+        category_id,
+        deal_type: deal_type ?? "sale",
+        attribute,
+      }),
+      resolver: zodResolver(validationSchema),
+    });
 
   const values = watch();
 
@@ -72,6 +66,7 @@ const Form = ({
 
     const newBody = {
       ...body,
+      deal_type: body.deal_type,
       category_id: Number(body.category_id),
       title: {
         uz: body.title.uz,
@@ -86,33 +81,21 @@ const Form = ({
       is_active: data.is_active,
     };
 
-    if (url.create) {
-      apiClient
-        .post(url.create, [newBody])
-        .then(() => {
-          window.location.href = url.redirect;
-        })
-        .catch(() => {})
-        .finally(() => {
-          setIsLoading(false);
+    apiClient({
+      url: isEdit ? url.edit : url.create,
+      method: isEdit ? "PATCH" : "POST",
+      data: isEdit ? newBody : [newBody],
+    })
+      .then(() => {
+        redirectWithParams({
+          pathname: url.redirect,
+          params: {},
         });
-
-      return;
-    }
-
-    if (url.edit) {
-      apiClient
-        .patch(url.edit, newBody)
-        .then(() => {
-          window.location.href = url.redirect;
-        })
-        .catch(() => {})
-        .finally(() => {
-          setIsLoading(false);
-        });
-
-      return;
-    }
+      })
+      .catch(() => {})
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
 
   const onAdd = (event: React.MouseEvent<HTMLButtonElement>) => {

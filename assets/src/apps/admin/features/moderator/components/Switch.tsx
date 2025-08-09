@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { Switch as SwitchPrimitive } from "@/components/ui/switch";
 import apiClient from "@/utils/api";
-import { Moderator } from "../types/moderator.types";
+import { Moderator, ModeratorUpdateType } from "../types/moderator.types";
+import { redirectWithParams } from "@/apps/admin/utils/url";
 
 type Props = {
   moderator: Moderator;
@@ -17,20 +18,22 @@ const Switch = ({ moderator, url }: Props) => {
   const onChange = (checked: boolean) => {
     setChecked(checked);
 
+    const body: ModeratorUpdateType = {
+      id: moderator.id,
+      types: [moderator.type],
+      scopes: Object.keys(moderator.scopes),
+      full_name: moderator.fullName,
+      login: moderator.login,
+      is_active: checked,
+    };
+
     apiClient
-      .patch(url.submit, {
-        id: moderator.id,
-        types: [moderator.type],
-        scopes: Object.keys(moderator.scopes),
-        full_name: moderator.fullName,
-        login: moderator.login,
-        password: null,
-        password_confirmation: null,
-        isActive: checked,
-      })
+      .patch(url.submit, body)
       .then(() => {
-        const redirectUrl = new URL(url.redirect, window.location.origin);
-        window.location.href = redirectUrl.toString();
+        redirectWithParams({
+          pathname: url.redirect,
+          params: {},
+        });
       })
       .catch(() => {
         setChecked(!checked);

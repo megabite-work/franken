@@ -22,8 +22,8 @@ export const getFormDialogTitle = (type?: TariffType) => {
 
   if (type === TariffType.POST) {
     return {
-      create: "Yangi tarif qo’shish",
-      edit: "Joriy tarifni o’zgartirish",
+      create: "E’lonni joylashtirish turini qo’shish ",
+      edit: "E’lonni joylashtirish joriy turini o’zgartirish",
     };
   }
 

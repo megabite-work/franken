@@ -30,4 +30,11 @@ export type ModeratorCreateType = {
   is_active: boolean;
 };
 
+export type ModeratorUpdateType = Omit<
+  ModeratorCreateType,
+  "password" | "password_confirmation"
+> & {
+  id: number;
+};
+
 export type FormValues = ModeratorCreateType;

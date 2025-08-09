@@ -12,9 +12,7 @@ export function redirectWithParams({
     : new URL(window.location.href);
 
   // Merge with existing params if keepQuery is true
-  const searchParams = keepQuery
-    ? new URLSearchParams(base.search || window.location.search)
-    : new URLSearchParams();
+  const searchParams = mergeSearchParams(base.search, window.location.search);
 
   Object.entries(params).forEach(([key, value]) => {
     if (value === undefined) return;
@@ -57,4 +55,25 @@ export function getParamsFromUrl(
   });
 
   return result;
+}
+
+function mergeSearchParams(
+  ...paramSources: (string | URLSearchParams | undefined)[]
+) {
+  const merged = new URLSearchParams();
+
+  paramSources.forEach((source) => {
+    if (!source) return;
+    const params =
+      typeof source === "string" ? new URLSearchParams(source) : source;
+
+    params.forEach((value, key) => {
+      // Only set if it doesn't already exist
+      if (!merged.has(key)) {
+        merged.set(key, value);
+      }
+    });
+  });
+
+  return merged;
 }
