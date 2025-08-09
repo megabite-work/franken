@@ -22,13 +22,9 @@ class SuggestionRepository extends ServiceEntityRepository
 
     public function findAllByQuery(SuggestionQueryDto $dto, ?User $user = null): Paginator
     {
-        $qb = $this->createQueryBuilder('sr')
-            ->select('sr, s, u, m, i, p')
-            ->leftJoin('sr.items', 'i')
-            ->leftJoin('i.service', 's')
-            ->leftJoin('i.partner', 'p')
-            ->leftJoin('sr.user', 'u')
-            ->leftJoin('sr.moderator', 'm');
+        $qb = $this->createQueryBuilder('s')
+            ->select('s, u')
+            ->leftJoin('s.user', 'u');
 
         $qb = $this->filter($qb, $dto, $user);
 
