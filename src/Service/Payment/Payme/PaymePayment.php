@@ -102,7 +102,7 @@ class PaymePayment implements PaymentInterface
     {
         $id = $userTransaction->getId();
         $amount = $userTransaction->getAmount() * 100;
-        $paymeUrl = base64_encode("m={$this->merchantId};ac.order_id={$id};a={$amount}");
+        $paymeUrl = base64_encode("m={$this->merchantId};ac.{$this->identity}={$id};a={$amount}");
 
         return "https://checkout.paycom.uz/$paymeUrl";
     }

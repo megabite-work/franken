@@ -18,15 +18,6 @@ CIP = composer install --no-progress --no-scripts --no-interaction --no-dev --op
 # Docker compose
 ##################
 
-dc_build:
-	@$(DC) build
-
-dc_start:
-	@$(DC) start
-
-dc_stop:
-	@$(DC) stop
-
 dc_restart:
 	@$(DC) restart
 
@@ -93,7 +84,7 @@ load-fixtures:
 	@echo "Load fixtures"
 	@echo "WAIT 20 seconds for the database to be ready"
 	@echo "====================="
-	# @sleep 20
+	@sleep 20
 	@$(APP) php ./bin/console d:d:d --force
 	@$(APP) php ./bin/console d:d:c
 	@$(APP) php ./bin/console d:m:m -n

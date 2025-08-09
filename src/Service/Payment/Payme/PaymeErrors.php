@@ -35,7 +35,7 @@ class PaymeErrors
                 'en' => 'Internal server error',
             ],
             self::WRONG_AMOUNT => [
-                'uz' => "Notug'ri summa.",
+                'uz' => "Noto'g'ri summa.",
                 'ru' => 'Неверная сумма.',
                 'en' => 'Wrong amount.',
             ],
@@ -70,7 +70,7 @@ class PaymeErrors
                 'en' => "Can't perform transaction",
             ],
             self::CANT_CANCEL_TRANSACTION => [
-                'uz' => 'Transaksiyani qaytarib bolmaydi',
+                'uz' => "Transaksiyani bekor qilib bo'lmaydi",
                 'ru' => 'Невозможно отменить транзакцию',
                 'en' => 'You can not cancel the transaction',
             ],
@@ -80,7 +80,7 @@ class PaymeErrors
                 'en' => 'Pending payment',
             ],
             self::AUTH_ERROR => [
-                'uz' => 'Avtorizatsiyadan otishda xatolik',
+                'uz' => "Avtorizatsiyadan o'tishda xatolik",
                 'ru' => 'Ошибка аутентификации',
                 'en' => 'Auth error',
             ],
@@ -95,6 +95,10 @@ class PaymeErrors
             'code' => $code,
             'message' => $customMessage ?? self::getErrorMessage($code),
         ];
+
+        if ($id) {
+            $error['id'] = $id;
+        }
 
         return new PaymeResponseDto(id: $id, error: $error);
     }

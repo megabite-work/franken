@@ -11,16 +11,16 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Annotation\Route;
 
-#[Route('/api/webhooks', format: 'json')]
+#[Route('/api/webhooks', name: 'payment_webhooks_', format: 'json')]
 class PaymentController extends AbstractController
 {
-    #[Route('/click', methods: ['POST'])]
+    #[Route('/click', name: 'click', methods: ['POST'])]
     public function click(#[MapRequestPayload] ClickRequstDto $dto, ClickPayment $clickPayment): JsonResponse
     {
         return $this->json($clickPayment($dto));
     }
 
-    #[Route('/payme', methods: ['POST'])]
+    #[Route('/payme', name: 'payme', methods: ['POST'])]
     public function payme(#[MapRequestPayload] PaymeRequestDto $dto, PaymePayment $paymePayment): JsonResponse
     {
         return $this->json($paymePayment($dto));

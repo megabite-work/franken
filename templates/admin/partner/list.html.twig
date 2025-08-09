@@ -2,7 +2,7 @@
 {% set activeTab = app.request.query.get('tabIndex')|default('real-estate') %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Hamkorlar', 'url': path('partner_list')}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Hamkorlar', 'url': path('partner_list', { 'service_type': 'estate' })}] } %}
 {% endblock %}
 
 {% block body %}
@@ -13,7 +13,7 @@
 			</h2>
 			<div {{ react_component('apps/admin/features/partner/components/CreateButton') }} class="min-h-10"></div>
 		</div>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ko’chmas mulk xizmatlari', 'url': path('partner_list'), 'active': activeTab == 'real-estate'}, {'title': 'Transport xizmatlari', 'url': path('partner_list', {'tabIndex': 'transport'}), 'active': activeTab == 'transport'}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ko’chmas mulk xizmatlari', 'url': path('partner_list', { 'service_type': 'estate' }), 'active': activeTab == 'real-estate'}, {'title': 'Transport xizmatlari', 'url': path('partner_list', { 'service_type': 'car', 'tabIndex': 'transport'}), 'active': activeTab == 'transport'}] } %}
 		<div class="mt-6">
 			<table class="w-full">
 				<thead class="bg-dark text-white text-left">
@@ -28,7 +28,8 @@
 							<p>Arizalar soni (Qabul/Rad)</p>
 						</th>
 						<th class="heading-5 py-3 px-3">
-							<p> Summa(so'm)</p>
+							<p>
+								Summa(so'm)</p>
 						</th>
 						<th class="heading-5 py-3 px-3">
 							<p>Komissiya</p>
@@ -40,7 +41,7 @@
 					<tr class="border-b border-input last:border-transparent bg-accent">
 						<td class="py-6 px-3 pl-6">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular">3 ta</p>
+								<p class="label-sm-regular">{{ partnerCount|default(0) }} ta</p>
 							</div>
 						</td>
 						<td class="py-6 px-3">
@@ -50,53 +51,54 @@
 						</td>
 						<td class="py-6 px-3">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular font-bold">220 (170/50)</p>
+								<p class="label-sm-regular font-bold">{{ count|default(0) }} ({{ acceptedCount|default(0) }}/{{ rejectedCount|default(0) }})</p>
 							</div>
 						</td>
 						<td class="py-6 px-3">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular font-bold">40 000 000</p>
+								<p class="label-sm-regular font-bold">{{ summ|default(0) }}</p>
 							</div>
 						</td>
 						<td class="py-6 px-3">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular font-bold">4 000 000</p>
+								<p class="label-sm-regular font-bold">{{ commission|default(0) }}</p>
 							</div>
 						</td>
 						<td class="py-6 px-3 pr-6"></td>
 					</tr>
-					{% for items in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
+					{% for partner in partners %}
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
 								<div class="flex flex-col gap-2">
-									<a href="{{ path('partner_view', {'id': items}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Nozima Hamidova</a>
+									<a href="{{ path('partner_view', {'id': partner.id}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ partner.fullName }}</a>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">Mulk sotuvi</p>
-									<p class="label-sm-regular">Notarius</p>
+									{% for service in partner.services %}
+										<p class="label-sm-regular">{{ service.title }}</p>
+									{% endfor %}
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">60 (40/20)</p>
+									<p class="label-sm-regular">{{ partner.count }} ({{ partner.acceptedCount }}/{{ partner.rejectedCount }})</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">10 000 000</p>
+									<p class="label-sm-regular">{{ partner.sum }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">1 000 000</p>
+									<p class="label-sm-regular">{{ partner.commission }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center justify-end gap-6 min-w-[152px] min-h-8">
-									<div {{ react_component('apps/admin/components/Switch', {'checked': true} ) }} class="h-6 w-10"></div>
-									<div {{ react_component('apps/admin/features/partner/components/EditButton', {'submitUrl': ''}) }}></div>
+									<div {{ react_component('apps/admin/components/Switch', {'checked': partner.isActive} ) }} class="h-6 w-10"></div>
+									<div {{ react_component('apps/admin/features/partner/components/EditButton', {'submitUrl': ''} ) }}></div>
 									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
 								</div>
 							</td>

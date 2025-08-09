@@ -11,9 +11,9 @@ use Zenstruck\Foundry\Persistence\PersistentProxyObjectFactory;
 
 final class PartnerFactory extends PersistentProxyObjectFactory
 {
-    public function __construct(private UserPasswordHasherInterface $passwordHasher)
-    {
-    }
+    public function __construct(
+        private UserPasswordHasherInterface $passwordHasher
+    ) {}
 
     public static function class(): string
     {
@@ -24,7 +24,7 @@ final class PartnerFactory extends PersistentProxyObjectFactory
     {
         return [
             'login' => 'partner',
-            'fullName' => self::faker()->firstName().' '.self::faker()->lastName(),
+            'fullName' => self::faker()->firstName() . ' ' . self::faker()->lastName(),
             'password' => 'P@assword25',
             'role' => UserRole::PARTNER,
             'lang' => self::faker()->randomElement(UserLanguage::cases()),

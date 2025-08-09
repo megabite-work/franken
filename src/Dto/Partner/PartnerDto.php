@@ -19,6 +19,8 @@ final readonly class PartnerDto
         #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: ServiceDto::class)))]
         public ?array $services,
         #[OA\Property(type: 'integer', example: 100)]
+        public ?int $count = 0,
+        #[OA\Property(type: 'integer', example: 100)]
         public ?int $acceptedCount = 0,
         #[OA\Property(type: 'integer', example: 100)]
         public ?int $rejectedCount = 0,
@@ -28,8 +30,7 @@ final readonly class PartnerDto
         public ?float $commission = 0,
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive = true,
-    ) {
-    }
+    ) {}
 
     public static function forCreateAction(?Partner $entity): ?static
     {
@@ -38,6 +39,24 @@ final readonly class PartnerDto
                 id: $entity->getId(),
                 fullName: $entity->getFullName(),
                 services: ServiceDto::forPartnerServiceCollection($entity->getPartnerServices()),
+                count: 0,
+                acceptedCount: 0,
+                rejectedCount: 0,
+                sum: 0,
+                commission: 0,
+                isActive: $entity->isActive(),
+            )
+            : null;
+    }
+
+    public static function forRequestItems(?Partner $entity): ?static
+    {
+        return $entity
+            ? new static(
+                id: $entity->getId(),
+                fullName: $entity->getFullName(),
+                services: [],
+                count: 0,
                 acceptedCount: 0,
                 rejectedCount: 0,
                 sum: 0,
@@ -54,6 +73,7 @@ final readonly class PartnerDto
                 id: $entity->getId(),
                 fullName: $entity->getFullName(),
                 services: ServiceDto::forPartnerServiceCollection($entity->getPartnerServices()),
+                count: $entity->getPartnerServiceRequestItemCount(),
                 acceptedCount: $entity->getPartnerAcceptedServiceRequestItemCount(),
                 rejectedCount: $entity->getPartnerRejectedServiceRequestItemCount(),
                 sum: $entity->getPartnerSummServiceRequestItem(),
