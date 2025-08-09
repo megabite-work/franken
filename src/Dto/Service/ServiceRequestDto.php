@@ -36,9 +36,9 @@ final readonly class ServiceRequestDto
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Collection(
             fields: [
-                'uz' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
-                'ru' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
-                'uzc' => [new Assert\NotBlank(groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
+                'uz' => [new Assert\NotBlank(groups: ['create', 'update'])],
+                'ru' => [new Assert\NotBlank(groups: ['create', 'update'])],
+                'uzc' => [new Assert\NotBlank(groups: ['create', 'update'])],
             ],
             groups: ['create', 'update']
         )]
