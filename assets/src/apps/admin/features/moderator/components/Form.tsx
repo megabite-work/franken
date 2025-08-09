@@ -8,9 +8,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import PasswordField from "@/apps/admin/components/PasswordField";
 import { FormValues, ModeratorType } from "../types/moderator.types";
 import { ANNOUNCEMENT_TYPES } from "@/apps/admin/constants/options";
-import { validationSchema } from "../utils/form";
+import { getValidationSchema } from "../utils/form";
 import apiClient from "@/utils/api";
 import { cn } from "@/lib/utils";
+import { redirectWithParams } from "@/apps/admin/utils/url";
 
 type Props = {
   url: {
@@ -35,7 +36,7 @@ const Form = ({ url, renderFooter, defaultValues, isEdit = false }: Props) => {
       password_confirmation: "",
       is_active: defaultValues?.is_active || true,
     },
-    resolver: zodResolver(validationSchema),
+    resolver: zodResolver(getValidationSchema({ isEdit })),
   });
 
   const { control, register, handleSubmit } = form;
@@ -44,15 +45,24 @@ const Form = ({ url, renderFooter, defaultValues, isEdit = false }: Props) => {
   const onSubmit = (data: FormValues) => {
     setIsLoading(true);
 
+    const { password, password_confirmation, ...updateBody } = data;
+
+    const createBody = {
+      ...updateBody,
+      password,
+      password_confirmation,
+    };
+
     apiClient({
       url: url.submit,
       method: isEdit ? "PATCH" : "POST",
-      data,
+      data: isEdit ? updateBody : createBody,
     })
       .then(() => {
-        const redirectUrl = new URL(url.redirect, window.location.origin);
-        redirectUrl.searchParams.set("moderator_type", data.types[0]);
-        window.location.href = redirectUrl.toString();
+        redirectWithParams({
+          pathname: url.redirect,
+          params: {},
+        });
       })
       .catch(() => {})
       .finally(() => {

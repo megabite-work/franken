@@ -37,20 +37,25 @@ const Form = ({ url, message }: Props) => {
     formState: { errors },
   } = useForm<FormValues>({
     defaultValues: {
-      title: "",
-      image: "",
-      body: "",
-      is_published: false,
+      title: message?.title ?? "",
+      image: message?.image ?? "",
+      body: message?.body ?? "",
+      is_published: message?.isPublished ?? false,
     },
     resolver: zodResolver(validationSchema),
   });
 
   const onMutate = (data: FormValues) => {
+    const body = {
+      ...message,
+      ...data,
+    };
+
     setIsLoading(true);
     apiClient({
       method: message ? "PATCH" : "POST",
       url: url.submit,
-      data,
+      data: body,
     })
       .then(() => {
         window.location.href = url.redirect;
