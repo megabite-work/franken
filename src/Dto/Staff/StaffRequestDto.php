@@ -61,7 +61,7 @@ final readonly class StaffRequestDto
         #[OA\Property(type: 'string', example: 'P@assword25')]
         public ?string $passwordConfirmation,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\NotNull(groups: ['create', 'update'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive = true,
     ) {}

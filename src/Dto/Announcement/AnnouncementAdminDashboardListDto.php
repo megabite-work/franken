@@ -26,6 +26,7 @@ final readonly class AnnouncementAdminDashboardListDto
         public ?array $histories,
         public ?int $moderatorId,
         public ?string $moderatorFullName,
+        public ?int $percentage,
     ) {}
 
     public static function fromEntity(?Announcement $entity): ?static
@@ -48,6 +49,7 @@ final readonly class AnnouncementAdminDashboardListDto
                 histories: AnnouncementHistoryDto::fromCollection($entity->getHistories()),
                 moderatorId: $entity->getModeratorId(),
                 moderatorFullName: $entity->getModeratorFullName(),
+                percentage: $entity->getPercentage(),
             )
             : null;
     }

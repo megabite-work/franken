@@ -21,6 +21,7 @@ final class RealEstateController extends AbstractController
             'categories' => json_decode($this->forward('App\Controller\Admin\CategoryController::list')->getContent(), true)['data'],
             'deal_types' => json_decode($this->forward('App\Controller\Admin\CategoryDealTypeController::list')->getContent(), true)['data'],
             'attributes' => $list->data,
+            'pagination' => $list->pagination
         ]);
     }
 }

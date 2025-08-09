@@ -56,11 +56,11 @@ class AnnouncementRepository extends ServiceEntityRepository
             $qb = match ($dto->sort) {
                 'latest' => $qb->addOrderBy('a.createdAt', 'DESC'),
                 'cheaper_than_avg' => $qb
-                    ->andWhere("JSONB_FLOAT(a.price, :currency1) < (SELECT AVG(JSONB_FLOAT(a2.price, :currency2)) FROM App\Entity\Announcement a2)")
+                    ->andWhere("JSONB_FLOAT(a.price, :currency1) < (SELECT AVG(JSONB_FLOAT(a_sub2.price, :currency2)) FROM App\Entity\Announcement a_sub2)")
                     ->setParameter('currency1', $dto->currency ?? CurrencyRate::UZS)
                     ->setParameter('currency2', $dto->currency ?? CurrencyRate::UZS),
                 'expensive_than_avg' => $qb
-                    ->andWhere("JSONB_FLOAT(a.price, :currency3) > (SELECT AVG(JSONB_FLOAT(a2.price, :currency4)) FROM App\Entity\Announcement a2)")
+                    ->andWhere("JSONB_FLOAT(a.price, :currency3) > (SELECT AVG(JSONB_FLOAT(a_sub3.price, :currency4)) FROM App\Entity\Announcement a_sub3)")
                     ->setParameter('currency3', $dto->currency ?? CurrencyRate::UZS)
                     ->setParameter('currency4', $dto->currency ?? CurrencyRate::UZS),
                 'price_asc' => $qb->addOrderBy('JSONB_FLOAT(a.price, :currency5)', 'ASC')
@@ -82,11 +82,11 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->setParameter('status', Announcement::STATUS_CREATED) */;
 
         $qb = $this->filter($qb, $dto);
-        
+
         if ($dto->order) {
             $qb->orderBy('a.id', $dto->order);
         }
-        
+
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
@@ -358,9 +358,14 @@ class AnnouncementRepository extends ServiceEntityRepository
                 ->setParameter('radius', $dto->radius);
         }
         if ($dto->cheap) {
-            $qb->andWhere("JSONB_FLOAT(a.price, :currency7) < (SELECT AVG(JSONB_FLOAT(a2.price, :currency8)) FROM App\Entity\Announcement a2)")
+            $avg = $this->createQueryBuilder('avg_price_sub')
+                ->select('AVG(JSONB_FLOAT(avg_price_sub.price, :currency8))')
+                ->setParameter('currency8', $dto->currency ?? CurrencyRate::UZS)
+                ->getQuery()
+                ->getSingleScalarResult();
+            $qb->andWhere("JSONB_FLOAT(a.price, :currency7) < :avg")
                 ->setParameter('currency7', $dto->currency ?? CurrencyRate::UZS)
-                ->setParameter('currency8', $dto->currency ?? CurrencyRate::UZS);
+                ->setParameter('avg', $avg);
         }
         if ($dto->roomCount) {
             $qb
