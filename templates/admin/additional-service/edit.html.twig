@@ -12,6 +12,6 @@
 				Xizmatni tahrirlash
 			</h2>
 		</div>
-        <div {{ react_component('apps/admin/features/additional-service/components/Form', { 'url': { 'submit': '/web/admin/services/' ~ service.id, 'list': path('additional_service_list', { 'announcement_type': announcement_type }) }, 'service': service, 'announcement_type': announcement_type }) }}></div>
+        <div {{ react_component('apps/admin/features/additional-service/components/Form', { 'url': { 'submit': '/web/admin/services/' ~ service.id, 'redirect': path('additional_service_list', { 'announcement_type': announcement_type }) }, 'service': service, 'announcement_type': announcement_type }) }}></div>
 	</div>
 {% endblock %}

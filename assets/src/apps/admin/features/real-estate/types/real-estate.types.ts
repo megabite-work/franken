@@ -1,3 +1,5 @@
+import { PROPERTY_TYPES } from "@/apps/admin/constants/options";
+
 export enum AttributeViewType {
   MAIN = "main",
   ADDITIONAL = "additional",
@@ -7,7 +9,7 @@ export enum AttributeViewType {
 
 export type AttributeCreateType = {
   category_id?: number | string;
-  deal_type?: string;
+  deal_type?: (typeof PROPERTY_TYPES)[number]["value"];
   title: {
     uz: string;
     ru?: string;
@@ -27,34 +29,7 @@ export type AttributeCreateType = {
   is_multiple_select?: boolean;
 };
 
-// export type AttributeType = {
-//   id: number;
-//   attribute: {
-//     id: number;
-//     title: {
-//       ru: string;
-//       uz: string;
-//       uzc: string;
-//     };
-//     key: string;
-//     type: string;
-//     has_other: boolean;
-//     has_comment: boolean;
-//     is_multiple_select: boolean;
-//     attribute_values: Array<{
-//       id: number;
-//       title: {
-//         ru: string;
-//         uz: string;
-//         uzc: string;
-//       };
-//     }>;
-//   };
-//   deal_type: string;
-//   position: number;
-//   type: AttributeViewType;
-//   is_active: boolean;
-// };
+export type AttributeUpdateType = Omit<AttributeCreateType, "attribute_values">;
 
 export type AttributeType = {
   id: number;

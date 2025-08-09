@@ -41,25 +41,6 @@ export const getDefaultValues = ({
   attribute?: AttributeType;
 }): FormValues => {
   if (attribute) {
-    // return {
-    //   view_type: attribute?.type,
-    //   title: attribute?.attribute.title,
-    //   attribute_values: attribute?.attribute.attribute_values.map((item) => ({
-    //     uz: item.title.uz,
-    //     ru: item.title.ru,
-    //     uzc: item.title.uzc,
-    //   })),
-    //   category_id,
-    //   deal_type: attribute?.deal_type,
-    //   parameter: "",
-    //   type: attribute?.attribute.type,
-    //   is_multiple_select: attribute?.attribute.is_multiple_select,
-    //   position: attribute?.position,
-    //   is_active: attribute?.is_active,
-    //   has_other: attribute?.attribute.has_other,
-    //   has_comment: attribute?.attribute.has_comment,
-    // };
-
     return {
       view_type: view_type ?? AttributeViewType.MAIN,
       title: {
@@ -75,10 +56,10 @@ export const getDefaultValues = ({
       category_id,
       deal_type: deal_type,
       parameter: "",
-      type: attribute?.type,
+      type: "text",
       is_multiple_select: attribute?.isMultipleSelect,
       position: attribute?.position,
-      is_active: attribute?.isActive,
+      is_active: attribute?.isActive ?? true,
       has_other: attribute?.hasOther,
       has_comment: false,
     };
