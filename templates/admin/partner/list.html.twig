@@ -1,5 +1,5 @@
 {% extends 'base.html.twig' %}
-{% set activeTab = app.request.query.get('tabIndex')|default('real-estate') %}
+{% set activeTab = app.request.query.get('tabIndex')|default('estate') %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Hamkorlar', 'url': path('partner_list', { 'service_type': 'estate' })}] } %}
@@ -11,9 +11,9 @@
 			<h2 class="heading-2">
 				Hamkorlar
 			</h2>
-			<div {{ react_component('apps/admin/features/partner/components/CreateButton') }} class="min-h-10"></div>
+			<div {{ react_component('apps/admin/features/partner/components/CreateButton', {'services': services, url: { submit: '/web/admin/partners', redirect: path('partner_list', { 'service_type': activeTab }) }}) }} class="min-h-10"></div>
 		</div>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ko’chmas mulk xizmatlari', 'url': path('partner_list', { 'service_type': 'estate' }), 'active': activeTab == 'real-estate'}, {'title': 'Transport xizmatlari', 'url': path('partner_list', { 'service_type': 'car', 'tabIndex': 'transport'}), 'active': activeTab == 'transport'}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ko’chmas mulk xizmatlari', 'url': path('partner_list', { 'service_type': 'estate' }), 'active': activeTab == 'estate'}, {'title': 'Transport xizmatlari', 'url': path('partner_list', { 'service_type': 'car', 'tabIndex': 'car'}), 'active': activeTab == 'car'}] } %}
 		<div class="mt-6">
 			<table class="w-full">
 				<thead class="bg-dark text-white text-left">
@@ -104,6 +104,13 @@
 							</td>
 						</tr>
 					{% endfor %}
+					{% if partners|length == 0 %}
+						<tr>
+							<td colspan="6">
+								{% include 'partial/no-data.html.twig' %}
+							</td>
+						</tr>
+					{% endif %}
 				</tbody>
 			</table>
 		</div>

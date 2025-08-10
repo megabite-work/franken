@@ -92,6 +92,13 @@
 							</td>
 						</tr>
 					{% endfor %}
+					{% if moderators|length == 0 %}
+						<tr>
+							<td colspan="5">
+								{% include 'partial/no-data.html.twig' %}
+							</td>
+						</tr>
+					{% endif %}
 				</tbody>
 			</table>
 		</div>

@@ -85,6 +85,13 @@
 							</td>
 						</tr>
 					{% endfor %}
+					{% if services|length == 0 %}
+						<tr>
+							<td colspan="7">
+								{% include 'partial/no-data.html.twig' %}
+							</td>
+						</tr>
+					{% endif %}
 				</tbody>
 			</table>
 		</div>

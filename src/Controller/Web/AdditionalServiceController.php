@@ -17,7 +17,7 @@ class AdditionalServiceController extends AbstractController
     public function list(#[MapQueryString] ServiceQueryDto $dto, GetAllServiceEntitiesForAdminAction $action): Response
     {
         $list = $action($dto);
-        
+
         return $this->render('admin/additional-service/list.html.twig', [
             'services' => $list->data,
             'pagination' => $list->pagination
@@ -34,7 +34,7 @@ class AdditionalServiceController extends AbstractController
     public function edit(int $id, GetServiceEntityByIdAction $action): Response
     {
         $service = $action($id);
-        
+
         return $this->render('admin/additional-service/edit.html.twig', [
             'id' => $id,
             'service' => $service

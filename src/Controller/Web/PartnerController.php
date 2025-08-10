@@ -2,10 +2,12 @@
 
 namespace App\Controller\Web;
 
+use App\Action\Service\GetAllServiceEntitiesForAdminAction;
 use App\Action\Partner\GetAllPartnerServiceRequestItemsAction;
 use App\Action\Partner\GetAllPartnersAction;
 use App\Action\Partner\GetPartnerByIdAction;
 use App\Dto\Partner\PartnerQueryDto;
+use App\Dto\Service\ServiceQueryDto;
 use App\Dto\Partner\PartnerServiceRequestItemQueryDto;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,8 +17,13 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route(path: '/partners', name: 'partner_')]
 class PartnerController extends AbstractController
 {
+    public function __construct(
+        public PartnerQueryDto $partner,
+        public ServiceQueryDto $service,
+    ) {}
+
     #[Route('', name: 'list', methods: ['GET'])]
-    public function list(#[MapQueryString] PartnerQueryDto $dto, GetAllPartnersAction $action): Response
+    public function list(#[MapQueryString] PartnerQueryDto $dto, GetAllPartnersAction $action, GetAllServiceEntitiesForAdminAction $serviceAction): Response
     {
         $list = $action($dto);
         $partners = $list->data;
@@ -36,6 +43,7 @@ class PartnerController extends AbstractController
         }
 
         return $this->render('admin/partner/list.html.twig', [
+            'services' => $serviceAction($this->service)->data,
             'partners' => $partners,
             'count' => $count,
             'acceptedCount' => $acceptedCount,
