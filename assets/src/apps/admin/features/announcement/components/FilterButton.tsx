@@ -37,9 +37,12 @@ type Props = {
   locations: Node[];
   categories: Category[];
   types: DealType[];
+  url: {
+    redirect: string;
+  };
 };
 
-const FilterButton = ({ locations, categories, types }: Props) => {
+const FilterButton = ({ locations, categories, types, url }: Props) => {
   const [open, setOpen] = useState(false);
 
   const params = getParamsFromUrl([
@@ -202,17 +205,8 @@ const FilterButton = ({ locations, categories, types }: Props) => {
             )}
           />
           <div className="flex gap-2 mt-4">
-            <Button
-              size="lg"
-              type="button"
-              variant="secondary"
-              className="w-max"
-              onClick={() => {
-                handleOpenChange(false);
-                window.location.href = window.location.pathname;
-              }}
-            >
-              Bekor qilish
+            <Button size="lg" variant="secondary" className="w-max" asChild>
+              <a href={url.redirect}>Bekor qilish</a>
             </Button>
             <Button type="submit" size="lg" className="w-max">
               Filterni qo'llash

@@ -11,6 +11,7 @@ import {
 import Form from "./Form";
 import { AdditionalServiceType } from "../../additional-service/types/additional-service.types";
 import { Loader2 } from "lucide-react";
+import { PartnerServiceType, PartnerType } from "../types/partner.types";
 
 type Props = {
   url: {
@@ -18,9 +19,11 @@ type Props = {
     redirect: string;
   };
   services: AdditionalServiceType[];
+  service_type: PartnerServiceType;
+  partner: PartnerType;
 };
 
-const EditButton = ({ url, services }: Props) => {
+const EditButton = ({ url, services, partner, service_type }: Props) => {
   const [open, setOpen] = useState<boolean>(false);
 
   return (
@@ -37,6 +40,8 @@ const EditButton = ({ url, services }: Props) => {
         <Form
           url={url}
           services={services}
+          partner={partner}
+          service_type={service_type}
           footer={({ isLoading }) => {
             return (
               <div className="flex justify-end gap-3 mt-6">
