@@ -61,7 +61,7 @@
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
 								<div class="flex flex-col gap-2">
-									{% if activeTab == 'ad-posting' %}
+									{% if activeTab == 'announcement' %}
 										<a href="{{ path('moderator_ad_posting_list', {'id': moderator.id, 'moderator_type': 'announcement'}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ moderator.fullName }}</a>
 									{% else %}
 										<a href="{{ path('moderator_service_list', {'id': moderator.id, 'moderator_type': 'service'}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ moderator.fullName }}</a>

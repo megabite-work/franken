@@ -11,17 +11,18 @@ import {
 import Form from "./Form";
 import { AdditionalServiceType } from "../../additional-service/types/additional-service.types";
 import { Loader2 } from "lucide-react";
+import { PartnerServiceType } from "../types/partner.types";
 
 type Props = {
   url: {
     submit: string;
     redirect: string;
   };
+  service_type: PartnerServiceType;
   services: AdditionalServiceType[];
 };
 
-const CreateButton = ({ url, services }: Props) => {
-  console.log(services);
+const CreateButton = ({ url, services, service_type }: Props) => {
   const [open, setOpen] = useState<boolean>(false);
 
   return (
@@ -39,6 +40,7 @@ const CreateButton = ({ url, services }: Props) => {
         <Form
           url={url}
           services={services}
+          service_type={service_type}
           footer={({ isLoading }) => {
             return (
               <div className="flex justify-end gap-3 mt-6">

@@ -1,5 +1,5 @@
 {% extends 'base.html.twig' %}
-{% set sort = app.request.query.get('sort')|default(null) %}
+{% set sort = app.request.query.get('sort')|default('DESC') %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Arizalar', 'url': path('application_feedback_list')}] } %}
@@ -16,9 +16,9 @@
 				<h3 class="heading-3">Takliflar va e’tirozlar</h3>
 			</div>
 			<div class="flex items-center gap-2 min-h-10">
-				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'} ) }}></div>
-				<div {{ react_component('apps/admin/features/application/components/FilterButton') }}></div>
-				<div {{ react_component('apps/admin/components/SortButton', {'options': [{'value': '1', 'label': 'Avval yangilari'} , {'value' : '2' , 'label' : 'Avval eskilari' }, {'value' : '3' , 'label' : 'Ko’p daromadli e’lonlar' }], 'defaultValue' : sort}) }}></div>
+				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'title'} ) }}></div>
+				<div {{ react_component('apps/admin/features/application/components/SuggesionFilterButton') }}></div>
+				<div {{ react_component('apps/admin/components/SortButton', {'options': [{'value': 'DESC', 'label': 'Avval yangilari'} , {'value' : 'ASC' , 'label' : 'Avval eskilari' }], 'defaultValue' : sort}) }}></div>
 				<div {{ react_component('apps/admin/components/DownloadButton') }}></div>
 			</div>
 		</div>

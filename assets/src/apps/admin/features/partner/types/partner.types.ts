@@ -4,26 +4,29 @@ export type PartnerServiceType = "estate" | "car";
 
 export type PartnerType = {
   id: number;
-  full_name: string;
+  fullName: string;
   services: AdditionalServiceType[];
   count: number;
-  accepted_count: number;
-  rejected_count: number;
+  acceptedCount: number;
+  rejectedCount: number;
   sum: number;
   commission: number;
-  is_active: boolean;
+  isActive: boolean;
 };
 
 export type PartnerCreateType = {
   services: number[];
   full_name: string;
-  login: string;
-  password: string;
-  password_confirmation: string;
+  login?: string;
+  password?: string;
+  password_confirmation?: string;
   is_active?: boolean;
 };
 
-export type PartnerUpdateType = PartnerCreateType;
+export type PartnerUpdateType = Omit<
+  PartnerCreateType,
+  "password" | "password_confirmation"
+>;
 
 export type FormValues = Omit<PartnerCreateType, "services"> & {
   type: PartnerServiceType;

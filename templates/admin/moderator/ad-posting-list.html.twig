@@ -1,4 +1,5 @@
 {% extends 'base.html.twig' %}
+{% set moderator_type = app.request.query.get('moderator_type')|default(null) %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar', 'url': path('moderator_list', { 'moderator_type': moderator.type.value })}, {'title': moderator.fullName, 'url': path('moderator_ad_posting_list', {'id': id, 'moderator_type': moderator.type.value })}] } %}
@@ -17,7 +18,7 @@
 			</div>
 			<div class="flex items-center gap-2 min-h-10">
 				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'} ) }}></div>
-				<div {{ react_component('apps/admin/features/moderator/components/FilterButton') }}></div>
+				<div {{ react_component('apps/admin/features/moderator/components/FilterButton', {'url': {'redirect': path('moderator_ad_posting_list', {'id': id, 'moderator_type': moderator_type })}}) }}></div>
 			</div>
 		</div>
 		<div>

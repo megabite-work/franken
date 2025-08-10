@@ -12,7 +12,7 @@
 			</h2>
 			<div class="flex items-center gap-2 min-h-10">
 				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'} ) }}></div>
-				<div {{ react_component('apps/admin/features/transaction/components/FilterButton') }}></div>
+				<div {{ react_component('apps/admin/features/transaction/components/FilterButton', {'url': {'redirect': path('transaction_list')}}) }}></div>
 				<div {{ react_component('apps/admin/components/DownloadButton') }}></div>
 			</div>
 		</div>
@@ -109,6 +109,13 @@
 							</td>
 						</tr>
 					{% endfor %}
+					{% if transactions|length == 0 %}
+						<tr>
+							<td colspan="6">
+								{% include 'partial/no-data.html.twig' %}
+							</td>
+						</tr>
+					{% endif %}
 				</tbody>
 			</table>
 		</div>

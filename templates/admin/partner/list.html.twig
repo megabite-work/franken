@@ -1,5 +1,5 @@
 {% extends 'base.html.twig' %}
-{% set activeTab = app.request.query.get('tabIndex')|default('estate') %}
+{% set activeTab = app.request.query.get('service_type')|default('estate') %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Hamkorlar', 'url': path('partner_list', { 'service_type': 'estate' })}] } %}
@@ -11,9 +11,9 @@
 			<h2 class="heading-2">
 				Hamkorlar
 			</h2>
-			<div {{ react_component('apps/admin/features/partner/components/CreateButton', {'services': services, url: { submit: '/web/admin/partners', redirect: path('partner_list', { 'service_type': activeTab }) }}) }} class="min-h-10"></div>
+			<div {{ react_component('apps/admin/features/partner/components/CreateButton', {'services': services, url: { submit: '/web/admin/partners', redirect: path('partner_list', { 'service_type': activeTab }) }, 'service_type': activeTab}) }} class="min-h-10"></div>
 		</div>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ko’chmas mulk xizmatlari', 'url': path('partner_list', { 'service_type': 'estate' }), 'active': activeTab == 'estate'}, {'title': 'Transport xizmatlari', 'url': path('partner_list', { 'service_type': 'car', 'tabIndex': 'car'}), 'active': activeTab == 'car'}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ko’chmas mulk xizmatlari', 'url': path('partner_list', { 'service_type': 'estate' }), 'active': activeTab == 'estate'}, {'title': 'Transport xizmatlari', 'url': path('partner_list', { 'service_type': 'car'}), 'active': activeTab == 'car'}] } %}
 		<div class="mt-6">
 			<table class="w-full">
 				<thead class="bg-dark text-white text-left">
@@ -98,7 +98,7 @@
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center justify-end gap-6 min-w-[152px] min-h-8">
 									<div {{ react_component('apps/admin/components/Switch', {'checked': partner.isActive} ) }} class="h-6 w-10"></div>
-									<div {{ react_component('apps/admin/features/partner/components/EditButton', {'submitUrl': ''} ) }}></div>
+									<div {{ react_component('apps/admin/features/partner/components/EditButton', { 'url': { submit: '/web/admin/partners/' ~ partner.id, redirect: path('partner_list', { 'service_type': activeTab }) }, 'services': services, 'partner': partner, 'service_type': activeTab} ) }}></div>
 									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
 								</div>
 							</td>

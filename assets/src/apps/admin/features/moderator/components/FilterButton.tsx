@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { DateRange } from "react-day-picker";
-import { addDays } from "date-fns";
+import { Controller, useForm } from "react-hook-form";
+import { format } from "date-fns";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,17 +9,49 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
-import { MultiSelectField } from "@/apps/admin/components/MultiSelectField";
+import { SelectField } from "@/components/ui/select";
 import { STATUS_TYPES } from "@/apps/admin/constants/options";
-import RangeDatepickerField from "@/apps/admin/components/RangeDatepickerField";
-import { Label } from "@/components/ui/label";
+import RangeDatePickerField from "@/apps/admin/components/RangeDatepickerField";
+import { getParamsFromUrl, redirectWithParams } from "@/apps/admin/utils/url";
 
-const FilterButton = () => {
+type FormValues = {
+  date?: DateRange;
+  status?: string;
+};
+
+type Props = {
+  url: {
+    redirect: string;
+  };
+};
+
+const FilterButton = ({ url }: Props) => {
   const [open, setOpen] = useState(false);
-  const [date, setDate] = React.useState<DateRange | undefined>({
-    from: new Date(2025, 0, 20),
-    to: addDays(new Date(2025, 0, 20), 20),
+
+  const params = getParamsFromUrl(["status", "from", "to"]);
+
+  const defaultValues: FormValues = {
+    ...params,
+    date: {
+      from: params.from ? new Date(params.from as string) : undefined,
+      to: params.to ? new Date(params.to as string) : undefined,
+    },
+  };
+
+  const { handleSubmit, control } = useForm<FormValues>({
+    defaultValues,
   });
+
+  const onSubmit = (data: FormValues) => {
+    const { date, ...rest } = data;
+    const params = {
+      ...rest,
+      from: data.date?.from ? format(data.date.from, "yyyy-MM-dd") : undefined,
+      to: data.date?.to ? format(data.date.to, "yyyy-MM-dd") : undefined,
+    };
+
+    redirectWithParams({ params });
+  };
 
   const handleOpenChange = (open: boolean) => {
     setOpen(open);
@@ -32,34 +65,41 @@ const FilterButton = () => {
           <FilterIcon className="size-6 text-primary" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="flex flex-col gap-2">
-        <div className="flex flex-col gap-2">
-          <Label className="label-sm-regular font-bold">Davr</Label>
-          <RangeDatepickerField
-            popoverContentProps={{ align: "end" }}
-            date={date}
-            setDate={setDate}
+      <DropdownMenuContent align="end">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2">
+          <Controller
+            control={control}
+            name="date"
+            render={({ field }) => (
+              <RangeDatePickerField
+                popoverContentProps={{ align: "end" }}
+                date={field.value}
+                setDate={(date) => field.onChange(date)}
+                placeholder="Dan - Gacha"
+              />
+            )}
           />
-        </div>
-        <MultiSelectField
-          values={[]}
-          onChange={() => {}}
-          options={STATUS_TYPES}
-          placeholder="Status"
-        />
-        <div className="flex gap-2 mt-4">
-          <Button
-            size="lg"
-            variant="secondary"
-            className="w-max"
-            onClick={() => handleOpenChange(false)}
-          >
-            Bekor qilish
-          </Button>
-          <Button size="lg" className="w-max">
-            Filterni qo'llash
-          </Button>
-        </div>
+          <Controller
+            control={control}
+            name="status"
+            render={({ field }) => (
+              <SelectField
+                placeholder="Status"
+                options={STATUS_TYPES}
+                value={field.value}
+                onValueChange={(value) => field.onChange(value)}
+              />
+            )}
+          />
+          <div className="flex gap-2 mt-4">
+            <Button size="lg" variant="secondary" className="w-max" asChild>
+              <a href={url.redirect}>Bekor qilish</a>
+            </Button>
+            <Button type="submit" size="lg" className="w-max">
+              Filterni qo'llash
+            </Button>
+          </div>
+        </form>
       </DropdownMenuContent>
     </DropdownMenu>
   );

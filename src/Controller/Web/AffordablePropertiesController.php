@@ -28,6 +28,9 @@ class AffordablePropertiesController extends AbstractController
             [
                 'announcements' => $list->data,
                 'pagination' => $list->pagination,
+                'locations' => json_decode($this->forward('App\Controller\Admin\LocationController::list')->getContent(), true)['data'],
+                'categories' => json_decode($this->forward('App\Controller\Admin\CategoryController::list')->getContent(), true)['data'],
+                'types' => json_decode($this->forward('App\Controller\Admin\CategoryDealTypeController::list')->getContent(), true)['data'],
             ],
             $countAndPriceAction($dto)
         ));
