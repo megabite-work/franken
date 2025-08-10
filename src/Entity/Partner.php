@@ -92,7 +92,7 @@ class Partner extends AbstractUser
     public function getPartnerAcceptedServiceRequestItemCount(): ?int
     {
         return $this
-            ->getPartnerServices()
+            ->getServiceRequestItems()
             ->filter(
                 fn (ServiceRequestItem $item) => ServiceRequestItem::STATUS_ACCEPTED === $item->getStatus()
             )->count();
@@ -101,7 +101,7 @@ class Partner extends AbstractUser
     public function getPartnerRejectedServiceRequestItemCount(): ?int
     {
         return $this
-            ->getPartnerServices()
+            ->getServiceRequestItems()
             ->filter(
                 fn (ServiceRequestItem $item) => ServiceRequestItem::STATUS_REJECTED === $item->getStatus()
             )->count();
@@ -110,14 +110,14 @@ class Partner extends AbstractUser
     public function getPartnerServiceRequestItemCount(): ?int
     {
         return $this
-            ->getPartnerServices()
+            ->getServiceRequestItems()
             ->count();
     }
 
     public function getPartnerSummServiceRequestItem(): ?float
     {
         return $this
-            ->getPartnerServices()
+            ->getServiceRequestItems()
             ->filter(
                 fn (ServiceRequestItem $item) => ServiceRequestItem::STATUS_PAYED === $item->getStatus()
             )
