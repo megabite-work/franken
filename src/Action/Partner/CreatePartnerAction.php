@@ -9,6 +9,7 @@ use App\Dto\Partner\PartnerRequestDto;
 use App\Entity\Partner;
 use App\Entity\PartnerService;
 use App\Entity\Service;
+use App\Enum\UserRole;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
@@ -25,6 +26,7 @@ final class CreatePartnerAction
         $partner = new Partner();
         $partner->setFullName($dto->fullName)
             ->setLogin($dto->login)
+            ->setRole(UserRole::PARTNER)
             ->setIsActive($dto->isActive)
             ->setPassword($this->passwordHasher->hashPassword($partner, $dto->password));
         $this->em->persist($partner);
