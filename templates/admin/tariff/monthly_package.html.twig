@@ -74,6 +74,13 @@
 							</td>
 						</tr>
 					{% endfor %}
+					{% if tariffs|length == 0 %}
+						<tr>
+							<td colspan="6">
+								{% include 'partial/no-data.html.twig' %}
+							</td>
+						</tr>
+					{% endif %}
 				</tbody>
 			</table>
 		</div>
