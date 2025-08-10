@@ -18,6 +18,7 @@ use App\Dto\Partner\PartnerServiceRequestItemDto;
 use App\Dto\Partner\PartnerServiceRequestItemListDto;
 use App\Dto\Partner\PartnerServiceRequestItemQueryDto;
 use App\Dto\Response\ErrorResponse;
+use App\Entity\Partner;
 use App\Entity\User;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -96,7 +97,7 @@ class PartnerController extends AbstractController
     )]
     public function show(int $id, GetPartnerByIdAction $action): JsonResponse
     {
-        $this->existsValidate($id, User::class);
+        $this->existsValidate($id, Partner::class);
 
         return $this->successResponse($action($id));
     }
@@ -132,7 +133,7 @@ class PartnerController extends AbstractController
     )]
     public function getPartnerServiceRequestItems(int $id, GetAllPartnerServiceRequestItemsAction $action, #[MapQueryString] PartnerServiceRequestItemQueryDto $dto): JsonResponse
     {
-        $this->existsValidate($id, User::class);
+        $this->existsValidate($id, Partner::class);
 
         return $this->successResponse($action($id, $dto));
     }
@@ -214,7 +215,7 @@ class PartnerController extends AbstractController
         int $id,
         UpdatePartnerAction $action,
     ): JsonResponse {
-        $this->existsValidate($id, User::class);
+        $this->existsValidate($id, Partner::class);
         $action($id, $dto);
 
         return $this->emptyResponse();
@@ -239,7 +240,7 @@ class PartnerController extends AbstractController
     )]
     public function delete(int $id, DeletePartnerAction $action): JsonResponse
     {
-        $this->existsValidate($id, User::class);
+        $this->existsValidate($id, Partner::class);
         $action($id);
 
         return $this->emptyResponse();
