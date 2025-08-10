@@ -23,11 +23,11 @@ final readonly class PartnerRequestDto
             groups: ['create', 'update']
         )]
         #[OA\Property(type: 'array', items: new OA\Items(type: 'integer'), example: [1, 2, 3])]
-        public array $services,
+        public array   $services,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[OA\Property(type: 'string', example: 'Korxona nomi yoki hamkor ism sharifi')]
-        public string $fullName,
+        public string  $fullName,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Length(min: 3, max: 30, groups: ['create', 'update'])]
@@ -36,7 +36,7 @@ final readonly class PartnerRequestDto
             groups: ['create', 'update']
         )]
         #[OA\Property(type: 'string', example: 'login', nullable: true)]
-        public string $login,
+        public string  $login,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create'])]
         #[Assert\Length(min: 8, max: 64, groups: ['create', 'update'])]
@@ -52,9 +52,10 @@ final readonly class PartnerRequestDto
         #[OA\Property(type: 'string', example: 'P@assword25')]
         public ?string $passwordConfirmation,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(groups: ['create', 'update'])]
+        #[Assert\NotNull(groups: ['create', 'update'])]
         #[OA\Property(type: 'boolean', example: true)]
-        public ?bool $isActive = true,
-    ) {
+        public ?bool   $isActive = true,
+    )
+    {
     }
 }

@@ -13,30 +13,35 @@ final readonly class PartnerDto
 {
     public function __construct(
         #[OA\Property(type: 'integer', example: 1)]
-        public ?int $id,
+        public ?int    $id,
+        #[OA\Property(type: 'string', example: 'login')]
+        public ?string $login,
         #[OA\Property(type: 'string', example: 'Korxona nomi yoki F.I.O.')]
         public ?string $fullName,
         #[OA\Property(type: 'array', items: new OA\Items(ref: new Model(type: ServiceDto::class)))]
-        public ?array $services,
+        public ?array  $services,
         #[OA\Property(type: 'integer', example: 100)]
-        public ?int $count = 0,
+        public ?int    $count = 0,
         #[OA\Property(type: 'integer', example: 100)]
-        public ?int $acceptedCount = 0,
+        public ?int    $acceptedCount = 0,
         #[OA\Property(type: 'integer', example: 100)]
-        public ?int $rejectedCount = 0,
+        public ?int    $rejectedCount = 0,
         #[OA\Property(type: 'float', example: 100)]
-        public ?float $sum = 0,
+        public ?float  $sum = 0,
         #[OA\Property(type: 'float', example: 100)]
-        public ?float $commission = 0,
+        public ?float  $commission = 0,
         #[OA\Property(type: 'boolean', example: true)]
-        public ?bool $isActive = true,
-    ) {}
+        public ?bool   $isActive = true,
+    )
+    {
+    }
 
-    public static function forCreateAction(?Partner $entity): ?static
+    public static function forCreateAction(?Partner $entity): ?self
     {
         return $entity
-            ? new static(
+            ? new self(
                 id: $entity->getId(),
+                login: $entity->getLogin(),
                 fullName: $entity->getFullName(),
                 services: ServiceDto::forPartnerServiceCollection($entity->getPartnerServices()),
                 count: 0,
@@ -49,11 +54,12 @@ final readonly class PartnerDto
             : null;
     }
 
-    public static function forRequestItems(?Partner $entity): ?static
+    public static function forRequestItems(?Partner $entity): ?self
     {
         return $entity
-            ? new static(
+            ? new self(
                 id: $entity->getId(),
+                login: null,
                 fullName: $entity->getFullName(),
                 services: [],
                 count: 0,
@@ -66,11 +72,12 @@ final readonly class PartnerDto
             : null;
     }
 
-    public static function forListAction(?Partner $entity): ?static
+    public static function forListAction(?Partner $entity): ?self
     {
         return $entity
-            ? new static(
+            ? new self(
                 id: $entity->getId(),
+                login: $entity->getLogin(),
                 fullName: $entity->getFullName(),
                 services: ServiceDto::forPartnerServiceCollection($entity->getPartnerServices()),
                 count: $entity->getPartnerServiceRequestItemCount(),
