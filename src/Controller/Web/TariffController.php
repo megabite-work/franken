@@ -30,28 +30,4 @@ class TariffController extends AbstractController
             'pagination' => $list->pagination
         ]);
     }
-
-    #[Route('/monthly-package', name: 'monthly_package', methods: ['GET'])]
-    public function monthlyPackage(): Response
-    {
-        return $this->render('admin/tariff/monthly_package.html.twig',);
-    }
-
-    #[Route('/without-package', name: 'without_package', methods: ['GET'])]
-    public function withoutPackage(): Response
-    {
-        return $this->render('admin/tariff/without_package.html.twig');
-    }
-
-    #[Route('/post-ad', name: 'post_ad', methods: ['GET'])]
-    public function postAd(): Response
-    {
-        return $this->render('admin/tariff/post_ad.html.twig');
-    }
-
-    #[Route('/boost', name: 'boost', methods: ['GET'])]
-    public function boost(): Response
-    {
-        return $this->render('admin/tariff/boost.html.twig');
-    }
 }

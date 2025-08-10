@@ -45,7 +45,7 @@ security:
         check_path: /login
         form_only: true
         post_only: true
-        enable_csrf: true
+        # enable_csrf: true
       logout:
         path: /logout
         target: /
