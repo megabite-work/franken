@@ -97,7 +97,7 @@
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center justify-end gap-6 min-w-[152px] min-h-8">
-									<div {{ react_component('apps/admin/components/Switch', {'checked': partner.isActive} ) }} class="h-6 w-10"></div>
+									<div {{ react_component('apps/admin/features/partner/components/Switch', {'partner': partner, 'url': { submit: '/web/admin/partners/' ~ partner.id, redirect: path('partner_list', { 'service_type': activeTab }) }}) }} class="h-6 w-10"></div>
 									<div {{ react_component('apps/admin/features/partner/components/EditButton', { 'url': { submit: '/web/admin/partners/' ~ partner.id, redirect: path('partner_list', { 'service_type': activeTab }) }, 'services': services, 'partner': partner, 'service_type': activeTab} ) }}></div>
 									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
 								</div>
