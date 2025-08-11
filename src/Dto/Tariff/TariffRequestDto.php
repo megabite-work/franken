@@ -49,7 +49,7 @@ final readonly class TariffRequestDto
         #[OA\Property(type: 'string', example: '01.01.2025', format: 'date')]
         public ?string $expiresAt = null,
         #[Groups(['create', 'update'])]
-        #[Assert\NotNull(allowNull: true, groups: ['create', 'update'])]
+        #[Assert\NotNull(groups: ['create', 'update'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive = null,
     ) {
