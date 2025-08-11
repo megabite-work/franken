@@ -34,13 +34,17 @@ final readonly class RealEstateAnnouncementRequestDto
         public ?string $dealType,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(groups: ['create', 'update'])]
-        #[Assert\Collection(fields: [
-            CurrencyRate::UZS => [new Assert\PositiveOrZero(groups: ['create', 'update'])],
-            CurrencyRate::USD => [new Assert\PositiveOrZero(groups: ['create', 'update'])],
-        ], groups: ['create', 'update'])]
+        #[Assert\Collection(
+            fields: [
+                CurrencyRate::UZS => [new Assert\Optional(groups: ['create', 'update']), new Assert\PositiveOrZero(groups: ['create', 'update'])],
+                CurrencyRate::USD => [new Assert\Optional(groups: ['create', 'update']), new Assert\PositiveOrZero(groups: ['create', 'update'])],
+            ],
+            groups: ['create', 'update'],
+            allowMissingFields: true
+        )]
         #[OA\Property(type: 'object', properties: [
-            new OA\Property(property: CurrencyRate::UZS, type: 'number'),
-            new OA\Property(property: CurrencyRate::USD, type: 'number'),
+            new OA\Property(property: CurrencyRate::UZS, type: 'number', nullable: true),
+            new OA\Property(property: CurrencyRate::USD, type: 'number', nullable: true),
         ])]
         public array $price,
         #[Groups(['create', 'update'])]
@@ -405,6 +409,5 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\Choice(choices: CurrencyRate::CURRENCY_TYPES, groups: ['create', 'update'])]
         public ?string $currency = CurrencyRate::UZS,
-    ) {
-    }
+    ) {}
 }
