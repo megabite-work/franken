@@ -38,7 +38,7 @@ const Form = ({ url, services, partner, footer, service_type }: Props) => {
       type: service_type ?? "estate",
       services: partner?.services.map((service) => service.id.toString()) ?? [],
       full_name: partner?.fullName ?? "",
-      login: "",
+      login: partner?.login ?? "",
       password: "",
       password_confirmation: "",
       is_active: partner?.isActive ?? true,
@@ -59,6 +59,7 @@ const Form = ({ url, services, partner, footer, service_type }: Props) => {
 
     const updateData: PartnerUpdateType = {
       ...rest,
+      id: partner?.id,
       services: rest.services.map((service) => Number(service)),
     };
 

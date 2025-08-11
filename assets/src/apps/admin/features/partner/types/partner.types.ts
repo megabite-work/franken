@@ -5,6 +5,7 @@ export type PartnerServiceType = "estate" | "car";
 export type PartnerType = {
   id: number;
   fullName: string;
+  login: string;
   services: AdditionalServiceType[];
   count: number;
   acceptedCount: number;
@@ -26,7 +27,9 @@ export type PartnerCreateType = {
 export type PartnerUpdateType = Omit<
   PartnerCreateType,
   "password" | "password_confirmation"
->;
+> & {
+  id?: number;
+};
 
 export type FormValues = Omit<PartnerCreateType, "services"> & {
   type: PartnerServiceType;
