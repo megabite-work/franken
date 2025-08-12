@@ -4,6 +4,8 @@ namespace App\DataFixtures;
 
 use App\Entity\Service;
 use App\Enum\AnnouncementType;
+use App\Factory\PartnerFactory;
+use App\Factory\PartnerServiceFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -25,6 +27,8 @@ class ServiceFixtures extends Fixture
                     ->setSort($service['sort'])
                     ->setAnnouncementType($type);
                 $manager->persist($entity);
+
+                PartnerServiceFactory::createOne(['service' => $entity, 'partner' => PartnerFactory::random()]);
             }
         }
 

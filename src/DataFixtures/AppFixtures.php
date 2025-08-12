@@ -28,7 +28,10 @@ class AppFixtures extends Fixture
             8,
             fn ($i) => ['login' => "moderator{$i}"]
         );
-        PartnerFactory::createOne();
+        PartnerFactory::createMany(
+            2,
+            fn ($i) => ['login' => "partner{$i}"]
+        );
         IdentificationFactory::createMany(4);
     }
 }

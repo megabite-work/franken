@@ -15,6 +15,8 @@ final class PartnerServiceFactory extends PersistentProxyObjectFactory
     protected function defaults(): array
     {
         return [
+            'partner' => null,
+            'service' => null,
             'price' => self::faker()->randomFloat(2, 0, 1000),
             'priceOption' => self::faker()->title(),
             'createdAt' => self::faker()->dateTime(),
