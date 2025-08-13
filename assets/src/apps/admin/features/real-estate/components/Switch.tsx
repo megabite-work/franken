@@ -1,13 +1,14 @@
 import React, { useState } from "react";
 import { Switch as SwitchPrimitive } from "@/components/ui/switch";
 import apiClient from "@/utils/api";
-import { redirectWithParams } from "@/apps/admin/utils/url";
 import {
   AttributeType,
   AttributeUpdateType,
   AttributeViewType,
 } from "../types/real-estate.types";
 import { getDefaultValues } from "../utils/form";
+import { showToast } from "@/apps/admin/components/ToastProvider";
+import { redirectWithParams } from "@/apps/admin/utils/url";
 
 type Props = {
   attribute: AttributeType;
@@ -18,6 +19,7 @@ type Props = {
   view_type?: AttributeViewType;
   category_id?: string;
   deal_type?: string;
+  toast?: boolean;
 };
 
 const Switch = ({
@@ -26,6 +28,7 @@ const Switch = ({
   view_type,
   category_id,
   deal_type,
+  toast = true,
 }: Props) => {
   const [checked, setChecked] = useState<boolean>(attribute.isActive);
 
@@ -43,8 +46,17 @@ const Switch = ({
     };
 
     apiClient
-      .patch(url.submit, body)
+      .patch(url.submit, { ...body, category_id: Number(body.category_id) })
       .then(() => {
+        if (toast) {
+          showToast({
+            variant: "success",
+            message: "Status updated successfully",
+          });
+
+          return;
+        }
+
         redirectWithParams({
           pathname: url.redirect,
           params: {},

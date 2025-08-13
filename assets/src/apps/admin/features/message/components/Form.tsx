@@ -115,8 +115,8 @@ const Form = ({ url, message }: Props) => {
         <Button type="submit" className="w-max">
           Jo'natish
         </Button>
-        <Button type="button" className="w-max" variant="secondary">
-          Bekor qilish
+        <Button className="w-max" variant="secondary" asChild>
+          <a href="javascript:history.back()">Bekor qilish</a>
         </Button>
       </div>
       <Dialog open={isConfirmed} onOpenChange={setConfirm}>
