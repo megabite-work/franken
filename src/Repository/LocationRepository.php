@@ -28,6 +28,19 @@ class LocationRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
+    public function findAllByQueryWithDistricts(LocationQueryDto $dto): array
+    {
+        $qb = $this->createQueryBuilder('l')
+            ->select('l, ch')
+            ->leftJoin('l.parent', 'p')
+            ->leftJoin('l.children', 'ch')
+            ->orderBy('l.id', 'ASC');
+
+        $qb = $this->filter($qb, $dto);
+
+        return $qb->getQuery()->getResult();
+    }
+
     public function findDistrictByCodeWithParent(int $code): ?Location
     {
         return $this->getEntityManager()

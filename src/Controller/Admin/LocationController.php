@@ -2,6 +2,7 @@
 
 namespace App\Controller\Admin;
 
+use App\Action\Location\GetAllLocationWithChldrensAction;
 use App\Action\Location\GetAllLocationsAction;
 use App\Action\Location\UpdateLocationAction;
 use App\Controller\AbstractController;
@@ -50,7 +51,7 @@ final class LocationController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] LocationQueryDto $dto, GetAllLocationsAction $action): JsonResponse
+    public function list(#[MapQueryString] LocationQueryDto $dto, GetAllLocationWithChldrensAction $action): JsonResponse
     {
         return $this->indexResponse($action($dto));
     }
