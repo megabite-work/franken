@@ -46,7 +46,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                         ->setType($attribute['viewType'])
                         ->setPosition($i)
                         ->setAttribute($attributeEntity));
-                        $i++;
+                    $i++;
                 }
             }
         }
@@ -208,7 +208,22 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'title' => ['uz' => 'Uy planirovkasi', 'ru' => 'Планировка дома', 'uzc' => 'House planning'],
                 'type' => 'checkbox',
                 'category_ids' => [2, 3, 4],
-                'values' => [],
+                'values' => [
+                    ['uz' => 'Ochiq planirovka', 'ru' => 'Открытая планировка', 'uzc' => 'Open plan'],
+                    ['uz' => 'Yopiq planirovka', 'ru' => 'Закрытая планировка', 'uzc' => 'Closed plan'],
+                    ['uz' => 'Aralash planirovka', 'ru' => 'Смешанная планировка', 'uzc' => 'Mixed plan'],
+                    ['uz' => 'Kvadrat shakl', 'ru' => 'Квадратная форма', 'uzc' => 'Square shape'],
+                    ['uz' => 'Koridorli', 'ru' => 'Коридорная', 'uzc' => 'Corridor'],
+                    ['uz' => 'Markaziy zal', 'ru' => 'Центральная комната', 'uzc' => 'Central room'],
+                    ['uz' => 'L-shakl', 'ru' => 'L-форма', 'uzc' => 'L-shape'],
+                    ['uz' => 'Bir qavatli', 'ru' => 'Однокомнатная', 'uzc' => 'One-bedroom flat'],
+                    ['uz' => 'Ikki qavatli', 'ru' => 'Двухкомнатная', 'uzc' => 'Two-bedroom flat'],
+                    ['uz' => 'Mansardli', 'ru' => 'Мансардная', 'uzc' => 'Mansard'],
+                    ['uz' => 'Podval bilan', 'ru' => 'С подвалом', 'uzc' => 'With basement'],
+                    ['uz' => 'Balkon / Lodjiya', 'ru' => 'Балкон / Лоджия', 'uzc' => 'Balcony / Lodjiya'],
+                    ['uz' => 'Terassa', 'ru' => 'Терраса', 'uzc' => 'Terrace'],
+                    ['uz' => 'Garaj bilan', 'ru' => 'С гаражом', 'uzc' => 'With garage'],
+                ],
                 'viewType' => AttributeCategoryDealType::TYPE_MAIN,
                 'key' => 'home_plan',
             ],
@@ -216,7 +231,15 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'title' => ['uz' => 'Turi', 'ru' => 'Тип', 'uzc' => 'Type'],
                 'type' => 'checkbox',
                 'category_ids' => [4],
-                'values' => [],
+                'values' => [
+                    ['uz' => 'Kvartira', 'ru' => 'Квартира', 'uzc' => 'Apartment'],
+                    ['uz' => 'Xususiy uy', 'ru' => 'Комната', 'uzc' => 'Room'],
+                    ['uz' => 'Kottej', 'ru' => 'Коттедж', 'uzc' => 'Cottage'],
+                    ['uz' => 'Ofis', 'ru' => 'Офис', 'uzc' => 'Office'],
+                    ['uz' => 'Savdo markazi', 'ru' => 'Торговый центр', 'uzc' => 'Trade center'],
+                    ['uz' => 'Mehmonxona', 'ru' => 'Гостиница', 'uzc' => 'Guesthouse'],
+                    ['uz' => 'Restoran/kafe', 'ru' => 'Ресторан/кафе', 'uzc' => 'Restaurant/cafe'],
+                ],
                 'viewType' => AttributeCategoryDealType::TYPE_MAIN,
                 'key' => 'business_type',
             ],
@@ -227,7 +250,6 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
     {
         return [
             CategoryFixtures::class,
-            ServiceFixtures::class,
         ];
     }
 }

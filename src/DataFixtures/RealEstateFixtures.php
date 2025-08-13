@@ -5,6 +5,14 @@ namespace App\DataFixtures;
 use App\Entity\Category;
 use App\Entity\RealEstate;
 use App\Entity\User;
+use App\Enum\AnnouncementType;
+use App\Enum\UserRole;
+use App\Factory\PartnerFactory;
+use App\Factory\RealEstateAnnouncementFactory;
+use App\Factory\ServiceFactory;
+use App\Factory\ServiceRequestFactory;
+use App\Factory\ServiceRequestItemFactory;
+use App\Factory\StaffFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ObjectManager;
@@ -29,6 +37,26 @@ class RealEstateFixtures extends Fixture
                 ->setPercentage($item['percentage'])
                 ->setUser($this->em->getReference(User::class, $item['user']));
             $manager->persist($entity);
+
+            RealEstateAnnouncementFactory::createMany(10, fn($i) => [
+                'realEstate' => $entity,
+                'user' => $this->em->getReference(User::class, $item['user']),
+                'category' => $this->em->getReference(Category::class, $categoryId),
+            ]);
+
+            ServiceRequestFactory::createMany(10, fn($i) => [
+                'slug' => RealEstateAnnouncementFactory::random()->_real()->getSlug(),
+                'object' => RealEstateAnnouncementFactory::random()->_real()->getSlug(),
+                'user' => $this->em->getReference(User::class, $item['user']),
+                'moderator' => StaffFactory::random(['role' => UserRole::MODERATOR]),
+            ]);
+
+            ServiceRequestItemFactory::createMany(10, fn($i) => [
+                'service' => ServiceFactory::random(['announcementType' => AnnouncementType::ESTATE]),
+                'serviceRequest' => ServiceRequestFactory::random(),
+                'price' => ServiceFactory::random()->_real()->getPrice(),
+                'partner' => PartnerFactory::random(),
+            ]);
         }
 
         $manager->flush();

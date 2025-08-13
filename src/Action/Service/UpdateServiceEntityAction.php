@@ -27,7 +27,7 @@ final class UpdateServiceEntityAction
             ->setImage($dto->image)
             ->setDescription($dto->description)
             ->setType($dto->type)
-            ->setActive($dto->isActive)
+            ->setIsActive($dto->isActive)
             ->setSort($dto->sort);
 
         if (is_numeric($dto->price)) {
