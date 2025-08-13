@@ -11,6 +11,11 @@ import {
 const LogoutButton = () => {
   const [open, setOpen] = useState<boolean>(false);
 
+  const onLogout = () => {
+    setOpen(false);
+    window.location.href = "/logout";
+  };
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -31,8 +36,8 @@ const LogoutButton = () => {
           >
             Bekor qilish
           </Button>
-          <Button className="w-max" asChild>
-            <a href="/logout">Ha, chiqaman</a>
+          <Button className="w-max" onClick={onLogout}>
+            Ha, chiqaman
           </Button>
         </div>
       </DialogContent>

@@ -5,6 +5,7 @@ import {
   AdditionalServiceType,
   AdditionalServiceUpdateType,
 } from "../types/additional-service.types";
+import { showToast } from "@/apps/admin/components/ToastProvider";
 import { redirectWithParams } from "@/apps/admin/utils/url";
 
 type Props = {
@@ -13,9 +14,10 @@ type Props = {
     submit: string;
     redirect: string;
   };
+  toast?: boolean;
 };
 
-const Switch = ({ service, url }: Props) => {
+const Switch = ({ service, url, toast = true }: Props) => {
   const [checked, setChecked] = useState<boolean>(service.isActive);
 
   const onChange = (checked: boolean) => {
@@ -35,6 +37,15 @@ const Switch = ({ service, url }: Props) => {
     apiClient
       .patch(url.submit, body)
       .then(() => {
+        if (toast) {
+          showToast({
+            variant: "success",
+            message: "Status updated successfully",
+          });
+
+          return;
+        }
+
         redirectWithParams({
           pathname: url.redirect,
           params: {},

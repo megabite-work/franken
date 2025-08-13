@@ -100,7 +100,7 @@ const Form = ({ banner, url }: Props) => {
           Tasdiqlash
         </Button>
         <Button className="w-max" variant="secondary" asChild>
-          <a href={url.redirect}>Bekor qilish</a>
+          <a href="javascript:history.back()">Bekor qilish</a>
         </Button>
       </div>
     </form>

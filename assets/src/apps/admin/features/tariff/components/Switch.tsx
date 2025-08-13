@@ -3,7 +3,8 @@ import { Switch as SwitchPrimitive } from "@/components/ui/switch";
 import apiClient from "@/utils/api";
 import { redirectWithParams } from "@/apps/admin/utils/url";
 import { Tariff, TariffUpdateType } from "../types/tariff.types";
-import { format, parse } from "date-fns";
+import { format } from "date-fns";
+import { showToast } from "@/apps/admin/components/ToastProvider";
 
 type Props = {
   url: {
@@ -11,9 +12,10 @@ type Props = {
     redirect: string;
   };
   tariff: Tariff;
+  toast?: boolean;
 };
 
-const Switch = ({ tariff, url }: Props) => {
+const Switch = ({ tariff, url, toast = true }: Props) => {
   const [checked, setChecked] = useState<boolean>(tariff?.isActive ?? false);
 
   const onChange = (checked: boolean) => {
@@ -35,6 +37,15 @@ const Switch = ({ tariff, url }: Props) => {
     apiClient
       .patch(url.submit, body)
       .then(() => {
+        if (toast) {
+          showToast({
+            variant: "success",
+            message: "Status updated successfully",
+          });
+
+          return;
+        }
+
         redirectWithParams({
           pathname: url.redirect,
           params: {},
