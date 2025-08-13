@@ -21,44 +21,44 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
 
     public function load(ObjectManager $manager): void
     {
-        foreach ($this->getData() as $item) {
-            foreach (DealType::cases() as $dealType) {
-                $entity = (new RealEstateAnnouncement())
-                    ->setImages($item['images'])
-                    ->setPrice($item['price'])
-                    ->setCurrency($item['currency'])
-                    ->setVideos($item['videos'])
-                    ->setAddress($item['address'])
-                    ->setLocation($item['location'])
-                    ->setArea($item['area'])
-                    ->setFloorCount($item['floorCount'])
-                    ->setFloor($item['floor'])
-                    ->setRoomCount($item['roomCount'])
-                    ->setLandArea($item['landArea'])
-                    ->setUser($this->em->getReference(User::class, $item['user']))
-                    ->setRealEstate($this->em->getReference(RealEstate::class, $item['realEstateId']))
-                    ->setCategory($this->em->getReference(Category::class, $item['category']))
-                    ->setGateCount($item['gateCount'])
-                    ->setBuildingMaterials($item['buildingMaterials'])
-                    ->setBuildingStyle($item['buildingStyle'])
-                    ->setBussinessType($item['bussinessType'])
-                    ->setDetails($item['details'])
-                    ->setPlanningImage($item['planningImage'])
-                    ->setHomeDetails($item['homeDetails'])
-                    ->setHomePlan($item['homePlan'])
-                    ->setEquipment($item['equipment'])
-                    ->setInfrastructures($item['infrastructures'])
-                    ->setSurroundingObjects($item['surroundingObjects'])
-                    ->setPriceOptions($item['priceOptions'])
-                    ->setAdditionalFacility($item['additionalFacility'])
-                    ->setDealType($dealType)
-                    ->setSlug($dealType)
-                    ->setSendModerationAt(new \DateTimeImmutable());
-                $manager->persist($entity);
-            }
-        }
+        // foreach ($this->getData() as $item) {
+        //     foreach (DealType::cases() as $dealType) {
+        //         $entity = (new RealEstateAnnouncement())
+        //             ->setImages($item['images'])
+        //             ->setPrice($item['price'])
+        //             ->setCurrency($item['currency'])
+        //             ->setVideos($item['videos'])
+        //             ->setAddress($item['address'])
+        //             ->setLocation($item['location'])
+        //             ->setArea($item['area'])
+        //             ->setFloorCount($item['floorCount'])
+        //             ->setFloor($item['floor'])
+        //             ->setRoomCount($item['roomCount'])
+        //             ->setLandArea($item['landArea'])
+        //             ->setUser($this->em->getReference(User::class, $item['user']))
+        //             ->setRealEstate($this->em->getReference(RealEstate::class, $item['realEstateId']))
+        //             ->setCategory($this->em->getReference(Category::class, $item['category']))
+        //             ->setGateCount($item['gateCount'])
+        //             ->setBuildingMaterials($item['buildingMaterials'])
+        //             ->setBuildingStyle($item['buildingStyle'])
+        //             ->setBussinessType($item['bussinessType'])
+        //             ->setDetails($item['details'])
+        //             ->setPlanningImage($item['planningImage'])
+        //             ->setHomeDetails($item['homeDetails'])
+        //             ->setHomePlan($item['homePlan'])
+        //             ->setEquipment($item['equipment'])
+        //             ->setInfrastructures($item['infrastructures'])
+        //             ->setSurroundingObjects($item['surroundingObjects'])
+        //             ->setPriceOptions($item['priceOptions'])
+        //             ->setAdditionalFacility($item['additionalFacility'])
+        //             ->setDealType($dealType)
+        //             ->setSlug($dealType)
+        //             ->setSendModerationAt(new \DateTimeImmutable());
+        //         $manager->persist($entity);
+        //     }
+        // }
 
-        $manager->flush();
+        // $manager->flush();
     }
 
     public function getData(): array

@@ -17,11 +17,11 @@ final class ConvertAnnouncementPriceAction
 
     public function __invoke(array $price, string $currency = CurrencyRate::USD): array
     {
-        $currencyRate = $this->repo->findOneBy(['code' => $currency]);
+        $currencyRate = $this->repo->findOneBy(['code' => CurrencyRate::USD]);
 
         if (null === $currencyRate) {
             ($this->upsertCurrencyRateAction)();
-            $currencyRate = $this->repo->findOneBy(['code' => $currency]);
+            $currencyRate = $this->repo->findOneBy(['code' => CurrencyRate::USD]);
         }
 
         if (CurrencyRate::UZS === $currency) {

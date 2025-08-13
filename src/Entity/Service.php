@@ -168,7 +168,7 @@ class Service
         return $this->isActive;
     }
 
-    public function setActive(?bool $isActive): self
+    public function setIsActive(?bool $isActive): self
     {
         $this->isActive = $isActive;
 
