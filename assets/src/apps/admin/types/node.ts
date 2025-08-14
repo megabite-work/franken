@@ -1,12 +1,11 @@
+import { Translation } from "@/types";
+
 export type Node = {
   id: number;
-  title: {
-    ru: string;
-    uz: string;
-    uzc: string;
-  };
+  title: Translation;
   code?: string;
   is_active?: boolean;
+  children?: Node[];
 };
 
 export type NullToOptional<T> = {
