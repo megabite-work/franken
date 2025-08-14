@@ -4,7 +4,7 @@ export function redirectWithParams({
   keepQuery = true,
 }: {
   pathname?: string;
-  params: Record<string, string | number | string[] | number[] | undefined>;
+  params: Record<string, string | number | Array<string | number> | undefined>;
   keepQuery?: boolean;
 }) {
   const base = pathname

@@ -14,7 +14,6 @@ import { MultiSelectField } from "@/apps/admin/components/MultiSelectField";
 import {
   ANNOUNCEMENT_TYPES,
   PROPERTY_TYPES,
-  REGIONS,
   STATUS_TYPES,
 } from "@/apps/admin/constants/options";
 import RangeDatePickerField from "@/apps/admin/components/RangeDatepickerField";
@@ -44,6 +43,7 @@ type Props = {
 
 const FilterButton = ({ locations, categories, types, url }: Props) => {
   const [open, setOpen] = useState(false);
+  console.log({ locations });
 
   const params = getParamsFromUrl([
     "type",
@@ -67,6 +67,11 @@ const FilterButton = ({ locations, categories, types, url }: Props) => {
   const { handleSubmit, control, watch } = useForm<FormValues>({
     defaultValues,
   });
+
+  const values = watch();
+  const districts =
+    locations.find((region) => `${region.id}` === `${values.regions?.[0] ?? 0}`)
+      ?.children ?? [];
 
   const onSubmit = (data: FormValues) => {
     const { date, ...rest } = data;
@@ -146,7 +151,7 @@ const FilterButton = ({ locations, categories, types, url }: Props) => {
               )}
             />
           )}
-          {watch("type") && (
+          {values.type && (
             <Controller
               control={control}
               name="deal_type"
@@ -154,7 +159,7 @@ const FilterButton = ({ locations, categories, types, url }: Props) => {
                 <SelectField
                   placeholder="E’lon turi"
                   options={types
-                    .filter((type) => type.category.type === watch("type"))
+                    .filter((type) => type.category.type === values.type)
                     .map((type) => ({
                       label:
                         ANNOUNCEMENT_TYPES.find(
@@ -181,29 +186,32 @@ const FilterButton = ({ locations, categories, types, url }: Props) => {
                     label: location.title.uz,
                     value: location.id.toString(),
                   }))}
-                  value={field.value?.[0] ?? ""}
+                  value={field.value?.[0].toString() ?? ""}
                   onValueChange={(value) => field.onChange([value])}
                 />
               )}
             />
           )}
-          <Controller
-            control={control}
-            name="districts"
-            render={({ field }) => (
-              <SelectField
-                placeholder="Tuman/Shaxar"
-                options={
-                  REGIONS.find(
-                    (region) => region.value === watch("regions")?.[0]
-                  )?.children ?? []
-                }
-                searchable={true}
-                value={field.value?.[0] ?? ""}
-                onValueChange={(value) => field.onChange([value])}
+          {values?.regions?.length &&
+            locations.length > 0 &&
+            districts.length > 0 && (
+              <Controller
+                control={control}
+                name="districts"
+                render={({ field }) => (
+                  <SelectField
+                    placeholder="Tuman/Shaxar"
+                    options={districts.map((district) => ({
+                      label: district.title.uz,
+                      value: district.id.toString(),
+                    }))}
+                    searchable={true}
+                    value={field.value?.[0]?.toString() ?? ""}
+                    onValueChange={(value) => field.onChange([value])}
+                  />
+                )}
               />
             )}
-          />
           <div className="flex gap-2 mt-4">
             <Button size="lg" variant="secondary" className="w-max" asChild>
               <a href={url.redirect}>Bekor qilish</a>

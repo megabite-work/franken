@@ -44,50 +44,6 @@ export const PROPERTY_CATEGORIES: Option[] = [
   { value: "other", label: "Boshqa" },
 ] as const;
 
-export const REGIONS: Option[] = [
-  {
-    value: "tashkent_city",
-    label: "Toshkent shahri",
-    children: [
-      { value: "tashkent_city_district_1", label: "Toshkent shahri, 1-chorak" },
-      { value: "tashkent_city_district_2", label: "Toshkent shahri, 2-chorak" },
-      { value: "tashkent_city_district_3", label: "Toshkent shahri, 3-chorak" },
-      { value: "tashkent_city_district_4", label: "Toshkent shahri, 4-chorak" },
-      { value: "tashkent_city_district_5", label: "Toshkent shahri, 5-chorak" },
-    ],
-  },
-  {
-    value: "andijan",
-    label: "Andijon viloyati",
-    children: [
-      { value: "andijan_district_1", label: "Andijon viloyati, 1-chorak" },
-      { value: "andijan_district_2", label: "Andijon viloyati, 2-chorak" },
-      { value: "andijan_district_3", label: "Andijon viloyati, 3-chorak" },
-      { value: "andijan_district_4", label: "Andijon viloyati, 4-chorak" },
-      { value: "andijan_district_5", label: "Andijon viloyati, 5-chorak" },
-    ],
-  },
-  {
-    value: "bukhara",
-    label: "Buxoro viloyati",
-    children: [
-      { value: "bukhara_district_1", label: "Buxoro viloyati, 1-chorak" },
-      { value: "bukhara_district_2", label: "Buxoro viloyati, 2-chorak" },
-      { value: "bukhara_district_3", label: "Buxoro viloyati, 3-chorak" },
-      { value: "bukhara_district_4", label: "Buxoro viloyati, 4-chorak" },
-      { value: "bukhara_district_5", label: "Buxoro viloyati, 5-chorak" },
-    ],
-  },
-  {
-    value: "fergana",
-    label: "Farg’ona viloyati",
-    children: [
-      { value: "fergana_district_1", label: "Farg’ona viloyati, 1-chorak" },
-      { value: "fergana_district_2", label: "Farg’ona viloyati, 2-chorak" },
-    ],
-  },
-];
-
 export const REAL_ESTATE_SERVICES: Option[] = [
   { label: "Avtoremont", value: "avtoremont" },
   { label: "Ximchistka", value: "ximchistka" },
