@@ -77,7 +77,7 @@ final readonly class AnnouncementDto
         public ?string $status,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[OA\Property(type: 'string', example: 'Yaratildi')]
-        public ?array $statusName,
+        public ?string $statusName,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Ipoteka', 'Naqd', 'Nasiya'])]
         public ?array $priceOptions,
