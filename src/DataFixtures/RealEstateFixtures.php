@@ -70,7 +70,7 @@ class RealEstateFixtures extends Fixture
                 'title' => 'Квартира',
                 'invCost' => 54_766_660,
                 'address' => [
-                    'region' => 'Toshkent shahri',
+                    'region' => 'Toshkent shahar',
                     'district' => 'Yunusobod tumani',
                     'street' => 'Yunusobod ko\'chasi',
                     'home' => '45-uy',

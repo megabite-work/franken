@@ -51,7 +51,7 @@ final class RealEstateAnnouncementFactory extends PersistentProxyObjectFactory
             'price' => [CurrencyRate::USD => $faker->randomFloat(2, 0, 1000), CurrencyRate::UZS => $faker->randomFloat(2, 0, 1000000)],
             'currency' => $faker->randomElement(CurrencyRate::CURRENCY_TYPES),
             'address' => [
-                'region' => $faker->country(),
+                'region' => "Toshkent shahar",
                 'district' => $faker->city(),
                 'street' => $faker->streetName(),
                 'home' => $faker->buildingNumber(),

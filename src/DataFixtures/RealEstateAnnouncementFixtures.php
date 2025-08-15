@@ -229,7 +229,7 @@ class RealEstateAnnouncementFixtures extends Fixture implements DependentFixture
                 'currency' => CurrencyRate::USD,
                 'videos' => null,
                 'address' => [
-                    'region' => 'Toshkent shahri',
+                    'region' => 'Toshkent shahar',
                     'district' => 'Yunusobod tumani',
                     'street' => 'Yunusobod ko\'chasi',
                     'home' => '45-uy',
