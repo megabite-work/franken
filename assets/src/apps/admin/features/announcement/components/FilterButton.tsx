@@ -61,7 +61,18 @@ const FilterButton = ({ locations, categories, types, url }: Props) => {
       from: params.from ? new Date(params.from as string) : undefined,
       to: params.to ? new Date(params.to as string) : undefined,
     },
+    regions:
+      locations
+        ?.filter((item) => item.title.uz === params.regions?.[0])
+        .map((item) => Number(item.id)) ?? [],
+    districts:
+      locations
+        ?.find((item) => item.title.uz === params.regions?.[0])
+        ?.children?.filter((item) => item.title.uz === params.districts?.[0])
+        .map((item) => Number(item.id)) ?? [],
   };
+
+  console.log({ defaultValues });
 
   const { handleSubmit, control, watch } = useForm<FormValues>({
     defaultValues,
@@ -75,10 +86,21 @@ const FilterButton = ({ locations, categories, types, url }: Props) => {
 
   const onSubmit = (data: FormValues) => {
     const { date, ...rest } = data;
+
+    const selectedRegion = locations.filter(
+      (item) => item.id == data.regions?.[0]
+    )[0]?.title?.uz;
+
+    const selectedDistrict = districts.filter(
+      (item) => item.id == data.districts?.[0]
+    )[0]?.title?.uz;
+
     const params = {
       ...rest,
       from: data.date?.from ? format(data.date.from, "yyyy-MM-dd") : undefined,
       to: data.date?.to ? format(data.date.to, "yyyy-MM-dd") : undefined,
+      regions: selectedRegion ? [selectedRegion] : [],
+      districts: selectedDistrict ? [selectedDistrict] : [],
     };
 
     redirectWithParams({ params });
@@ -186,32 +208,30 @@ const FilterButton = ({ locations, categories, types, url }: Props) => {
                     label: location.title.uz,
                     value: location.id.toString(),
                   }))}
-                  value={field.value?.[0].toString() ?? ""}
+                  value={field.value?.[0]?.toString() ?? ""}
                   onValueChange={(value) => field.onChange([value])}
                 />
               )}
             />
           )}
-          {values?.regions?.length &&
-            locations.length > 0 &&
-            districts.length > 0 && (
-              <Controller
-                control={control}
-                name="districts"
-                render={({ field }) => (
-                  <SelectField
-                    placeholder="Tuman/Shaxar"
-                    options={districts.map((district) => ({
-                      label: district.title.uz,
-                      value: district.id.toString(),
-                    }))}
-                    searchable={true}
-                    value={field.value?.[0]?.toString() ?? ""}
-                    onValueChange={(value) => field.onChange([value])}
-                  />
-                )}
-              />
-            )}
+          {locations.length > 0 && districts.length > 0 && (
+            <Controller
+              control={control}
+              name="districts"
+              render={({ field }) => (
+                <SelectField
+                  placeholder="Tuman/Shaxar"
+                  options={districts.map((district) => ({
+                    label: district.title.uz,
+                    value: district.id.toString(),
+                  }))}
+                  searchable={true}
+                  value={field.value?.[0]?.toString() ?? ""}
+                  onValueChange={(value) => field.onChange([value])}
+                />
+              )}
+            />
+          )}
           <div className="flex gap-2 mt-4">
             <Button size="lg" variant="secondary" className="w-max" asChild>
               <a href={url.redirect}>Bekor qilish</a>
