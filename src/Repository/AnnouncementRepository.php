@@ -228,6 +228,20 @@ class AnnouncementRepository extends ServiceEntityRepository
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
+    public function findByModerator(int $id, int $moderatorId): ?Announcement
+    {
+        return $this->createQueryBuilder('a')
+            ->select('a, mh')
+            ->join('a.moderationHistories', 'mh')
+            ->join('mh.moderator', 'm')
+            ->where('m.id = :mid')
+            ->setParameter('mid', $moderatorId)
+            ->andWhere('a.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     public function countByModerator(int $id): int
     {
         return (int) $this->createQueryBuilder('a')

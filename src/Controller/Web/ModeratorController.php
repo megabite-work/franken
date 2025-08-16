@@ -4,6 +4,7 @@ namespace App\Controller\Web;
 
 use App\Action\Staff\GetAllModerationsAction;
 use App\Action\Staff\GetAllModeratorsAction;
+use App\Action\Staff\GetAnnouncementByModeratorAction;
 use App\Action\Staff\GetStaffByIdAction;
 use App\Dto\Staff\ModerationsQueryDto;
 use App\Dto\Staff\StaffQueryDto;
@@ -83,11 +84,11 @@ class ModeratorController extends AbstractController
     }
 
     #[Route('/{id}/ad-posting/{announcementId}', name: 'ad_posting_detail', methods: ['GET'])]
-    public function adPostingDetail(int $id, int $announcementId): Response
+    public function adPostingDetail(int $id, int $announcementId, GetAnnouncementByModeratorAction $action): Response
     {
         return $this->render('admin/moderator/ad-posting-detail.html.twig', [
             'id' => $id,
-            'announcementId' => $announcementId,
+            'announcement' => $action($id, $announcementId),
         ]);
     }
 }

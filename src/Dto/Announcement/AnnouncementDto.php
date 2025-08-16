@@ -129,6 +129,9 @@ final readonly class AnnouncementDto
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[OA\Property(type: 'array', items: new OA\Items(type: 'object', ref: new Model(type: AnnouncementHistoryDto::class)))]
         public ?array $histories,
+        #[Groups(['estate', 'car', 'admin'])]
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'object', ref: new Model(type: AnnouncementHistoryDto::class)))]
+        public ?array $moderationHistories,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[OA\Property(type: 'integer', example: 100)]
         public ?int $accessCount,
@@ -213,8 +216,7 @@ final readonly class AnnouncementDto
         #[Groups(['admin', 'car', 'estate'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isReposition = null,
-    ) {
-    }
+    ) {}
 
     public static function forListAction(?Announcement $entity): ?static
     {
@@ -293,6 +295,7 @@ final readonly class AnnouncementDto
                 state: null,
                 drivenKm: null,
                 histories: null,
+                moderationHistories: null,
             )
             : null;
     }
@@ -356,6 +359,7 @@ final readonly class AnnouncementDto
                 stoppedAt: null,
                 deletedAt: null,
                 histories: null,
+                moderationHistories: null,
             )
             : null;
     }
@@ -402,9 +406,10 @@ final readonly class AnnouncementDto
                 dealType: $entity->getDealType(),
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),
+                sendModerationAt: $entity->getSendModerationAt(),
+                moderationHistories: null,
                 createdAt: null,
                 moderator: null,
-                sendModerationAt: null,
                 expiredAt: null,
                 topExpiredAt: null,
                 stoppedAt: null,
@@ -482,6 +487,7 @@ final readonly class AnnouncementDto
                 stoppedAt: null,
                 deletedAt: null,
                 histories: null,
+                moderationHistories: null,
             )
             : null;
     }
@@ -545,6 +551,7 @@ final readonly class AnnouncementDto
                 color: null,
                 state: null,
                 drivenKm: null,
+                moderationHistories: null,
             )
             : null;
     }
@@ -617,6 +624,7 @@ final readonly class AnnouncementDto
                 color: null,
                 state: null,
                 drivenKm: null,
+                moderationHistories: null,
             )
             : null;
     }
@@ -680,6 +688,7 @@ final readonly class AnnouncementDto
                 homePlan: null,
                 equipment: null,
                 moderator: null,
+                moderationHistories: null,
             )
             : null;
     }
@@ -743,6 +752,7 @@ final readonly class AnnouncementDto
                 color: null,
                 state: null,
                 drivenKm: null,
+                moderationHistories: null,
             )
             : null;
     }

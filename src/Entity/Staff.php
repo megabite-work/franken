@@ -191,6 +191,9 @@ class Staff extends AbstractUser
             ->filter(fn(ServiceRequest $sr) => $sr->getAcceptedItemCount() || $sr->getRejectedItemCount());
 
         $count = $d->count();
+        if ($count === 0) {
+            return 0;
+        }
         $avg = round($d->reduce(fn($acc, ServiceRequest $sr) => $acc + $sr->getModerationTime(), 0) / $count);
 
         return (int) $avg;
