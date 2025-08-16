@@ -72,8 +72,6 @@ const FilterButton = ({ locations, categories, types, url }: Props) => {
         .map((item) => Number(item.id)) ?? [],
   };
 
-  console.log({ defaultValues });
-
   const { handleSubmit, control, watch } = useForm<FormValues>({
     defaultValues,
   });
