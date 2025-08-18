@@ -131,6 +131,7 @@ abstract class Announcement
     #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: 'announcement')]
     private Collection $transactions;
 
+    protected float $avg = 0;
     protected bool $isFavorite = false;
     protected bool $hasUserAnnouncementAccess = false;
 
@@ -574,5 +575,21 @@ abstract class Announcement
     public function getCategoryTitle(): string
     {
         return $this->getCategory()->getTitle()['uz'];
+    }
+
+    public function getTransactions(): Collection
+    {
+        return $this->transactions;
+    }
+
+    public function getReservedAmount()
+    {
+        $lastTransaction = $this->getTransactions()->last();
+
+        if ($lastTransaction && $lastTransaction?->getStatus() === UserTransaction::RESERVED) {
+            return $lastTransaction->getAmount();
+        }
+
+        return 0;
     }
 }

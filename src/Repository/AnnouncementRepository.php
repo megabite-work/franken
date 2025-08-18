@@ -37,12 +37,13 @@ class AnnouncementRepository extends ServiceEntityRepository
             $qb->from(RealEstateAnnouncement::class, 'a');
         }
 
-        $qb->select('a', 'c', 'u', 'f', 'ac', 'h')
+        $qb->select('a', 'c', 'u', 'f', 'ac', 'h', 't')
             ->join('a.category', 'c')
             ->join('a.user', 'u')
             ->leftJoin('a.favorites', 'f')
             ->leftJoin('a.announcementAccesses', 'ac')
-            ->leftJoin('a.histories', 'h');
+            ->leftJoin('a.histories', 'h')
+            ->leftJoin('a.transactions', 't');
         $qb = $this->filter($qb, $dto);
 
         if ($dto->order) {
@@ -109,13 +110,14 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     public function findById(int $id): ?Announcement
     {
-        $dql = 'SELECT a, c, u, f, ac, h
+        $dql = 'SELECT a, c, u, f, ac, h,t
             FROM App\Entity\Announcement a
             JOIN a.category c
             JOIN a.user u
             LEFT JOIN a.favorites f
             LEFT JOIN a.announcementAccesses ac
             LEFT JOIN a.histories h
+            LEFT JOIN a.transactions t
             WHERE a.id = :id';
 
         return $this->getEntityManager()
@@ -298,6 +300,39 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->setParameter('htype', AnnouncementHistory::TYPE_TOP)
             ->getQuery()
             ->getSingleScalarResult();
+    }
+
+    public function findByUserId(int $userId)
+    {
+        return $this->createQueryBuilder('a')
+            ->select('a')
+            ->join('a.user', 'u')
+            ->where('u.id = :userId')
+            ->setParameter('userId', $userId)
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function getAnnouncementAvgPrice()
+    {
+        $qb = $this->createQueryBuilder('a');
+
+        $realEstateAvg = (clone $qb)
+            ->select("SUM(JSONB_FLOAT(a.price, 'uzs'))/COUNT(a.id)")
+            ->where('a INSTANCE OF App\Entity\RealEstateAnnouncement')
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        $userCarAvg = (clone $qb)
+            ->select("SUM(JSONB_FLOAT(a.price, 'uzs'))/COUNT(a.id)")
+            ->where('a INSTANCE OF App\Entity\UserCarAnnouncement')
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return [
+            'rea' => round($realEstateAvg) ?? 0,
+            'uca' => round($userCarAvg) ?? 0
+        ];
     }
 
     private function moderationsFilter(QueryBuilder $qb, ModerationsQueryDto $dto): QueryBuilder

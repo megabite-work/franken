@@ -93,7 +93,7 @@ final readonly class AnnouncementDto
         #[Groups(['admin', 'car', 'estate'])]
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $acceptedAt,
-        #[Groups(['admin', 'car', 'estate'])]
+        #[Groups(['admin', 'car', 'client', 'estate'])]
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $expiredAt,
         #[Groups(['admin', 'car', 'estate'])]
@@ -139,6 +139,9 @@ final readonly class AnnouncementDto
         #[OA\Property(type: 'integer', example: 100)]
         public ?int $percentage,
         #[Groups(['client', 'admin'])]
+        #[OA\Property(type: 'integer', example: 100)]
+        public ?float $avgPercentage,
+        #[Groups(['client', 'admin'])]
         #[OA\Property(type: 'float', example: 100.5)]
         public ?float $area,
         #[Groups(['client', 'admin'])]
@@ -165,6 +168,9 @@ final readonly class AnnouncementDto
         #[Groups(['client', 'admin'])]
         #[OA\Property(type: 'integer', example: 3)]
         public ?int $roomCount,
+        #[Groups(['client'])]
+        #[OA\Property(type: 'float', example: 1000)]
+        public ?float $reservedAmount,
         #[Groups(['client', 'admin'])]
         #[OA\Property(type: 'integer', example: 2)]
         public ?int $gateCount,
@@ -262,6 +268,9 @@ final readonly class AnnouncementDto
                 dealType: $entity->getDealType(),
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),
+                expiredAt: $entity->getExpiredAt(),
+                reservedAmount: $entity->getReservedAmount(),
+                avgPercentage: $entity->getAvg(),
                 surroundingObjects: null,
                 priceOptions: null,
                 details: null,
@@ -281,7 +290,6 @@ final readonly class AnnouncementDto
                 hasUserAnnouncementAccess: null,
                 moderator: null,
                 sendModerationAt: null,
-                expiredAt: null,
                 topExpiredAt: null,
                 stoppedAt: null,
                 deletedAt: null,
@@ -331,6 +339,9 @@ final readonly class AnnouncementDto
                 dealType: $entity->getDealType(),
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),
+                expiredAt: $entity->getExpiredAt(),
+                reservedAmount: $entity->getReservedAmount(),
+                avgPercentage: $entity->getAvg(),
                 area: null,
                 floorCount: null,
                 floor: null,
@@ -354,7 +365,6 @@ final readonly class AnnouncementDto
                 moderator: null,
                 createdAt: null,
                 sendModerationAt: null,
-                expiredAt: null,
                 topExpiredAt: null,
                 stoppedAt: null,
                 deletedAt: null,
@@ -407,10 +417,12 @@ final readonly class AnnouncementDto
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),
                 sendModerationAt: $entity->getSendModerationAt(),
+                expiredAt: $entity->getExpiredAt(),
+                reservedAmount: $entity->getReservedAmount(),
+                avgPercentage: null,
                 moderationHistories: null,
                 createdAt: null,
                 moderator: null,
-                expiredAt: null,
                 topExpiredAt: null,
                 stoppedAt: null,
                 deletedAt: null,
@@ -463,6 +475,9 @@ final readonly class AnnouncementDto
                 dealType: $entity->getDealType(),
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),
+                expiredAt: $entity->getExpiredAt(),
+                reservedAmount: $entity->getReservedAmount(),
+                avgPercentage: null,
                 area: null,
                 surroundingObjects: null,
                 infrastructures: null,
@@ -482,7 +497,6 @@ final readonly class AnnouncementDto
                 createdAt: null,
                 moderator: null,
                 sendModerationAt: null,
-                expiredAt: null,
                 topExpiredAt: null,
                 stoppedAt: null,
                 deletedAt: null,
@@ -515,6 +529,8 @@ final readonly class AnnouncementDto
                 accessCount: $entity->getAnnouncementAccesses()->count(),
                 type: $entity->getType(),
                 createdAt: $entity->getCreatedAt(),
+                avgPercentage: null,
+                reservedAmount: null,
                 price: null,
                 currency: null,
                 images: null,
@@ -614,6 +630,8 @@ final readonly class AnnouncementDto
                 accessCount: $entity->getAnnouncementAccesses()->count(),
                 type: $entity->getType(),
                 dealType: $entity->getDealType(),
+                avgPercentage: $entity->getAvg(),
+                reservedAmount: null,
                 moderator: null,
                 fuelType: null,
                 engineSize: null,
@@ -671,7 +689,9 @@ final readonly class AnnouncementDto
                 accessCount: $entity->getAnnouncementAccesses()->count(),
                 type: $entity->getType(),
                 dealType: $entity->getDealType(),
+                avgPercentage: $entity->getAvg(),
                 area: null,
+                reservedAmount: null,
                 surroundingObjects: null,
                 infrastructures: null,
                 additionalFacility: null,
@@ -709,8 +729,10 @@ final readonly class AnnouncementDto
                 dealType: $entity->getDealType(),
                 type: $entity->getType(),
                 acceptedAt: $entity->getAcceptedAt(),
+                avgPercentage: null,
                 address: null,
                 user: null,
+                reservedAmount: null,
                 category: null,
                 moderator: null,
                 histories: null,
@@ -755,5 +777,83 @@ final readonly class AnnouncementDto
                 moderationHistories: null,
             )
             : null;
+    }
+
+    public static function forCustomer(?Announcement $entity): ?static
+    {
+        return $entity
+            ? new static(
+                id: $entity->getId(),
+                slug: $entity->getSlug(),
+                createdAt: $entity->getCreatedAt(),
+                sendModerationAt: $entity->getSendModerationAt(),
+                avgPercentage: null,
+                address: null,
+                user: null,
+                status: null,
+                statusName: null,
+                expiredAt: null,
+                topExpiredAt: null,
+                stoppedAt: null,
+                deletedAt: null,
+                reservedAmount: null,
+                category: null,
+                dealType: null,
+                moderator: null,
+                histories: null,
+                percentage: null,
+                accessCount: null,
+                type: null,
+                price: null,
+                currency: null,
+                images: null,
+                videos: null,
+                location: null,
+                area: null,
+                views: null,
+                surroundingObjects: null,
+                priceOptions: null,
+                details: null,
+                infrastructures: null,
+                additionalFacility: null,
+                planningImage: null,
+                floorCount: null,
+                floor: null,
+                roomCount: null,
+                gateCount: null,
+                landArea: null,
+                bussinessType: null,
+                buildingMaterials: null,
+                buildingStyle: null,
+                homeDetails: null,
+                homePlan: null,
+                equipment: null,
+                acceptedAt: null,
+                hasUserAnnouncementAccess: null,
+                isFavorite: null,
+                fuelType: null,
+                engineSize: null,
+                engineType: null,
+                transmission: null,
+                bodyType: null,
+                manufacturingYear: null,
+                color: null,
+                state: null,
+                drivenKm: null,
+                moderationHistories: null,
+            )
+            : null;
+    }
+
+    public static function fromArrayCustomer(array $data): array
+    {
+        return array_values(
+            array_filter(
+                array_map(
+                    fn(Announcement $item) => self::forCustomer($item),
+                    $data
+                )
+            )
+        );
     }
 }

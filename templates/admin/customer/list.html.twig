@@ -52,39 +52,39 @@
 					<tr class="border-b border-input last:border-transparent bg-accent">
 						<td class="py-6 px-3 pl-6">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular">456 ta</p>
+								<p class="label-sm-regular">{{ summary.count }} ta</p>
 							</div>
 						</td>
 						<td class="py-6 px-3">
 							<div class="flex items-center gap-4">
 								<div class="flex items-center gap-1">
-									<div {{ react_component('components/Icons', {'name': 'circle-check', 'className': 'size-4 text-muted'}) }} class="size-4"></div>
-									<p class="label-sm-regular font-bold">45</p>
+									<div {{ react_component('components/Icons', {'name': 'circle-check', 'className': 'size-4 text-muted'} ) }} class="size-4"></div>
+									<p class="label-sm-regular font-bold">{{ summary.noIdentifiedCount }}</p>
 								</div>
 								<div class="flex items-center gap-1">
-									<div {{ react_component('components/Icons', {'name': 'circle-check', 'className': 'size-4 text-success'}) }} class="size-4"></div>
-									<p class="label-sm-regular font-bold">76</p>
+									<div {{ react_component('components/Icons', {'name': 'circle-check', 'className': 'size-4 text-success'} ) }} class="size-4"></div>
+									<p class="label-sm-regular font-bold">{{ summary.identifiedCount }}</p>
 								</div>
 							</div>
 						</td>
 						<td class="py-6 px-3">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular font-bold">56 983 435</p>
+								<p class="label-sm-regular font-bold">{{ summary.balance }}</p>
 							</div>
 						</td>
 						<td class="py-6 px-3">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular font-bold">1 344 234</p>
+								<p class="label-sm-regular font-bold">{{ summary.usedBalance }}</p>
 							</div>
 						</td>
 						<td class="py-6 px-3">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular font-bold">312</p>
+								<p class="label-sm-regular font-bold">{{ summary.userTariffCount ~ '/' ~ summary.announcementAccessCount }}</p>
 							</div>
 						</td>
 						<td class="py-6 px-3">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular font-bold">654</p>
+								<p class="label-sm-regular font-bold">{{ summary.announcementCount }}</p>
 							</div>
 						</td>
 						<td class="py-6 px-3">
@@ -94,53 +94,53 @@
 						</td>
 						<td class="py-6 px-3">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular font-bold">232 ta yoqilgan</p>
+								<p class="label-sm-regular font-bold">{{ summary.countEnabledPushNotification }} ta yoqilgan</p>
 							</div>
 						</td>
 						<td class="py-6 px-3 pr-6"></td>
 					</tr>
-					{% for item in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
+					{% for customer in customers %}
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
 								<div class="flex flex-col gap-2">
-									<a href="{{ path('customer_real_estate_list', {'id': item}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">Nozima Hamidova</a>
-									<p class="label-sm-regular text-muted">99 877 66 55</p>
+									<a href="{{ path('customer_real_estate_list', {'id': customer.id}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ customer.fullName }}</a>
+									<p class="label-sm-regular text-muted">{{ customer.phone }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex items-center gap-1">
-									<div {{ react_component('components/Icons', {'name': 'circle-check', 'className': 'size-4 text-muted'}) }} class="size-4"></div>
-									<p class="label-sm-regular text-muted">O’tmagan</p>
+									<div {{ react_component('components/Icons', {'name': 'circle-check', 'className': 'size-4' ~ customer.isIdentified ? "text-success" : " text-muted" } ) }} class="size-4"></div>
+									<p class="label-sm-regular text-muted">{{ customer.isIdentified ? "O'tgan" : "O'tmagan" }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">50 000</p>
+									<p class="label-sm-regular">{{ customer.balance }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">50 000</p>
+									<p class="label-sm-regular">{{ customer.usedBalance }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">2/32</p>
+									<p class="label-sm-regular">{{ customer.userTariffCount ~ '/' ~ customer.announcementAccessCount }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">21</p>
+									<p class="label-sm-regular">{{ customer.announcementCount }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">12:43, 11.11.2022</p>
+									<p class="label-sm-regular">{{ customer.createdAt|date('H:i, d.m.Y') }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">Yoqilgan</p>
+									<p class="label-sm-regular">{{ customer.isEnabledPushNotification ? "Yoqilgan" : "Yoqilmagan" }}</p>
 								</div>
 							</td>
 						</tr>
@@ -148,5 +148,6 @@
 				</tbody>
 			</table>
 		</div>
+		<div {{ react_component('apps/admin/components/Pagination', {'pagination': pagination} ) }}></div>
 	</div>
 {% endblock %}

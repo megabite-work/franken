@@ -2,17 +2,35 @@
 
 namespace App\Controller\Web;
 
+use App\Action\Announcement\GetAllAnnouncementsByUserAction;
+use App\Action\User\GetAllUsersAction;
+use App\Action\User\GetCustomerByIdAction;
+use App\Action\User\GetUsersSummaryAction;
+use App\Dto\User\UserQueryDto;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route(path: '/customers', name: 'customer_')]
 class CustomerController extends AbstractController
 {
     #[Route('', name: 'list', methods: ['GET'])]
-    public function list(): Response
-    {
-        return $this->render('admin/customer/list.html.twig');
+    public function list(
+        #[MapQueryString(
+            serializationContext: ['groups' => ['admin']],
+            validationGroups: ['admin']
+        )] UserQueryDto $dto,
+        GetAllUsersAction $action,
+        GetUsersSummaryAction $summaryAction
+    ): Response {
+        $list = $action($dto);
+
+        return $this->render('admin/customer/list.html.twig', [
+            'customers' => $list->data,
+            'pagination' => $list->pagination,
+            'summary' => $summaryAction(),
+        ]);
     }
 
     #[Route('/{id}/real-estates', name: 'real_estate_list', methods: ['GET'])]
@@ -24,10 +42,11 @@ class CustomerController extends AbstractController
     }
 
     #[Route('/{id}/ad-posting', name: 'ad_posting_list', methods: ['GET'])]
-    public function adPostingList(int $id): Response
+    public function adPostingList(int $id, GetAllAnnouncementsByUserAction $action, GetCustomerByIdAction $customerAction): Response
     {
         return $this->render('admin/customer/ad-posting/list.html.twig', [
-            'id' => $id,
+            'customer' => $customerAction($id),
+            'announcements' => $action($id),
         ]);
     }
 

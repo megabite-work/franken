@@ -36,6 +36,7 @@ final class UserFactory extends PersistentProxyObjectFactory
             'lastName' => self::faker()->lastName(),
             'password' => 'P@assword25',
             'pincode' => '1234',
+            'isEnabledPushNotification' => self::faker()->boolean(),
             'role' => UserRole::USER,
             'bonus' => self::faker()->randomElement(self::BONUSES),
             'lang' => self::faker()->randomElement(UserLanguage::cases()),

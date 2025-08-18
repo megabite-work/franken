@@ -44,7 +44,7 @@ class CategoryRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
-    public function getCategoryIdByRealEstateName(string $name): ?Category
+    public function getCategoryByRealEstateName(string $name): ?Category
     {
         $qb = $this->createQueryBuilder('c');
 

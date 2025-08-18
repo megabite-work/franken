@@ -118,7 +118,7 @@ class AnnouncementController extends AbstractController
     public function show(int $id, Request $request, GetAnnouncementByIdAction $action): JsonResponse
     {
         $this->existsValidate($id, Announcement::class);
-
+        $d = $request->headers->get('Device-Token');
         $deviceToken = null;
         if ($request->headers->has('Device-Token')) {
             $deviceToken = $request->headers->get('Device-Token');

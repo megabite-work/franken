@@ -28,9 +28,6 @@ final class CreateRealEstateAnnouncementAction
     {
         $category = $this->em->getReference(Category::class, $dto->categoryId);
         $realEstate = $this->em->getReference(RealEstate::class, $dto->realEstateId);
-        /**
-         * @var RealEstateAnnouncement $announcement
-         */
         $announcement = (new RealEstateAnnouncement())
             ->setPrice(($this->convertAnnouncementPriceAction)($dto->price, $dto->currency))
             ->setCurrency($dto->currency)

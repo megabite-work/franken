@@ -62,6 +62,14 @@ class TariffFixtures extends Fixture
             ],
             [
                 'title' => "E'lon joylashtirish",
+                'limit' => 1,
+                'price' => 20_000,
+                'sale' => 0,
+                'billingCycle' => Tariff::DAILY,
+                'type' => Tariff::TYPE_POST,
+            ],
+            [
+                'title' => "E'lon joylashtirish",
                 'limit' => 3,
                 'price' => 50_000,
                 'sale' => 0,

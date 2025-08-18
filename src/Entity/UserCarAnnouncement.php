@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Dto\Announcement\AnnouncementAvgDto;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -170,6 +171,22 @@ class UserCarAnnouncement extends Announcement
     public function setUserCar(?UserCar $userCar): static
     {
         $this->userCar = $userCar;
+
+        return $this;
+    }
+
+    public function getAvg(): float
+    {
+        return $this->avg;
+    }
+
+    public function setAvg(AnnouncementAvgDto $avg): self
+    {
+        if (!$avg->uca) {
+            return $this;
+        }
+
+        $this->avg = round((($this->getPrice()['uzs'] - $avg->uca) / $avg->uca) * 100);
 
         return $this;
     }

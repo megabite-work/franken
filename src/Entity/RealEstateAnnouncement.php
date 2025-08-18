@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Dto\Announcement\AnnouncementAvgDto;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -258,6 +259,22 @@ class RealEstateAnnouncement extends Announcement
     public function setRealEstate(?RealEstate $realEstate): static
     {
         $this->realEstate = $realEstate;
+
+        return $this;
+    }
+
+    public function getAvg(): float
+    {
+        return $this->avg;
+    }
+
+    public function setAvg(AnnouncementAvgDto $avg): self
+    {
+        if (!$avg->rea) {
+            return $this;
+        }
+
+        $this->avg = round((($this->getPrice()['uzs'] - $avg->rea) / $avg->rea) * 100);
 
         return $this;
     }

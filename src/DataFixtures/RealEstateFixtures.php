@@ -2,9 +2,12 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Announcement;
 use App\Entity\Category;
 use App\Entity\RealEstate;
+use App\Entity\Tariff;
 use App\Entity\User;
+use App\Entity\UserTransaction;
 use App\Enum\AnnouncementType;
 use App\Enum\UserRole;
 use App\Factory\PartnerFactory;
@@ -13,6 +16,7 @@ use App\Factory\ServiceFactory;
 use App\Factory\ServiceRequestFactory;
 use App\Factory\ServiceRequestItemFactory;
 use App\Factory\StaffFactory;
+use App\Factory\UserTransactionFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ObjectManager;
@@ -23,10 +27,11 @@ class RealEstateFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
+        $tariff = $this->em->getRepository(Tariff::class)->findOneBy(['type' => Tariff::TYPE_POST, 'limit' => 1]);
         foreach ($this->getData() as $item) {
-            $categoryId = $this->em->getRepository(Category::class)->getCategoryIdByRealEstateName($item['title'])->getId();
+            $category = $this->em->getRepository(Category::class)->getCategoryByRealEstateName($item['title']);
             $entity = (new RealEstate())
-                ->setCategoryId($categoryId)
+                ->setCategoryId($category->getId())
                 ->setCadastreCode($item['cadastreCode'])
                 ->setTitle($item['title'])
                 ->setInvCost($item['invCost'])
@@ -38,10 +43,93 @@ class RealEstateFixtures extends Fixture
                 ->setUser($this->em->getReference(User::class, $item['user']));
             $manager->persist($entity);
 
-            RealEstateAnnouncementFactory::createMany(10, fn($i) => [
+            // created 5 announcements
+            RealEstateAnnouncementFactory::createMany(5, fn($i) => [
                 'realEstate' => $entity,
                 'user' => $this->em->getReference(User::class, $item['user']),
-                'category' => $this->em->getReference(Category::class, $categoryId),
+                'category' => $category,
+                'views' => 0,
+                'status' => Announcement::STATUS_CREATED,
+                'message' => null,
+                'sendModerationAt' => null,
+                'expiredAt' => null,
+                'topExpiredAt' => null,
+                'stoppedAt' => null,
+                'payedAt' => null,
+                'acceptedAt' => null,
+            ]);
+
+            // sent_to_moderation 5 announcements
+            RealEstateAnnouncementFactory::createMany(5, fn($i) => [
+                'realEstate' => $entity,
+                'user' => $this->em->getReference(User::class, $item['user']),
+                'category' => $category,
+                'views' => 0,
+                'status' => Announcement::STATUS_SENT_TO_MODERATION,
+                'message' => null,
+                'sendModerationAt' => new \DateTime(),
+                'expiredAt' => null,
+                'topExpiredAt' => null,
+                'stoppedAt' => null,
+                'payedAt' => new \DateTime(),
+                'acceptedAt' => null,
+            ]);
+
+            UserTransactionFactory::createMany(5, fn($i) => [
+                'type' => UserTransaction::RESERVED,
+                'status' => UserTransaction::STATUS_PENDING,
+                'announcement' => RealEstateAnnouncementFactory::random(['status' => Announcement::STATUS_SENT_TO_MODERATION]),
+                'tariff' => $tariff,
+
+            ]);
+
+
+            // active 5 announcements
+            RealEstateAnnouncementFactory::createMany(5, fn($i) => [
+                'realEstate' => $entity,
+                'user' => $this->em->getReference(User::class, $item['user']),
+                'category' => $category,
+                'views' => 10,
+                'status' => Announcement::STATUS_ACTIVE,
+                'message' => null,
+                'sendModerationAt' => new \DateTime(),
+                'expiredAt' => (new \DateTime())->modify('+10 day'),
+                'topExpiredAt' => null,
+                'stoppedAt' => null,
+                'payedAt' => new \DateTime(),
+                'acceptedAt' => new \DateTime(),
+            ]);
+
+            UserTransactionFactory::createMany(5, fn($i) => [
+                'type' => UserTransaction::OUTPUT,
+                'status' => UserTransaction::STATUS_SUCCESS,
+                'announcement' => RealEstateAnnouncementFactory::random(['status' => Announcement::STATUS_ACTIVE]),
+                'tariff' => $tariff,
+
+            ]);
+
+            // not active 5 announcements
+            RealEstateAnnouncementFactory::createMany(5, fn($i) => [
+                'realEstate' => $entity,
+                'user' => $this->em->getReference(User::class, $item['user']),
+                'category' => $category,
+                'views' => 100,
+                'status' => Announcement::STATUS_NOT_ACTIVE,
+                'message' => null,
+                'sendModerationAt' => (new \DateTime())->modify('-11 day'),
+                'expiredAt' => (new \DateTime())->modify('-10 day'),
+                'topExpiredAt' => null,
+                'stoppedAt' => (new \DateTime())->modify('-1 day'),
+                'payedAt' => (new \DateTime())->modify('-11 day'),
+                'acceptedAt' => (new \DateTime())->modify('-11 day'),
+            ]);
+
+            UserTransactionFactory::createMany(5, fn($i) => [
+                'type' => UserTransaction::OUTPUT,
+                'status' => UserTransaction::STATUS_SUCCESS,
+                'announcement' => RealEstateAnnouncementFactory::random(['status' => Announcement::STATUS_NOT_ACTIVE]),
+                'tariff' => $tariff,
+
             ]);
 
             ServiceRequestFactory::createMany(10, fn($i) => [

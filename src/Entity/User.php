@@ -2,6 +2,8 @@
 
 namespace App\Entity;
 
+use App\Entity\UserTariff;
+use App\Entity\UserTransaction;
 use App\Repository\UserRepository;
 use App\Service\PhoneNumberSanitizer;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -27,6 +29,9 @@ class User extends AbstractUser
     #[ORM\Column]
     private ?float $balance = 0;
 
+    #[ORM\Column(type: 'boolean', nullable: true, options: ['default' => true])]
+    private ?bool $isEnabledPushNotification = true;
+
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $bonus = [];
 
@@ -51,6 +56,9 @@ class User extends AbstractUser
     #[ORM\OneToMany(targetEntity: UserTransaction::class, mappedBy: 'user')]
     private Collection $userTransactions;
 
+    #[ORM\OneToMany(targetEntity: UserTariff::class, mappedBy: 'user')]
+    private Collection $userTariffs;
+
     #[ORM\OneToOne(targetEntity: Identification::class, orphanRemoval: true, cascade: ['remove'])]
     private ?Identification $identification = null;
 
@@ -63,6 +71,7 @@ class User extends AbstractUser
         $this->announcements = new ArrayCollection();
         $this->favorites = new ArrayCollection();
         $this->announcementAccesses = new ArrayCollection();
+        $this->userTariffs = new ArrayCollection();
     }
 
     public function getPhone(): ?string
@@ -131,6 +140,11 @@ class User extends AbstractUser
     public function getAnnouncementAccesses(): Collection
     {
         return $this->announcementAccesses;
+    }
+
+    public function getUserTariffs(): Collection
+    {
+        return $this->userTariffs;
     }
 
     public function getBalance(): ?float
@@ -206,5 +220,43 @@ class User extends AbstractUser
     public function getFullName()
     {
         return "{$this->lastName} {$this->firstName}";
+    }
+
+    public function isEnabledPushNotification(): ?bool
+    {
+        return $this->isEnabledPushNotification;
+    }
+
+    public function setIsEnabledPushNotification(?bool $isEnabledPushNotofication): self
+    {
+        $this->isEnabledPushNotification = $isEnabledPushNotofication;
+
+        return $this;
+    }
+
+    public function getUsedBalance(): int
+    {
+        return abs($this
+            ->getUserTransactions()
+            ->filter(fn(UserTransaction $transaction) => $transaction->getType() !== UserTransaction::INPUT)
+            ->reduce(
+                fn(int $carry, UserTransaction $transaction) => $carry + $transaction->getAmount(),
+                0
+            ) - $this->getBalance()) ?: 0;
+    }
+
+    public function getAnnouncementCount(): int
+    {
+        return $this->getAnnouncements()->count();
+    }
+
+    public function getAnnouncementAccessCount(): int
+    {
+        return $this->getAnnouncementAccesses()->count();
+    }
+
+    public function getUserTariffCount(): int
+    {
+        return $this->getUserTariffs()->count();
     }
 }
