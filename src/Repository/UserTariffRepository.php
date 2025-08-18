@@ -20,7 +20,8 @@ class UserTariffRepository extends ServiceEntityRepository
     public function findOneNotExpired(User $user): ?UserTariff
     {
         return $this->createQueryBuilder('ut')
-            ->select('ut')
+            ->select('ut, t')
+            ->join('ut.tariff', 't')
             ->where('ut.expiresAt > :now')
             ->where('ut.used > 0')
             ->andWhere('ut.user = :user')

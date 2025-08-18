@@ -32,7 +32,7 @@ final class Version20250721014131 extends AbstractMigration
         $this->addSql('COMMENT ON COLUMN announcement.stopped_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('COMMENT ON COLUMN announcement.payed_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('COMMENT ON COLUMN announcement.accepted_at IS \'(DC2Type:datetime_immutable)\'');
-        $this->addSql('CREATE TABLE announcement_access (id SERIAL NOT NULL, user_id INT NOT NULL, announcement_id INT NOT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, device_token VARCHAR(255) DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE announcement_access (id SERIAL NOT NULL, user_id INT NOT NULL, announcement_id INT NOT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, device_token VARCHAR(255) DEFAULT NULL, tariff_name VARCHAR(255) DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_1EBC9D0FA76ED395 ON announcement_access (user_id)');
         $this->addSql('CREATE INDEX IDX_1EBC9D0F913AEA17 ON announcement_access (announcement_id)');
         $this->addSql('COMMENT ON COLUMN announcement_access.started_at IS \'(DC2Type:datetime_immutable)\'');

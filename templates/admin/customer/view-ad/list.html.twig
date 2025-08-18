@@ -1,18 +1,18 @@
 {% extends 'base.html.twig' %}
 
 {% block breadcrumbs %}
-	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Mijozlar', 'url': path('customer_list')}, {'title': 'Mijoz ma’lumotlari', 'url': path('customer_view_ad_list', {'id': id})}] } %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Mijozlar', 'url': path('customer_list')}, {'title': 'Mijoz ma’lumotlari', 'url': path('customer_view_ad_list', {'id': customer.id})}] } %}
 {% endblock %}
 
 {% block body %}
 	<div>
 		<div class="mt-8 mb-5 flex items-center justify-between">
 			<h2 class="heading-2">
-				Kamol A.
+				{{ customer.fullName }}
 			</h2>
 			<div {{ react_component('apps/admin/features/customer/components/InfoButton') }} class="min-h-10"></div>
 		</div>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ko’chmas mulklari', 'url': path('customer_real_estate_list', {'id': id}), 'active': false}, {'title': 'E’lon joylashtirish', 'url': path('customer_ad_posting_list', {'id': id}), 'active': false}, {'title': 'E’lon ko’rish', 'url': path('customer_view_ad_list', {'id': id}), 'active': true}, {'title': 'Xizmatlar', 'url': path('customer_services_list', {'id': id}), 'active': false}, {'title': 'Tranzaksiyalar', 'url': path('customer_transactions_list', {'id': id}), 'active': false}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ko’chmas mulklari', 'url': path('customer_real_estate_list', {'id': customer.id}), 'active': false}, {'title': 'E’lon joylashtirish', 'url': path('customer_ad_posting_list', {'id': customer.id}), 'active': false}, {'title': 'E’lon ko’rish', 'url': path('customer_view_ad_list', {'id': customer.id}), 'active': true}, {'title': 'Xizmatlar', 'url': path('customer_services_list', {'id': customer.id}), 'active': false}, {'title': 'Tranzaksiyalar', 'url': path('customer_transactions_list', {'id': customer.id}), 'active': false}] } %}
 		<div class="mt-6 mb-5 flex items-center justify-between">
 			<div class="flex flex-col gap-2">
 				<h3 class="heading-3">Ko’rilgan e’lonlar</h3>
@@ -41,7 +41,8 @@
 					<tr class="border-b border-input last:border-transparent bg-accent">
 						<td class="py-6 px-3 pl-6">
 							<div class="flex flex-col gap-2">
-								<p class="label-sm-regular">3 ta</p>
+								<p class="label-sm-regular">{{ accesses|length }}
+									ta</p>
 							</div>
 						</td>
 						<td class="py-6 px-3">
@@ -55,31 +56,25 @@
 							</div>
 						</td>
 					</tr>
-					{% for items in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
+					{% for tariff, announcements in accesses %}
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6 align-top">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">Paket Premium</p>
+									<p class="label-sm-regular">{{ tariff }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3 align-top">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular font-bold">KMS 3444123</p>
-									<p class="label-sm-regular font-bold">KMS 3444123</p>
-									<p class="label-sm-regular font-bold">KMS 3444123</p>
-									<p class="label-sm-regular font-bold">KMS 3444123</p>
-									<p class="label-sm-regular font-bold">KMS 3444123</p>
-									<p class="label-sm-regular font-bold">KMS 3444123</p>
+									{% for announcement in announcements %}
+										<p class="label-sm-regular font-bold">{{ announcement.slug }}</p>
+									{% endfor %}
 								</div>
 							</td>
 							<td class="py-6 px-3 pr-6 align-top">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">12:33, 12.05.2024</p>
-									<p class="label-sm-regular">12:33, 12.05.2024</p>
-									<p class="label-sm-regular">12:33, 12.05.2024</p>
-									<p class="label-sm-regular">12:33, 12.05.2024</p>
-									<p class="label-sm-regular">12:33, 12.05.2024</p>
-									<p class="label-sm-regular">12:33, 12.05.2024</p>
+									{% for announcement in announcements %}
+										<p class="label-sm-regular">{{ announcement.createdAt|date('H:i, d.m.Y') }}</p>
+									{% endfor %}
 								</div>
 							</td>
 						</tr>

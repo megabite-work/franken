@@ -27,23 +27,26 @@ final class ViewAnnouncementContactAction
         $repo = $this->em->getRepository(Announcement::class);
         $announcement = $repo->findByIdWithAccesses($id);
 
+        $tariffName = null;
         if ($user instanceof User) {
-            $this->contactByUser($user, $announcement, $fromBalance);
+            $tariffName = $this->contactByUser($user, $announcement, $fromBalance);
         } else {
-            $this->contactByDeviceToken($user);
+            $tariffName = $this->contactByDeviceToken($user);
         }
 
-        AnnouncementAccess::checkExistsAndCreate($user, $announcement);
+        AnnouncementAccess::checkExistsAndCreate($user, $announcement, $tariffName);
         $this->em->flush();
     }
 
-    public function contactByUser(User $user, Announcement $announcement, ?bool $fromBalance = false): void
+    public function contactByUser(User $user, Announcement $announcement, ?bool $fromBalance = false): ?string
     {
+        $tariffName = null;
         if (!empty($user->getBonus()) && !empty($user->getBonus()['view'])) {
             $bonus = $user->getBonus();
             $limit = (int) $bonus['view'] - 1;
             $bonus['view'] = $limit > 0 ? $limit : 0;
             $user->setBonus($bonus);
+            $tariffName = 'Bonus';
         } elseif ($fromBalance) {
             $tariff = $this->em
                 ->getRepository(Tariff::class)
@@ -54,20 +57,28 @@ final class ViewAnnouncementContactAction
             }
 
             $userTransaction = UserTransaction::createOutput($user, $tariff, $announcement);
+            $tariffName = 'Paketsiz';
+            
             $this->em->persist($userTransaction);
         } else {
-            ($this->checkUserTariffUsedAndDecrement)($user);
+            $tariffName = ($this->checkUserTariffUsedAndDecrement)($user);
         }
+
+        return $tariffName;
     }
 
-    public function contactByDeviceToken(string $deviceToken): void
+    public function contactByDeviceToken(string $deviceToken): ?string
     {
+        $tariffName = null;
         /** @var UserDevice $deviceTokenEntity */
         $deviceTokenEntity = $this->em->getRepository(UserDevice::class)->findOneBy(['deviceToken' => $deviceToken]);
         if (!empty($deviceTokenEntity->getBonus()) && $deviceTokenEntity->getBonus() > 0) {
             $deviceTokenEntity->setBonus($deviceTokenEntity->getBonus() - 1);
+            $tariffName = 'Bonus';
         } else {
             throw new ErrorException('Announcement', 'Not enough bonus');
         }
+
+        return $tariffName;
     }
 }

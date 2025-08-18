@@ -3,6 +3,7 @@
 namespace App\Controller\Web;
 
 use App\Action\Announcement\GetAllAnnouncementsByUserAction;
+use App\Action\Announcement\GetAnnouncementAccessesByUserAction;
 use App\Action\User\GetAllUsersAction;
 use App\Action\User\GetCustomerByIdAction;
 use App\Action\User\GetUsersSummaryAction;
@@ -51,10 +52,11 @@ class CustomerController extends AbstractController
     }
 
     #[Route('/{id}/view-ad', name: 'view_ad_list', methods: ['GET'])]
-    public function viewAdList(int $id): Response
+    public function viewAdList(int $id, GetAnnouncementAccessesByUserAction $action, GetCustomerByIdAction $customerAction): Response
     {
         return $this->render('admin/customer/view-ad/list.html.twig', [
-            'id' => $id,
+            'customer' => $customerAction($id),
+            'accesses' => $action($id),
         ]);
     }
 

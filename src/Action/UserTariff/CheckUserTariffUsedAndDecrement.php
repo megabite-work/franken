@@ -15,7 +15,7 @@ final class CheckUserTariffUsedAndDecrement
     ) {
     }
 
-    public function __invoke(User $user): void
+    public function __invoke(User $user): ?string
     {
         $userTariff = $this->repo->findOneNotExpired($user);
 
@@ -25,5 +25,7 @@ final class CheckUserTariffUsedAndDecrement
 
         $userTariff->setUsed($userTariff->getUsed() - 1)
             ->setDailyUsed($userTariff->getDailyUsed() + 1);
+
+        return $userTariff->getTariff()->getTitle()['uz'];
     }
 }

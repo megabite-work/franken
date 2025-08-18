@@ -4,20 +4,31 @@ declare(strict_types=1);
 
 namespace App\Action\Announcement;
 
-use App\Dto\User\UserDto;
+use App\Entity\AnnouncementAccess;
 use App\Repository\AnnouncementAccessRepository;
 
 final class GetAnnouncementAccessesByUserAction
 {
     public function __construct(
         private AnnouncementAccessRepository $repo,
-    ) {
-    }
+    ) {}
 
-    public function __invoke(int $id): UserDto
+    public function __invoke(int $id): array
     {
-        return UserDto::forShowContact(
-            $this->repo->find($id)
-        );
+        /** @var AnnouncementAccess[] $accesses */
+        $accesses = $this->repo->findByUserId($id);
+
+        $data = [];
+        foreach ($accesses as $access) {
+            if ($access->getTariffName() && !isset($data[$access->getTariffName()])) {
+                $data[$access->getTariffName()] = [];
+            }
+
+            if ($access->getAnnouncement() && !isset($data[$access->getTariffName()][$access->getAnnouncement()->getId()])) {
+                $data[$access->getTariffName()][$access->getAnnouncement()->getId()] = ['slug' => $access->getAnnouncement()->getSlug(), 'accesssedAt' => $access->getStartedAt()];
+            }
+        }
+
+        return $data;
     }
 }

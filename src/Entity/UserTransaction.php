@@ -124,7 +124,7 @@ class UserTransaction
         return match (true) {
             self::INPUT === $this->type => ['uz' => 'Karta orqali', 'ru' => 'По карте', 'uzc' => 'By card'],
             self::OUTPUT === $this->type && null === $this->announcement => ['uz' => 'Tarif', 'ru' => 'Тариф', 'uzc' => 'Tariff'],
-            null !== $this->announcement => $this->tariff->getTitle(),
+            null !== $this->announcement => $this->tariff?->getTitle(),
             default => null,
         };
     }

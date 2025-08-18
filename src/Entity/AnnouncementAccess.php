@@ -32,6 +32,9 @@ class AnnouncementAccess
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $deviceToken = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $tariffName = null;
+
     public function __construct()
     {
         $this->startedAt = new \DateTimeImmutable();
@@ -90,12 +93,25 @@ class AnnouncementAccess
         return $this;
     }
 
-    public static function checkExistsAndCreate(User|string $user, Announcement $announcement): self
+    public static function checkExistsAndCreate(User|string $user, Announcement $announcement, ?string $tariffName): self
     {
         return $announcement->getUserAnnouncementAccess($user)
             ?? (new AnnouncementAccess())
             ->setUser($user instanceof User ? $user : null)
             ->setDeviceToken($user instanceof User ? null : $user)
-            ->setAnnouncement($announcement);
+            ->setAnnouncement($announcement)
+            ->setTariffName($tariffName);
+    }
+
+    public function getTariffName(): ?string
+    {
+        return $this->tariffName;
+    }
+
+    public function setTariffName(?string $tariffName): self
+    {
+        $this->tariffName = $tariffName;
+
+        return $this;
     }
 }

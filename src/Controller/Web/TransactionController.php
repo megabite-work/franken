@@ -3,6 +3,7 @@
 namespace App\Controller\Web;
 
 use App\Action\UserTransaction\GetAllUserTransactionsAction;
+use App\Dto\UserTransaction\UserTransactionDto;
 use App\Dto\UserTransaction\UserTransactionQueryDto;
 use App\Entity\UserTransaction;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -22,12 +23,12 @@ class TransactionController extends AbstractController
         $output = 0;
         $count = count($transactions);
 
-        /** @var UserTransaction $transaction */
+        /** @var UserTransactionDto $transaction */
         foreach ($transactions as $transaction) {
-            if ($transaction->getType() === UserTransaction::INPUT) {
-                $input += $transaction->getAmount();
+            if ($transaction->type === UserTransaction::INPUT) {
+                $input += $transaction->amount;
             } else {
-                $output += $transaction->getAmount();
+                $output += $transaction->amount;
             }
         }
 
