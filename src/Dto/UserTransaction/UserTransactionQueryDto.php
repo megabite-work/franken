@@ -11,7 +11,7 @@ use App\Entity\UserTransaction;
 use App\Validator\Exists;
 use Symfony\Component\Validator\Constraints as Assert;
 
-final readonly class UserTransactionQueryDto
+final class UserTransactionQueryDto
 {
     public function __construct(
         #[Assert\NotBlank(allowNull: true)]

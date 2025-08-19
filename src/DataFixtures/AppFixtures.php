@@ -2,12 +2,14 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\UserTransaction;
 use App\Factory\IdentificationFactory;
 use App\Factory\PartnerFactory;
 use App\Factory\PartnerServiceFactory;
 use App\Factory\ServiceFactory;
 use App\Factory\StaffFactory;
 use App\Factory\UserFactory;
+use App\Factory\UserTransactionFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -37,5 +39,11 @@ class AppFixtures extends Fixture
         IdentificationFactory::createMany(4);
         ServiceFactory::createMany(12);
         PartnerServiceFactory::createMany(12, fn($i) => ['service' => ServiceFactory::random(), 'partner' => PartnerFactory::random()]);
+        UserTransactionFactory::createMany(5, fn($i) => [
+            'type' => UserTransaction::INPUT,
+            'status' => UserTransaction::STATUS_SUCCESS,
+            'amount' => rand(10000, 100000),
+        ]);
+        
     }
 }

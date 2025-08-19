@@ -46,6 +46,26 @@ class UserTransactionRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
+    public function getSummaryByUser(int $userId): array
+    {
+        $sql = "SELECT 
+                COALESCE(SUM(CASE WHEN type = :type THEN amount END), 0) as totalInputAmount,
+                COALESCE(SUM(CASE WHEN type != :type THEN amount END), 0) as totalOutputAmount,
+                COUNT(*) as count
+            FROM user_transaction
+            WHERE user_id = :userId AND status = :status";
+
+        return $this
+            ->getEntityManager()
+            ->getConnection()
+            ->executeQuery($sql, [
+                'userId' => $userId,
+                'type' => UserTransaction::INPUT,
+                'status' => UserTransaction::STATUS_SUCCESS
+            ])
+            ->fetchAssociative();
+    }
+
     private function filter(QueryBuilder $qb, UserTransactionQueryDto $dto): QueryBuilder
     {
         if ($dto->userId) {

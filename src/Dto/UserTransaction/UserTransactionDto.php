@@ -22,8 +22,12 @@ final readonly class UserTransactionDto
         public ?array $typeName,
         #[OA\Property(type: 'object', example: ['uz' => 'Karta orqali', 'ru' => 'По карте', 'uzc' => 'Карта орқали'])]
         public ?array $why,
+        #[OA\Property(type: 'string', example: 'Ekonom')]
+        public ?string $whyIdentifier,
         #[OA\Property(type: 'float', example: 10000)]
-        public ?float $amount,
+        public ?float $inputAmount,
+        #[OA\Property(type: 'float', example: 10000)]
+        public ?float $outputAmount,
         #[OA\Property(type: 'string', example: UserTransaction::STATUS_SUCCESS)]
         public ?string $status,
         #[OA\Property(type: 'object', example: ['uz' => 'Muvaffaqiyatli', 'ru' => 'Успешно', 'uzc' => 'Successful'])]
@@ -36,8 +40,7 @@ final readonly class UserTransactionDto
         public ?object $user,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $createdAt,
-    ) {
-    }
+    ) {}
 
     public static function fromEntity(?UserTransaction $entity): ?static
     {
@@ -47,13 +50,15 @@ final readonly class UserTransactionDto
                 type: $entity->getType(),
                 typeName: $entity->getTypeName(),
                 why: $entity->getWhy(),
-                amount: $entity->getAmount(),
+                whyIdentifier: $entity->getWhyIdentifier(),
+                inputAmount: $entity->getType() === UserTransaction::INPUT ? $entity->getAmount() : null,
+                outputAmount: $entity->getType() !== UserTransaction::INPUT ? $entity->getAmount() : null,
                 status: $entity->getStatus(),
                 statusName: $entity->getStatusName(),
                 createdAt: $entity->getCreatedAt(),
                 user: UserDto::forShowContact($entity->getUser()),
                 tariff: TariffDto::fromEntity($entity->getTariff()),
-                announcement: AnnouncementDto::forListAction($entity->getAnnouncement()),
+                announcement: AnnouncementDto::forCustomer($entity->getAnnouncement()),
             )
             : null;
     }
@@ -62,7 +67,7 @@ final readonly class UserTransactionDto
     {
         return $entities
             ? \array_map(
-                fn (UserTransaction $entity) => self::fromEntity($entity),
+                fn(UserTransaction $entity) => self::fromEntity($entity),
                 $entities
             )
             : null;

@@ -7,6 +7,7 @@ use App\Entity\Category;
 use App\Entity\RealEstate;
 use App\Entity\Tariff;
 use App\Entity\User;
+use App\Entity\UserTariff;
 use App\Entity\UserTransaction;
 use App\Enum\AnnouncementType;
 use App\Enum\UserRole;
@@ -18,16 +19,34 @@ use App\Factory\ServiceRequestItemFactory;
 use App\Factory\StaffFactory;
 use App\Factory\UserTransactionFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ObjectManager;
 
-class RealEstateFixtures extends Fixture
+class RealEstateFixtures extends Fixture implements DependentFixtureInterface
 {
     public function __construct(private EntityManagerInterface $em) {}
 
     public function load(ObjectManager $manager): void
     {
         $tariff = $this->em->getRepository(Tariff::class)->findOneBy(['type' => Tariff::TYPE_POST, 'limit' => 1]);
+
+        UserTransactionFactory::createMany(1, fn($i) => [
+            'type' => UserTransaction::OUTPUT,
+            'status' => UserTransaction::STATUS_SUCCESS,
+            'tariff' => $this->em->getRepository(Tariff::class)->findOneBy(['type' => Tariff::TYPE_BASE, 'limit' => 600]),
+
+        ]);
+
+        $manager->persist(
+            (new UserTariff())
+                ->setUser($this->em->getReference(User::class, 1))
+                ->setTariff($this->em->getRepository(Tariff::class)->findOneBy(['type' => Tariff::TYPE_BASE, 'limit' => 600]))
+                ->setUsed(0)
+                ->setLimit(600)
+                ->setStartedAt(new \DateTimeImmutable())
+                ->setExpiresAt(new \DateTimeImmutable("+1 month"))
+        );
         foreach ($this->getData() as $item) {
             $category = $this->em->getRepository(Category::class)->getCategoryByRealEstateName($item['title']);
             $entity = (new RealEstate())
@@ -82,7 +101,6 @@ class RealEstateFixtures extends Fixture
                 'tariff' => $tariff,
 
             ]);
-
 
             // active 5 announcements
             RealEstateAnnouncementFactory::createMany(5, fn($i) => [
@@ -186,6 +204,14 @@ class RealEstateFixtures extends Fixture
                 'percentage' => 0,
                 'user' => 1,
             ],
+        ];
+    }
+
+    public function getDependencies(): array
+    {
+        return [
+            AppFixtures::class,
+            TariffFixtures::class,
         ];
     }
 }

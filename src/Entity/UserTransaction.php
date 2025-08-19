@@ -122,9 +122,27 @@ class UserTransaction
     public function getWhy(): ?array
     {
         return match (true) {
-            self::INPUT === $this->type => ['uz' => 'Karta orqali', 'ru' => 'По карте', 'uzc' => 'By card'],
-            self::OUTPUT === $this->type && null === $this->announcement => ['uz' => 'Tarif', 'ru' => 'Тариф', 'uzc' => 'Tariff'],
-            null !== $this->announcement => $this->tariff?->getTitle(),
+            self::INPUT === $this->type => ['uz' => "Balans to'ldirish", 'ru' => 'Пополнение баланса', 'uzc' => 'Баланс тўлдириш'],
+            self::OUTPUT === $this->type && null === $this->announcement => ['uz' => "Paket sotib olish", 'ru' => "Покупка пакета", 'uzc' => "Пакет сотиб олиш"],
+            null !== $this->announcement && $this->tariff?->getType() === Tariff::TYPE_VIEW => [
+                'uz' => "E'lon ko'rish",
+                'ru' => "Просмотр объявления",
+                'uzc' => "Элон кўриш",
+            ],
+            null !== $this->announcement && $this->tariff?->getType() === Tariff::TYPE_POST => [
+                'uz' => "E'lon joylashtirish",
+                'ru' => "Публикация объявления",
+                'uzc' => "Элон жойлаштириш",
+            ],
+            default => null,
+        };
+    }
+
+    public function getWhyIdentifier(): ?string
+    {
+        return match (true) {
+            null !== $this->tariff && null === $this->announcement => $this->getTariff()->getTitle()['uz'] ?? null,
+            null !== $this->announcement && null !== $this->tariff => $this->getAnnouncement()->getSlug(),
             default => null,
         };
     }

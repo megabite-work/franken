@@ -4,10 +4,14 @@ namespace App\Controller\Web;
 
 use App\Action\Announcement\GetAllAnnouncementsByUserAction;
 use App\Action\Announcement\GetAnnouncementAccessesByUserAction;
+use App\Action\UserTransaction\GetAllUserTransactionsAction;
+use App\Action\UserTransaction\GetUserTransactionSummaryAction;
 use App\Action\User\GetAllUsersAction;
 use App\Action\User\GetCustomerByIdAction;
 use App\Action\User\GetUsersSummaryAction;
+use App\Dto\UserTransaction\UserTransactionQueryDto;
 use App\Dto\User\UserQueryDto;
+use App\Entity\UserTransaction;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
@@ -69,10 +73,22 @@ class CustomerController extends AbstractController
     }
 
     #[Route('/{id}/transactions', name: 'transactions_list', methods: ['GET'])]
-    public function transactionsList(int $id): Response
-    {
-        return $this->render('admin/customer/transaction/list.html.twig', [
-            'id' => $id,
-        ]);
+    public function transactionsList(
+        int $id,
+        #[MapQueryString] UserTransactionQueryDto $dto,
+        GetAllUserTransactionsAction $action,
+        GetCustomerByIdAction $customerAction,
+        GetUserTransactionSummaryAction $summaryAction
+    ): Response {
+        $dto->userId = $id;
+        $dto->status = UserTransaction::STATUS_SUCCESS;
+        $list = $action($dto);
+        $summary = $summaryAction($id);
+
+        return $this->render('admin/customer/transaction/list.html.twig', array_merge([
+            'customer' => $customerAction($id),
+            'transactions' => $list->data,
+            'pagination' => $list->pagination,
+        ], $summary));
     }
 }
