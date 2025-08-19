@@ -59,6 +59,22 @@ class RealEstateAnnouncement extends Announcement
     #[ORM\ManyToOne(targetEntity: RealEstate::class)]
     private ?RealEstate $realEstate = null;
 
+    public function getObject(): string
+    {
+        if (!$this->getRealEstate()) {
+            return '';
+        }
+        
+        $address = $this->getRealEstate()->getAddress();
+        $region = $address['region'] ?? '';
+        $district = $address['district'] ?? '';
+        $street = $address['street'] ?? '';
+        $home = $address['home'] ?? '';
+        $flat = !empty($address['flat']) ? "/{$address['flat']}" : '';
+
+        return "{$region}, {$district}, {$street} {$home}{$flat}";
+    }
+
     public function getArea(): ?float
     {
         return $this->area;

@@ -4,13 +4,16 @@ namespace App\Controller\Web;
 
 use App\Action\Announcement\GetAllAnnouncementsByUserAction;
 use App\Action\Announcement\GetAnnouncementAccessesByUserAction;
+use App\Action\ServiceRequest\GetAllServiceRequestsAction;
 use App\Action\UserTransaction\GetAllUserTransactionsAction;
 use App\Action\UserTransaction\GetUserTransactionSummaryAction;
 use App\Action\User\GetAllUsersAction;
 use App\Action\User\GetCustomerByIdAction;
 use App\Action\User\GetUsersSummaryAction;
+use App\Dto\ServiceRequest\ServiceRequestQueryDto;
 use App\Dto\UserTransaction\UserTransactionQueryDto;
 use App\Dto\User\UserQueryDto;
+use App\Entity\ServiceRequestItem;
 use App\Entity\UserTransaction;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -56,8 +59,11 @@ class CustomerController extends AbstractController
     }
 
     #[Route('/{id}/view-ad', name: 'view_ad_list', methods: ['GET'])]
-    public function viewAdList(int $id, GetAnnouncementAccessesByUserAction $action, GetCustomerByIdAction $customerAction): Response
-    {
+    public function viewAdList(
+        int $id,
+        GetAnnouncementAccessesByUserAction $action,
+        GetCustomerByIdAction $customerAction
+    ): Response {
         return $this->render('admin/customer/view-ad/list.html.twig', [
             'customer' => $customerAction($id),
             'accesses' => $action($id),
@@ -65,10 +71,44 @@ class CustomerController extends AbstractController
     }
 
     #[Route('/{id}/services', name: 'services_list', methods: ['GET'])]
-    public function servicesList(int $id): Response
-    {
+    public function servicesList(
+        int $id,
+        #[MapQueryString] ServiceRequestQueryDto $dto,
+        GetAllServiceRequestsAction $action,
+        GetCustomerByIdAction $customerAction
+    ): Response {
+        $dto->userId = $id;
+        $list = $action($dto);
+        $requests = $list->data;
+        $count = count($requests);
+        $processed = 0;
+        $completed = 0;
+        $cancelled = 0;
+        $total = 0;
+
+        foreach ($requests as $request) {
+            $total += count($request->items);
+
+            foreach ($request->items as $item) {
+                if ($item->status === ServiceRequestItem::STATUS_IN_PROGRESS) {
+                    $processed++;
+                } elseif ($item->status === ServiceRequestItem::STATUS_COMPLETED) {
+                    $completed++;
+                } elseif ($item->status === ServiceRequestItem::STATUS_CANCELLED) {
+                    $cancelled++;
+                }
+            }
+        }
+
         return $this->render('admin/customer/service/list.html.twig', [
-            'id' => $id,
+            'customer' => $customerAction($id),
+            'requests' => $list->data,
+            'count' => $count,
+            'processed' => $processed,
+            'completed' => $completed,
+            'cancelled' => $cancelled,
+            'total' => $total,
+            'pagination' => $list->pagination
         ]);
     }
 

@@ -149,6 +149,8 @@ abstract class Announcement
         return $this->id;
     }
 
+    abstract public function getObject(): string;
+
     public function getPrice(): ?array
     {
         return $this->price;
@@ -610,7 +612,7 @@ abstract class Announcement
         if (!$expiredAt) {
             return null;
         }
-        
+
         $reactivationAt = $expiredAt->add(new \DateInterval('P1D'));
         $now = new \DateTimeImmutable();
 

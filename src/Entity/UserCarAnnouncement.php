@@ -55,6 +55,15 @@ class UserCarAnnouncement extends Announcement
     #[ORM\ManyToOne(targetEntity: UserCar::class, cascade: ['remove'])]
     private ?UserCar $userCar = null;
 
+    public function getObject(): string
+    {
+        if (!$this->getUserCar()) {
+            return '';
+        }
+
+        return "{$this->getUserCar()->getModel()} {$this->getUserCar()->getColor()}, {$this->getUserCar()->getManufacturingYear()}";
+    }
+
     public function getFuelType(): ?array
     {
         return $this->fuelType;

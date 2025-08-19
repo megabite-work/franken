@@ -55,6 +55,9 @@
 							<p>Mijoz</p>
 						</th>
 						<th class="heading-5 py-3 px-3">
+							<p>Moderator</p>
+						</th>
+						<th class="heading-5 py-3 px-3">
 							<p>Status</p>
 						</th>
 						<th class="heading-5 py-3 px-3 pr-6 rounded-r">
@@ -126,5 +129,6 @@
 				</tbody>
 			</table>
 		</div>
+		<div {{ react_component('apps/admin/components/Pagination', {'pagination': pagination} ) }}></div>
 	</div>
 {% endblock %}

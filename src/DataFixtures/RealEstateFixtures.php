@@ -150,12 +150,18 @@ class RealEstateFixtures extends Fixture implements DependentFixtureInterface
 
             ]);
 
-            ServiceRequestFactory::createMany(10, fn($i) => [
-                'slug' => RealEstateAnnouncementFactory::random()->_real()->getSlug(),
-                'object' => RealEstateAnnouncementFactory::random()->_real()->getSlug(),
-                'user' => $this->em->getReference(User::class, $item['user']),
-                'moderator' => StaffFactory::random(['role' => UserRole::MODERATOR]),
-            ]);
+            ServiceRequestFactory::createMany(
+                number: 10,
+                attributes: function ($i) use ($item) {
+                    $rea = RealEstateAnnouncementFactory::random(['status' => Announcement::STATUS_ACTIVE])->_real();
+                    return [
+                        'slug' => $rea->getCategory()->getType()->getSlugKey(),
+                        'object' => $rea->getObject(),
+                        'user' => $this->em->getReference(User::class, $item['user']),
+                        'moderator' => StaffFactory::random(['role' => UserRole::MODERATOR]),
+                    ];
+                }
+            );
 
             ServiceRequestItemFactory::createMany(10, fn($i) => [
                 'service' => ServiceFactory::random(['announcementType' => AnnouncementType::ESTATE]),

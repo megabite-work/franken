@@ -59,7 +59,7 @@ class ServiceRequest
 
     public function setSlug(?string $slug): self
     {
-        $this->slug = $slug.time();
+        $this->slug = $slug . '-' . date('y') . substr(preg_replace('/\D/', '', uniqid(more_entropy: true)), -5);
 
         return $this;
     }

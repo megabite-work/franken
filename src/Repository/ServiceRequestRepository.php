@@ -36,32 +36,6 @@ class ServiceRequestRepository extends ServiceEntityRepository
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
-    private function filter(QueryBuilder $qb, ServiceRequestQueryDto $dto): QueryBuilder
-    {
-        if ($dto->status) {
-            $qb->andWhere('i.status = :status')
-                ->setParameter('status', $dto->status);
-        }
-        if ($dto->serviceType) {
-            $qb->andWhere('s.type = :serviceType')
-                ->setParameter('serviceType', $dto->serviceType);
-        }
-        if ($dto->announcementType) {
-            $qb->andWhere('s.announcementType = :announcementType')
-                ->setParameter('announcementType', AnnouncementType::from($dto->announcementType));
-        }
-        if ($dto->from) {
-            $qb->andWhere('sr.createdAt >= :from')->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
-        }
-        if ($dto->to) {
-            $qb->andWhere('sr.createdAt <= :to')->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
-        }
-
-        $qb->orderBy('sr.createdAt', $dto->sort ?? 'DESC');
-
-        return $qb;
-    }
-
     public function findById(int $id): ?ServiceRequest
     {
         $dql = 'SELECT sr, s, p, u, m, i
@@ -106,6 +80,36 @@ class ServiceRequestRepository extends ServiceEntityRepository
         if ($dto->to) {
             $qb->andWhere('mh.createdAt <= :to')->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
         }
+
+        return $qb;
+    }
+
+    private function filter(QueryBuilder $qb, ServiceRequestQueryDto $dto): QueryBuilder
+    {
+        if ($dto->userId) {
+            $qb->andWhere('u.id = :userId')
+                ->setParameter('userId', $dto->userId);
+        }
+        if ($dto->status) {
+            $qb->andWhere('i.status = :status')
+                ->setParameter('status', $dto->status);
+        }
+        if ($dto->serviceType) {
+            $qb->andWhere('s.type = :serviceType')
+                ->setParameter('serviceType', $dto->serviceType);
+        }
+        if ($dto->announcementType) {
+            $qb->andWhere('s.announcementType = :announcementType')
+                ->setParameter('announcementType', AnnouncementType::from($dto->announcementType));
+        }
+        if ($dto->from) {
+            $qb->andWhere('sr.createdAt >= :from')->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
+        }
+        if ($dto->to) {
+            $qb->andWhere('sr.createdAt <= :to')->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
+        }
+
+        $qb->orderBy('sr.createdAt', $dto->sort ?? 'DESC');
 
         return $qb;
     }

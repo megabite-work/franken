@@ -16,8 +16,10 @@ use Symfony\Component\Routing\Attribute\Route;
 class ApplicationController extends AbstractController
 {
     #[Route('/additional-service', name: 'additional_service_list', methods: ['GET'])]
-    public function additionalServiceList(#[MapQueryString] ServiceRequestQueryDto $dto, GetAllServiceRequestsAction $action): Response
-    {
+    public function additionalServiceList(
+        #[MapQueryString] ServiceRequestQueryDto $dto,
+        GetAllServiceRequestsAction $action
+    ): Response {
         $list = $action($dto);
         $requests = $list->data;
         $count = count($requests);
