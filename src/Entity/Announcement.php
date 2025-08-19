@@ -592,4 +592,32 @@ abstract class Announcement
 
         return 0;
     }
+
+    public function getUsageDays(): int
+    {
+        return $this->getStoppedAt()?->diff($this->getAcceptedAt())->days ?: 0;
+    }
+
+    public function getAllowedDays(): int
+    {
+        return $this->getExpiredAt()?->diff($this->getAcceptedAt())->days ?: 0;
+    }
+
+    public function getReactivationAt(): ?\DateTimeImmutable
+    {
+        $expiredAt = $this->getExpiredAt();
+
+        if (!$expiredAt) {
+            return null;
+        }
+        
+        $reactivationAt = $expiredAt->add(new \DateInterval('P1D'));
+        $now = new \DateTimeImmutable();
+
+        if ($reactivationAt < $now) {
+            return $now;
+        }
+
+        return $reactivationAt;
+    }
 }

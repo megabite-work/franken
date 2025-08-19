@@ -116,12 +116,12 @@ class RealEstateFixtures extends Fixture
                 'views' => 100,
                 'status' => Announcement::STATUS_NOT_ACTIVE,
                 'message' => null,
-                'sendModerationAt' => (new \DateTime())->modify('-11 day'),
-                'expiredAt' => (new \DateTime())->modify('-10 day'),
+                'sendModerationAt' => new \DateTimeImmutable("-6 days"),
+                'acceptedAt' => new \DateTimeImmutable("-5 days"),
+                'expiredAt' => (new \DateTimeImmutable("+5 days")),
                 'topExpiredAt' => null,
                 'stoppedAt' => (new \DateTime())->modify('-1 day'),
-                'payedAt' => (new \DateTime())->modify('-11 day'),
-                'acceptedAt' => (new \DateTime())->modify('-11 day'),
+                'payedAt' => new \DateTimeImmutable("-6 days"),
             ]);
 
             UserTransactionFactory::createMany(5, fn($i) => [
