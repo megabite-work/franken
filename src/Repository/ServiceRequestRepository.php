@@ -6,6 +6,7 @@ use App\Doctrine\Paginator\Paginator;
 use App\Dto\ServiceRequest\ServiceRequestQueryDto;
 use App\Dto\Staff\ModerationsQueryDto;
 use App\Entity\ServiceRequest;
+use App\Entity\ServiceRequestItem;
 use App\Enum\AnnouncementType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
@@ -34,6 +35,36 @@ class ServiceRequestRepository extends ServiceEntityRepository
         $qb = $this->filter($qb, $dto);
 
         return new Paginator($qb, $dto->page, $dto->perPage);
+    }
+
+    public function getSummary(ServiceRequestQueryDto $dto)
+    {
+        $sql = "SELECT 
+                COUNT(DISTINCT sr.id) as count,
+                COUNT(sri.id) as total,
+                COUNT(CASE WHEN sri.status = ? THEN 1 END) as processed,
+                COUNT(CASE WHEN sri.status = ? THEN 1 END) as completed,
+                COUNT(CASE WHEN sri.status = ? THEN 1 END) as pending,
+                COUNT(CASE WHEN sri.status = ? THEN 1 END) as cancelled
+            FROM service_request_item sri
+            JOIN service_request sr ON sri.service_request_id = sr.id";
+
+        $params = [
+            ServiceRequestItem::STATUS_IN_PROGRESS,
+            ServiceRequestItem::STATUS_COMPLETED,
+            ServiceRequestItem::STATUS_PENDING,
+            ServiceRequestItem::STATUS_CANCELLED
+        ];
+
+        if ($dto->userId) {
+            $sql .= " WHERE sr.user_id = ?";
+            $params[] = $dto->userId;
+        }
+
+        return $this->getEntityManager()
+            ->getConnection()
+            ->executeQuery($sql, $params)
+            ->fetchAssociative();
     }
 
     public function findById(int $id): ?ServiceRequest
