@@ -9,6 +9,7 @@ use App\Entity\Otp;
 use App\Exception\ErrorException;
 use App\Message\SmsNotification;
 use App\Repository\OtpRepository;
+use App\Service\PhoneNumberSanitizer;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 
@@ -23,6 +24,7 @@ final class SendOtpAction
 
     public function __invoke(PhoneVerifyDto $dto): void
     {
+        $dto->phone = PhoneNumberSanitizer::sanitize($dto->phone);
         try {
             $otp = $this->repo->findOneBy(['phone' => $dto->phone]);
             // $code = (string) random_int(1000, 9999);

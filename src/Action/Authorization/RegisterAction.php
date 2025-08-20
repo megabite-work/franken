@@ -10,6 +10,7 @@ use App\Entity\User;
 use App\Entity\UserDevice;
 use App\Enum\UserRole;
 use App\Repository\UserDeviceRepository;
+use App\Service\PhoneNumberSanitizer;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
@@ -25,7 +26,7 @@ final class RegisterAction
     public function __invoke(RegisterDto $dto): UserDto
     {
         $user = (new User())
-            ->setPhone($dto->phone)
+            ->setPhone(PhoneNumberSanitizer::sanitize($dto->phone))
             ->setFirstName($dto->firstName)
             ->setLastName($dto->lastName)
             ->setRole(UserRole::USER);

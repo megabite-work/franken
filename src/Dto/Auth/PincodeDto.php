@@ -13,9 +13,9 @@ final readonly class PincodeDto
 {
     public function __construct(
         #[Assert\NotBlank]
-        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14})$/')]
+        #[Assert\Regex(pattern: '/^(\+?998)?(90|91|93|94|95|97|87|88|99|33|50|55|77|98|70|71)\d{7}$/')]
         #[Exists(entity: User::class, field: 'phone')]
-        #[OA\Property(type: 'string', example: '+998901234567')]
+        #[OA\Property(type: 'string', example: '998901234567')]
         public string $phone,
         #[Assert\NotBlank]
         #[Assert\Regex(pattern: '/^\d{4}$/')]
