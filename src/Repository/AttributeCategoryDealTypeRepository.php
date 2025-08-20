@@ -29,7 +29,8 @@ class AttributeCategoryDealTypeRepository extends ServiceEntityRepository
             ->leftJoin('acd.category', 'c')
             ->leftJoin('c.parent', 'cp')
             ->where('c.id = :cid OR cp.id = :cid')
-            ->setParameter('cid', $dto->categoryId);
+            ->setParameter('cid', $dto->categoryId)
+            ->orderBy('acd.id', $dto->sort);
         $qb = $this->filter($qb, $dto);
 
         return new Paginator($qb, $dto->page, $dto->perPage);

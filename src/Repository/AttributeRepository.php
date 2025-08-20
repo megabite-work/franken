@@ -45,10 +45,11 @@ class AttributeRepository extends ServiceEntityRepository
 
     public function findByIdWithAttributeCategoryDealTypes(int $id): ?Attribute
     {
-        $dql = 'SELECT a, acd, c
+        $dql = 'SELECT a, acd, c, av
             FROM App\Entity\Attribute a
             LEFT JOIN a.attributeCategoryDealTypes acd
             LEFT JOIN acd.category c
+            LEFT JOIN a.attributeValues av
             WHERE a.id = :id';
 
         return $this->getEntityManager()

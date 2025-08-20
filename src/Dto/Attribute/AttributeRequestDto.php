@@ -52,19 +52,19 @@ final readonly class AttributeRequestDto
         #[Assert\NotBlank(groups: ['create', 'update'])]
         #[Assert\Choice(choices: AttributeCategoryDealType::TYPES, groups: ['create', 'update'])]
         public ?string $viewType,
-        #[Groups(['create'])]
+        #[Groups(['create', 'update'])]
         #[Assert\All(
             constraints: [
                 new Assert\Collection(
                     fields: [
-                        'uz' => [new Assert\NotBlank(allowNull: true, groups: ['create']), new Assert\Length(max: 255, groups: ['create'])],
-                        'ru' => [new Assert\NotBlank(allowNull: true, groups: ['create']), new Assert\Length(max: 255, groups: ['create'])],
-                        'uzc' => [new Assert\NotBlank(allowNull: true, groups: ['create']), new Assert\Length(max: 255, groups: ['create'])],
+                        'uz' => [new Assert\NotBlank(allowNull: true, groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
+                        'ru' => [new Assert\NotBlank(allowNull: true, groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
+                        'uzc' => [new Assert\NotBlank(allowNull: true, groups: ['create', 'update']), new Assert\Length(max: 255, groups: ['create', 'update'])],
                     ],
-                    groups: ['create']
+                    groups: ['create', 'update']
                 ),
             ],
-            groups: ['create']
+            groups: ['create', 'update']
         )]
         #[OA\Property(type: 'array', items: new OA\Items(type: 'object', example: ['uz' => 'qiymati', 'ru' => 'значение', 'uzc' => 'attribute-value']))]
         public ?array $attributeValues,

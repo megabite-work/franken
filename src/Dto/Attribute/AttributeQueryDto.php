@@ -25,6 +25,9 @@ final readonly class AttributeQueryDto
         public ?string $viewType = null,
         #[Assert\Type(type: ['bool', 'null'])]
         public ?bool $isActive = null,
+        #[Assert\Type(type: ['string'])]
+        #[Assert\Choice(choices: ['ASC', 'DESC'])]
+        public string $sort = 'ASC',
         #[Assert\Positive]
         public int $page = 1,
         #[Assert\Positive]

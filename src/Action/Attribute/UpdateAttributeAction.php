@@ -6,6 +6,7 @@ namespace App\Action\Attribute;
 
 use App\Dto\Attribute\AttributeRequestDto;
 use App\Entity\AttributeCategoryDealType;
+use App\Entity\AttributeValue;
 use App\Entity\Category;
 use App\Enum\DealType;
 use App\Repository\AttributeRepository;
@@ -16,8 +17,7 @@ final class UpdateAttributeAction
     public function __construct(
         private EntityManagerInterface $em,
         private AttributeRepository $repo,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $id, AttributeRequestDto $dto): void
     {
@@ -45,6 +45,20 @@ final class UpdateAttributeAction
             $attributeCategoryService
                 ->setPosition($dto->position)
                 ->setIsActive($dto->isActive);
+        }
+
+        if ($dto->attributeValues) {
+            $existingValues = $attribute->getAttributeValues();
+            foreach ($existingValues as $existingValue) {
+                $this->em->remove($existingValue);
+            }
+
+            foreach ($dto->attributeValues as $attributeValue) {
+                $attributeValue = (new AttributeValue())
+                    ->setAttribute($attribute)
+                    ->setTitle($attributeValue);
+                $this->em->persist($attributeValue);
+            }
         }
 
         $this->em->flush();
