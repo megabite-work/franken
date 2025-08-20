@@ -59,7 +59,7 @@ class CurrencyRateController extends AbstractController
 
     #[Route(path: '/exchange', methods: ['POST'])]
     #[OA\Post(
-        summary: 'Rate of currency',
+        summary: 'Exchange of currency',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 ref: new Model(type: ExchangeDto::class)
