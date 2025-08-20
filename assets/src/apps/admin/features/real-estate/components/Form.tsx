@@ -46,23 +46,16 @@ const Form = ({
   const isEdit = Boolean(attribute);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const {
-    control,
-    handleSubmit,
-    setValue,
-    setFocus,
-    getValues,
-    watch,
-    formState: { errors },
-  } = useForm<FormValues>({
-    defaultValues: getDefaultValues({
-      view_type,
-      category_id,
-      deal_type: deal_type ?? "sale",
-      attribute,
-    }),
-    resolver: zodResolver(validationSchema),
-  });
+  const { control, handleSubmit, setValue, setFocus, getValues, watch } =
+    useForm<FormValues>({
+      defaultValues: getDefaultValues({
+        view_type,
+        category_id,
+        deal_type: deal_type ?? "sale",
+        attribute,
+      }),
+      resolver: zodResolver(validationSchema),
+    });
 
   const values = watch();
 
@@ -130,8 +123,6 @@ const Form = ({
     current.splice(index, 1);
     setValue("attribute_values", current);
   };
-
-  console.log({ errors, category_id, values });
 
   return (
     <form

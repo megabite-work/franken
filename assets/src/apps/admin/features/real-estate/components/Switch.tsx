@@ -20,6 +20,7 @@ type Props = {
   category_id?: string;
   deal_type?: string;
   toast?: boolean;
+  disabled?: boolean;
 };
 
 const Switch = ({
@@ -29,6 +30,7 @@ const Switch = ({
   category_id,
   deal_type,
   toast = true,
+  disabled = false,
 }: Props) => {
   const [checked, setChecked] = useState<boolean>(attribute.isActive);
 
@@ -67,7 +69,13 @@ const Switch = ({
       });
   };
 
-  return <SwitchPrimitive checked={checked} onCheckedChange={onChange} />;
+  return (
+    <SwitchPrimitive
+      checked={checked}
+      onCheckedChange={onChange}
+      disabled={disabled}
+    />
+  );
 };
 
 export default Switch;
