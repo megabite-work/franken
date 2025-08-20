@@ -55,9 +55,13 @@ security:
     - { path: ^/api/auth/.+, roles: PUBLIC_ACCESS, methods: ["POST", "PATCH"] }
     - { path: ^/api/webhooks/.+, roles: PUBLIC_ACCESS, methods: ["POST"] }
     - { path: ^/api/v1/devices$, roles: PUBLIC_ACCESS, methods: ["POST"] }
-    - { path: ^/api/v1/currency-rates$, roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - { path: ^/api/v1/currency-rates($|/exchange$), roles: PUBLIC_ACCESS }
     - { path: ^/api/v1/locations$, roles: PUBLIC_ACCESS, methods: ["GET"] }
-    - { path: ^/api/v1/attributes($|/\d+$), roles: PUBLIC_ACCESS, methods: ["GET"] }
+    - {
+        path: ^/api/v1/attributes($|/\d+$),
+        roles: PUBLIC_ACCESS,
+        methods: ["GET"],
+      }
     - {
         path: ^/api/v1/messages($|/\d+$),
         roles: PUBLIC_ACCESS,
