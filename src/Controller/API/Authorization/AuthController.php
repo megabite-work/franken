@@ -17,6 +17,7 @@ use App\Dto\Auth\RegisterDto;
 use App\Dto\Auth\ResetPasswordDto;
 use App\Dto\Response\ErrorResponse;
 use App\Dto\User\UserDto;
+use Lexik\Bundle\JWTAuthenticationBundle\Security\Http\Authentication\AuthenticationSuccessHandler;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -161,8 +162,23 @@ class AuthController extends AbstractController
         ),
         responses: [
             new OA\Response(
-                response: 204,
+                response: 200,
                 description: 'Successfully.',
+                content: new OA\JsonContent(
+                    type: 'object',
+                    properties: [
+                        new OA\Property(
+                            property: 'token',
+                            type: 'string',
+                            example: 'token',
+                        ),
+                        new OA\Property(
+                            property: 'refresh_token',
+                            type: 'string',
+                            example: 'refresh_token',
+                        ),
+                    ]
+                ),
             ),
             new OA\Response(
                 response: 400,
@@ -174,11 +190,11 @@ class AuthController extends AbstractController
         ]
     )]
     #[Security(name: null)]
-    public function pincode(#[MapRequestPayload] PincodeDto $dto, SetPincodeAction $action): JsonResponse
+    public function pincode(#[MapRequestPayload] PincodeDto $dto, SetPincodeAction $action, AuthenticationSuccessHandler $handler): JsonResponse
     {
-        $action($dto);
+        $user = $action($dto);
 
-        return $this->emptyResponse();
+        return $handler->handleAuthenticationSuccess($user);
     }
 
     #[Route(path: '/forgot', methods: ['POST'])]

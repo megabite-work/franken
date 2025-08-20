@@ -2,6 +2,7 @@
 
 namespace App\Validator;
 
+use App\Service\PhoneNumberSanitizer;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
@@ -20,6 +21,10 @@ class ExistsValidator extends ConstraintValidator
         }
         if (null === $value || '' === $value) {
             return;
+        }
+
+        if ($constraint->field === 'phone') {
+            $value = PhoneNumberSanitizer::sanitize($value);
         }
 
         $qb = $this->em->createQueryBuilder()

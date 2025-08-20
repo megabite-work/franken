@@ -143,6 +143,8 @@ class AttributeController extends AbstractController
         )] array $dtos,
         CreateManyAttributesAction $action,
     ): JsonResponse {
+        $this->addFlash('success', 'Attribute created');
+
         return $this->successResponse($action($dtos), Response::HTTP_CREATED);
     }
 
@@ -178,6 +180,7 @@ class AttributeController extends AbstractController
     ): JsonResponse {
         $this->existsValidate($id, Attribute::class);
         $action($id, $dto);
+        $this->addFlash('success', 'Attribute updated');
 
         return $this->emptyResponse();
     }
@@ -203,6 +206,7 @@ class AttributeController extends AbstractController
     {
         $this->existsValidate($id, Attribute::class);
         $action($id);
+        $this->addFlash('success', 'Attribute deleted');
 
         return $this->emptyResponse();
     }

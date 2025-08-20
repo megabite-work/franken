@@ -28,8 +28,8 @@ final readonly class RegisterDto
         public string $lastName,
         #[Groups(['register'])]
         #[Assert\NotBlank(groups: ['register'])]
-        #[Assert\Regex(pattern: '/^(\+?[1-9]\d{1,14})$/', groups: ['register'])]
-        #[OA\Property(type: 'string', example: '+998901234567')]
+        #[Assert\Regex(pattern: '/^(\+?998)?(90|91|93|94|95|97|87|88|99|33|50|55|77|98|70|71)\d{7}$/', groups: ['register'])]
+        #[OA\Property(type: 'string', example: '998901234567')]
         public string $phone,
         #[Groups(['register'])]
         #[Assert\NotBlank(groups: ['register'])]

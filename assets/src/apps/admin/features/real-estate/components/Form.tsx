@@ -43,6 +43,7 @@ const Form = ({
   close,
   attribute,
 }: Props) => {
+  console.log({ attribute });
   const isEdit = Boolean(attribute);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
@@ -129,7 +130,8 @@ const Form = ({
       onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col gap-6 mt-2"
     >
-      {values.view_type === AttributeViewType.MAIN && (
+      {(values.view_type === AttributeViewType.MAIN ||
+        values.view_type === AttributeViewType.ADDITIONAL) && (
         <Controller
           name="view_type"
           control={control}
@@ -191,7 +193,8 @@ const Form = ({
           ))}
         </ul>
       )}
-      {values.view_type === AttributeViewType.MAIN && (
+      {(values.view_type === AttributeViewType.MAIN ||
+        values.view_type === AttributeViewType.ADDITIONAL) && (
         <div className="flex flex-col gap-2">
           <Controller
             name="has_other"
