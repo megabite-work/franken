@@ -12,6 +12,7 @@ final readonly class AttributeCategoryDealTypeForAdminDashboardDto
         public ?int $id,
         public ?string $nameUz,
         public ?string $values,
+        public ?string $viewType,
         public ?bool $hasOther,
         public ?bool $isMultipleSelect,
         public ?int $position,
@@ -29,6 +30,7 @@ final readonly class AttributeCategoryDealTypeForAdminDashboardDto
                 position: $entity->getPosition(),
                 isActive: $entity->isActive(),
                 hasOther: $entity->getAttribute()->getHasOther(),
+                viewType: $entity->getType(),
                 isMultipleSelect: $entity->getAttribute()->getIsMultipleSelect(),
                 type: $entity->getTypeName(),
             )
