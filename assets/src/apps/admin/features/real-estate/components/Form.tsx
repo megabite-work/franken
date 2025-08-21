@@ -43,7 +43,6 @@ const Form = ({
   close,
   attribute,
 }: Props) => {
-  console.log({ attribute });
   const isEdit = Boolean(attribute);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 

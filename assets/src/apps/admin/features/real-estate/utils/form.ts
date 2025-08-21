@@ -42,7 +42,7 @@ export const getDefaultValues = ({
 }): FormValues => {
   if (attribute) {
     return {
-      view_type: view_type ?? AttributeViewType.MAIN,
+      view_type: attribute?.viewType ?? view_type ?? AttributeViewType.MAIN,
       title: {
         uz: attribute?.nameUz,
         ru: attribute?.nameUz,

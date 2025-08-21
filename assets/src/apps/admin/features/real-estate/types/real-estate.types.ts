@@ -40,4 +40,5 @@ export type AttributeType = {
   position: number;
   type: string;
   isActive: boolean;
+  viewType: AttributeViewType;
 };
