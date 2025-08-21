@@ -18,31 +18,22 @@ const FilterButton = ({ deal_types, categories }: Props) => {
     deal_type: string;
   }>({
     category_id: "1",
-    deal_type: "sale",
+    deal_type: "all",
     ...params,
   });
 
   const filteredDealTypes = deal_types.filter(
-    (item) => item.category.id == Number(values?.category_id)
+    (item) => item.category.type === "estate"
   );
 
   const onSelectCategory = (value: string) => {
     setValues({ ...values, category_id: value });
 
-    const selectedCategoryDealTypes = deal_types.filter(
-      (item) => item.category.id == Number(value)
-    );
-
-    const selectedCategoryDealType: string =
-      selectedCategoryDealTypes.length > 0
-        ? selectedCategoryDealTypes[0].deal_type
-        : "";
-
     redirectWithParams({
       params: {
         ...values,
         category_id: value,
-        deal_type: selectedCategoryDealType,
+        deal_type: values.deal_type === "all" ? "" : values.deal_type,
       },
     });
   };
@@ -53,20 +44,30 @@ const FilterButton = ({ deal_types, categories }: Props) => {
     redirectWithParams({
       params: {
         ...values,
-        deal_type: value,
+        deal_type: value === "all" ? "" : value,
       },
     });
   };
+
+  const filteredCategories = categories
+    .filter((category) => category.type === "estate")
+    .map((category) => ({
+      label: category.title.uz,
+      value: category.id.toString(),
+    }));
+
+  const dealTypes = filteredDealTypes.map((type) => ({
+    label:
+      SERVICE_TYPES.find((item) => item.value === type.deal_type)?.label ?? "",
+    value: type.deal_type,
+  }));
 
   return (
     <div className="flex gap-4">
       <div className="w-[320px]">
         <SelectField
           placeholder="Mulk kategoriyasi"
-          options={categories.map((category) => ({
-            label: category.title.uz,
-            value: category.id.toString(),
-          }))}
+          options={filteredCategories}
           value={values.category_id}
           onValueChange={onSelectCategory}
         />
@@ -75,12 +76,7 @@ const FilterButton = ({ deal_types, categories }: Props) => {
         <div className="w-[240px]">
           <SelectField
             placeholder="E’lon turi"
-            options={filteredDealTypes.map((type) => ({
-              label:
-                SERVICE_TYPES.find((item) => item.value === type.deal_type)
-                  ?.label ?? "",
-              value: type.deal_type,
-            }))}
+            options={[{ label: "Barchasi", value: "all" }, ...dealTypes]}
             value={values.deal_type}
             onValueChange={onSelectDealType}
           />

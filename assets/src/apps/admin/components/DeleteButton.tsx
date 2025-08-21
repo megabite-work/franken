@@ -18,9 +18,10 @@ type Props = {
     submit: string;
     redirect: string;
   };
+  disabled?: boolean;
 };
 
-const DeleteButton = ({ url }: Props) => {
+const DeleteButton = ({ url, disabled }: Props) => {
   const [open, setOpen] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
@@ -43,7 +44,12 @@ const DeleteButton = ({ url }: Props) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="destructive" size="icon-sm" className="w-8 h-8">
+        <Button
+          variant="destructive"
+          size="icon-sm"
+          className="w-8 h-8"
+          disabled={disabled}
+        >
           <TrashIcon />
         </Button>
       </DialogTrigger>

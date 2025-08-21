@@ -18,15 +18,21 @@ type Props = {
   };
   category_id?: string;
   attribute: AttributeType;
+  disabled?: boolean;
 };
 
-const EditButton = ({ url, attribute, category_id }: Props) => {
+const EditButton = ({ url, attribute, category_id, disabled }: Props) => {
   const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="secondary" size="icon-sm" className="w-8 h-8">
+        <Button
+          variant="secondary"
+          size="icon-sm"
+          className="w-8 h-8"
+          disabled={disabled}
+        >
           <PencilIcon className="size-4 text-primary" />
         </Button>
       </DialogTrigger>
