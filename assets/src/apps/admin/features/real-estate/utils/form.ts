@@ -1,5 +1,9 @@
 import { z, ZodType } from "zod";
-import { AttributeType, AttributeViewType } from "../types/real-estate.types";
+import {
+  AttributeInputType,
+  AttributeType,
+  AttributeViewType,
+} from "../types/real-estate.types";
 import { FormValues } from "../components/Form";
 
 export const validationSchema: ZodType<FormValues> = z.object({
@@ -20,11 +24,9 @@ export const validationSchema: ZodType<FormValues> = z.object({
     )
     .min(1),
   has_other: z.boolean().optional(),
-  has_comment: z.boolean().optional(),
-  is_multiple_select: z.boolean().optional(),
   category_id: z.string().min(1),
   deal_type: z.string().optional(),
-  type: z.string().optional(),
+  type: z.nativeEnum(AttributeInputType),
   position: z.number().optional(),
   is_active: z.boolean().optional(),
 });
@@ -56,12 +58,10 @@ export const getDefaultValues = ({
       category_id: category_id,
       deal_type: deal_type,
       parameter: "",
-      type: "text",
-      is_multiple_select: attribute?.isMultipleSelect,
+      type: attribute.type,
       position: attribute?.position,
       is_active: attribute?.isActive ?? true,
       has_other: attribute?.hasOther,
-      has_comment: false,
     };
   }
 
@@ -76,11 +76,9 @@ export const getDefaultValues = ({
     category_id: category_id,
     deal_type: deal_type,
     parameter: "",
-    type: "text",
-    is_multiple_select: false,
+    type: AttributeInputType.CHECKBOX,
     position: 0,
     is_active: true,
     has_other: false,
-    has_comment: false,
   };
 };

@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { Checkbox } from "@/components/ui/checkbox";
 import Input from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -10,6 +9,7 @@ import Button from "@/components/ui/button";
 import Chip from "@/apps/admin/components/Chip";
 import {
   AttributeCreateType,
+  AttributeInputType,
   AttributeType,
   AttributeViewType,
 } from "../types/real-estate.types";
@@ -43,6 +43,7 @@ const Form = ({
   close,
   attribute,
 }: Props) => {
+  console.log({ attribute });
   const isEdit = Boolean(attribute);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
@@ -194,38 +195,25 @@ const Form = ({
       )}
       {(values.view_type === AttributeViewType.MAIN ||
         values.view_type === AttributeViewType.ADDITIONAL) && (
-        <div className="flex flex-col gap-2">
-          <Controller
-            name="has_other"
-            control={control}
-            render={({ field }) => (
-              <div className="flex items-center gap-3">
-                <Checkbox
-                  id="has_other"
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-                <Label htmlFor="has_other">"Boshqa" parametri</Label>
-              </div>
-            )}
-          />
-          <Controller
-            name="is_multiple_select"
-            control={control}
-            render={({ field }) => (
-              <div className="flex items-center gap-3">
-                <Checkbox
-                  id="is_multiple_select"
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-                <Label htmlFor="is_multiple_select">
-                  Bir vaqtda bir nechta tanlov
-                </Label>
-              </div>
-            )}
-          />
-        </div>
+        <Controller
+          name="type"
+          control={control}
+          render={({ field }) => (
+            <RadioGroup
+              value={field.value}
+              onValueChange={field.onChange}
+              className="flex flex-col gap-6"
+              disabled={isEdit}
+            >
+              {ATTRIBUTE_INPUT_TYPES.map((item) => (
+                <div key={item.value} className="flex items-center gap-2">
+                  <RadioGroupItem id={item.value} value={item.value} />
+                  <Label htmlFor={item.value}>{item.label}</Label>
+                </div>
+              ))}
+            </RadioGroup>
+          )}
+        />
       )}
       <div className="flex justify-end gap-3 mt-6">
         <Button
@@ -246,3 +234,25 @@ const Form = ({
 };
 
 export default Form;
+
+const ATTRIBUTE_INPUT_TYPES: Array<{
+  value: AttributeInputType;
+  label: string;
+}> = [
+  {
+    value: AttributeInputType.CHECKBOX,
+    label: "Bir vaqtda bir nechta tanlov",
+  },
+  {
+    value: AttributeInputType.RADIO,
+    label: "Bitta tanlov",
+  },
+  {
+    value: AttributeInputType.TEXT,
+    label: "Boshqa",
+  },
+  {
+    value: AttributeInputType.NUMBER,
+    label: "Raqamli tanlov",
+  },
+];

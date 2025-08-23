@@ -3,6 +3,10 @@
 {% set category_id = app.request.query.get('category_id')|default(1) %}
 {% set deal_type = app.request.query.get('deal_type')|default("sale") %}
 
+{% set is_active_action_disabled = view_type == 'location' %}
+{% set is_edit_action_disabled = view_type == 'location' %}
+{% set is_delete_action_disabled = view_type != 'main' %}
+
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Ko’chmas mulk parametrlari'}] } %}
 {% endblock %}
@@ -70,9 +74,9 @@
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-6 min-w-[152px] min-h-8">
-									<div {{ react_component('apps/admin/features/real-estate/components/Switch', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, 'category_id' : category_id, 'view_type' : view_type, 'deal_type' : deal_type, 'disabled': view_type != 'main' }) }} class="h-6 w-10"></div>
-									<div {{ react_component('apps/admin/features/real-estate/components/EditButton', {'url': {'edit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, 'category_id' : category_id, 'disabled': view_type != 'main' }) }}></div>
-									<div {{ react_component('apps/admin/components/DeleteButton', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )}, 'disabled': view_type != 'main' }) }}></div>
+									<div {{ react_component('apps/admin/features/real-estate/components/Switch', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, 'category_id' : category_id, 'view_type' : view_type, 'deal_type' : deal_type, 'disabled': is_active_action_disabled }) }} class="h-6 w-10"></div>
+									<div {{ react_component('apps/admin/features/real-estate/components/EditButton', {'url': {'edit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, 'category_id' : category_id, 'disabled': is_edit_action_disabled }) }}></div>
+									<div {{ react_component('apps/admin/components/DeleteButton', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )}, 'disabled': is_delete_action_disabled }) }}></div>
 								</div>
 							</td>
 						</tr>

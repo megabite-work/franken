@@ -7,6 +7,13 @@ export enum AttributeViewType {
   PRICE = "price",
 }
 
+export enum AttributeInputType {
+  TEXT = "text",
+  NUMBER = "number",
+  RADIO = "radio",
+  CHECKBOX = "checkbox",
+}
+
 export type AttributeCreateType = {
   category_id?: number | string;
   deal_type?: (typeof PROPERTY_TYPES)[number]["value"];
@@ -15,7 +22,7 @@ export type AttributeCreateType = {
     ru?: string;
     uzc?: string;
   };
-  type?: string;
+  type: AttributeInputType;
   position?: number;
   is_active?: boolean;
   view_type: AttributeViewType;
@@ -25,8 +32,6 @@ export type AttributeCreateType = {
     uzc?: string;
   }[];
   has_other?: boolean;
-  has_comment?: boolean;
-  is_multiple_select?: boolean;
 };
 
 export type AttributeUpdateType = Omit<AttributeCreateType, "attribute_values">;
@@ -38,7 +43,7 @@ export type AttributeType = {
   hasOther: boolean;
   isMultipleSelect: boolean;
   position: number;
-  type: string;
+  type: AttributeInputType;
   isActive: boolean;
   viewType: AttributeViewType;
 };
