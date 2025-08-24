@@ -11,13 +11,12 @@ final class GetAttributeByIdAction
 {
     public function __construct(
         private AttributeRepository $repo,
-    ) {
-    }
+    ) {}
 
     public function __invoke(int $id): AttributeDto
     {
-        return AttributeDto::fromEntityFull(
-            $this->repo->findById($id)
+        return AttributeDto::fromEntity(
+            $this->repo->find($id)
         );
     }
 }

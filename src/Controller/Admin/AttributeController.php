@@ -4,22 +4,19 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
-use App\Action\Attribute\CreateManyAttributesAction;
+use App\Action\AttributeCategoryDealType\UpsertAttributeCategoryDealTypeValueAction;
 use App\Action\Attribute\DeleteAttributeAction;
-use App\Action\Attribute\GetAllAttributesForAdminAction;
-use App\Action\Attribute\GetAttributeByIdAction;
-use App\Action\Attribute\UpdateAttributeAction;
+use App\Action\Attribute\GetAllAttributeCategoryDealTypesForAdminAction;
+use App\Action\Attribute\GetAttributeCategoryDealTypeByIdForAdminAction;
 use App\Controller\AbstractController;
-use App\Dto\Attribute\AttributeCategoryDealTypeForAdminDashboardDto;
-use App\Dto\Attribute\AttributeDto;
-use App\Dto\Attribute\AttributeQueryDto;
-use App\Dto\Attribute\AttributeRequestDto;
+use App\Dto\AttributeCategoryDealType\AttributeCategoryDealTypeForAdminDashboardDto;
+use App\Dto\AttributeCategoryDealType\AttributeCategoryDealTypeQueryDto;
+use App\Dto\AttributeCategoryDealType\UpsertAttributeCategoryDealTypeValueDto;
 use App\Dto\Response\ErrorResponse;
-use App\Entity\Attribute;
+use App\Entity\AttributeCategoryDealType;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
@@ -30,7 +27,7 @@ class AttributeController extends AbstractController
 {
     #[Route(path: '', methods: ['GET'])]
     #[OA\Get(
-        summary: 'List of attributes',
+        summary: 'List of parametres',
         responses: [
             new OA\Response(
                 response: 200,
@@ -57,14 +54,14 @@ class AttributeController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] AttributeQueryDto $dto, GetAllAttributesForAdminAction $action): JsonResponse
+    public function list(#[MapQueryString] AttributeCategoryDealTypeQueryDto $dto, GetAllAttributeCategoryDealTypesForAdminAction $action): JsonResponse
     {
         return $this->indexResponse($action($dto));
     }
 
     #[Route(path: "/{id<\d+>}", methods: ['GET'])]
     #[OA\Get(
-        summary: 'Get Attribute',
+        summary: 'Get Parametr',
         responses: [
             new OA\Response(
                 response: 200,
@@ -75,7 +72,7 @@ class AttributeController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: AttributeDto::class),
+                            ref: new Model(type: AttributeCategoryDealTypeForAdminDashboardDto::class),
                         ),
                     ]
                 )
@@ -89,71 +86,19 @@ class AttributeController extends AbstractController
             ),
         ]
     )]
-    public function show(int $id, GetAttributeByIdAction $action): JsonResponse
+    public function show(int $id, GetAttributeCategoryDealTypeByIdForAdminAction $action): JsonResponse
     {
-        $this->existsValidate($id, Attribute::class);
+        $this->existsValidate($id, AttributeCategoryDealType::class);
 
         return $this->successResponse($action($id));
     }
 
-    #[Route(path: '', methods: ['POST'])]
-    #[OA\Post(
-        summary: 'Create Attribute',
-        requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(
-                type: 'array',
-                items: new OA\Items(
-                    ref: new Model(type: AttributeRequestDto::class, groups: ['create'])
-                )
-            ),
-            description: 'Attribute data.',
-            required: true
-        ),
-        responses: [
-            new OA\Response(
-                response: 201,
-                description: 'Successfully.',
-                content: new OA\JsonContent(
-                    type: 'object',
-                    properties: [
-                        new OA\Property(
-                            property: 'data',
-                            type: 'array',
-                            items: new OA\Items(
-                                ref: new Model(type: AttributeDto::class),
-                            )
-                        ),
-                    ]
-                )
-            ),
-            new OA\Response(
-                response: 400,
-                description: 'Bad request.',
-                content: new OA\JsonContent(
-                    ref: new Model(type: ErrorResponse::class),
-                )
-            ),
-        ]
-    )]
-    public function create(
-        #[MapRequestPayload(
-            serializationContext: ['groups' => ['create']],
-            validationGroups: ['create'],
-            type: AttributeRequestDto::class,
-        )] array $dtos,
-        CreateManyAttributesAction $action,
-    ): JsonResponse {
-        $this->addFlash('success', 'Attribute created');
-
-        return $this->successResponse($action($dtos), Response::HTTP_CREATED);
-    }
-
     #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
     #[OA\Patch(
-        summary: 'Update Attribute',
+        summary: 'Upsert Parametr',
         requestBody: new OA\RequestBody(
-            content: new OA\JsonContent(ref: new Model(type: AttributeRequestDto::class, groups: ['update'])),
-            description: 'Attribute data.',
+            content: new OA\JsonContent(ref: new Model(type: UpsertAttributeCategoryDealTypeValueDto::class, groups: ['upsert'])),
+            description: 'Parametr data.',
             required: true
         ),
         responses: [
@@ -170,24 +115,24 @@ class AttributeController extends AbstractController
             ),
         ]
     )]
-    public function update(
+    public function upsert(
         #[MapRequestPayload(
-            serializationContext: ['groups' => ['update']],
-            validationGroups: ['update']
-        )] AttributeRequestDto $dto,
+            serializationContext: ['groups' => ['upsert']],
+            validationGroups: ['upsert']
+        )] UpsertAttributeCategoryDealTypeValueDto $dto,
         int $id,
-        UpdateAttributeAction $action,
+        UpsertAttributeCategoryDealTypeValueAction $action,
     ): JsonResponse {
-        $this->existsValidate($id, Attribute::class);
+        $this->existsValidate($id, AttributeCategoryDealType::class);
         $action($id, $dto);
-        $this->addFlash('success', 'Attribute updated');
+        $this->addFlash('success', 'Parametr updated');
 
         return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ['DELETE'])]
     #[OA\Delete(
-        summary: 'Delete Attribute',
+        summary: 'Delete Parametr',
         responses: [
             new OA\Response(
                 response: 204,
@@ -204,9 +149,9 @@ class AttributeController extends AbstractController
     )]
     public function delete(int $id, DeleteAttributeAction $action): JsonResponse
     {
-        $this->existsValidate($id, Attribute::class);
+        $this->existsValidate($id, AttributeCategoryDealType::class);
         $action($id);
-        $this->addFlash('success', 'Attribute deleted');
+        $this->addFlash('success', 'Parametr deleted');
 
         return $this->emptyResponse();
     }

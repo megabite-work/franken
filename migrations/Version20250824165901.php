@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250721014131 extends AbstractMigration
+final class Version20250824165901 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -21,7 +21,7 @@ final class Version20250721014131 extends AbstractMigration
     {
         // this up() migration is auto-generated, please modify it to your needs
         $this->addSql('CREATE EXTENSION IF NOT EXISTS postgis WITH SCHEMA public');
-        $this->addSql('CREATE TABLE announcement (id SERIAL NOT NULL, user_id INT NOT NULL, category_id INT NOT NULL, real_estate_id INT DEFAULT NULL, user_car_id INT DEFAULT NULL, slug VARCHAR(255) NOT NULL, price JSONB NOT NULL, currency VARCHAR(10) NOT NULL, images JSONB DEFAULT NULL, videos JSONB DEFAULT NULL, address JSONB DEFAULT NULL, location GEOGRAPHY(POINT, 4326) DEFAULT NULL, views INT NOT NULL, status VARCHAR(255) DEFAULT NULL, price_options JSONB DEFAULT NULL, details JSONB DEFAULT NULL, message TEXT DEFAULT NULL, send_moderation_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, expired_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, top_expired_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, stopped_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, payed_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, accepted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, deal_type VARCHAR(255) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, discriminator VARCHAR(255) NOT NULL, area DOUBLE PRECISION DEFAULT NULL, surrounding_objects JSONB DEFAULT NULL, infrastructures JSONB DEFAULT NULL, additional_facility JSONB DEFAULT NULL, planning_image VARCHAR(255) DEFAULT NULL, floor_count INT DEFAULT NULL, floor INT DEFAULT NULL, room_count INT DEFAULT NULL, gate_count INT DEFAULT NULL, land_area DOUBLE PRECISION DEFAULT NULL, bussiness_type VARCHAR(255) DEFAULT NULL, building_materials JSONB DEFAULT NULL, building_style JSONB DEFAULT NULL, home_details JSONB DEFAULT NULL, home_plan JSONB DEFAULT NULL, equipment JSONB DEFAULT NULL, fuel_type JSONB DEFAULT NULL, engine_size DOUBLE PRECISION DEFAULT NULL, engine_type VARCHAR(255) DEFAULT NULL, transmission VARCHAR(255) DEFAULT NULL, body_type VARCHAR(255) DEFAULT NULL, manufacturing_year INT DEFAULT NULL, color VARCHAR(255) DEFAULT NULL, state VARCHAR(255) DEFAULT NULL, driven_km INT DEFAULT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE announcement (id SERIAL NOT NULL, user_id INT NOT NULL, category_id INT NOT NULL, real_estate_id INT DEFAULT NULL, user_car_id INT DEFAULT NULL, slug VARCHAR(255) NOT NULL, price JSONB NOT NULL, currency VARCHAR(10) NOT NULL, images JSONB DEFAULT NULL, videos JSONB DEFAULT NULL, address JSONB DEFAULT NULL, location GEOGRAPHY(POINT, 4326) DEFAULT NULL, views INT NOT NULL, status VARCHAR(255) DEFAULT NULL, price_options JSONB DEFAULT NULL, details JSONB DEFAULT NULL, message TEXT DEFAULT NULL, send_moderation_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, expired_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, top_expired_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, stopped_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, payed_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, accepted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, deal_type VARCHAR(255) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, discriminator VARCHAR(255) NOT NULL, area DOUBLE PRECISION DEFAULT NULL, surrounding_objects JSONB DEFAULT NULL, infrastructures JSONB DEFAULT NULL, additional_facility JSONB DEFAULT NULL, planning_image VARCHAR(255) DEFAULT NULL, floor_count INT DEFAULT NULL, floor INT DEFAULT NULL, room_count INT DEFAULT NULL, gate_count INT DEFAULT NULL, land_area DOUBLE PRECISION DEFAULT NULL, bussiness_type VARCHAR(255) DEFAULT NULL, building_materials JSONB DEFAULT NULL, building_style JSONB DEFAULT NULL, home_details JSONB DEFAULT NULL, house_details JSONB DEFAULT NULL, home_plan JSONB DEFAULT NULL, equipment JSONB DEFAULT NULL, fuel_type JSONB DEFAULT NULL, engine_size DOUBLE PRECISION DEFAULT NULL, engine_type VARCHAR(255) DEFAULT NULL, transmission VARCHAR(255) DEFAULT NULL, body_type VARCHAR(255) DEFAULT NULL, manufacturing_year INT DEFAULT NULL, color VARCHAR(255) DEFAULT NULL, state VARCHAR(255) DEFAULT NULL, driven_km INT DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_4DB9D91CA76ED395 ON announcement (user_id)');
         $this->addSql('CREATE INDEX IDX_4DB9D91C12469DE2 ON announcement (category_id)');
         $this->addSql('CREATE INDEX IDX_4DB9D91C1E4EB97C ON announcement (real_estate_id)');
@@ -40,13 +40,11 @@ final class Version20250721014131 extends AbstractMigration
         $this->addSql('CREATE INDEX IDX_DB1B2D81913AEA17 ON announcement_history (announcement_id)');
         $this->addSql('COMMENT ON COLUMN announcement_history.started_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('COMMENT ON COLUMN announcement_history.ended_at IS \'(DC2Type:datetime_immutable)\'');
-        $this->addSql('CREATE TABLE attribute (id SERIAL NOT NULL, title JSONB NOT NULL, key VARCHAR(255) DEFAULT NULL, type VARCHAR(255) DEFAULT NULL, has_other BOOLEAN NOT NULL, has_comment BOOLEAN NOT NULL, is_multiple_select BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
-        $this->addSql('CREATE TABLE attribute_category_deal_type (id SERIAL NOT NULL, category_id INT NOT NULL, attribute_id INT NOT NULL, deal_type VARCHAR(255) NOT NULL, position INT DEFAULT NULL, "type" VARCHAR(255) DEFAULT NULL, is_active BOOLEAN DEFAULT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE attribute (id SERIAL NOT NULL, title JSONB NOT NULL, key VARCHAR(255) DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE attribute_category_deal_type (id SERIAL NOT NULL, category_id INT NOT NULL, attribute_id INT NOT NULL, deal_type VARCHAR(255) NOT NULL, position INT DEFAULT NULL, "type" VARCHAR(255) NOT NULL, view_type VARCHAR(255) NOT NULL, is_active BOOLEAN DEFAULT NULL, has_other_field BOOLEAN DEFAULT NULL, values JSONB DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_8B423A6012469DE2 ON attribute_category_deal_type (category_id)');
         $this->addSql('CREATE INDEX IDX_8B423A60B6E62EFA ON attribute_category_deal_type (attribute_id)');
         $this->addSql('CREATE UNIQUE INDEX unique_attribute_category_deal_type ON attribute_category_deal_type (category_id, deal_type, attribute_id)');
-        $this->addSql('CREATE TABLE attribute_value (id SERIAL NOT NULL, attribute_id INT DEFAULT NULL, title JSONB NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
-        $this->addSql('CREATE INDEX IDX_FE4FBB82B6E62EFA ON attribute_value (attribute_id)');
         $this->addSql('CREATE TABLE banner (id SERIAL NOT NULL, title VARCHAR(255) NOT NULL, "sort" INT NOT NULL, image VARCHAR(255) DEFAULT NULL, link VARCHAR(255) DEFAULT NULL, is_active BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE category (id SERIAL NOT NULL, parent_id INT DEFAULT NULL, title JSONB NOT NULL, type VARCHAR(255) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_64C19C1727ACA70 ON category (parent_id)');
@@ -100,7 +98,7 @@ final class Version20250721014131 extends AbstractMigration
         $this->addSql('CREATE INDEX IDX_DD80F31BA76ED395 ON suggestion (user_id)');
         $this->addSql('CREATE TABLE tariff (id SERIAL NOT NULL, title JSONB DEFAULT NULL, "limit" INT NOT NULL, price DOUBLE PRECISION NOT NULL, sale DOUBLE PRECISION NOT NULL, "type" VARCHAR(255) NOT NULL, billing_cycle VARCHAR(255) DEFAULT NULL, expires_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, is_active BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('COMMENT ON COLUMN tariff.expires_at IS \'(DC2Type:datetime_immutable)\'');
-        $this->addSql('CREATE TABLE "user" (id SERIAL NOT NULL, identification_id INT DEFAULT NULL, password VARCHAR(255) NOT NULL, lang VARCHAR(255) DEFAULT NULL, role VARCHAR(255) NOT NULL, is_enabled_push_notification BOOLEAN DEFAULT TRUE, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, phone VARCHAR(255) DEFAULT NULL, first_name VARCHAR(255) DEFAULT NULL, last_name VARCHAR(255) DEFAULT NULL, pincode VARCHAR(255) DEFAULT NULL, balance DOUBLE PRECISION NOT NULL, bonus JSONB DEFAULT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE "user" (id SERIAL NOT NULL, identification_id INT DEFAULT NULL, password VARCHAR(255) NOT NULL, lang VARCHAR(255) DEFAULT NULL, role VARCHAR(255) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, phone VARCHAR(255) DEFAULT NULL, first_name VARCHAR(255) DEFAULT NULL, last_name VARCHAR(255) DEFAULT NULL, pincode VARCHAR(255) DEFAULT NULL, balance DOUBLE PRECISION NOT NULL, is_enabled_push_notification BOOLEAN DEFAULT true, bonus JSONB DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_8D93D6494DFE3A85 ON "user" (identification_id)');
         $this->addSql('CREATE TABLE user_activity (id SERIAL NOT NULL, user_id INT NOT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, ended_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, duration_in_seconds INT NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_4CF9ED5AA76ED395 ON user_activity (user_id)');
@@ -134,7 +132,6 @@ final class Version20250721014131 extends AbstractMigration
         $this->addSql('ALTER TABLE announcement_history ADD CONSTRAINT FK_DB1B2D81913AEA17 FOREIGN KEY (announcement_id) REFERENCES announcement (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE attribute_category_deal_type ADD CONSTRAINT FK_8B423A6012469DE2 FOREIGN KEY (category_id) REFERENCES category (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE attribute_category_deal_type ADD CONSTRAINT FK_8B423A60B6E62EFA FOREIGN KEY (attribute_id) REFERENCES attribute (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
-        $this->addSql('ALTER TABLE attribute_value ADD CONSTRAINT FK_FE4FBB82B6E62EFA FOREIGN KEY (attribute_id) REFERENCES attribute (id) ON DELETE CASCADE NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE category ADD CONSTRAINT FK_64C19C1727ACA70 FOREIGN KEY (parent_id) REFERENCES category (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE category_deal_type ADD CONSTRAINT FK_FDC3E0B612469DE2 FOREIGN KEY (category_id) REFERENCES category (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE click_transaction ADD CONSTRAINT FK_D664FBB44451456 FOREIGN KEY (user_transaction_id) REFERENCES user_transaction (id) NOT DEFERRABLE INITIALLY IMMEDIATE');
@@ -180,7 +177,6 @@ final class Version20250721014131 extends AbstractMigration
         $this->addSql('ALTER TABLE announcement_history DROP CONSTRAINT FK_DB1B2D81913AEA17');
         $this->addSql('ALTER TABLE attribute_category_deal_type DROP CONSTRAINT FK_8B423A6012469DE2');
         $this->addSql('ALTER TABLE attribute_category_deal_type DROP CONSTRAINT FK_8B423A60B6E62EFA');
-        $this->addSql('ALTER TABLE attribute_value DROP CONSTRAINT FK_FE4FBB82B6E62EFA');
         $this->addSql('ALTER TABLE category DROP CONSTRAINT FK_64C19C1727ACA70');
         $this->addSql('ALTER TABLE category_deal_type DROP CONSTRAINT FK_FDC3E0B612469DE2');
         $this->addSql('ALTER TABLE click_transaction DROP CONSTRAINT FK_D664FBB44451456');
@@ -216,7 +212,6 @@ final class Version20250721014131 extends AbstractMigration
         $this->addSql('DROP TABLE announcement_history');
         $this->addSql('DROP TABLE attribute');
         $this->addSql('DROP TABLE attribute_category_deal_type');
-        $this->addSql('DROP TABLE attribute_value');
         $this->addSql('DROP TABLE banner');
         $this->addSql('DROP TABLE category');
         $this->addSql('DROP TABLE category_deal_type');

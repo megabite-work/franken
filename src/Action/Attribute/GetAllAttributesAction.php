@@ -4,26 +4,24 @@ declare(strict_types=1);
 
 namespace App\Action\Attribute;
 
-use App\Dto\Attribute\AttributeCategoryDealTypeDto;
-use App\Dto\Attribute\AttributeQueryDto;
+use App\Dto\Attribute\AttributeDto;
 use App\Dto\Response\ListResponse;
-use App\Repository\AttributeCategoryDealTypeRepository;
+use App\Repository\AttributeRepository;
 
 final class GetAllAttributesAction
 {
     public function __construct(
-        private AttributeCategoryDealTypeRepository $repo,
+        private AttributeRepository $repo,
     ) {}
 
-    public function __invoke(AttributeQueryDto $dto): ListResponse
+    public function __invoke(): ListResponse
     {
-        $paginator = $this->repo->findAllByQuery($dto);
-        $data = $paginator->getData();
+        $data = $this->repo->findAll();
 
         \array_walk_recursive($data, function (&$entity) {
-            $entity = AttributeCategoryDealTypeDto::fromEntity($entity);
+            $entity = AttributeDto::fromEntity($entity);
         });
 
-        return new ListResponse($data, $paginator->getPagination());
+        return new ListResponse($data);
     }
 }

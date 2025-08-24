@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace App\Controller\API\V1;
 
-use App\Action\Attribute\GetAllAttributesAction;
-use App\Action\Attribute\GetAttributeByIdAction;
+use App\Action\AttributeCategoryDealType\GetAllAttributeCategoryDealTypesAction;
+use App\Action\Attribute\GetAttributeCategoryDealTypeByIdAction;
 use App\Controller\AbstractController;
-use App\Dto\Attribute\AttributeCategoryDealTypeDto;
-use App\Dto\Attribute\AttributeDto;
-use App\Dto\Attribute\AttributeQueryDto;
+use App\Dto\AttributeCategoryDealType\AttributeCategoryDealTypeDto;
+use App\Dto\AttributeCategoryDealType\AttributeCategoryDealTypeQueryDto;
 use App\Dto\Response\ErrorResponse;
-use App\Entity\Attribute;
+use App\Entity\AttributeCategoryDealType;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use Nelmio\ApiDocBundle\Attribute\Security;
 use OpenApi\Attributes as OA;
@@ -53,7 +52,7 @@ class AttributeController extends AbstractController
             ),
         ]
     )]
-    public function list(#[MapQueryString] AttributeQueryDto $dto, GetAllAttributesAction $action): JsonResponse
+    public function list(#[MapQueryString] AttributeCategoryDealTypeQueryDto $dto, GetAllAttributeCategoryDealTypesAction $action): JsonResponse
     {
         return $this->indexResponse($action($dto));
     }
@@ -71,7 +70,7 @@ class AttributeController extends AbstractController
                         new OA\Property(
                             property: 'data',
                             type: 'object',
-                            ref: new Model(type: AttributeDto::class),
+                            ref: new Model(type: AttributeCategoryDealTypeDto::class),
                         ),
                     ]
                 )
@@ -85,9 +84,9 @@ class AttributeController extends AbstractController
             ),
         ]
     )]
-    public function show(int $id, GetAttributeByIdAction $action): JsonResponse
+    public function show(int $id, GetAttributeCategoryDealTypeByIdAction $action): JsonResponse
     {
-        $this->existsValidate($id, Attribute::class);
+        $this->existsValidate($id, AttributeCategoryDealType::class);
 
         return $this->successResponse($action($id));
     }

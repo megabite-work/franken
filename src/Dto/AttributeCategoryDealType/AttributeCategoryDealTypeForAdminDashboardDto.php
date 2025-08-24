@@ -2,21 +2,22 @@
 
 declare(strict_types=1);
 
-namespace App\Dto\Attribute;
+namespace App\Dto\AttributeCategoryDealType;
 
 use App\Entity\AttributeCategoryDealType;
+use App\Enum\InputType;
 
 final readonly class AttributeCategoryDealTypeForAdminDashboardDto
 {
     public function __construct(
         public ?int $id,
         public ?string $nameUz,
-        public ?string $values,
+        public ?array $values,
         public ?string $viewType,
-        public ?bool $hasOther,
-        public ?bool $isMultipleSelect,
+        public ?string $viewTypeName,
         public ?int $position,
-        public ?string $type,
+        public ?InputType $type,
+        public ?bool $hasOtherField,
         public ?bool $isActive,
     ) {}
 
@@ -24,15 +25,15 @@ final readonly class AttributeCategoryDealTypeForAdminDashboardDto
     {
         return $entity
             ? new static(
-                id: $entity->getAttributeId(),
+                id: $entity->getId(),
                 nameUz: $entity->getAttributeNameUz(),
-                values: $entity->getAttributeValuesImplodedTitlesUz(),
+                values: $entity->getValues(),
                 position: $entity->getPosition(),
+                viewType: $entity->getViewType(),
+                viewTypeName: $entity->getViewTypeName(),
+                type: $entity->getType(),
+                hasOtherField: $entity->hasOtherField(),
                 isActive: $entity->isActive(),
-                hasOther: $entity->getAttribute()->getHasOther(),
-                viewType: $entity->getType(),
-                isMultipleSelect: $entity->getAttribute()->getIsMultipleSelect(),
-                type: $entity->getTypeName(),
             )
             : null;
     }

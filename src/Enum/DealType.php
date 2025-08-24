@@ -14,6 +14,14 @@ enum DealType: string
         return array_column(self::cases(), 'value');
     }
 
+    public static function forDashboard(): array
+    {
+        return array_map(
+            fn(self $type) => ['value' => $type->value, 'label' => $type->label()],
+            self::cases()
+        );
+    }
+
     public function label(): string
     {
         return match ($this) {

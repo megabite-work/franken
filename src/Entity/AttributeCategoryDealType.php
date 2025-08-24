@@ -3,8 +3,10 @@
 namespace App\Entity;
 
 use App\Enum\DealType;
+use App\Enum\InputType;
 use App\Repository\AttributeCategoryDealTypeRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: AttributeCategoryDealTypeRepository::class)]
 #[ORM\UniqueConstraint(
@@ -13,11 +15,18 @@ use Doctrine\ORM\Mapping as ORM;
 )]
 class AttributeCategoryDealType
 {
-    public const TYPE_MAIN = 'main';
-    public const TYPE_ADDITIONAL = 'additional';
-    public const TYPE_LOCATION = 'location';
-    public const TYPE_PRICE = 'price';
-    public const TYPES = [self::TYPE_MAIN, self::TYPE_ADDITIONAL, self::TYPE_LOCATION, self::TYPE_PRICE];
+    use TimestampableEntity;
+
+    public const VIEW_TYPE_MAIN = 'main';
+    public const VIEW_TYPE_ADDITIONAL = 'additional';
+    public const VIEW_TYPE_LOCATION = 'location';
+    public const VIEW_TYPE_PRICE = 'price';
+    public const VIEW_TYPES = [self::VIEW_TYPE_MAIN, self::VIEW_TYPE_ADDITIONAL, self::VIEW_TYPE_LOCATION, self::VIEW_TYPE_PRICE];
+    public const TYPE_TEXT = 'text';
+    public const TYPE_RADIO = 'radio';
+    public const TYPE_NUMBER = 'number';
+    public const TYPE_CHECKBOX = 'checkbox';
+    public const TYPES = [self::TYPE_TEXT, self::TYPE_RADIO, self::TYPE_NUMBER, self::TYPE_CHECKBOX];
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -38,11 +47,20 @@ class AttributeCategoryDealType
     #[ORM\Column(nullable: true)]
     private ?int $position = null;
 
-    #[ORM\Column(name: '`type`', nullable: true)]
-    private ?string $type = null;
+    #[ORM\Column(name: '`type`', enumType: InputType::class)]
+    private InputType $type;
+
+    #[ORM\Column]
+    private ?string $viewType = null;
 
     #[ORM\Column(nullable: true)]
     private ?bool $isActive = false;
+
+    #[ORM\Column(nullable: true)]
+    private ?bool $hasOtherField = false;
+
+    #[ORM\Column(type: 'json_unicode', options: ['jsonb' => true], nullable: true)]
+    private ?array $values = null;
 
     public function getId(): ?int
     {
@@ -66,19 +84,24 @@ class AttributeCategoryDealType
         return $this->attribute;
     }
 
+    public function getTitle(): array
+    {
+        return $this->getAttribute()->getTitle();
+    }
+
+    public function getKey(): string
+    {
+        return $this->getAttribute()->getKey();
+    }
+
     public function getAttributeId(): ?int
     {
-        return $this->attribute?->getId();
+        return $this->getAttribute()?->getId();
     }
 
     public function getAttributeNameUz(): ?string
     {
-        return $this->attribute?->getTitleUz();
-    }
-
-    public function getAttributeValuesImplodedTitlesUz(): ?string
-    {
-        return $this->attribute?->getAttributeValuesImplodedTitlesUz();
+        return $this->getAttribute()?->getTitleUz();
     }
 
     public function setAttribute(Attribute $attribute): self
@@ -100,23 +123,12 @@ class AttributeCategoryDealType
         return $this;
     }
 
-    public function getType(): ?string
+    public function getType(): InputType
     {
         return $this->type;
     }
 
-    public function getTypeName(): ?string
-    {
-        return match ($this->type) {
-            self::TYPE_ADDITIONAL => "Qo'shimcha",
-            self::TYPE_LOCATION => 'Joylashuv',
-            self::TYPE_PRICE => 'Narx',
-            self::TYPE_MAIN => 'Asosiy',
-            default => null
-        };
-    }
-
-    public function setType(?string $type): self
+    public function setType(InputType $type): self
     {
         $this->type = $type;
 
@@ -143,6 +155,53 @@ class AttributeCategoryDealType
     public function setDealType(DealType $dealType): self
     {
         $this->dealType = $dealType;
+
+        return $this;
+    }
+
+    public function getViewType(): ?string
+    {
+        return $this->viewType;
+    }
+
+    public function setViewType(?string $viewType): self
+    {
+        $this->viewType = $viewType;
+
+        return $this;
+    }
+
+    public function getViewTypeName(): ?string
+    {
+        return match ($this->viewType) {
+            self::VIEW_TYPE_ADDITIONAL => "Qo'shimcha",
+            self::VIEW_TYPE_LOCATION => 'Joylashuv',
+            self::VIEW_TYPE_PRICE => "Qo'shimcha shartlar",
+            self::VIEW_TYPE_MAIN => 'Asosiy',
+            default => null
+        };
+    }
+
+    public function getValues(): ?array
+    {
+        return $this->values;
+    }
+
+    public function setValues(?array $values): self
+    {
+        $this->values = $values;
+
+        return $this;
+    }
+
+    public function hasOtherField(): ?bool
+    {
+        return $this->hasOtherField;
+    }
+
+    public function setHasOtherField(?bool $hasOtherField): self
+    {
+        $this->hasOtherField = $hasOtherField;
 
         return $this;
     }

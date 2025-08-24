@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 {% set view_type = app.request.query.get('view_type')|default('main') %}
-{% set category_id = app.request.query.get('category_id')|default(1) %}
+{% set category_id = app.request.query.get('category_id')|default(2) %}
 {% set deal_type = app.request.query.get('deal_type')|default("sale") %}
 
 {% block breadcrumbs %}
@@ -13,7 +13,7 @@
 			Ko’chmas mulk parametrlari
 		</h2>
 		<div {{ react_component('apps/admin/features/real-estate/components/FilterButton', {'deal_types': deal_types, 'categories': categories} ) }} class="mb-4 mt-6 min-h-12"></div>
-		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ma’lumotlar', 'url': path('real_estate_list', { category_id: category_id }), 'active': view_type == 'main'}, {'title': 'Joylashuvi', 'url': path('real_estate_list', {'category_id': category_id, 'view_type': 'location'}), 'active': view_type == 'location'}, {'title': 'Narx', 'url': path('real_estate_list', {'category_id': category_id, 'view_type': 'price'}), 'active': view_type == 'price'}] } %}
+		{% include 'partial/tab.html.twig' with { 'tabs': [{'title': 'Ma’lumotlar', 'url': path('real_estate_list', { category_id: category_id, deal_type: deal_type }), 'active': view_type == 'main'}, {'title': 'Joylashuvi', 'url': path('real_estate_list', {'category_id': category_id, 'deal_type': deal_type, 'view_type': 'location'}), 'active': view_type == 'location'}, {'title': 'Narx', 'url': path('real_estate_list', {'category_id': category_id, 'deal_type': deal_type, 'view_type': 'price'}), 'active': view_type == 'price'}] } %}
 		<div class="my-6 flex items-center justify-between">
 			<div class="flex flex-col gap-2">
 				<h3 class="heading-3">Ma’lumotlar parametrlari</h3>
@@ -51,28 +51,26 @@
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="paragraph-sm">{{ attribute.values }}</p>
+									<p class="paragraph-sm">{{ attribute.values|join(', ') }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">{{ attribute.hasOther ? '“Boshqa” parametri' : null }}{{ attribute.isMultipleSelect ? ', bir vaqtda bir nechta tanlov' : null }}</p>
+									<p class="label-sm-regular">{{ attribute.hasOtherField ? '"Boshqa" parametri' }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
-								{% if view_type == 'main' %}
-									<div class="flex flex-col gap-2">
-										<p class="label-sm-regular">{{ attribute.type }}
-											-
-											{{ attribute.position }}</p>
-									</div>
-								{% endif %}
+								<div class="flex flex-col gap-2">
+									<p class="label-sm-regular">{{ attribute.viewTypeName }}
+										-
+										{{ attribute.position }}</p>
+								</div>
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-6 min-w-[152px] min-h-8">
-									<div {{ react_component('apps/admin/features/real-estate/components/Switch', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, 'category_id' : category_id, 'view_type' : view_type, 'deal_type' : deal_type, 'disabled': view_type != 'main' }) }} class="h-6 w-10"></div>
-									<div {{ react_component('apps/admin/features/real-estate/components/EditButton', {'url': {'edit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, 'category_id' : category_id, 'disabled': view_type != 'main' }) }}></div>
-									<div {{ react_component('apps/admin/components/DeleteButton', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )}, 'disabled': view_type != 'main' }) }}></div>
+									<div {{ react_component('apps/admin/features/real-estate/components/Switch', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, 'category_id' : category_id, 'view_type' : view_type, 'deal_type' : deal_type, 'disabled' : view_type !='main' }) }} class="h-6 w-10"></div>
+									<div {{ react_component('apps/admin/features/real-estate/components/EditButton', {'url': {'edit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, 'category_id' : category_id, 'disabled' : view_type !='main' }) }}></div>
+									<div {{ react_component('apps/admin/components/DeleteButton', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )}, 'disabled' : view_type !='main' }) }}></div>
 								</div>
 							</td>
 						</tr>

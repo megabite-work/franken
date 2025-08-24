@@ -2,9 +2,13 @@
 
 namespace App\Controller\Web;
 
-use App\Action\Attribute\GetAllAttributesForAdminAction;
+use App\Action\AttributeCategoryDealType\GetAllAttributeCategoryDealTypesForAdminAction;
+use App\Action\Category\GetAllCategoriesForParametersAction;
 use App\Controller\AbstractController;
-use App\Dto\Attribute\AttributeQueryDto;
+use App\Dto\AttributeCategoryDealType\AttributeCategoryDealTypeQueryDto;
+use App\Enum\AnnouncementType;
+use App\Enum\DealType;
+use App\Enum\InputType;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
@@ -13,13 +17,17 @@ use Symfony\Component\Routing\Attribute\Route;
 final class RealEstateController extends AbstractController
 {
     #[Route('', name: 'list', methods: ['GET'])]
-    public function list(#[MapQueryString] AttributeQueryDto $dto, GetAllAttributesForAdminAction $action): Response
-    {
+    public function list(
+        #[MapQueryString] AttributeCategoryDealTypeQueryDto $dto,
+        GetAllAttributeCategoryDealTypesForAdminAction $action,
+        GetAllCategoriesForParametersAction $getAllCategoriesForParametersAction
+    ): Response {
         $list = $action($dto);
 
         return $this->render('admin/real-estate/list.html.twig', [
-            'categories' => json_decode($this->forward('App\Controller\Admin\CategoryController::list')->getContent(), true)['data'],
-            'deal_types' => json_decode($this->forward('App\Controller\Admin\CategoryDealTypeController::list')->getContent(), true)['data'],
+            'categories' => $getAllCategoriesForParametersAction(AnnouncementType::ESTATE),
+            'deal_types' => DealType::forDashboard(),
+            'input_types' => InputType::forDashboard(),
             'attributes' => $list->data,
             'pagination' => $list->pagination
         ]);
