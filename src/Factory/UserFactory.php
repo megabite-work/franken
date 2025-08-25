@@ -3,7 +3,6 @@
 namespace App\Factory;
 
 use App\Entity\User;
-use App\Enum\UserDefaultCount;
 use App\Enum\UserLanguage;
 use App\Enum\UserRole;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -12,10 +11,10 @@ use Zenstruck\Foundry\Persistence\PersistentProxyObjectFactory;
 final class UserFactory extends PersistentProxyObjectFactory
 {
     public const BONUSES = [
-        ['view' => UserDefaultCount::VIEW->value, 'post' => UserDefaultCount::POST->value],
-        ['view' => UserDefaultCount::VIEW->value],
-        ['post' => UserDefaultCount::POST->value],
-        ['view' => UserDefaultCount::VIEW->value - 1],
+        ['view' => 3, 'post' => 1],
+        ['view' => 3],
+        ['post' => 1],
+        ['view' => 2],
         null,
     ];
 

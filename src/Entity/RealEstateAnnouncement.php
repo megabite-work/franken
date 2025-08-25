@@ -51,6 +51,9 @@ class RealEstateAnnouncement extends Announcement
     private ?array $homeDetails = null;
 
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
+    private ?array $houseDetails = null;
+
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $homePlan = null;
 
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
@@ -64,7 +67,7 @@ class RealEstateAnnouncement extends Announcement
         if (!$this->getRealEstate()) {
             return '';
         }
-        
+
         $address = $this->getRealEstate()->getAddress();
         $region = $address['region'] ?? '';
         $district = $address['district'] ?? '';
@@ -291,6 +294,18 @@ class RealEstateAnnouncement extends Announcement
         }
 
         $this->avg = round((($this->getPrice()['uzs'] - $avg->rea) / $avg->rea) * 100);
+
+        return $this;
+    }
+
+    public function getHouseDetails(): ?array
+    {
+        return $this->houseDetails;
+    }
+
+    public function setHouseDetails(?array $houseDetails): self
+    {
+        $this->houseDetails = $houseDetails;
 
         return $this;
     }

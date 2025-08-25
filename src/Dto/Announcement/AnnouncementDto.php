@@ -196,6 +196,9 @@ final readonly class AnnouncementDto
         #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Torets', 'Balkon', 'Studiya'])]
         public ?array $homeDetails,
         #[Groups(['client', 'admin'])]
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['Lift mavjud', 'Garaj'])]
+        public ?array $houseDetails,
+        #[Groups(['client', 'admin'])]
         #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['2 ta mehmonxona', '1 ta oshxona', '1 ta balkon', '1 ta torets'])]
         public ?array $homePlan,
         #[Groups(['client', 'admin'])]
@@ -296,6 +299,7 @@ final readonly class AnnouncementDto
                 buildingMaterials: null,
                 buildingStyle: null,
                 homeDetails: null,
+                houseDetails: null,
                 homePlan: null,
                 equipment: null,
                 createdAt: null,
@@ -372,6 +376,7 @@ final readonly class AnnouncementDto
                 buildingMaterials: null,
                 buildingStyle: null,
                 homeDetails: null,
+                houseDetails: null,
                 homePlan: null,
                 equipment: null,
                 priceOptions: null,
@@ -421,6 +426,7 @@ final readonly class AnnouncementDto
                 buildingMaterials: $entity->getBuildingMaterials(),
                 buildingStyle: $entity->getBuildingStyle(),
                 homeDetails: $entity->getHomeDetails(),
+                houseDetails: $entity->getHouseDetails(),
                 homePlan: $entity->getHomePlan(),
                 equipment: $entity->getEquipment(),
                 category: CategoryDto::fromEntity($entity->getCategory()),
@@ -513,6 +519,7 @@ final readonly class AnnouncementDto
                 buildingMaterials: null,
                 buildingStyle: null,
                 homeDetails: null,
+                houseDetails: null,
                 homePlan: null,
                 equipment: null,
                 createdAt: null,
@@ -577,6 +584,7 @@ final readonly class AnnouncementDto
                 buildingMaterials: null,
                 buildingStyle: null,
                 homeDetails: null,
+                houseDetails: null,
                 homePlan: null,
                 equipment: null,
                 acceptedAt: null,
@@ -637,6 +645,7 @@ final readonly class AnnouncementDto
                 buildingMaterials: $entity->getBuildingMaterials(),
                 buildingStyle: $entity->getBuildingStyle(),
                 homeDetails: $entity->getHomeDetails(),
+                houseDetails: $entity->getHouseDetails(),
                 homePlan: $entity->getHomePlan(),
                 equipment: $entity->getEquipment(),
                 category: CategoryDto::fromEntity($entity->getCategory()),
@@ -735,6 +744,7 @@ final readonly class AnnouncementDto
                 buildingMaterials: null,
                 buildingStyle: null,
                 homeDetails: null,
+                houseDetails: null,
                 homePlan: null,
                 equipment: null,
                 moderator: null,
@@ -793,6 +803,7 @@ final readonly class AnnouncementDto
                 buildingMaterials: null,
                 buildingStyle: null,
                 homeDetails: null,
+                houseDetails: null,
                 homePlan: null,
                 equipment: null,
                 createdAt: null,
@@ -862,6 +873,7 @@ final readonly class AnnouncementDto
                 buildingMaterials: null,
                 buildingStyle: null,
                 homeDetails: null,
+                houseDetails: null,
                 homePlan: null,
                 equipment: null,
                 acceptedAt: null,

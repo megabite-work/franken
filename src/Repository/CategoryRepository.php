@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Dto\Category\CategoryQueryDto;
 use App\Entity\Category;
 use App\Entity\UserCar;
+use App\Enum\AnnouncementType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -27,6 +28,18 @@ class CategoryRepository extends ServiceEntityRepository
         return $this
             ->filter($qb, $dto)
             ->getQuery()
+            ->getResult();
+    }
+
+    public function GetAllCategoriesForParameters(AnnouncementType $type): array
+    {
+        $dql = 'SELECT c
+            FROM App\Entity\Category c
+            WHERE c.parent IS NULL AND c.type = :type';
+
+        return $this->getEntityManager()
+            ->createQuery($dql)
+            ->setParameter('type', $type)
             ->getResult();
     }
 

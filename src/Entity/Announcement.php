@@ -43,7 +43,6 @@ abstract class Announcement
         self::STATUS_NOT_ACTIVE,
         self::STATUS_EXPIRED,
     ];
-    public const DEFAULT_EXPIRED_DAYS = 10;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]

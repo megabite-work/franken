@@ -6,7 +6,9 @@ namespace App\Action\Identification;
 
 use App\Dto\Identification\IdentificationDto;
 use App\Dto\Identification\IdentificationRequestDto;
+use App\Entity\Bonus;
 use App\Entity\User;
+use App\Enum\UserDefaultCount;
 use App\Exception\ErrorException;
 use App\Repository\IdentificationRepository;
 use App\Service\MyID\ApiClient;
@@ -18,8 +20,7 @@ class UserIdentificationAction
         private EntityManagerInterface $em,
         private IdentificationRepository $repo,
         private readonly ApiClient $apiClient,
-    ) {
-    }
+    ) {}
 
     public function __invoke(IdentificationRequestDto $dto, string $ip, User $user): IdentificationDto
     {
@@ -32,7 +33,13 @@ class UserIdentificationAction
         // $data = $this->getUserData($dto->code);
         // $identification->setAuthorizationCode($dto->code)
         //     ->setUserData($data);
-        $user->setIdentification($identification);
+        $exBonus = $user->getBonus();
+        $bonus = $this->em->getRepository(Bonus::class)->findOneBy(['key' => UserDefaultCount::POST]);
+        $user->setIdentification($identification)
+            ->setBonus([
+                UserDefaultCount::VIEW->value => $exBonus[UserDefaultCount::VIEW->value],
+                UserDefaultCount::POST->value => $exBonus[UserDefaultCount::POST->value] ?? intval($bonus->getValue()),
+            ]);
         $this->em->flush();
 
         return IdentificationDto::fromEntity($identification);

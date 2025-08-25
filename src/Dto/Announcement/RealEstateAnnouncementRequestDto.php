@@ -386,6 +386,22 @@ final readonly class RealEstateAnnouncementRequestDto
         #[OA\Property(
             type: 'array',
             items: new OA\Items(type: 'string'),
+            description: 'House details',
+            example: ['Lift mavjud', 'Garaj mavjud']
+        )]
+        public ?array $houseDetails,
+        #[Groups(['create', 'update'])]
+        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
+        #[Assert\All(
+            constraints: [
+                new Assert\NotNull(groups: ['create', 'update']),
+                new Assert\Length(min: 3, max: 255, groups: ['create', 'update']),
+            ],
+            groups: ['create', 'update']
+        )]
+        #[OA\Property(
+            type: 'array',
+            items: new OA\Items(type: 'string'),
             description: 'Home plan',
             example: ['2 ta mehmonxona', '1 ta oshxona', '1 ta balkon', '1 ta torets']
         )]

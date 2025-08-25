@@ -8,11 +8,13 @@ use App\Dto\Announcement\UpdateAnnouncementStatusDto;
 use App\Entity\AbstractUser;
 use App\Entity\Announcement;
 use App\Entity\AnnouncementHistory;
+use App\Entity\Bonus;
 use App\Entity\ModerationHistory;
 use App\Entity\Staff;
 use App\Entity\Tariff;
 use App\Entity\UserTransaction;
 use App\Enum\ModeratorScope;
+use App\Enum\UserDefaultCount;
 use App\Exception\ErrorException;
 use App\Repository\AnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -132,7 +134,7 @@ final class UpdateAnnouncementStatusAction
                                 'endedAt' => null,
                                 'price' => 0,
                             ]);
-                        $defaultExpiredDays = Announcement::DEFAULT_EXPIRED_DAYS;
+                        $defaultExpiredDays = $this->em->getRepository(Bonus::class)->findOneBy(['key' => UserDefaultCount::DURATION])->getValue();
                         $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
                         $announcement->setExpiredAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
                     }
