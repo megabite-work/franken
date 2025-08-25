@@ -23,7 +23,13 @@ final class RealEstateController extends AbstractController
         GetAllCategoriesForParametersAction $getAllCategoriesForParametersAction
     ): Response {
         $list = $action($dto);
-
+        $d = [
+            'categories' => $getAllCategoriesForParametersAction(AnnouncementType::ESTATE),
+            'deal_types' => DealType::forDashboard(),
+            'input_types' => InputType::forDashboard(),
+            'attributes' => $list->data,
+            'pagination' => $list->pagination
+        ];
         return $this->render('admin/real-estate/list.html.twig', [
             'categories' => $getAllCategoriesForParametersAction(AnnouncementType::ESTATE),
             'deal_types' => DealType::forDashboard(),

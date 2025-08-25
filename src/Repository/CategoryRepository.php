@@ -35,7 +35,7 @@ class CategoryRepository extends ServiceEntityRepository
     {
         $dql = 'SELECT c
             FROM App\Entity\Category c
-            WHERE c.parent IS NULL AND c.type = :type';
+            WHERE c.parent IS NOT NULL AND c.type = :type';
 
         return $this->getEntityManager()
             ->createQuery($dql)
