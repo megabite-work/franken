@@ -22,9 +22,6 @@
 			<div class="flex flex-col gap-2">
 				<h3 class="heading-3">Ma’lumotlar parametrlari</h3>
 			</div>
-			<div class="flex items-center gap-2">
-				<div {{ react_component('apps/admin/features/real-estate/components/CreateButton', {'url': {'create': 'web/admin/attributes', 'redirect': path('real_estate_list', { category_id: category_id } )} , 'view_type' : view_type, 'category_id' : category_id, 'deal_type' : deal_type}) }} class="min-h-10"></div>
-			</div>
 		</div>
 		<div class="mt-4">
 			<table class="w-full">
@@ -72,8 +69,8 @@
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-6 min-w-[152px] min-h-8">
-									<div {{ react_component('apps/admin/features/real-estate/components/Switch', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, 'category_id' : category_id, 'view_type' : view_type, 'deal_type' : deal_type, 'disabled': is_active_action_disabled }) }} class="h-6 w-10"></div>
-									<div {{ react_component('apps/admin/features/real-estate/components/EditButton', {'url': {'edit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, 'category_id' : category_id, 'disabled': is_edit_action_disabled }) }}></div>
+									<div {{ react_component('apps/admin/features/real-estate/components/Switch', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, 'disabled': is_active_action_disabled }) }} class="h-6 w-10"></div>
+									<div {{ react_component('apps/admin/features/real-estate/components/EditButton', {'url': {'edit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, input_types: input_types, 'disabled': is_edit_action_disabled }) }}></div>
 									<div {{ react_component('apps/admin/components/DeleteButton', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )}, 'disabled': is_delete_action_disabled }) }}></div>
 								</div>
 							</td>

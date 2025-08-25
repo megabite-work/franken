@@ -7,85 +7,55 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { PlusIcon } from "@/components/Icons";
 import Button from "@/components/ui/button";
 import Chip from "@/apps/admin/components/Chip";
-import {
-  AttributeCreateType,
-  AttributeInputType,
-  AttributeType,
-  AttributeViewType,
-} from "../types/real-estate.types";
+import { AttributeUpdatePayload, Attribute } from "../types/real-estate.types";
 import apiClient from "@/utils/api";
 import { Loader2Icon } from "lucide-react";
 import { getDefaultValues, validationSchema } from "../utils/form";
 import { redirectWithParams } from "@/apps/admin/utils/url";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Option } from "@/types";
 
 type Props = {
   url: {
-    create?: string;
     edit?: string;
     redirect: string;
   };
-  view_type?: AttributeViewType;
-  category_id?: string;
-  deal_type?: string;
   close: () => void;
-  attribute?: AttributeType;
+  attribute?: Attribute;
+  input_types: Option[];
 };
 
-export type FormValues = AttributeCreateType & {
+export type FormValues = AttributeUpdatePayload & {
   parameter?: string;
 };
 
-const Form = ({
-  url,
-  view_type,
-  category_id,
-  deal_type,
-  close,
-  attribute,
-}: Props) => {
-  console.log({ attribute });
-  const isEdit = Boolean(attribute);
+const Form = ({ url, close, attribute, input_types }: Props) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const { control, handleSubmit, setValue, setFocus, getValues, watch } =
     useForm<FormValues>({
       defaultValues: getDefaultValues({
-        view_type,
-        category_id,
-        deal_type: deal_type ?? "sale",
         attribute,
       }),
       resolver: zodResolver(validationSchema),
     });
-
-  const values = watch();
 
   const onSubmit = (data: FormValues) => {
     setIsLoading(true);
 
     const { parameter, ...body } = data;
 
-    const newBody = {
+    const newBody: AttributeUpdatePayload = {
       ...body,
-      deal_type: body.deal_type,
-      category_id: Number(body.category_id),
-      title: {
-        uz: body.title.uz,
-        ru: body.title.uz,
-        uzc: body.title.uz,
-      },
-      attribute_values: body.attribute_values.map((item) => ({
-        uz: item.uz,
-        ru: item.uz,
-        uzc: item.uz,
-      })),
-      is_active: data.is_active,
+      values: body.values,
+      type: body.type,
+      has_other_field: body.has_other_field,
     };
 
     apiClient({
-      url: isEdit ? url.edit : url.create,
-      method: isEdit ? "PATCH" : "POST",
-      data: isEdit ? newBody : [newBody],
+      url: url.edit,
+      method: "PATCH",
+      data: newBody,
     })
       .then(() => {
         redirectWithParams({
@@ -102,27 +72,20 @@ const Form = ({
   const onAdd = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
 
-    const currentValues = getValues("attribute_values") || [];
+    const currentValues = getValues("values") || [];
     const newValue = getValues("parameter");
 
     if (newValue && newValue.trim()) {
-      setValue("attribute_values", [
-        ...currentValues,
-        {
-          uz: newValue.trim(),
-          ru: "",
-          uzc: "",
-        },
-      ]);
+      setValue("values", [...currentValues, newValue.trim()]);
       setValue("parameter", "");
       setFocus("parameter");
     }
   };
 
   const onClose = (index: number) => {
-    const current = getValues("attribute_values") || [];
+    const current = getValues("values") || [];
     current.splice(index, 1);
-    setValue("attribute_values", current);
+    setValue("values", current);
   };
 
   return (
@@ -130,41 +93,7 @@ const Form = ({
       onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col gap-6 mt-2"
     >
-      {(values.view_type === AttributeViewType.MAIN ||
-        values.view_type === AttributeViewType.ADDITIONAL) && (
-        <Controller
-          name="view_type"
-          control={control}
-          render={({ field }) => (
-            <RadioGroup
-              value={field.value}
-              onValueChange={field.onChange}
-              className="flex gap-6"
-              disabled={isEdit}
-            >
-              <div className="flex items-center gap-2">
-                <RadioGroupItem
-                  id={AttributeViewType.MAIN}
-                  value={AttributeViewType.MAIN}
-                />
-                <Label htmlFor={AttributeViewType.MAIN}>Asosiy</Label>
-              </div>
-              <div className="flex items-center gap-2">
-                <RadioGroupItem
-                  id={AttributeViewType.ADDITIONAL}
-                  value={AttributeViewType.ADDITIONAL}
-                />
-                <Label htmlFor={AttributeViewType.ADDITIONAL}>Qo'shimcha</Label>
-              </div>
-            </RadioGroup>
-          )}
-        />
-      )}
-      <Controller
-        name="title.uz"
-        control={control}
-        render={({ field }) => <Input placeholder="Nomi" {...field} />}
-      />
+      <Input placeholder="Nomi" value={attribute?.nameUz} disabled />
       <div className="flex gap-4">
         <div className="flex-1">
           <Controller
@@ -184,37 +113,47 @@ const Form = ({
           <PlusIcon className="size-6 text-white" />
         </Button>
       </div>
-      {watch("attribute_values").length > 0 && (
+      {watch("values").length > 0 && (
         <ul className="flex flex-wrap gap-2">
-          {watch("attribute_values").map((item, index) => (
+          {watch("values").map((item, index) => (
             <li key={index}>
-              <Chip label={item.uz} onClose={() => onClose(index)} />
+              <Chip label={item} onClose={() => onClose(index)} />
             </li>
           ))}
         </ul>
       )}
-      {(values.view_type === AttributeViewType.MAIN ||
-        values.view_type === AttributeViewType.ADDITIONAL) && (
-        <Controller
-          name="type"
-          control={control}
-          render={({ field }) => (
-            <RadioGroup
-              value={field.value}
-              onValueChange={field.onChange}
-              className="flex flex-col gap-6"
-              disabled={isEdit}
-            >
-              {ATTRIBUTE_INPUT_TYPES.map((item) => (
-                <div key={item.value} className="flex items-center gap-2">
-                  <RadioGroupItem id={item.value} value={item.value} />
-                  <Label htmlFor={item.value}>{item.label}</Label>
-                </div>
-              ))}
-            </RadioGroup>
-          )}
-        />
-      )}
+      <Controller
+        name="type"
+        control={control}
+        render={({ field }) => (
+          <RadioGroup
+            value={field.value}
+            onValueChange={field.onChange}
+            className="flex flex-col gap-6"
+          >
+            {input_types.map((item) => (
+              <div key={item.value} className="flex items-center gap-2">
+                <RadioGroupItem id={item.value} value={item.value} />
+                <Label htmlFor={item.value}>{item.label}</Label>
+              </div>
+            ))}
+          </RadioGroup>
+        )}
+      />
+      <Controller
+        name="has_other_field"
+        control={control}
+        render={({ field }) => (
+          <div className="flex items-center gap-3">
+            <Checkbox
+              id="has_other_field"
+              checked={field.value}
+              onCheckedChange={field.onChange}
+            />
+            <Label htmlFor="has_other_field">"Boshqa" parametri</Label>
+          </div>
+        )}
+      />
       <div className="flex justify-end gap-3 mt-6">
         <Button
           type="button"
@@ -234,25 +173,3 @@ const Form = ({
 };
 
 export default Form;
-
-const ATTRIBUTE_INPUT_TYPES: Array<{
-  value: AttributeInputType;
-  label: string;
-}> = [
-  {
-    value: AttributeInputType.CHECKBOX,
-    label: "Bir vaqtda bir nechta tanlov",
-  },
-  {
-    value: AttributeInputType.RADIO,
-    label: "Bitta tanlov",
-  },
-  {
-    value: AttributeInputType.TEXT,
-    label: "Boshqa",
-  },
-  {
-    value: AttributeInputType.NUMBER,
-    label: "Raqamli tanlov",
-  },
-];

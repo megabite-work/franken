@@ -1,5 +1,3 @@
-import { PROPERTY_TYPES } from "@/apps/admin/constants/options";
-
 export enum AttributeViewType {
   MAIN = "main",
   ADDITIONAL = "additional",
@@ -14,36 +12,21 @@ export enum AttributeInputType {
   CHECKBOX = "checkbox",
 }
 
-export type AttributeCreateType = {
-  category_id?: number | string;
-  deal_type?: (typeof PROPERTY_TYPES)[number]["value"];
-  title: {
-    uz: string;
-    ru?: string;
-    uzc?: string;
-  };
+export type AttributeUpdatePayload = {
   type: AttributeInputType;
-  position?: number;
-  is_active?: boolean;
-  view_type: AttributeViewType;
-  attribute_values: {
-    uz: string;
-    ru?: string;
-    uzc?: string;
-  }[];
-  has_other?: boolean;
+  values: string[];
+  has_other_field: boolean;
+  is_active: boolean;
 };
 
-export type AttributeUpdateType = Omit<AttributeCreateType, "attribute_values">;
-
-export type AttributeType = {
+export type Attribute = {
   id: number;
   nameUz: string;
-  values: string;
-  hasOther: boolean;
-  isMultipleSelect: boolean;
+  values: string[];
+  viewType: AttributeViewType;
+  viewTypeName: string;
   position: number;
   type: AttributeInputType;
+  hasOtherField: boolean;
   isActive: boolean;
-  viewType: AttributeViewType;
 };
