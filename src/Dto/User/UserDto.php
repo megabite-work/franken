@@ -6,7 +6,6 @@ namespace App\Dto\User;
 
 use App\Dto\Identification\IdentificationDto;
 use App\Entity\User;
-use App\Enum\UserDefaultCount;
 use App\Enum\UserLanguage;
 use App\Enum\UserRole;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -31,7 +30,7 @@ final readonly class UserDto
         public ?UserLanguage $lang,
         #[OA\Property(type: 'string', enum: UserRole::class)]
         public ?UserRole $role,
-        #[OA\Property(type: 'object', example: ['view' => UserDefaultCount::VIEW->value, 'post' => UserDefaultCount::POST->value])]
+        #[OA\Property(type: 'object', example: ['view' => 3, 'post' => 1])]
         public ?array $bonus,
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isIdentified,

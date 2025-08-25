@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20250824165901 extends AbstractMigration
+final class Version20250825032731 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -46,6 +46,8 @@ final class Version20250824165901 extends AbstractMigration
         $this->addSql('CREATE INDEX IDX_8B423A60B6E62EFA ON attribute_category_deal_type (attribute_id)');
         $this->addSql('CREATE UNIQUE INDEX unique_attribute_category_deal_type ON attribute_category_deal_type (category_id, deal_type, attribute_id)');
         $this->addSql('CREATE TABLE banner (id SERIAL NOT NULL, title VARCHAR(255) NOT NULL, "sort" INT NOT NULL, image VARCHAR(255) DEFAULT NULL, link VARCHAR(255) DEFAULT NULL, is_active BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE bonus (id SERIAL NOT NULL, title VARCHAR(255) NOT NULL, key VARCHAR(255) NOT NULL, value VARCHAR(255) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE UNIQUE INDEX UNIQ_9F987F7A8A90ABA9 ON bonus (key)');
         $this->addSql('CREATE TABLE category (id SERIAL NOT NULL, parent_id INT DEFAULT NULL, title JSONB NOT NULL, type VARCHAR(255) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, deleted_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_64C19C1727ACA70 ON category (parent_id)');
         $this->addSql('CREATE TABLE category_deal_type (id SERIAL NOT NULL, category_id INT NOT NULL, deal_type VARCHAR(255) NOT NULL, is_active BOOLEAN NOT NULL, PRIMARY KEY(id))');
@@ -213,6 +215,7 @@ final class Version20250824165901 extends AbstractMigration
         $this->addSql('DROP TABLE attribute');
         $this->addSql('DROP TABLE attribute_category_deal_type');
         $this->addSql('DROP TABLE banner');
+        $this->addSql('DROP TABLE bonus');
         $this->addSql('DROP TABLE category');
         $this->addSql('DROP TABLE category_deal_type');
         $this->addSql('DROP TABLE click_transaction');

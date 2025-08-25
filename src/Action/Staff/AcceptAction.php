@@ -7,12 +7,14 @@ namespace App\Action\Staff;
 use App\Dto\Staff\AcceptRequestDto;
 use App\Entity\Announcement;
 use App\Entity\AnnouncementHistory;
+use App\Entity\Bonus;
 use App\Entity\ModerationHistory;
 use App\Entity\ServiceRequestItem;
 use App\Entity\Staff;
 use App\Entity\Tariff;
 use App\Entity\UserTransaction;
 use App\Enum\ModeratorType;
+use App\Enum\UserDefaultCount;
 use App\Repository\AnnouncementRepository;
 use App\Repository\ServiceRequestItemRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -55,14 +57,14 @@ final class AcceptAction
                 'announcement' => $announcement,
                 'endedAt' => null,
             ]);
-            
-            if (Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
+
+        if (Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
             $mhRepo = $this->em->getRepository(ModerationHistory::class);
             $mh = $mhRepo->findLastPendingByModeratorAndAnnouncement($announcement, $moderator);
             $announcement->setAcceptedAt(new \DateTimeImmutable())
                 ->setStatus(Announcement::STATUS_ACCEPTED);
             $mh->setFinishedAt(new \DateTimeImmutable())->setStatus(ModerationHistory::STATUS_ACCEPTED);
-            
+
             if ($announcement->getPayedAt()) {
                 foreach ($userTransactions as $userTransaction) {
                     $expiredDay = $userTransaction->getTariff()->getLimit();
@@ -88,7 +90,7 @@ final class AcceptAction
                             'endedAt' => null,
                             'price' => 0,
                         ]);
-                    $defaultExpiredDays = Announcement::DEFAULT_EXPIRED_DAYS;
+                    $defaultExpiredDays = $this->em->getRepository(Bonus::class)->findOneBy(['key' => UserDefaultCount::DURATION->value])->getValue();
                     $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
                     $announcement->setExpiredAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
                 }

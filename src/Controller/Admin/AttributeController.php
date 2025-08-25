@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Action\AttributeCategoryDealType\DeleteAttributeCategoryDealTypeAction;
+use App\Action\AttributeCategoryDealType\GetAllAttributeCategoryDealTypesForAdminAction;
+use App\Action\AttributeCategoryDealType\GetAttributeCategoryDealTypeByIdForAdminAction;
 use App\Action\AttributeCategoryDealType\UpsertAttributeCategoryDealTypeValueAction;
-use App\Action\Attribute\DeleteAttributeAction;
-use App\Action\Attribute\GetAllAttributeCategoryDealTypesForAdminAction;
-use App\Action\Attribute\GetAttributeCategoryDealTypeByIdForAdminAction;
 use App\Controller\AbstractController;
 use App\Dto\AttributeCategoryDealType\AttributeCategoryDealTypeForAdminDashboardDto;
 use App\Dto\AttributeCategoryDealType\AttributeCategoryDealTypeQueryDto;
@@ -147,7 +147,7 @@ class AttributeController extends AbstractController
             ),
         ]
     )]
-    public function delete(int $id, DeleteAttributeAction $action): JsonResponse
+    public function delete(int $id, DeleteAttributeCategoryDealTypeAction $action): JsonResponse
     {
         $this->existsValidate($id, AttributeCategoryDealType::class);
         $action($id);
