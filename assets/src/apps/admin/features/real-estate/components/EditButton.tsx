@@ -9,19 +9,20 @@ import {
 import Form from "./Form";
 import { PencilIcon } from "@/components/Icons";
 import Button from "@/components/ui/button";
-import { AttributeType } from "../types/real-estate.types";
+import { Attribute } from "../types/real-estate.types";
+import { Option } from "@/types";
 
 type Props = {
   url: {
     edit: string;
     redirect: string;
   };
-  category_id?: string;
-  attribute: AttributeType;
+  attribute: Attribute;
+  input_types: Option[];
   disabled?: boolean;
 };
 
-const EditButton = ({ url, attribute, category_id, disabled }: Props) => {
+const EditButton = ({ url, attribute, input_types, disabled }: Props) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -43,8 +44,8 @@ const EditButton = ({ url, attribute, category_id, disabled }: Props) => {
         <Form
           url={url}
           close={() => setOpen(false)}
-          category_id={category_id}
           attribute={attribute}
+          input_types={input_types}
         />
       </DialogContent>
     </Dialog>

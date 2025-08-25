@@ -1,30 +1,23 @@
 import React, { useState } from "react";
 import { SelectField } from "@/components/ui/select";
 import { getParamsFromUrl, redirectWithParams } from "@/apps/admin/utils/url";
-import { DealType } from "@/apps/admin/types/deal-type";
 import { Category } from "@/apps/admin/types/category";
-import { SERVICE_TYPES } from "@/apps/admin/constants/options";
 
 type Props = {
   categories: Category[];
-  deal_types: DealType[];
+  deal_types: Array<{ value: string; label: string }>;
 };
 
 const FilterButton = ({ deal_types, categories }: Props) => {
   const params = getParamsFromUrl(["category_id", "deal_type"]);
 
   const [values, setValues] = useState<{
-    category_id: string;
-    deal_type: string;
+    category_id?: string;
+    deal_type?: string;
   }>({
-    category_id: "1",
-    deal_type: "all",
-    ...params,
+    category_id: params.category_id?.toString() ?? undefined,
+    deal_type: params.deal_type?.toString() ?? undefined,
   });
-
-  const filteredDealTypes = deal_types.filter(
-    (item) => item.category.type === "estate"
-  );
 
   const onSelectCategory = (value: string) => {
     setValues({ ...values, category_id: value });
@@ -33,7 +26,6 @@ const FilterButton = ({ deal_types, categories }: Props) => {
       params: {
         ...values,
         category_id: value,
-        deal_type: values.deal_type === "all" ? "" : values.deal_type,
       },
     });
   };
@@ -44,44 +36,32 @@ const FilterButton = ({ deal_types, categories }: Props) => {
     redirectWithParams({
       params: {
         ...values,
-        deal_type: value === "all" ? "" : value,
+        deal_type: value,
       },
     });
   };
-
-  const filteredCategories = categories
-    .filter((category) => category.type === "estate")
-    .map((category) => ({
-      label: category.title.uz,
-      value: category.id.toString(),
-    }));
-
-  const dealTypes = filteredDealTypes.map((type) => ({
-    label:
-      SERVICE_TYPES.find((item) => item.value === type.deal_type)?.label ?? "",
-    value: type.deal_type,
-  }));
 
   return (
     <div className="flex gap-4">
       <div className="w-[320px]">
         <SelectField
           placeholder="Mulk kategoriyasi"
-          options={filteredCategories}
+          options={categories.map((category) => ({
+            label: category.title.uz,
+            value: category.id.toString(),
+          }))}
           value={values.category_id}
           onValueChange={onSelectCategory}
         />
       </div>
-      {filteredDealTypes.length > 0 && (
-        <div className="w-[240px]">
-          <SelectField
-            placeholder="E’lon turi"
-            options={[{ label: "Barchasi", value: "all" }, ...dealTypes]}
-            value={values.deal_type}
-            onValueChange={onSelectDealType}
-          />
-        </div>
-      )}
+      <div className="w-[240px]">
+        <SelectField
+          placeholder="E’lon turi"
+          options={deal_types}
+          value={values.deal_type}
+          onValueChange={onSelectDealType}
+        />
+      </div>
     </div>
   );
 };
