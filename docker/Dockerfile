@@ -45,7 +45,7 @@ COPY ./docker/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY ./docker/nginx/default.conf /etc/nginx/conf.d/
 COPY ./docker/supervisor/supervisord.conf /etc/supervisord.conf
 COPY ./docker/cron/root /etc/crontabs/root
-COPY ./composer.* ./package*.json ./
+COPY ./composer.* ./package* ./
 
 RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader && \
   npm ci
