@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Bonuslar'}] } %}
+{% endblock %}
+
+{% block body %}
+	<div>
+		<div class="mt-2 mb-6 flex items-center justify-between">
+			<h2 class="heading-2">
+				Bonuslar
+			</h2>
+		</div>
+		<div {{ react_component('apps/admin/features/bonus/components/Form') }} class="max-w-[450px]"></div>
+	</div>
+{% endblock %}

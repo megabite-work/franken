@@ -13,7 +13,7 @@ class BonusController extends AbstractController
     #[Route('', name: 'list', methods: ['GET'])]
     public function list(GetAllBonusesAction $action): Response
     {
-        return $this->render('admin/dashboard/index.html.twig', [
+        return $this->render('admin/bonus/index.html.twig', [
             'bonuses' => $action()
         ]);
     }
