@@ -177,7 +177,7 @@ class AttributeCategoryDealType
             self::VIEW_TYPE_ADDITIONAL => "Qo'shimcha",
             self::VIEW_TYPE_LOCATION => 'Joylashuv',
             self::VIEW_TYPE_PRICE => "Qo'shimcha shartlar",
-            self::VIEW_TYPE_MAIN => 'Asosiy',
+            self::VIEW_TYPE_MAIN => 'Umumiy',
             default => null
         };
     }

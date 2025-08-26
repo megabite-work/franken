@@ -64,7 +64,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
     {
         return [
             [
-                'title' => ['uz' => 'Honadon qavati', 'ru' => 'Номер этажа', 'uzc' => 'Хонадон қавати'],
+                'title' => ['uz' => 'Xonadon qavati', 'ru' => 'Номер этажа', 'uzc' => 'Хонадон қавати'],
                 'key' => 'floor',
                 'type' => InputType::NUMBER,
                 'category_id' => 2,
@@ -108,7 +108,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'hasOtherField' => true,
             ],
             [
-                'title' => ['uz' => 'Honadon tafsilotlari', 'ru' => 'Основные характеристики', 'uzc' => 'Хонадон тафсилотлари'],
+                'title' => ['uz' => 'Xonadon tafsilotlari', 'ru' => 'Основные характеристики', 'uzc' => 'Хонадон тафсилотлари'],
                 'key' => 'home_details',
                 'type' => InputType::CHECKBOX,
                 'category_id' => 2,
@@ -404,7 +404,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'category_id' => 5,
                 'dealType' => DealType::SALE,
                 'values' => ["Uglovoy", "1-liniya"],
-                'viewType' => AttributeCategoryDealType::VIEW_TYPE_MAIN,
+                'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 1,
                 'hasOtherField' => true,
             ],
