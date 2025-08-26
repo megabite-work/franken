@@ -23,6 +23,7 @@ final class UpsertAttributeCategoryDealTypeValueAction
         $acd->setType(InputType::from($dto->type))
             ->setValues($dto->values)
             ->setHasOtherField($dto->hasOtherField);
+        $this->em->flush();
 
         return AttributeCategoryDealTypeDto::fromEntity($acd);
     }
