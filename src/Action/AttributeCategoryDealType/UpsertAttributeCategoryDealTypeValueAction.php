@@ -22,7 +22,8 @@ final class UpsertAttributeCategoryDealTypeValueAction
         $acd = $this->repo->findByIdWithAttribute($id);
         $acd->setType(InputType::from($dto->type))
             ->setValues($dto->values)
-            ->setHasOtherField($dto->hasOtherField);
+            ->setHasOtherField($dto->hasOtherField)
+            ->setIsActive($dto->isActive);
         $this->em->flush();
 
         return AttributeCategoryDealTypeDto::fromEntity($acd);
