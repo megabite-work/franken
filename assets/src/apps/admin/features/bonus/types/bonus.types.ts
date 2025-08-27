@@ -5,9 +5,11 @@ export type Bonus = {
   value: string;
 };
 
-export type BonusUpdatePayload = Array<{
+export type BonusesUpdatePayload = Array<{
   id: number;
   value: string;
 }>;
 
-export type FormValues = BonusUpdatePayload;
+export type FormValues = {
+  items: Bonus[];
+};
