@@ -1,6 +1,3 @@
-/var/
-/vendor/
-/node_modules/
 /tests/
 /phpunit.xml
 /phpstan.neon
@@ -26,8 +23,6 @@ Makefile
 
 /composer.phar
 
-/public/bundles/
-/public/admin/build/
 npm-debug.log
 yarn-error.log
 
