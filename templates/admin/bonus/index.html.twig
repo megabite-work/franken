@@ -11,6 +11,12 @@
 				Bonuslar
 			</h2>
 		</div>
-		<div {{ react_component('apps/admin/features/bonus/components/Form') }} class="max-w-[450px]"></div>
+		<div {{ react_component('apps/admin/features/bonus/components/Form', {
+			'url': {
+				'redirect': path('bonus_list'),
+				'submit': '/web/admin/bonuses/values'
+			},
+			'bonuses': bonuses.data
+		}) }} class="max-w-[450px]"></div>
 	</div>
 {% endblock %}
