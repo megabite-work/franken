@@ -17,12 +17,28 @@ final readonly class UpsertAttributeCategoryDealTypeValueDto
         #[Assert\Choice(callback: [InputType::class, 'values'], groups: ['upsert'])]
         public string $type,
         #[Groups(['upsert'])]
-        #[Assert\NotBlank(groups: ['upsert'])]
+        #[Assert\NotBlank(allowNull: true, groups: ['upsert'])]
         #[Assert\All(
-            constraints: [new Assert\NotBlank(allowNull: true, groups: ['upsert']), new Assert\Length(max: 255, groups: ['upsert'])],
+            constraints: new Assert\Collection(
+                fields: [
+                    'title' => [new Assert\NotBlank(groups: ['upsert']), new Assert\Length(max: 255, groups: ['upsert'])],
+                    'is_active' => [new Assert\NotNull(groups: ['upsert']), new Assert\Type(type: 'bool', groups: ['upsert'])],
+                ],
+                groups: ['upsert']
+            ),
             groups: ['upsert']
         )]
-        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['qiymati', 'значение', 'attribute-value'])]
+        #[OA\Property(
+            type: 'array',
+            items: new OA\Items(
+                type: 'object',
+                properties: [
+                    'title' => new OA\Property(type: 'string', example: 'qiymati'),
+                    'is_active' => new OA\Property(type: 'boolean', example: true),
+                ]
+            ),
+            nullable: true
+        )]
         public array $values,
         #[Groups(['upsert'])]
         #[Assert\NotNull(groups: ['upsert'])]

@@ -187,6 +187,18 @@ class AttributeCategoryDealType
         return $this->values;
     }
 
+    public function getValuesForClient(): ?array
+    {
+        return $this->values
+            ? array_values(
+                array_map(
+                    fn(array $value) => $value['title'],
+                    array_filter($this->values ?? [], fn(array $value) => isset($value['is_active']) && $value['is_active'] === true)
+                )
+            )
+            : null;
+    }
+
     public function setValues(?array $values): self
     {
         $this->values = $values;

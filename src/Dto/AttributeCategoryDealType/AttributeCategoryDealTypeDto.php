@@ -47,7 +47,7 @@ final readonly class AttributeCategoryDealTypeDto
                 viewType: $entity->getViewType(),
                 isActive: $entity->isActive(),
                 hasOtherField: $entity->hasOtherField(),
-                values: $entity->getValues(),
+                values: $entity->getValuesForClient(),
             )
             : null;
     }
