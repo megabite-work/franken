@@ -33,8 +33,8 @@ final readonly class UpsertAttributeCategoryDealTypeValueDto
             items: new OA\Items(
                 type: 'object',
                 properties: [
-                    'title' => new OA\Property(type: 'string', example: 'qiymati'),
-                    'is_active' => new OA\Property(type: 'boolean', example: true),
+                    new OA\Property(property: 'title', type: 'string', example: 'qiymati'),
+                    new OA\Property(property: 'is_active', type: 'boolean', example: true),
                 ]
             ),
             nullable: true
