@@ -19,7 +19,7 @@ final readonly class TariffQueryDto
         #[Assert\All(
             constraints: [new Assert\Choice(choices: Tariff::TYPES)]
         )]
-        #[OA\Property(type: 'string', enum: Tariff::TYPES)]
+        #[OA\Property(type: 'array', items: new OA\Items(enum: Tariff::TYPES))]
         public ?array $types = null,
         #[Assert\Positive]
         public int $page = 1,
