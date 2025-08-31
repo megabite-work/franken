@@ -12,9 +12,14 @@ export enum AttributeInputType {
   CHECKBOX = "checkbox",
 }
 
+export type AttributeValue = {
+  title: string;
+  is_active: boolean;
+};
+
 export type AttributeUpdatePayload = {
   type: AttributeInputType;
-  values: string[];
+  values: Array<AttributeValue>;
   has_other_field: boolean;
   is_active: boolean;
 };
@@ -22,7 +27,7 @@ export type AttributeUpdatePayload = {
 export type Attribute = {
   id: number;
   nameUz: string;
-  values: string[];
+  values: Array<AttributeValue>;
   viewType: AttributeViewType;
   viewTypeName: string;
   position: number;
