@@ -614,7 +614,29 @@ export const PauseIcon = (props: IconProps) => {
       className={cn("text-foreground", props.className)}
     >
       <path
-        d="M5.33301 3.3335V12.6668M10.6663 3.3335V12.6668"
+        d="M5.33301 3.33325V12.6666M10.6663 3.33325V12.6666"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const PlayIcon = (props: IconProps) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      {...props}
+      className={cn("text-foreground", props.className)}
+    >
+      <path
+        d="M9.0417 5.21096C10.6632 6.12305 11.4739 6.57909 11.744 7.17834C11.9794 7.70082 11.9794 8.29918 11.744 8.82166C11.4739 9.42091 10.6632 9.87695 9.0417 10.789L8.10217 11.3175C6.53453 12.1993 5.75071 12.6402 5.10868 12.5676C4.54855 12.5043 4.04115 12.2076 3.71136 11.7504C3.33333 11.2264 3.33333 10.3271 3.33333 8.52849V7.47151C3.33333 5.67288 3.33333 4.77357 3.71136 4.24957C4.04115 3.79242 4.54855 3.49567 5.10868 3.43235C5.75071 3.35977 6.53453 3.80067 8.10217 4.68247L9.0417 5.21096Z"
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
@@ -1194,6 +1216,7 @@ export type Icons =
   | "trash"
   | "trash2"
   | "pause"
+  | "play"
   | "close"
   | "image"
   | "calendar"
@@ -1244,6 +1267,7 @@ const icons: Record<Icons, React.FC<IconProps>> = {
   trash: (props) => <TrashIcon {...props} />,
   trash2: (props) => <Trash2Icon {...props} />,
   pause: (props) => <PauseIcon {...props} />,
+  play: (props) => <PlayIcon {...props} />,
   close: (props) => <CloseIcon {...props} />,
   image: (props) => <ImageIcon {...props} />,
   calendar: (props) => <CalendarIcon {...props} />,

@@ -5,7 +5,14 @@ import { FormValues } from "../components/Form";
 export const validationSchema: ZodType<FormValues> = z.object({
   parameter: z.string().optional(),
   type: z.nativeEnum(AttributeInputType),
-  values: z.array(z.string()).min(1),
+  values: z
+    .array(
+      z.object({
+        title: z.string(),
+        is_active: z.boolean(),
+      })
+    )
+    .min(1),
   has_other_field: z.boolean(),
   is_active: z.boolean(),
 });
@@ -17,7 +24,10 @@ export const getDefaultValues = ({
 }): FormValues => {
   if (attribute) {
     return {
-      values: attribute?.values,
+      values: attribute?.values.map((item) => ({
+        title: item.title,
+        is_active: item.is_active,
+      })),
       type: attribute.type,
       has_other_field: attribute?.hasOtherField ?? false,
       is_active: attribute?.isActive ?? false,

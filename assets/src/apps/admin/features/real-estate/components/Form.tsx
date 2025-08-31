@@ -40,6 +40,17 @@ const Form = ({ url, close, attribute, input_types }: Props) => {
       resolver: zodResolver(validationSchema),
     });
 
+  const formValues = watch();
+
+  const onUpdateParameterStatus = (index: number, isActive: boolean) => {
+    const newValues = formValues.values.map((item, idx) => ({
+      ...item,
+      is_active: idx === index ? isActive : item.is_active,
+    }));
+
+    setValue("values", newValues);
+  };
+
   const onSubmit = (data: FormValues) => {
     setIsLoading(true);
 
@@ -76,7 +87,10 @@ const Form = ({ url, close, attribute, input_types }: Props) => {
     const newValue = getValues("parameter");
 
     if (newValue && newValue.trim()) {
-      setValue("values", [...currentValues, newValue.trim()]);
+      setValue("values", [
+        ...currentValues,
+        { title: newValue.trim(), is_active: true },
+      ]);
       setValue("parameter", "");
       setFocus("parameter");
     }
@@ -113,11 +127,20 @@ const Form = ({ url, close, attribute, input_types }: Props) => {
           <PlusIcon className="size-6 text-white" />
         </Button>
       </div>
-      {watch("values").length > 0 && (
+      {formValues.values.length > 0 && (
         <ul className="flex flex-wrap gap-2">
-          {watch("values").map((item, index) => (
+          {formValues.values.map((item, index) => (
             <li key={index}>
-              <Chip label={item} onClose={() => onClose(index)} />
+              <Chip
+                label={item.title}
+                onClose={() => onClose(index)}
+                icon={{
+                  name: item.is_active ? "pause" : "play",
+                  className: "size-4 text-inherit",
+                  onClick: () =>
+                    onUpdateParameterStatus(index, !item.is_active),
+                }}
+              />
             </li>
           ))}
         </ul>
