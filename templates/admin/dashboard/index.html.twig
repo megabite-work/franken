@@ -1,10 +1,551 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-	<h1 class="text-3xl font-bold text-yellow-500">
-		Dashboard
-	</h1>
-	<pre>
-  {{ app.user.role.value }}
- </pre>
+	<div class="overflow-x-hidden">
+		<h1 class="heading-1">
+			Muhim ko’rsatkichlar
+		</h1>
+		{# post announcement #}
+		<div {{ react_component('apps/admin/features/dashboard/components/PostFilter') }} class="mt-10 min-h-12"></div>
+		<div class="mt-6 grid grid-cols-2 gap-4">
+			<div class="h-[187px] p-6 rounded-md text-white relative" style="background: linear-gradient(88.71deg, #7F0E45 -4.98%, #CA244D 105.64%);">
+				<img src="{{ asset('admin/build/images/card-bg.png') }}" alt="card" class="absolute top-0 right-0 opacity-20 z-0">
+				<div class="relative z-10 flex flex-col justify-between h-full">
+					<div>
+						<div class="flex items-center justify-between">
+							<p class="label-sm-regular font-semibold">Joylashtirilgan e’lonlar</p>
+							<a href="#" class="label-sm-regular underline">Batafsil</a>
+						</div>
+						<div>
+							<p class="display-2 mt-3">2 965 ta</p>
+							<div class="flex items-center gap-1">
+								<h4 class="heading-4">1 800 ta</h4>
+								<p class="label-xs-regular">qayta joylashitirilgan</p>
+							</div>
+						</div>
+					</div>
+					<div class="flex items-center gap-1 mt-5">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-white/70" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-white/70">+14% kechaga nisbatan</p>
+					</div>
+				</div>
+			</div>
+			<div class="h-[187px] p-6 rounded-md text-white relative" style="background: linear-gradient(88.71deg, #7F0E45 -4.98%, #CA244D 105.64%);">
+				<img src="{{ asset('admin/build/images/card-bg-2.png') }}" alt="card" class="absolute top-0 right-0 opacity-95 z-0">
+				<div class="relative z-10 flex flex-col justify-between h-full">
+					<div>
+						<div class="flex items-center justify-between">
+							<p class="label-sm-regular font-semibold">Summa(so'm)</p>
+							<a href="#" class="label-sm-regular underline">Batafsil</a>
+						</div>
+						<div>
+							<p class="display-2 mt-3">53 898 000</p>
+						</div>
+					</div>
+					<div class="flex items-center gap-1 mt-5">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-white/70" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-white/70">+56% kechaga nisbatan</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="mt-4 grid grid-cols-4 gap-4">
+			<div class="px-6 py-4 rounded-md bg-accent">
+				<p class="label-sm-regular">Ko’chmas mulk sotuvi</p>
+				<h1 class="heading-1 mt-3">765 ta</h1>
+				<div class="flex items-center gap-1 mt-2">
+					<h4 class="heading-4 text-muted">300 ta</h4>
+					<p class="label-xs-regular text-muted">qayta joylashitirilgan</p>
+				</div>
+				<div class="flex items-center gap-1 mt-3 text-success">
+					<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+					<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+				</div>
+				<a href="#" class="mt-7 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent">
+				<p class="label-sm-regular">Ko’chmas mulk ijarasi</p>
+				<h1 class="heading-1 mt-3">1 031 ta</h1>
+				<div class="flex items-center gap-1 mt-2">
+					<h4 class="heading-4 text-muted">300 ta</h4>
+					<p class="label-xs-regular text-muted">qayta joylashitirilgan</p>
+				</div>
+				<div class="flex items-center gap-1 mt-3 text-success">
+					<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+					<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+				</div>
+				<a href="#" class="mt-7 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent">
+				<p class="label-sm-regular">Transport sotuvi</p>
+				<h1 class="heading-1 mt-3">765 ta</h1>
+				<div class="flex items-center gap-1 mt-2">
+					<h4 class="heading-4 text-muted">300 ta</h4>
+					<p class="label-xs-regular text-muted">qayta joylashitirilgan</p>
+				</div>
+				<div class="flex items-center gap-1 mt-3 text-success">
+					<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+					<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+				</div>
+				<a href="#" class="mt-7 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent">
+				<p class="label-sm-regular">Transport ijarasi</p>
+				<h1 class="heading-1 mt-3">765 ta</h1>
+				<div class="flex items-center gap-1 mt-2">
+					<h4 class="heading-4 text-muted">300 ta</h4>
+					<p class="label-xs-regular text-muted">qayta joylashitirilgan</p>
+				</div>
+				<div class="flex items-center gap-1 mt-3 text-success">
+					<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+					<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+				</div>
+				<a href="#" class="mt-7 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+		</div>
+		<div class="divider my-10"></div>
+		<div class="mt-4 grid grid-cols-2 gap-4">
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Jami e’lonlar</p>
+					<h2 class="heading-2 mt-3">225 065 ta</h2>
+				</div>
+				<a href="#" class="mt-7 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Aktiv e’lonlar</p>
+					<h2 class="heading-2 mt-3">225 065 ta</h2>
+				</div>
+				<a href="#" class="mt-7 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Moderatsiyada</p>
+					<div class="flex items-center justify-between gap-1 mt-3">
+						<h2 class="heading-2">225 065 ta</h2>
+						<p class="label-xs-regular text-muted">O’rtacha moderatsiya vaqti 12 daqiqada</p>
+					</div>
+					<div class="flex flex-col gap-2 mt-4">
+						<p class="label-xs-regular">Birlamchi <b>54 ta</b></p>
+						<p class="label-xs-regular">Joriy <b>423 ta</b></p>
+						<p class="label-xs-regular">Qayta <b>54 ta</b></p>
+						<p class="label-xs-regular">Birlamchi rad qilingan <b>54 ta</b></p>
+						<p class="label-xs-regular">Qayta rad qilingan <b>54 ta</b></p>
+					</div>
+				</div>
+				<a href="#" class="mt-7 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Noaktiv e’lonlar</p>
+					<div class="flex items-center justify-between gap-1 mt-3">
+						<h2 class="heading-2">4 031 ta</h2>
+					</div>
+					<div class="flex flex-col gap-2 mt-4">
+						<p class="label-xs-regular"><b>54 ta</b> muddati tugagan</p>
+						<p class="label-xs-regular"><b>423 ta</b> to’xtatilgan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-7 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">O’chirilgan e’lonlar</p>
+					<div class="flex items-center justify-between gap-1 mt-3">
+						<h2 class="heading-2">4 822 ta</h2>
+					</div>
+					<p class="label-xs-regular text-muted mt-2">E’lonning o’rtacha turish vaqti 2 kun 3 soat</p>
+				</div>
+				<a href="#" class="mt-7 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Tumanlar bo’yicha eng ko’p e’lon</p>
+					<div class="flex items-center justify-between gap-1 mt-3">
+						<h2 class="heading-2">Chilonzor tumani</h2>
+					</div>
+					<p class="label-xs-regular text-muted mt-2">Eng kami e’lon: Bektemir tumani</p>
+				</div>
+				<a href="#" class="mt-7 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+		</div>
+	
+		{# sell announcement #}
+		<div {{ react_component('apps/admin/features/dashboard/components/SellFilter') }} class="mt-30 min-h-12"></div>
+		<div class="mt-6 grid grid-cols-3 gap-4">
+			<div class="h-[187px] p-6 rounded-md text-white relative" style="background: linear-gradient(88.71deg, #0050C7 -4.98%, #0A69FA 105.64%);">
+				<img src="{{ asset('admin/build/images/card-bg-2.png') }}" alt="card" class="absolute top-0 right-[-50%] opacity-95 z-0">
+				<div class="relative z-10 flex flex-col justify-between h-full">
+					<div>
+						<div class="flex items-center justify-between">
+							<p class="label-sm-regular font-semibold">Jami</p>
+							<a href="#" class="label-sm-regular underline">Batafsil</a>
+						</div>
+						<div>
+							<h2 class="heading-2 mt-3">102 000 000</h2>
+							<div class="flex items-center gap-1">
+								<p class="paragraph-md">532 ta paket / 12 000 ta e’lon</p>
+							</div>
+						</div>
+					</div>
+					<div class="flex items-center gap-1 mt-5">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-white/70 rotate-180" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-white/70">-2% kechaga nisbatan</p>
+					</div>
+				</div>
+			</div>
+			<div class="h-[187px] p-6 rounded-md text-white relative" style="background: linear-gradient(88.71deg, #0050C7 -4.98%, #0A69FA 105.64%);">
+				<img src="{{ asset('admin/build/images/card-bg-2.png') }}" alt="card" class="absolute top-0 right-[-50%] opacity-95 z-0">
+				<div class="relative z-10 flex flex-col justify-between h-full">
+					<div>
+						<div class="flex items-center justify-between">
+							<p class="label-sm-regular font-semibold">Sotib olingan paketlar</p>
+							<a href="#" class="label-sm-regular underline">Batafsil</a>
+						</div>
+						<div>
+							<h2 class="heading-2 mt-3">102 000 000</h2>
+							<div class="flex items-center gap-1">
+								<p class="paragraph-md">532 ta paket / 12 000 ta e’lon</p>
+							</div>
+						</div>
+					</div>
+					<div class="flex items-center gap-1 mt-5">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-white/70 rotate-180" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-white/70">-2% kechaga nisbatan</p>
+					</div>
+				</div>
+			</div>
+			<div class="h-[187px] p-6 rounded-md text-white relative" style="background: linear-gradient(88.71deg, #0050C7 -4.98%, #0A69FA 105.64%);">
+				<img src="{{ asset('admin/build/images/card-bg-2.png') }}" alt="card" class="absolute top-0 right-[-50%] opacity-95 z-0">
+				<div class="relative z-10 flex flex-col justify-between h-full">
+					<div>
+						<div class="flex items-center justify-between">
+							<p class="label-sm-regular font-semibold">Sotib olingan e’lonlar</p>
+							<a href="#" class="label-sm-regular underline">Batafsil</a>
+						</div>
+						<div>
+							<h2 class="heading-2 mt-3">102 000 000</h2>
+							<div class="flex items-center gap-1">
+								<p class="paragraph-md">532 ta paket / 12 000 ta e’lon</p>
+							</div>
+						</div>
+					</div>
+					<div class="flex items-center gap-1 mt-5">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-white/70 rotate-180" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-white/70">-2% kechaga nisbatan</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="mt-4 grid grid-cols-3 gap-4">
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Ekonom</p>
+					<p class="label-xs-regular text-muted mt-3">Paket soni/ Summa(so'm)si</p>
+					<h2 class="heading-2 mt-2">123 ta / 2 787 000</h2>
+					<div class="flex items-center gap-1 mt-2 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Premium</p>
+					<p class="label-xs-regular text-muted mt-3">Paket soni/ Summa(so'm)si</p>
+					<h2 class="heading-2 mt-2">123 ta / 2 787 000</h2>
+					<div class="flex items-center gap-1 mt-2 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">VIP</p>
+					<p class="label-xs-regular text-muted mt-3">Paket soni/ Summa(so'm)si</p>
+					<h2 class="heading-2 mt-2">123 ta / 2 787 000</h2>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+		</div>
+		<div class="divider my-10"></div>
+		<div class="mt-4 grid grid-cols-2 gap-4">
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Paketlar joriy statusi</p>
+					<p class="label-xs-regular text-muted mt-3">Ishlatilgan limit/ qolgan limit/ Barcha limit</p>
+					<div class="flex items-center justify-between gap-1 mt-3">
+						<h2 class="heading-2">14 822 ta / 40 000 ta/ 54 822 ta</h2>
+					</div>
+					<p class="label-xs-regular text-muted mt-3">O’rta kunlik ishlatish 4399 ta</p>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Eng ommabop paket</p>
+					<div class="flex items-center justify-between gap-1 mt-3">
+						<h2 class="heading-2">Ekonom</h2>
+					</div>
+					<p class="label-xs-regular text-muted mt-3">O’rtach kunlik sotib olish 4399 ta</p>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+		</div>
+	
+		{# services #}
+		<div {{ react_component('apps/admin/features/dashboard/components/ServiceFilter') }} class="mt-30 min-h-12"></div>
+		<div class="mt-6 grid grid-cols-2 gap-4">
+			<div class="h-[187px] p-6 rounded-md text-white relative" style="background: linear-gradient(260.74deg, #23A15D 9.26%, #008557 95.71%);">
+				<img src="{{ asset('admin/build/images/card-bg.png') }}" alt="card" class="absolute top-0 right-0 opacity-20 z-0">
+				<div class="relative z-10 flex flex-col justify-between h-full">
+					<div>
+						<div class="flex items-center justify-between">
+							<p class="label-sm-regular font-semibold">Xizmatlar uchun ariza soni</p>
+							<a href="#" class="label-sm-regular underline">Batafsil</a>
+						</div>
+						<div>
+							<h1 class="heading-1 mt-3">2 965 ta</h1>
+							<div class="flex items-center gap-1">
+								<h4 class="heading-4">648 ta murojaat</h4>
+							</div>
+						</div>
+					</div>
+					<div class="flex items-center gap-1 mt-5">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-white/70" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-white/70">+14% kechaga nisbatan</p>
+					</div>
+				</div>
+			</div>
+			<div class="h-[187px] p-6 rounded-md text-white relative" style="background: linear-gradient(260.74deg, #23A15D 9.26%, #008557 95.71%);">
+				<img src="{{ asset('admin/build/images/card-bg-2.png') }}" alt="card" class="absolute top-0 right-0 opacity-95 z-0">
+				<div class="relative z-10 flex flex-col justify-between h-full">
+					<div>
+						<div class="flex items-center justify-between">
+							<p class="label-sm-regular font-semibold">Summa(so'm)</p>
+							<a href="#" class="label-sm-regular underline">Batafsil</a>
+						</div>
+						<div>
+							<h1 class="heading-1 mt-3">53 898 000</h1>
+						</div>
+					</div>
+					<div class="flex items-center gap-1 mt-5">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-white/70" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-white/70">+14% kechaga nisbatan</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="mt-4 grid grid-cols-4 gap-4">
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Jarayondagi arizalar</p>
+					<h2 class="heading-2 mt-3">765 ta</h2>
+					<div class="flex items-center gap-1 mt-3 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Bekor qilingan arizalar</p>
+					<h2 class="heading-2 mt-3">765 ta</h2>
+					<p class="label-xs-regular text-muted mt-2">Eng ko’p Fotoobzor xizmatiga</p>
+					<div class="flex items-center gap-1 mt-3 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Xizmat ko’rsatildi</p>
+					<h2 class="heading-2 mt-3">765 ta</h2>
+					<p class="label-xs-regular text-muted mt-2">O’rtacha xizmat vaqti: 3kun</p>
+					<div class="flex items-center gap-1 mt-3 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Eng ko’p ariza olgan xizmat</p>
+					<h2 class="heading-2 mt-3">Fotoobzor</h2>
+					<div class="flex items-center gap-1 mt-3 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+		</div>
+	
+		{# other #}
+		<div {{ react_component('apps/admin/features/dashboard/components/OtherFilter') }} class="mt-30 min-h-12"></div>
+		<div class="mt-6 grid grid-cols-2 gap-4">
+			<div class="h-[152px] p-6 rounded-md text-white relative" style="background: linear-gradient(260.74deg, #2F3133 9.26%, #1F2224 95.71%);">
+				<img src="{{ asset('admin/build/images/card-bg.png') }}" alt="card" class="absolute top-0 right-0 opacity-20 z-0">
+				<div class="relative z-10 flex flex-col justify-between h-full">
+					<div>
+						<div class="flex items-center justify-between">
+							<p class="label-sm-regular font-semibold">Ro’yxatdan o’tganlar</p>
+							<a href="#" class="label-sm-regular underline">Batafsil</a>
+						</div>
+						<div>
+							<h1 class="heading-1 mt-3">34 009</h1>
+						</div>
+					</div>
+					<div class="flex items-center gap-1 mt-5">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-white/70" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-white/70">+14% kechaga nisbatan</p>
+					</div>
+				</div>
+			</div>
+			<div class="h-[152px] p-6 rounded-md text-white relative" style="background: linear-gradient(260.74deg, #2F3133 9.26%, #1F2224 95.71%);">
+				<img src="{{ asset('admin/build/images/card-bg-2.png') }}" alt="card" class="absolute top-0 right-0 opacity-95 z-0">
+				<div class="relative z-10 flex flex-col justify-between h-full">
+					<div>
+						<div class="flex items-center justify-between">
+							<p class="label-sm-regular font-semibold">Identifikatsiyadan o’tganlar</p>
+							<a href="#" class="label-sm-regular underline">Batafsil</a>
+						</div>
+						<div>
+							<h1 class="heading-1 mt-3">23 432</h1>
+						</div>
+					</div>
+					<div class="flex items-center gap-1 mt-5">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-white/70" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-white/70">+14% kechaga nisbatan</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="mt-4 grid grid-cols-3 gap-4">
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Eng ko’p ilovadan foydalanish vaqti</p>
+					<h2 class="heading-2 mt-3">15:00 - 18:00</h2>
+					<div class="flex items-center gap-1 mt-4 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">O’rtacha seans davomiyligi</p>
+					<h2 class="heading-2 mt-3">23.4 daqiqa</h2>
+					<div class="flex items-center gap-1 mt-4 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Ko’rilgan e’lonlar</p>
+					<h2 class="heading-2 mt-3">123 463 ta</h2>
+					<div class="flex items-center gap-1 mt-4 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Saqlangan e’lonlar</p>
+					<h2 class="heading-2 mt-3">136 ta</h2>
+					<div class="flex items-center gap-1 mt-4 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Saqlangan qidiruvlar</p>
+					<h2 class="heading-2 mt-3">52 ta</h2>
+					<div class="flex items-center gap-1 mt-4 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">10 kun ketma-ket ilova ishlatgan mijozlar</p>
+					<h2 class="heading-2 mt-3">352 ta</h2>
+					<div class="flex items-center gap-1 mt-4 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">+56% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-3 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+		</div>
+		<div class="divider my-10"></div>
+		<div class="mt-4 grid grid-cols-3 gap-4">
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Identifikatsiyadan o’tish foizi</p>
+					<div class="flex items-center justify-between gap-1 mt-2">
+						<h2 class="heading-2">56%</h2>
+					</div>
+					<div class="flex items-center gap-1 mt-2 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit rotate-180" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">-2% kechaga nisbatan</p>
+					</div>
+					<div class="flex flex-col gap-2 mt-2">
+						<p class="label-xs-regular">Ayollar <b>25 %</b></p>
+						<p class="label-xs-regular">Erkaklar <b>25 %</b></p>
+						<p class="label-xs-regular">30 yoshgacha <b>25 %</b></p>
+						<p class="label-xs-regular">30 yoshdan baland <b>25 %</b></p>
+						<p class="label-xs-regular">1 ta mulkka egalar <b>25 %</b></p>
+						<p class="label-xs-regular">1 dan ortiq mulkka egalar <b>25 %</b></p>
+					</div>
+				</div>
+				<a href="#" class="mt-7 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Ilovani o’chirib yuborganlar</p>
+					<div class="flex items-center justify-between gap-1 mt-2">
+						<h2 class="heading-2">13 634 ta</h2>
+					</div>
+					<div class="flex items-center gap-1 mt-2 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit rotate-180" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">-2% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-7 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+			<div class="px-6 py-4 rounded-md bg-accent flex flex-col justify-between">
+				<div>
+					<p class="label-sm-regular">Ilova uchun qoldirilgan izohlar</p>
+					<div class="flex items-center justify-between gap-1 mt-2">
+						<h2 class="heading-2">52 ta</h2>
+					</div>
+					<div class="flex items-center gap-1 mt-2 text-success">
+						<span {{ react_component('components/Icons', { name: 'arrow-up-right', className: "size-5 text-inherit rotate-180" }) }} class="size-5"></span>
+						<p class="label-xs-regular text-inherit">-2% kechaga nisbatan</p>
+					</div>
+				</div>
+				<a href="#" class="mt-7 inline-block label-sm-regular font-semibold text-primary underline">Batafsil</a>
+			</div>
+		</div>
+	</div>
 {% endblock %}

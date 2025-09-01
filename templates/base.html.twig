@@ -22,7 +22,7 @@
 					{
 						label: "Barcha e’lonlar",
 						route: path('announcement_list'),
-						active: not currentType and not currentDealType,
+						active: not currentType and not currentDealType and currentRoute == 'announcement_list',
 					},
 					{
 						label: "Ko'chmas mulk sotuvi",
@@ -181,7 +181,8 @@
 	<head>
 		<meta charset="UTF-8">
 		<title>
-			{% block title %}Mulkiy
+			{% block title %}
+				Mulkiy
 			{% endblock %}
 		</title>
 		<link rel="icon" href="{{ asset('favicon.ico') }}">
@@ -195,9 +196,11 @@
 		<meta name="csrf-token" content="{{ csrf_token('authenticate') }}">
 	</head>
 	<body class="flex min-h-screen">
-		<aside class="w-[364px] p-8 bg-accent h-screen overflow-y-auto fixed top-0 left-0">
+		<aside class="w-[364px] p-8 bg-accent h-screen overflow-y-auto fixed top-0 left-0 z-20">
 			<div class="flex items-center justify-between">
-				<p class="font-serif text-[28px] leading-[120%] font-bold text-primary">Mulkiy</p>
+				<p class="font-serif text-[28px] leading-[120%] font-bold text-primary">
+					Mulkiy
+				</p>
 				<button type="button" {{ react_component('components/Icons', { name: 'arrow-narrow-left', className: "size-4" } ) }} class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center cursor-pointer"></button>
 			</div>
 			<nav class="mt-8">
@@ -205,14 +208,18 @@
 					{% for menu in menus %}
 						{% if menu.category is defined %}
 							<li>
-								<h4 class="heading-4 mb-4">{{ menu.category }}</h4>
+								<h4 class="heading-4 mb-4">
+									{{ menu.category }}
+								</h4>
 								{% for item in menu.items %}
 									{% if item.items is defined %}
 										<div class="px-4 {% if item.active is defined and item.active %}bg-white rounded-md shadow-card{% endif %}">
 											<button data-dropdown-toggle data-dropdown-id="dropdown-{{ loop.index }}" type="button" class="flex items-center justify-between gap-3 py-3 w-full cursor-pointer">
 												<div class="flex items-center gap-3">
 													<span {{ react_component('components/Icons', { name: item.icon, className: "size-6 link-transition group-hover:text-primary" } ) }} class="size-6"></span>
-													<span class="label-sm-regular">{{ item.label }}</span>
+													<span class="label-sm-regular">
+														{{ item.label }}
+													</span>
 												</div>
 												<span {{ react_component('components/Icons', { name: 'chevron-down', className: "size-5" } ) }} class="size-5 transition-transform duration-300 ease-in-out {% if item.active is defined and item.active %}-rotate-180{% else %}rotate-0{% endif %}" data-chevron data-chevron-id="chevron-{{ loop.index }}"></span>
 											</button>
@@ -220,7 +227,9 @@
 												<div class="overflow-hidden">
 													<ul class="flex flex-col gap-4 pl-9 pt-1 pb-6">
 														{% for item in item.items %}
-															<a href="{{ item.route }}" class="label-sm-regular link-transition hover:!text-primary {% if item.active is defined and item.active %}!text-primary{% endif %}">{{ item.label }}</a>
+															<a href="{{ item.route }}" class="label-sm-regular link-transition hover:!text-primary {% if item.active is defined and item.active %}!text-primary{% endif %}">
+																{{ item.label }}
+															</a>
 														{% endfor %}
 													</ul>
 												</div>
@@ -230,9 +239,13 @@
 										<div>
 											<a href="{{ item.route | default('#') }}" class="flex items-center gap-3 py-3 pl-4 group {% if item.active is defined and item.active %}!text-primary bg-white rounded-md px-4 shadow-card{% endif %}">
 												<span {{ react_component('components/Icons', { name: item.icon, className: "size-6 link-transition text-inherit group-hover:text-primary" } ) }} class="size-6"></span>
-												<span class="label-sm-regular link-transition text-inherit group-hover:!text-primary {% if item.active is defined and item.active %}!text-primary{% endif %}">{{ item.label }}</span>
+												<span class="label-sm-regular link-transition text-inherit group-hover:!text-primary {% if item.active is defined and item.active %}!text-primary{% endif %}">
+													{{ item.label }}
+												</span>
 												{% if item.count is defined %}
-													<span class="w-6 h-6 rounded-full flex items-center justify-center bg-warning text-[14px] leading-[100%] font-semibold text-foreground">{{ item.count }}</span>
+													<span class="w-6 h-6 rounded-full flex items-center justify-center bg-warning text-[14px] leading-[100%] font-semibold text-foreground">
+														{{ item.count }}
+													</span>
 												{% endif %}
 											</a>
 										</div>
@@ -243,7 +256,9 @@
 							<li>
 								<a href="{{ menu.route }}" class="flex items-center gap-3 py-3 pl-4 group {% if menu.active is defined and menu.active %}!text-primary bg-white rounded-md px-4 shadow-card{% endif %}">
 									<span {{ react_component('components/Icons', { name: menu.icon, className: "size-6 link-transition text-inherit group-hover:text-primary" } ) }} class="size-6"></span>
-									<span class="label-sm-regular link-transition text-inherit group-hover:!text-primary {% if menu.active is defined and menu.active %}!text-primary{% endif %}">{{ menu.label }}</span>
+									<span class="label-sm-regular link-transition text-inherit group-hover:!text-primary {% if menu.active is defined and menu.active %}!text-primary{% endif %}">
+										{{ menu.label }}
+									</span>
 								</a>
 							</li>
 						{% endif %}
@@ -255,20 +270,27 @@
 					{{ app.user.fullName|first|upper }}
 				</div>
 				<div class="flex flex-col gap-1">
-					<p class="leading-none font-semibold truncate">{{ app.user.fullName }}</p>
-					<p class="label-sm-regular text-muted">{{ roles[app.user.role.value] }}</p>
+					<p class="leading-none font-semibold truncate">
+						{{ app.user.fullName }}
+					</p>
+					<p class="label-sm-regular text-muted">
+						{{ roles[app.user.role.value] }}
+					</p>
 				</div>
 			</a>
 		</aside>
 		<main class="flex-1 px-[30px] py-8 ml-[364px] flex flex-col">
-			<header class="mb-8"> {% block breadcrumbs %}{% endblock %}</header>
-			<div class="flex-1"> {% block body %}{% endblock %}</div>
-		</main>
-		<div {{ react_component('apps/admin/components/ToastProvider', { message: {
-			error: app.flashes('error'),
-			success: app.flashes('success'),
-			info: app.flashes('info'),
-			warning: app.flashes('warning'),
-		} }) }}></div>
-	</body>
-</html>
+			{% set breadcrumbs %}
+			{% block breadcrumbs %}{% endblock %}
+			{% endset %}
+			{% if breadcrumbs|trim is not empty %}
+				<header>
+					{{ breadcrumbs|raw }}
+				</header>
+			{% endif %}
+			<div class="flex-1"> {% block body %}{% endblock %}
+				</div>
+			</main>
+			<div {{ react_component('apps/admin/components/ToastProvider', { message: { error: app.flashes('error'), success: app.flashes('success'), info: app.flashes('info'), warning: app.flashes('warning'), } }) }}></div>
+		</body>
+	</html>
