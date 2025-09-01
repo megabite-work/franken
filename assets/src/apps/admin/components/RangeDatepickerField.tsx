@@ -18,6 +18,7 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
   date?: DateRange;
   setDate?: SelectRangeEventHandler | undefined;
   placeholder?: string;
+  buttonProps?: React.ComponentProps<typeof Button>;
 };
 
 const RangeDatePickerField = ({
@@ -27,6 +28,7 @@ const RangeDatePickerField = ({
   date,
   setDate,
   placeholder,
+  buttonProps,
 }: Props) => {
   return (
     <div className={cn("grid gap-2", className)}>
@@ -39,6 +41,7 @@ const RangeDatePickerField = ({
               "w-full justify-start text-left font-normal",
               !date && "text-muted-foreground"
             )}
+            {...buttonProps}
           >
             <CalendarIcon />
             {date?.from ? (

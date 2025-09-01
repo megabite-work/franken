@@ -42,10 +42,18 @@
   @apply w-max font-bold text-[14px] leading-[120%] underline;
 }
 
+.paragraph-md {
+  @apply text-[16px] leading-[150%];
+}
+
 .paragraph-sm {
   @apply text-[14px] leading-[150%];
 }
 
 .paragraph-xs {
   @apply text-[12px] leading-[150%];
+}
+
+.display-2 {
+  @apply text-[40px] leading-[120%] font-bold;
 }
