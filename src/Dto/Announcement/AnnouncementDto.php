@@ -234,6 +234,8 @@ final readonly class AnnouncementDto
         #[Groups(['admin', 'car', 'estate'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isReposition = null,
+        #[OA\Property(type: 'array', example: [])]
+        public ?array $attributes = null,
     ) {}
 
     public static function forListAction(?Announcement $entity): ?static
@@ -460,6 +462,24 @@ final readonly class AnnouncementDto
                 state: null,
                 drivenKm: null,
                 histories: null,
+                attributes: [
+                    'price_options' => $entity->getPriceOptions(),
+                    'details' => $entity->getDetails(),
+                    'surrounding_objects' => $entity->getSurroundingObjects(),
+                    'infrastructures' => $entity->getInfrastructures(),
+                    'additional_facility' => $entity->getAdditionalFacility(),
+                    'floor_count' => $entity->getFloorCount(),
+                    'floor' => $entity->getFloor(),
+                    'room_count' => $entity->getRoomCount(),
+                    'gate_count' => $entity->getGateCount(),
+                    'bussiness_type' => $entity->getBussinessType(),
+                    'building_materials' => $entity->getBuildingMaterials(),
+                    'building_style' => $entity->getBuildingStyle(),
+                    'home_details' => $entity->getHomeDetails(),
+                    'house_details' => $entity->getHouseDetails(),
+                    'home_plan' => $entity->getHomePlan(),
+                    'equipment' => $entity->getEquipment(),
+                ],
             )
             : null;
     }
