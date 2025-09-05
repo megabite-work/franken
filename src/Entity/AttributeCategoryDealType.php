@@ -199,6 +199,28 @@ class AttributeCategoryDealType
             : null;
     }
 
+    public function getValuesForDashboard(): ?string
+    {
+        if ($this->values === null && $this->viewType === self::VIEW_TYPE_LOCATION) {
+            return match ($this->category->getId()) {
+                2, 3, 4, 5, 6 => "Ijtimoiy obyektlar\nBog'cha, Maktab, Oliygoh, Poliklinika, Kasalxona, Boshqa tibbiyot muassasalari\n\nTransport\nAvtobus bekati, Metro, Aeroport, Temir yo'l stansiyasi\n\nTijorat infratuzilmasi\nDehqon bozori, Qurilish mollari bozori, Boshqa ixtisoslashgan bozor, Savdo komplekslari\n\nKo'ngil ochar va hordiq markazlari\nTeatr va kinoteatrlar, Konsert zal, Park, Hayvonot bog'i, Sayilgohlar, Memoriy va tarixiy markazlar, Ko'ngil ochar komplekslar, Boshqa",
+                default => null
+            };
+        }
+
+        return $this->values
+            ? implode(
+                ', ',
+                array_values(
+                    array_map(
+                        fn(array $value) => $value['title'],
+                        array_filter($this->values ?? [], fn(array $value) => isset($value['is_active']) && $value['is_active'] === true)
+                    )
+                )
+            )
+            : null;
+    }
+
     public function setValues(?array $values): self
     {
         $this->values = $values;
