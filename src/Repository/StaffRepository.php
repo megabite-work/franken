@@ -7,6 +7,7 @@ use App\Dto\Staff\StaffQueryDto;
 use App\Entity\AbstractUser;
 use App\Entity\Staff;
 use App\Enum\ModeratorType;
+use App\Enum\UserRole;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface;
@@ -60,16 +61,17 @@ class StaffRepository extends ServiceEntityRepository implements UserLoaderInter
             ->getOneOrNullResult();
     }
 
-    public function findByType(ModeratorType $type): ?Staff
+    public function findByType(ModeratorType $type): ?array
     {
         $dql = 'SELECT s
             FROM App\Entity\Staff s
-            WHERE JSONB_CONTAINS(s.types, :type)';
+            WHERE JSONB_CONTAINS(s.types, :type) = true AND s.role = :role';
 
         return $this
             ->getEntityManager()
             ->createQuery($dql)
-            ->setParameter('type', $type)
-            ->getOneOrNullResult();
+            ->setParameter('type', json_encode($type, JSON_UNESCAPED_UNICODE))
+            ->setParameter('role', UserRole::MODERATOR)
+            ->getResult();
     }
 }

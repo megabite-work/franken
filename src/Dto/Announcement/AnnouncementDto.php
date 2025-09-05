@@ -146,7 +146,7 @@ final readonly class AnnouncementDto
         public ?int $accessCount,
         #[Groups(['estate', 'car', 'client', 'admin'])]
         #[OA\Property(type: 'integer', example: 100)]
-        public ?int $percentage,
+        public ?float $percentage,
         #[Groups(['client', 'admin'])]
         #[OA\Property(type: 'integer', example: 100)]
         public ?float $avgPercentage,
@@ -234,7 +234,7 @@ final readonly class AnnouncementDto
         #[Groups(['admin', 'car', 'estate'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isReposition = null,
-        #[OA\Property(type: 'array', example: [])]
+        #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: [])]
         public ?array $attributes = null,
     ) {}
 

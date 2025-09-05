@@ -283,7 +283,7 @@ final readonly class RealEstateAnnouncementRequestDto
         public ?string $planningImage,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
-        #[Assert\Range(min: 0, max: 20, groups: ['create', 'update'])]
+        #[Assert\Range(min: 0, max: 100, groups: ['create', 'update'])]
         #[OA\Property(
             type: 'integer',
             description: 'Number of floors in the building',
@@ -292,7 +292,7 @@ final readonly class RealEstateAnnouncementRequestDto
         public ?int $floorCount,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
-        #[Assert\Range(min: 0, max: 20, groups: ['create', 'update'])]
+        #[Assert\Range(min: 0, max: 100, groups: ['create', 'update'])]
         #[OA\Property(
             type: 'integer',
             description: 'Floor number of the apartment',
@@ -301,7 +301,7 @@ final readonly class RealEstateAnnouncementRequestDto
         public ?int $floor,
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
-        #[Assert\Range(min: 0, max: 20, groups: ['create', 'update'])]
+        #[Assert\Range(min: 0, max: 100, groups: ['create', 'update'])]
         #[OA\Property(
             type: 'integer',
             description: 'Number of rooms in the apartment',

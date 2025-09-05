@@ -26,7 +26,7 @@ final class UpdateAnnouncementStatusAction
         private AnnouncementRepository $repo,
     ) {}
 
-    public function __invoke(int $id, UpdateAnnouncementStatusDto $dto, ?AbstractUser $moderator = null): void
+    public function __invoke(int $id, UpdateAnnouncementStatusDto $dto, ?Staff $moderator = null): void
     {
         $announcement = $this->repo->findById($id);
         $user = $announcement->getUser();
@@ -91,6 +91,13 @@ final class UpdateAnnouncementStatusAction
         } elseif (Announcement::STATUS_ACTIVE === $dto->status && Announcement::STATUS_NOT_ACTIVE === $announcement->getStatus()) {
             $announcement->setStoppedAt(null);
         } elseif ($moderator && $moderator instanceof Staff) {
+            $moderator = $this->em->find(Staff::class, $moderator->getId());
+            $mh = $this->em->getRepository(ModerationHistory::class)->findOneBy(['announcement' => $announcement, 'moderator' => $moderator, 'status' => ModerationHistory::STATUS_PENDING], ['id' => 'DESC']);
+            
+            if (!$mh) {
+                throw new ErrorException('Announcement', 'Moderation history not found');
+            }
+            
             $userTransactions = $this->em
                 ->getRepository(UserTransaction::class)
                 ->findBy([
@@ -105,7 +112,6 @@ final class UpdateAnnouncementStatusAction
                     'announcement' => $announcement,
                     'endedAt' => null,
                 ]);
-            $this->em->persist(new ModerationHistory($announcement, $moderator));
 
             if (Announcement::STATUS_ACCEPTED === $dto->status && Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
                 $announcement->setAcceptedAt(new \DateTimeImmutable());
@@ -139,6 +145,7 @@ final class UpdateAnnouncementStatusAction
                         $announcement->setExpiredAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
                     }
                 }
+                $mh->setStatus(ModerationHistory::STATUS_ACCEPTED);
             } elseif (Announcement::STATUS_REJECTED === $dto->status && Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
                 if ($announcement->getPayedAt()) {
                     foreach ($userTransactions as $userTransaction) {
@@ -149,7 +156,9 @@ final class UpdateAnnouncementStatusAction
                     ++$bonus['post'];
                     $user->setBonus($bonus);
                 }
+                $mh->setStatus(ModerationHistory::STATUS_REJECTED);
             }
+            $this->em->persist($mh);
         }
 
         $announcement->setStatus($dto->status);
