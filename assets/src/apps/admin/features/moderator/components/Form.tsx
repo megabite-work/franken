@@ -5,7 +5,7 @@ import Input from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { zodResolver } from "@hookform/resolvers/zod";
-import PasswordField from "@/apps/admin/components/PasswordField";
+import PasswordField from "@/components/PasswordField";
 import { FormValues, ModeratorType } from "../types/moderator.types";
 import { ANNOUNCEMENT_TYPES } from "@/apps/admin/constants/options";
 import { getValidationSchema } from "../utils/form";

@@ -27,10 +27,10 @@
 				</div>
 			</div>
 			<div class="flex items-center gap-2">
-				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'} ) }}></div>
+				<div {{ react_component('components/SearchInput', {'name': 'search'} ) }}></div>
 				<div {{ react_component('apps/admin/features/affordable-property/components/FilterButton', {'locations': locations, 'categories': categories, 'types': types, url: { redirect: path('affordable_property_list', { 'cheap': true }) } }) }}></div>
-				<div {{ react_component('apps/admin/components/SortButton', {'options': [{'value': 'latest', 'label': 'Avval yangilari'} , {'value' : null , 'label' : 'Avval eskilari' }, {'value' : 'expensive_than_avg' , 'label' : 'Ko’p daromadli e’lonlar' }], 'defaultValue' : sort}) }}></div>
-				<div {{ react_component('apps/admin/components/DownloadButton') }}></div>
+				<div {{ react_component('components/SortButton', {'options': [{'value': 'latest', 'label': 'Avval yangilari'} , {'value' : null , 'label' : 'Avval eskilari' }, {'value' : 'expensive_than_avg' , 'label' : 'Ko’p daromadli e’lonlar' }], 'defaultValue' : sort}) }}></div>
+				<div {{ react_component('components/DownloadButton') }}></div>
 			</div>
 		</div>
 		<div>
@@ -123,6 +123,6 @@
 				</tbody>
 			</table>
 		</div>
-		<div {{ react_component('apps/admin/components/Pagination', {'pagination': pagination} ) }}></div>
+		<div {{ react_component('components/Pagination', {'pagination': pagination} ) }}></div>
 	</div>
 {% endblock %}

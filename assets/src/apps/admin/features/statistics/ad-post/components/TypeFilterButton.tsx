@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { MultiSelectField } from "@/apps/admin/components/MultiSelectField";
+import { MultiSelectField } from "@/components/MultiSelectField";
 import { ANNOUNCEMENT_TYPES } from "@/apps/admin/constants/options";
 
 const TypeFilterButton = () => {

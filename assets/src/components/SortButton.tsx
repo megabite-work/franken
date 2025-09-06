@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { SortIcon } from "@/components/Icons";
 import { Option } from "@/types";
-import { redirectWithParams } from "../utils/url";
+import { redirectWithParams } from "../apps/admin/utils/url";
 
 type SortButtonProps = {
   options: Option[];

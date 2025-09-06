@@ -87,7 +87,7 @@
 								<div class="flex items-center justify-end gap-6 min-w-[152px] min-h-8">
 									<div {{ react_component('apps/admin/features/moderator/components/Switch', { moderator: moderator, url: { submit: '/web/admin/staffs/' ~ moderator.id, redirect: path('moderator_list', {'moderator_type': activeTab}) } } ) }} class="h-6 w-10"></div>
 									<div {{ react_component('apps/admin/features/moderator/components/EditButton', { url: {'submit': '/web/admin/staffs/' ~ moderator.id, 'redirect': path('moderator_list', {'moderator_type': activeTab}) }, moderator: moderator }) }}></div>
-									<div {{ react_component('apps/admin/components/DeleteButton', { url: {'submit': '/web/admin/staffs/' ~ moderator.id, 'redirect': path('moderator_list') } }) }}></div>
+									<div {{ react_component('components/DeleteButton', { url: {'submit': '/web/admin/staffs/' ~ moderator.id, 'redirect': path('moderator_list') } }) }}></div>
 								</div>
 							</td>
 						</tr>
@@ -102,6 +102,6 @@
 				</tbody>
 			</table>
 		</div>
-		<div {{ react_component('apps/admin/components/Pagination', {'pagination': pagination} ) }}></div>
+		<div {{ react_component('components/Pagination', {'pagination': pagination} ) }}></div>
 	</div>
 {% endblock %}

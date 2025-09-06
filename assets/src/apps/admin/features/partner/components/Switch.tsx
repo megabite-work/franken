@@ -3,7 +3,7 @@ import { Switch as SwitchPrimitive } from "@/components/ui/switch";
 import apiClient from "@/utils/api";
 import { redirectWithParams } from "@/apps/admin/utils/url";
 import { PartnerType, PartnerUpdateType } from "../types/partner.types";
-import { showToast } from "@/apps/admin/components/ToastProvider";
+import { showToast } from "@/components/ToastProvider";
 
 type Props = {
   partner?: PartnerType;

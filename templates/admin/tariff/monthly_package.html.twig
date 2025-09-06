@@ -69,7 +69,7 @@
 								<div class="flex items-center justify-end gap-6 min-w-[152px] min-h-8">
 									<div {{ react_component('apps/admin/features/tariff/components/Switch', {'tariff': tariff, 'url': {'submit': 'web/admin/tariffs/' ~ tariff.id, 'redirect': path('tariff_list', { 'types[]': 'base' })}} ) }} class="h-6 w-10"></div>
 									<div {{ react_component('apps/admin/features/tariff/components/EditButton', {'tariff': tariff, 'url': {'submit': 'web/admin/tariffs/' ~ tariff.id, 'redirect': path('tariff_list', { 'types[]': 'base' })}} ) }}></div>
-									<div {{ react_component('apps/admin/components/DeleteButton', {'url': {'submit': 'web/admin/tariffs/' ~ tariff.id, 'redirect': path('tariff_list', { 'types[]': 'base' })}} ) }}></div>
+									<div {{ react_component('components/DeleteButton', {'url': {'submit': 'web/admin/tariffs/' ~ tariff.id, 'redirect': path('tariff_list', { 'types[]': 'base' })}} ) }}></div>
 								</div>
 							</td>
 						</tr>
@@ -84,6 +84,6 @@
 				</tbody>
 			</table>
 		</div>
-		<div {{ react_component('apps/admin/components/Pagination', {'pagination': pagination} ) }}></div>
+		<div {{ react_component('components/Pagination', {'pagination': pagination} ) }}></div>
 	</div>
 {% endblock %}

@@ -11,7 +11,7 @@ import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
 import { SelectField } from "@/components/ui/select";
 import { STATUS_TYPES } from "@/apps/admin/constants/options";
-import RangeDatePickerField from "@/apps/admin/components/RangeDatepickerField";
+import RangeDatePickerField from "@/components/RangeDatepickerField";
 import { getParamsFromUrl, redirectWithParams } from "@/apps/admin/utils/url";
 
 type FormValues = {

@@ -1,4 +1,4 @@
-import RangeDatePickerField from "@/apps/admin/components/RangeDatepickerField";
+import RangeDatePickerField from "@/components/RangeDatepickerField";
 import { SelectField } from "@/components/ui/select";
 import React from "react";
 

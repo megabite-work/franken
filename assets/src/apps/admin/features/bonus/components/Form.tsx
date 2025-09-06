@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Loader2Icon } from "lucide-react";
-import NumericField from "@/apps/admin/components/NumericField";
+import NumericField from "@/components/NumericField";
 import Button from "@/components/ui/button";
 import { Bonus, BonusesUpdatePayload, FormValues } from "../types/bonus.types";
 import { zodResolver } from "@hookform/resolvers/zod";

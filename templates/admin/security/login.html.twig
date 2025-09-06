@@ -35,7 +35,7 @@
 					<div class="flex flex-col gap-4">
 						<div {{ react_component('components/ui/input', { id: 'username', type: 'text', name: '_username', label: 'Login', defaultValue: last_username, floatLabel: true, } ) }} class="min-h-12"></div>
 						<div>
-							<div {{ react_component('apps/admin/components/PasswordField', { id: 'password', type: 'password', name: '_password', label: 'Parol', floatLabel: true, } ) }} class="min-h-12"></div>
+							<div {{ react_component('components/PasswordField', { id: 'password', type: 'password', name: '_password', label: 'Parol', floatLabel: true, } ) }} class="min-h-12"></div>
 							{% if error %}
 								<p class="text-error pt-1 text-sm pl-4">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
 							{% endif %}

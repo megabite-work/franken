@@ -13,6 +13,6 @@
 		</div>
 		<h3 class="heading-3 mt-10">{{ app.user.fullName }}</h3>
 		<p class="label-sm-regular text-muted-foreground mt-2 mb-6">Qo’shilgan sana: {{ app.user.createdAt|date('d-F, Y') }}-year</p>
-		<div {{ react_component('apps/admin/components/LogoutButton') }}></div>
+		<div {{ react_component('components/LogoutButton') }}></div>
 	</div>
 {% endblock %}

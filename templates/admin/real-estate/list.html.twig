@@ -71,7 +71,7 @@
 								<div class="flex items-center gap-6 min-w-[152px] min-h-8">
 									<div {{ react_component('apps/admin/features/real-estate/components/Switch', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, 'disabled': is_active_action_disabled }) }} class="h-6 w-10"></div>
 									<div {{ react_component('apps/admin/features/real-estate/components/EditButton', {'url': {'edit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )} , 'attribute' : attribute, input_types: input_types, 'disabled': is_edit_action_disabled }) }}></div>
-									<div {{ react_component('apps/admin/components/DeleteButton', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )}, 'disabled': is_delete_action_disabled }) }}></div>
+									<div {{ react_component('components/DeleteButton', {'url': {'submit': 'web/admin/attributes/' ~ attribute.id, 'redirect': path('real_estate_list', { category_id: category_id } )}, 'disabled': is_delete_action_disabled }) }}></div>
 								</div>
 							</td>
 						</tr>
@@ -86,6 +86,6 @@
 				</tbody>
 			</table>
 		</div>
-		<div {{ react_component('apps/admin/components/Pagination', {'pagination': pagination} ) }}></div>
+		<div {{ react_component('components/Pagination', {'pagination': pagination} ) }}></div>
 	</div>
 {% endblock %}

@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Button from "@/components/ui/button";
 import { CalendarIcon } from "@/components/Icons";
-import RangeDatepickerField from "@/apps/admin/components/RangeDatepickerField";
+import RangeDatepickerField from "@/components/RangeDatepickerField";
 
 const FilterButton = () => {
   const [open, setOpen] = useState(false);

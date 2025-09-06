@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Loader2Icon } from "lucide-react";
-import RichTextEditor from "@/apps/admin/components/RichTextEditor";
-import UploadFile from "@/apps/admin/components/UploadFile";
+import RichTextEditor from "@/components/RichTextEditor";
+import UploadFile from "@/components/UploadFile";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
 import {

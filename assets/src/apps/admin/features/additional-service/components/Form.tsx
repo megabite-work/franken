@@ -2,15 +2,15 @@ import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import RichTextEditor from "@/apps/admin/components/RichTextEditor";
-import UploadFile from "@/apps/admin/components/UploadFile";
+import RichTextEditor from "@/components/RichTextEditor";
+import UploadFile from "@/components/UploadFile";
 import { PROPERTY_TYPES, SERVICE_TYPES } from "@/apps/admin/constants/options";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select";
 import apiClient from "@/utils/api";
-import NumericField from "@/apps/admin/components/NumericField";
-import PriceField from "@/apps/admin/components/PriceField";
+import NumericField from "@/components/NumericField";
+import PriceField from "@/components/PriceField";
 import { cn } from "@/lib/utils";
 import {
   AdditionalServiceType,

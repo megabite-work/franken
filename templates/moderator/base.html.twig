@@ -1,25 +1,19 @@
-{# {% set currentRoute = app.request.attributes.get('_route') %}
-{% set isActiveAnnouncements = currentRoute starts with 'announcement_' %}
-{% set isActiveResearch = currentRoute starts with 'research_' %}
-{% set currentType = app.request.query.get('type') %}
-{% set currentDealType = app.request.query.get('deal_type') %}
-
 <!DOCTYPE html>
 <html>
 	<head>
 		<meta charset="UTF-8">
 		<title>
 			{% block title %}
-				Mulkiy
+				Mulkiy | Moderator
 			{% endblock %}
 		</title>
 		<link rel="icon" href="{{ asset('favicon.ico') }}">
 		{% block stylesheets %}
-			{{ encore_entry_link_tags('admin') }}
+			{{ encore_entry_link_tags('app') }}
 		{% endblock %}
 
 		{% block javascripts %}
-			{{ encore_entry_script_tags('admin') }}
+			{{ encore_entry_script_tags('app') }}
 		{% endblock %}
 		<meta name="csrf-token" content="{{ csrf_token('authenticate') }}">
 	</head>
@@ -57,9 +51,8 @@
 					{{ breadcrumbs|raw }}
 				</header>
 			{% endif %}
-			<div class="flex-1"> {% block body %}{% endblock %}
-				</div>
-			</main>
-			<div {{ react_component('apps/admin/components/ToastProvider', { message: { error: app.flashes('error'), success: app.flashes('success'), info: app.flashes('info'), warning: app.flashes('warning'), } }) }}></div>
-		</body>
-	</html> #}
+			<div class="flex-1"> {% block body %}{% endblock %}</div>
+		</main>
+		<div {{ react_component('components/ToastProvider', { message: { error: app.flashes('error'), success: app.flashes('success'), info: app.flashes('info'), warning: app.flashes('warning'), } }) }}></div>
+	</body>
+</html>

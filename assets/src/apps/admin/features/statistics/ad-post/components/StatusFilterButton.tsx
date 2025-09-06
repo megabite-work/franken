@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { MultiSelectField } from "@/apps/admin/components/MultiSelectField";
+import { MultiSelectField } from "@/components/MultiSelectField";
 import { STATUS_TYPES } from "@/apps/admin/constants/options";
 
 const StatusFilterButton = () => {
