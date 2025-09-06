@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/base.html.twig' %}
 {% set status = app.request.query.get('status')|default('') %}
 {% set type = app.request.query.get('type')|default(null) %}
 {% set deal_type = app.request.query.get('deal_type')|default(null) %}

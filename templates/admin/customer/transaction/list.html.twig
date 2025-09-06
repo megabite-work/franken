@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/base.html.twig' %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Mijozlar', 'url': path('customer_list')}, {'title': 'Mijoz ma’lumotlari', 'url': path('customer_transactions_list', {'id': customer.id})}] } %}

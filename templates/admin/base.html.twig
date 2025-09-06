@@ -187,11 +187,11 @@
 		</title>
 		<link rel="icon" href="{{ asset('favicon.ico') }}">
 		{% block stylesheets %}
-			{{ encore_entry_link_tags('admin') }}
+			{{ encore_entry_link_tags('app') }}
 		{% endblock %}
 
 		{% block javascripts %}
-			{{ encore_entry_script_tags('admin') }}
+			{{ encore_entry_script_tags('app') }}
 		{% endblock %}
 		<meta name="csrf-token" content="{{ csrf_token('authenticate') }}">
 	</head>

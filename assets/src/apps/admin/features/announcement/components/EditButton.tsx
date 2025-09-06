@@ -12,6 +12,7 @@ import { Loader2 } from "lucide-react";
 import { redirectWithParams } from "@/apps/admin/utils/url";
 import { PencilIcon } from "@/components/Icons";
 import Input from "@/components/ui/input";
+import { AnnouncementViewType } from "../types/announcement.types";
 
 type Props = {
   url: {
@@ -22,11 +23,11 @@ type Props = {
     name: string;
     label: string;
   };
-  announcement: any;
+  announcement: AnnouncementViewType;
   disabled?: boolean;
 };
 
-const EditButton = ({ url, input, disabled }: Props) => {
+const EditButton = ({ url, input, announcement, disabled }: Props) => {
   const [open, setOpen] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 

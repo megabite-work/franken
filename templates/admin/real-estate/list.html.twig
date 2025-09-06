@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/base.html.twig' %}
 {% set view_type = app.request.query.get('view_type')|default('main') %}
 {% set category_id = app.request.query.get('category_id')|default(2) %}
 {% set deal_type = app.request.query.get('deal_type')|default("sale") %}

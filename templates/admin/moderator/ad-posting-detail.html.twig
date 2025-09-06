@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/base.html.twig' %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar', 'url': path('moderator_ad_posting_list', {'id': id})}, {'title': announcement.slug, 'url': path('moderator_ad_posting_detail', {'id': id, 'announcementId': announcement.id})}] } %}

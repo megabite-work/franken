@@ -9,14 +9,14 @@ if (!Encore.isRuntimeEnvironmentConfigured()) {
 
 Encore
   // directory where compiled assets will be stored
-  .setOutputPath("public/admin/build/")
+  .setOutputPath("public/build/")
   .copyFiles({
     from: "./assets/images",
     to: "images/[path][name].[hash:8].[ext]",
     pattern: /\.(png|jpg|jpeg|webp|ico|svg)$/,
   })
   // public path used by the web server to access the output path
-  .setPublicPath("/admin/build")
+  .setPublicPath("/build")
   // only needed for CDN's or subdirectory deploy
   //.setManifestKeyPrefix('build/')
 
@@ -26,7 +26,7 @@ Encore
    * Each entry will result in one JavaScript file (e.g. app.js)
    * and one CSS file (e.g. app.css) if your JavaScript imports CSS.
    */
-  .addEntry("admin", "./assets/app.ts")
+  .addEntry("app", "./assets/app.ts")
 
   // When enabled, Webpack "splits" your files into smaller pieces for greater optimization.
   .splitEntryChunks()
@@ -68,7 +68,7 @@ Encore
     config.corejs = "3.38";
   })
   .configureWatchOptions((watchOptions) => {
-    watchOptions.ignored = /public\/admin\/build/;
+    watchOptions.ignored = /public\/build/;
   })
 
   // enables Sass/SCSS support
