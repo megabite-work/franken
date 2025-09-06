@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/pagination";
 import { getPaginationRange } from "@/utils/pagination";
 import { cn } from "@/lib/utils";
-import { redirectWithParams } from "../utils/url";
+import { redirectWithParams } from "../apps/admin/utils/url";
 
 type Pagination = {
   total: number;

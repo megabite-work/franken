@@ -182,16 +182,16 @@
 		<meta charset="UTF-8">
 		<title>
 			{% block title %}
-				Mulkiy
+				Mulkiy | Admin
 			{% endblock %}
 		</title>
 		<link rel="icon" href="{{ asset('favicon.ico') }}">
 		{% block stylesheets %}
-			{{ encore_entry_link_tags('admin') }}
+			{{ encore_entry_link_tags('app') }}
 		{% endblock %}
 
 		{% block javascripts %}
-			{{ encore_entry_script_tags('admin') }}
+			{{ encore_entry_script_tags('app') }}
 		{% endblock %}
 		<meta name="csrf-token" content="{{ csrf_token('authenticate') }}">
 	</head>
@@ -291,6 +291,6 @@
 			<div class="flex-1"> {% block body %}{% endblock %}
 				</div>
 			</main>
-			<div {{ react_component('apps/admin/components/ToastProvider', { message: { error: app.flashes('error'), success: app.flashes('success'), info: app.flashes('info'), warning: app.flashes('warning'), } }) }}></div>
+			<div {{ react_component('components/ToastProvider', { message: { error: app.flashes('error'), success: app.flashes('success'), info: app.flashes('info'), warning: app.flashes('warning'), } }) }}></div>
 		</body>
 	</html>

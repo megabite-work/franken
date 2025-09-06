@@ -2,9 +2,9 @@ import React from "react";
 import { Controller, useForm } from "react-hook-form";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import DatepickerField from "@/apps/admin/components/DatepickerField";
-import PriceField from "@/apps/admin/components/PriceField";
-import DiscountField from "@/apps/admin/components/DiscountField";
+import DatepickerField from "@/components/DatepickerField";
+import PriceField from "@/components/PriceField";
+import DiscountField from "@/components/DiscountField";
 import { cn } from "@/lib/utils";
 import {
   FormValues,
@@ -15,7 +15,7 @@ import {
 import { format, parse } from "date-fns";
 import apiClient from "@/utils/api";
 import Input from "@/components/ui/input";
-import NumericField from "@/apps/admin/components/NumericField";
+import NumericField from "@/components/NumericField";
 import { validationSchema } from "../utils/form";
 
 type Props = {

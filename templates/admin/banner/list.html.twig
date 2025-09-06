@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/base.html.twig' %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Ilova bannerlari', 'url': path('banner_list')}] } %}
@@ -10,7 +10,7 @@
 			<h2 class="heading-2">
 				Ilova bannerlari
 			</h2>
-			<div {{ react_component('apps/admin/components/LinkButton', {'href': path('banner_create'), 'label': 'Yangi Ilova banneri qo’shish'} ) }} class="min-h-10"></div>
+			<div {{ react_component('components/LinkButton', {'href': path('banner_create'), 'label': 'Yangi Ilova banneri qo’shish'} ) }} class="min-h-10"></div>
 		</div>
 		<div class="mt-6">
 			<table class="w-full">
@@ -58,9 +58,9 @@
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-6 w-[152px] min-h-8">
-									<div {{ react_component('apps/admin/components/Switch', { data: banner, fields: ['isActive', 'is_active'], url: { submit: '/web/admin/banners/' ~ banner.id, redirect: path('banner_list') } }) }} class="h-6 w-10"></div>
-									<div {{ react_component('apps/admin/components/LinkButton', {'href': path('banner_edit', { id: banner.id } ), 'size' : 'icon-sm' , 'variant' : 'secondary' , 'icon' : {'name' : 'pencil' , 'className' : 'text-primary' }}) }}></div>
-									<div {{ react_component('apps/admin/components/DeleteButton', { url: { submit: '/web/admin/banners/' ~ banner.id, redirect: path('banner_list') } }) }}></div>
+									<div {{ react_component('components/Switch', { data: banner, fields: ['isActive', 'is_active'], url: { submit: '/web/admin/banners/' ~ banner.id, redirect: path('banner_list') } }) }} class="h-6 w-10"></div>
+									<div {{ react_component('components/LinkButton', {'href': path('banner_edit', { id: banner.id } ), 'size' : 'icon-sm' , 'variant' : 'secondary' , 'icon' : {'name' : 'pencil' , 'className' : 'text-primary' }}) }}></div>
+									<div {{ react_component('components/DeleteButton', { url: { submit: '/web/admin/banners/' ~ banner.id, redirect: path('banner_list') } }) }}></div>
 								</div>
 							</td>
 						</tr>

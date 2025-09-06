@@ -4,8 +4,8 @@ import Input from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { zodResolver } from "@hookform/resolvers/zod";
-import PasswordField from "@/apps/admin/components/PasswordField";
-import { MultiSelectField } from "@/apps/admin/components/MultiSelectField";
+import PasswordField from "@/components/PasswordField";
+import { MultiSelectField } from "@/components/MultiSelectField";
 import {
   FormValues,
   PartnerCreateType,

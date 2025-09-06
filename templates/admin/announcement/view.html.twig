@@ -1,0 +1,173 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'E’lonlar', 'url': path('announcement_list')}, {'title': announcement.slug}] } %}
+{% endblock %}
+
+{% block body %}
+	<div>
+		<div class="mt-8 mb-6 flex items-center gap-6">
+			<h2 class="heading-2">
+				E’lon ma’lumotlari
+			</h2>
+            <span class="text-[16px] leading-[100%] font-bold py-1.5 px-4 rounded-full bg-accent-cyan">TOP</span>
+		</div>
+        <div class="mt-4 flex items-center gap-8">
+            <p class="paragraph-sm">E’lon joylashtirilgan vaqt:
+                <span class="text-muted">{{ announcement.sendModerationAt|date('d.m.y H:i') }}</span>
+            </p>
+            <p class="paragraph-sm">Mulkdor:
+                <a href="#" class="font-bold underline link-transition hover:!text-primary">{{ announcement.user.fullName }}</a>
+            </p>
+            <p class="paragraph-sm">Kontakt raqam:
+                <span class="text-muted">+99899 887 23 12</span>
+            </p>
+		</div>
+        <div class="mt-4 flex items-center gap-4">
+            <div class="flex items-center gap-1">
+                <span {{ react_component('components/Icons', { name: 'eye', className: "size-6 text-muted" }) }} class="size-6"></span>
+                <p class="paragraph-sm">
+                    1 244 marta ko’rilgan
+                </p>
+            </div>
+			<div class="flex items-center gap-1">
+                <span {{ react_component('components/Icons', { name: 'address-card', className: "size-6 text-muted" }) }} class="size-6"></span>
+                <p class="paragraph-sm">
+					Kontakt raqam 344 marta sotib olingan
+                </p>
+            </div>
+			<div class="flex items-center gap-1">
+                <span {{ react_component('components/Icons', { name: 'money-bill', className: "size-6 text-muted" }) }} class="size-6"></span>
+                <p class="paragraph-sm">
+					Ilova e’lonlari o’rtacha narxidan 2% ga qimmat.
+                </p>
+            </div>
+		</div>
+        <div class="divider my-4"></div>
+		<h4 class="heading-4 mb-4">360° video va rasmlar</h4>
+		<div {{ react_component('components/GalleryCarousel') }} class="min-h-[153px] mb-8"></div>
+		<div class="grid grid-cols-3 gap-4">
+			<div class="flex flex-col gap-4">
+				<h4 class="heading-4">Asosiy va qo’shimcha ma’lumotlar</h4>
+				<ul class="flex flex-col p-5 h-full bg-accent rounded-[8px] overflow-hidden divide-y divide-input">
+					<li class="flex flex-col gap-1 py-3 pt-0">
+						<p class="paragraph-sm font-semibold">ID</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.slug }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Turi</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.category.title.uz }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Maydoni</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.area }}
+							m2</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Xonalar soni</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.roomCount }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Qavati</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.floor }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Turar joy qavatligi</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.floorCount }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Qurilish materiallari</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.buildingMaterials|join(', ') }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Uy tafsilotlari</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.homeDetails|join(', ') }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Qo’shimcha tafsilotlar</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.details|join(', ') }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Honadon tafsilotlari</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.buildingStyle|join(', ') }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Ta’miri va jihozlari</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.equipment|join(', ') }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Infratuzilma</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.infrastructures|join(', ') }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3 pb-0">
+						<p class="paragraph-sm font-semibold">Qo’shimcha qulayliklar</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.additionalFacility|join(', ') }}</p>
+					</li>
+				</ul>
+			</div>
+			<div class="flex flex-col gap-4">
+				<h4 class="heading-4">Joylashuv ma’lumotlari</h4>
+				<ul class="flex flex-col p-5 bg-accent rounded-[8px] overflow-hidden divide-y divide-input">
+					<li class="flex flex-col gap-1 py-3 pt-0">
+						<p class="paragraph-sm font-semibold">Hudud</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.address.region }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Tuman/Shaxar</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.address.district }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Manzil</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.address.home }}
+							{{ ', ' ~ announcement.address.flat }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Yaqin obyektlar</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.surroundingObjects|join(', ') }}</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Qo’shimcha tafsilotlar</p>
+						<p class="paragraph-sm !text-muted">Yangi metro qurilyapti</p>
+					</li>
+					<li class="flex flex-col gap-1 py-3 pb-0">
+						<p class="paragraph-sm font-semibold">Lokatsiya</p>
+						<div {{ react_component('apps/admin/features/moderator/components/Map') }} class="min-h-[100px]"></div>
+					</li>
+				</ul>
+				<h4 class="heading-4">Narxi ma’lumotlari</h4>
+				<ul class="flex flex-col p-5 bg-accent rounded-[8px] overflow-hidden divide-y divide-input">
+					<li class="flex flex-col gap-1 py-3 pt-0">
+						<p class="paragraph-sm font-semibold">Narxi</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.price.uzs }}</p>
+					</li>
+					{% for option in announcement.priceOptions %}
+						<li class="flex flex-col gap-1 py-3">
+							<p class="paragraph-sm font-semibold">{{ option }}</p>
+						</li>
+					{% endfor %}
+					<li class="flex items-center justify-between gap-1 py-3">
+						<div class="flex flex-col gap-1">
+							<p class="paragraph-sm font-semibold">Qo’shimcha tafsilotlar</p>
+							<p class="paragraph-sm !text-muted">Rublda ham sotaman</p>
+						</div>
+						<div {{ react_component('apps/admin/features/announcement/components/EditButton', { url: { submit: '', redirect: '' }, input: { name: 'additional_details', label: 'Qo’shimcha tafsilotlar' }, disabled: false }) }} class="size-8"></div>
+					</li>
+				</ul>
+			</div>
+			<div class="flex flex-col gap-4">
+				<h4 class="heading-4">E’lon tarixi</h4>
+				<ul class="flex flex-col p-5 h-full bg-accent rounded-[8px] overflow-hidden divide-y divide-input">
+					{% for history in announcement.histories %}
+						<li class="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
+							<p class="paragraph-sm font-semibold">{{ history.period }}</p>
+							<p class="paragraph-sm !text-muted">{{ history.price }}</p>
+							{% if history.isTop %}
+								<span class="text-[11px] leading-[100%] font-bold py-[3px] px-2 rounded-full bg-accent-cyan">TOP</span>
+							{% endif %}
+						</li>
+					{% endfor %}
+				</ul>
+			</div>
+		</div>
+	</div>
+{% endblock %}

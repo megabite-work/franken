@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/base.html.twig' %}
 {% set moderator_type = app.request.query.get('moderator_type')|default(null) %}
 
 {% block breadcrumbs %}
@@ -28,7 +28,7 @@
 				<h3 class="heading-3">Qo’shimcha xizmat uchun arizalar</h3>
 			</div>
 			<div class="flex items-center gap-2 min-h-10">
-				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'} ) }}></div>
+				<div {{ react_component('components/SearchInput', {'name': 'search'} ) }}></div>
 				<div {{ react_component('apps/admin/features/moderator/components/FilterButton', {'url': {'redirect': path('moderator_service_list', {'id': id, 'moderator_type': moderator_type })}}) }}></div>
 			</div>
 		</div>

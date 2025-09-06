@@ -3,7 +3,7 @@ import { Switch as SwitchPrimitive } from "@/components/ui/switch";
 import apiClient from "@/utils/api";
 import { Moderator, ModeratorUpdateType } from "../types/moderator.types";
 import { redirectWithParams } from "@/apps/admin/utils/url";
-import { showToast } from "@/apps/admin/components/ToastProvider";
+import { showToast } from "@/components/ToastProvider";
 
 type Props = {
   moderator: Moderator;

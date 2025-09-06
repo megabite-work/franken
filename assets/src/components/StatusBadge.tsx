@@ -1,5 +1,5 @@
 import React from "react";
-import { STATUS_TYPES } from "../constants/options";
+import { STATUS_TYPES } from "../apps/admin/constants/options";
 
 type Props = {
   status: (typeof STATUS_TYPES)[number]["value"];

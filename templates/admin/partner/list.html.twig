@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/base.html.twig' %}
 {% set activeTab = app.request.query.get('service_type')|default('estate') %}
 
 {% block breadcrumbs %}
@@ -99,7 +99,7 @@
 								<div class="flex items-center justify-end gap-6 min-w-[152px] min-h-8">
 									<div {{ react_component('apps/admin/features/partner/components/Switch', {'partner': partner, 'url': { submit: '/web/admin/partners/' ~ partner.id, redirect: path('partner_list', { 'service_type': activeTab }) }}) }} class="h-6 w-10"></div>
 									<div {{ react_component('apps/admin/features/partner/components/EditButton', { 'url': { submit: '/web/admin/partners/' ~ partner.id, redirect: path('partner_list', { 'service_type': activeTab }) }, 'services': services, 'partner': partner, 'service_type': activeTab} ) }}></div>
-									<div {{ react_component('apps/admin/components/DeleteButton') }}></div>
+									<div {{ react_component('components/DeleteButton') }}></div>
 								</div>
 							</td>
 						</tr>

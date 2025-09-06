@@ -1,4 +1,4 @@
-import { showToast } from "@/apps/admin/components/ToastProvider";
+import { showToast } from "@/components/ToastProvider";
 import axios, { AxiosError } from "axios";
 
 const csrfToken =

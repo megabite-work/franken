@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
-import RangeDatePickerField from "@/apps/admin/components/RangeDatepickerField";
+import RangeDatePickerField from "@/components/RangeDatepickerField";
 import { DateRange } from "react-day-picker";
 import { format } from "date-fns";
 import { getParamsFromUrl, redirectWithParams } from "@/apps/admin/utils/url";

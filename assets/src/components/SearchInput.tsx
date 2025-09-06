@@ -2,7 +2,7 @@ import Input from "@/components/ui/input";
 import { SearchIcon, XIcon } from "@/components/Icons";
 import React, { useCallback, useState } from "react";
 import { debounce } from "lodash";
-import { redirectWithParams } from "../utils/url";
+import { redirectWithParams } from "../apps/admin/utils/url";
 
 type Props = {
   name: string;

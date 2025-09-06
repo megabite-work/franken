@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/base.html.twig' %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Moderatorlar', 'url': path('moderator_ad_posting_list', {'id': id})}, {'title': announcement.slug, 'url': path('moderator_ad_posting_detail', {'id': id, 'announcementId': announcement.id})}] } %}
@@ -29,7 +29,7 @@
 		</div>
 		<hr class="mt-6 mb-4 border-input">
 		<h4 class="heading-4 mb-4">360° video va rasmlar</h4>
-		<div {{ react_component('apps/admin/components/GalleryCarousel') }} class="min-h-[153px] mb-8"></div>
+		<div {{ react_component('components/GalleryCarousel') }} class="min-h-[153px] mb-8"></div>
 		<div class="grid grid-cols-3 gap-4">
 			<div class="flex flex-col gap-4">
 				<h4 class="heading-4">Asosiy va qo’shimcha ma’lumotlar</h4>

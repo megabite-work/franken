@@ -28,7 +28,10 @@ import {
   UndoIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { handleImageUpload, MAX_FILE_SIZE } from "../../utils/rich-editor";
+import {
+  handleImageUpload,
+  MAX_FILE_SIZE,
+} from "../../apps/admin/utils/rich-editor";
 import ImageUploadNode from "./image-upload-node/image-upload-node-extension";
 import { ImageUploadButton } from "./image-upload-node/ImageUplaodButton";
 

@@ -5,7 +5,7 @@ import {
   AdditionalServiceType,
   AdditionalServiceUpdateType,
 } from "../types/additional-service.types";
-import { showToast } from "@/apps/admin/components/ToastProvider";
+import { showToast } from "@/components/ToastProvider";
 import { redirectWithParams } from "@/apps/admin/utils/url";
 
 type Props = {

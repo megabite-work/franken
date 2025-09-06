@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Web;
 
 use App\Action\Announcement\GetAllAnnouncementsForDashboardAction;
+use App\Action\Announcement\GetAnnouncementByIdAction;
 use App\Action\Announcement\GetCountAndPriceAnnouncementsForDashboardAction;
 use App\Controller\AbstractController;
 use App\Dto\Announcement\AnnouncementQueryDto;
@@ -16,7 +17,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class AnnouncementController extends AbstractController
 {
     #[Route(path: '', methods: ['GET'], name: 'list')]
-    public function viewList(
+    public function list(
         #[MapQueryString(
             serializationContext: ['groups' => ['admin']],
             validationGroups: ['admin']
@@ -39,10 +40,12 @@ class AnnouncementController extends AbstractController
         );
     }
 
-    #[Route(path: '/real-estates', methods: ['GET'], name: 'real_estates')]
-    public function viewRealEstatesList(): Response
+    #[Route(path: '/{id}', methods: ['GET'], name: 'view')]
+    public function view(int $id): Response
     {
-        return $this->render('admin/announcement/real-estates.html.twig', $this->getOptions());
+        return $this->render('admin/announcement/view.html.twig', [
+            'announcement' => null,
+        ]);
     }
 
     private function getOptions(): array

@@ -10,13 +10,13 @@ import {
 import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
 import { SelectField } from "@/components/ui/select";
-import { MultiSelectField } from "@/apps/admin/components/MultiSelectField";
+import { MultiSelectField } from "@/components/MultiSelectField";
 import {
   ANNOUNCEMENT_TYPES,
   PROPERTY_TYPES,
   STATUS_TYPES,
 } from "@/apps/admin/constants/options";
-import RangeDatePickerField from "@/apps/admin/components/RangeDatepickerField";
+import RangeDatePickerField from "@/components/RangeDatepickerField";
 import { getParamsFromUrl, redirectWithParams } from "@/apps/admin/utils/url";
 import { Node } from "@/apps/admin/types/node";
 import { DealType } from "@/apps/admin/types/deal-type";

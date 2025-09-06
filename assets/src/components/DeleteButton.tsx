@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import apiClient from "@/utils/api";
 import { Loader2 } from "lucide-react";
-import { redirectWithParams } from "../utils/url";
+import { redirectWithParams } from "../apps/admin/utils/url";
 
 type Props = {
   url: {

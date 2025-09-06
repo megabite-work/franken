@@ -3,7 +3,7 @@ import { Switch as SwitchPrimitive } from "@/components/ui/switch";
 import apiClient from "@/utils/api";
 import { Attribute, AttributeUpdatePayload } from "../types/real-estate.types";
 import { getDefaultValues } from "../utils/form";
-import { showToast } from "@/apps/admin/components/ToastProvider";
+import { showToast } from "@/components/ToastProvider";
 import { redirectWithParams } from "@/apps/admin/utils/url";
 
 type Props = {

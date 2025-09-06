@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/base.html.twig' %}
 
 {% block breadcrumbs %}
 	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Xabarlar', 'url': path('message_list')}] } %}
@@ -10,7 +10,7 @@
 			<h2 class="heading-2">
 				Xabarlar
 			</h2>
-			<div {{ react_component('apps/admin/components/LinkButton', {'href': path('message_create'), 'label': 'Yangi xabar qo’shish'}) }} class="min-h-10"></div>
+			<div {{ react_component('components/LinkButton', {'href': path('message_create'), 'label': 'Yangi xabar qo’shish'}) }} class="min-h-10"></div>
 		</div>
 		<div class="mt-6">
 			<table class="w-full">
@@ -59,8 +59,8 @@
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-6 w-[88px] min-h-8">
-									<div {{ react_component('apps/admin/components/LinkButton', {'href': path('message_edit', { id: message.id }), 'size': 'icon-sm', 'variant': 'secondary', 'icon': {'name': 'pencil', 'className': 'text-primary'}}) }}></div>
-									<div {{ react_component('apps/admin/components/DeleteButton', { url: { submit: '/web/admin/messages/' ~ message.id, redirect: path('message_list') } }) }}></div>
+									<div {{ react_component('components/LinkButton', {'href': path('message_edit', { id: message.id }), 'size': 'icon-sm', 'variant': 'secondary', 'icon': {'name': 'pencil', 'className': 'text-primary'}}) }}></div>
+									<div {{ react_component('components/DeleteButton', { url: { submit: '/web/admin/messages/' ~ message.id, redirect: path('message_list') } }) }}></div>
 								</div>
 							</td>
 						</tr>

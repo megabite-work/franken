@@ -4,7 +4,7 @@ import apiClient from "@/utils/api";
 import { redirectWithParams } from "@/apps/admin/utils/url";
 import { Tariff, TariffUpdateType } from "../types/tariff.types";
 import { format } from "date-fns";
-import { showToast } from "@/apps/admin/components/ToastProvider";
+import { showToast } from "@/components/ToastProvider";
 
 type Props = {
   url: {

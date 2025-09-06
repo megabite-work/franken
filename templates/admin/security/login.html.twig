@@ -18,7 +18,7 @@
 	<body>
 		<div class="flex h-screen p-6">
 			<div class="relative rounded-xl overflow-hidden">
-				<img src="{{ asset('admin/build/images/bg.webp') }}" alt="Mulkiy" class="flex-1 h-full object-cover"/>
+				<img src="{{ asset('build/images/bg.webp') }}" alt="Mulkiy" class="flex-1 h-full object-cover"/>
 				<div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) -9.32%, rgba(0, 0, 0, 0) 61.78%, rgba(0, 0, 0, 0.8) 113.98%);"></div>
 				<div class="absolute z-10 inset-0 text-white h-full flex flex-col justify-between">
 					<h3 class="font-serif text-[40px] leading-[120%] font-bold w-max pt-6 px-12">Mulkiy</h3>
@@ -35,7 +35,7 @@
 					<div class="flex flex-col gap-4">
 						<div {{ react_component('components/ui/input', { id: 'username', type: 'text', name: '_username', label: 'Login', defaultValue: last_username, floatLabel: true, } ) }} class="min-h-12"></div>
 						<div>
-							<div {{ react_component('apps/admin/components/PasswordField', { id: 'password', type: 'password', name: '_password', label: 'Parol', floatLabel: true, } ) }} class="min-h-12"></div>
+							<div {{ react_component('components/PasswordField', { id: 'password', type: 'password', name: '_password', label: 'Parol', floatLabel: true, } ) }} class="min-h-12"></div>
 							{% if error %}
 								<p class="text-error pt-1 text-sm pl-4">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
 							{% endif %}

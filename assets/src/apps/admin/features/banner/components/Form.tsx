@@ -1,12 +1,12 @@
 import React, { useState } from "react";
-import UploadFile from "@/apps/admin/components/UploadFile";
+import UploadFile from "@/components/UploadFile";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
 import { Banner, FormValues } from "../types/banner.types";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { validationSchema } from "../utils/form";
-import NumericField from "@/apps/admin/components/NumericField";
+import NumericField from "@/components/NumericField";
 import apiClient from "@/utils/api";
 import { Loader2Icon } from "lucide-react";
 

@@ -6,7 +6,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PlusIcon } from "@/components/Icons";
 import Button from "@/components/ui/button";
-import Chip from "@/apps/admin/components/Chip";
+import Chip from "@/components/Chip";
 import { AttributeUpdatePayload, Attribute } from "../types/real-estate.types";
 import apiClient from "@/utils/api";
 import { Loader2Icon } from "lucide-react";

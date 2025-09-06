@@ -8,10 +8,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
-import RangeDatepickerField from "@/apps/admin/components/RangeDatepickerField";
+import RangeDatepickerField from "@/components/RangeDatepickerField";
 import { Label } from "@/components/ui/label";
 import { SelectField } from "@/components/ui/select";
-import PriceField from "@/apps/admin/components/PriceField";
+import PriceField from "@/components/PriceField";
 import { Controller, useForm } from "react-hook-form";
 import { Checkbox } from "@/components/ui/checkbox";
 

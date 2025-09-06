@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/base.html.twig' %}
 {% set activeTab = app.request.query.get('tabIndex')|default('real-estate') %}
 
 {% block breadcrumbs %}
@@ -12,9 +12,9 @@
 				Mijozlar
 			</h2>
 			<div class="flex items-center gap-2 min-h-10">
-				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'} ) }}></div>
+				<div {{ react_component('components/SearchInput', {'name': 'search'} ) }}></div>
 				<div {{ react_component('apps/admin/features/customer/components/FilterButton') }}></div>
-				<div {{ react_component('apps/admin/components/DownloadButton') }}></div>
+				<div {{ react_component('components/DownloadButton') }}></div>
 			</div>
 		</div>
 		<div class="mt-8">
@@ -150,6 +150,6 @@
 				</tbody>
 			</table>
 		</div>
-		<div {{ react_component('apps/admin/components/Pagination', {'pagination': pagination} ) }}></div>
+		<div {{ react_component('components/Pagination', {'pagination': pagination} ) }}></div>
 	</div>
 {% endblock %}

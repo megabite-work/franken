@@ -10,7 +10,7 @@ import {
 import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
 import { SelectField } from "@/components/ui/select";
-import RangeDatePickerField from "@/apps/admin/components/RangeDatepickerField";
+import RangeDatePickerField from "@/components/RangeDatepickerField";
 import { getParamsFromUrl, redirectWithParams } from "@/apps/admin/utils/url";
 import { TariffType } from "../../tariff/types/tariff.types";
 import { TransactionType } from "../types/transaction.types";

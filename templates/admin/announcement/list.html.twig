@@ -1,4 +1,4 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/base.html.twig' %}
 {% set status = app.request.query.get('status')|default('') %}
 {% set type = app.request.query.get('type')|default(null) %}
 {% set deal_type = app.request.query.get('deal_type')|default(null) %}
@@ -33,10 +33,10 @@
 				</div>
 			</div>
 			<div class="flex items-center gap-2">
-				<div {{ react_component('apps/admin/components/SearchInput', {'name': 'search'} ) }}></div>
+				<div {{ react_component('components/SearchInput', {'name': 'search'} ) }}></div>
 				<div {{ react_component('apps/admin/features/announcement/components/FilterButton', {'locations': locations, 'categories': categories, 'types': types, url: { redirect: path('announcement_list', { type: type, deal_type: deal_type }) } }) }}></div>
-				<div {{ react_component('apps/admin/components/SortButton', {'options': [{'value': 'latest', 'label': 'Avval yangilari'} , {'value' : null , 'label' : 'Avval eskilari' }, {'value' : 'expensive_than_avg' , 'label' : 'Ko’p daromadli e’lonlar' }], 'defaultValue' : sort}) }}></div>
-				<div {{ react_component('apps/admin/components/DownloadButton') }}></div>
+				<div {{ react_component('components/SortButton', {'options': [{'value': 'latest', 'label': 'Avval yangilari'} , {'value' : null , 'label' : 'Avval eskilari' }, {'value' : 'expensive_than_avg' , 'label' : 'Ko’p daromadli e’lonlar' }], 'defaultValue' : sort}) }}></div>
+				<div {{ react_component('components/DownloadButton') }}></div>
 			</div>
 		</div>
 		<div class="mt-4">
@@ -68,7 +68,7 @@
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6 align-top">
 								<div class="flex flex-col gap-2">
-									<a href="#" class="table-link">{{ announcement.slug }}</a>
+									<a href="{{ path('announcement_view', {'id': announcement.id}) }}" class="table-link">{{ announcement.slug }}</a>
 									<p class="label-xs-regular !text-muted-foreground">{{ announcement.createdAt|date('d.m.y H:i') }}</p>
 								</div>
 							</td>
@@ -89,7 +89,7 @@
 									<a href="#" class="table-link">{{ announcement.moderatorFullName }}</a>
 									<p class="label-sm-regular">{{ announcement.statusName }}</p>
 									{% if announcement.isActive %}
-										<div {{ react_component('apps/admin/components/Switch', {'checked': announcement.isActive } ) }}></div>
+										<div {{ react_component('components/Switch', {'checked': announcement.isActive } ) }}></div>
 									{% endif %}
 								</div>
 							</td>
@@ -125,6 +125,6 @@
 				</tbody>
 			</table>
 		</div>
-		<div {{ react_component('apps/admin/components/Pagination', {'pagination': pagination} ) }}></div>
+		<div {{ react_component('components/Pagination', {'pagination': pagination} ) }}></div>
 	</div>
 {% endblock %}
