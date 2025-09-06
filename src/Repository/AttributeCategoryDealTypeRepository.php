@@ -23,7 +23,7 @@ class AttributeCategoryDealTypeRepository extends ServiceEntityRepository
 
     public function findAllByQuery(AttributeCategoryDealTypeQueryDto $dto): Paginator
     {
-        $qb = $this->findAllQueryBuilder();
+        $qb = $this->findAllQueryBuilder()->andWhere('acd.isActive = true');
         $qb = $this->clientFilter($qb, $dto);
 
         return new Paginator($qb, $dto->page, $dto->perPage);
