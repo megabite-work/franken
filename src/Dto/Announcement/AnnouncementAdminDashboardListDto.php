@@ -26,7 +26,7 @@ final readonly class AnnouncementAdminDashboardListDto
         public ?array $histories,
         public ?int $moderatorId,
         public ?string $moderatorFullName,
-        public ?int $percentage,
+        public ?float $percentage,
     ) {}
 
     public static function fromEntity(?Announcement $entity): ?static

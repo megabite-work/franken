@@ -142,12 +142,12 @@ final readonly class RealEstateAnnouncementRequestDto
             'longitude' => [
                 new Assert\NotBlank(groups: ['create', 'update']),
                 new Assert\Type(type: 'numeric', groups: ['create', 'update']),
-                new Assert\Range(min: -90, max: 90, groups: ['create', 'update']),
+                new Assert\Range(min: -180, max: 180, groups: ['create', 'update']),
             ],
             'latitude' => [
                 new Assert\NotBlank(groups: ['create', 'update']),
                 new Assert\Type(type: 'numeric', groups: ['create', 'update']),
-                new Assert\Range(min: -180, max: 180, groups: ['create', 'update']),
+                new Assert\Range(min: -90, max: 90, groups: ['create', 'update']),
             ],
         ], groups: ['create', 'update'])]
         #[OA\Property(type: 'object', properties: [
