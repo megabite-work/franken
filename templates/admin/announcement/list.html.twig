@@ -68,7 +68,7 @@
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6 align-top">
 								<div class="flex flex-col gap-2">
-									<a href="#" class="table-link">{{ announcement.slug }}</a>
+									<a href="{{ path('announcement_view', {'id': announcement.id}) }}" class="table-link">{{ announcement.slug }}</a>
 									<p class="label-xs-regular !text-muted-foreground">{{ announcement.createdAt|date('d.m.y H:i') }}</p>
 								</div>
 							</td>
