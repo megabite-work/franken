@@ -15,6 +15,7 @@ import { Option } from "@/types";
 import { Controller, useForm } from "react-hook-form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 type Props = {
   url: {
@@ -58,17 +59,14 @@ const RejectButton = ({ url, disabled }: Props) => {
         <DialogHeader>
           <DialogTitle>Rad etish sababi</DialogTitle>
         </DialogHeader>
-        <form className="mt-4">
+        <form className="mt-4 flex flex-col gap-2">
           <Controller
             name="types.0"
             control={control}
             render={({ field }) => (
               <RadioGroup
                 value={field.value}
-                onValueChange={(e) => {
-                  // form.setValue("types.0", e as ModeratorType);
-                  // form.setValue("scopes", []);
-                }}
+                onValueChange={(e) => {}}
                 className="flex flex-col gap-5"
               >
                 {reasons.map((item) => (
@@ -80,7 +78,19 @@ const RejectButton = ({ url, disabled }: Props) => {
               </RadioGroup>
             )}
           />
-          <div className="flex justify-end gap-3 mt-6">
+          <Controller
+            name="types.0"
+            control={control}
+            render={({ field }) => (
+              <Textarea
+                placeholder="Sababini yozing (200 simvolgacha)"
+                maxLength={200}
+                className="h-25"
+                {...field}
+              />
+            )}
+          />
+          <div className="flex justify-end gap-3 mt-14">
             <Button
               type="button"
               variant="secondary"
