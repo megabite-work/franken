@@ -1,0 +1,18 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block breadcrumbs %}
+	{% include 'partial/breadcrumbs.html.twig' with { 'items': [{'title': 'Profil ma’lumotlari', 'url': path('profile')}] } %}
+{% endblock %}
+
+{% block body %}
+	<div>
+		<div class="flex items-center justify-between">
+			<h2 class="heading-2">
+				Profil ma’lumotlari
+			</h2>
+		</div>
+		<h3 class="heading-3 mt-10">{{ app.user.fullName }}</h3>
+		<p class="label-sm-regular text-muted-foreground mt-2 mb-6">Qo’shilgan sana: {{ app.user.createdAt|date('d-F, Y') }}-year</p>
+		<div {{ react_component('components/LogoutButton') }}></div>
+	</div>
+{% endblock %}
