@@ -18,39 +18,17 @@
 		<meta name="csrf-token" content="{{ csrf_token('authenticate') }}">
 	</head>
 	<body class="flex min-h-screen">
-		<aside class="w-[364px] p-8 bg-accent h-screen overflow-y-auto fixed top-0 left-0 z-20">
-			<div class="flex items-center justify-between">
-				<p class="font-serif text-[28px] leading-[120%] font-bold text-primary">
-					Mulkiy
-				</p>
-				<button type="button" {{ react_component('components/Icons', { name: 'arrow-narrow-left', className: "size-4" } ) }} class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center cursor-pointer"></button>
+		<aside class="w-[112px] p-8 bg-accent h-screen overflow-y-auto fixed top-0 left-0 z-20">
+			<div class="flex flex-col gap-8 justify-between h-full">
+				<div class="w-max mx-auto">
+					<button type="button" {{ react_component('components/Icons', { name: 'arrow-narrow-left', className: "size-4 rotate-180" } ) }} class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center cursor-pointer"></button>
+				</div>
+				<a href="{{ path('profile') }}" class="w-12 h-12 flex items-center justify-center rounded-full bg-primary-foreground">
+					<span {{ react_component('components/Icons', { name: 'avatar', className: "size-6 text-primary" } ) }} class="inline-block size-6"></span>
+				</a>
 			</div>
-			<nav class="mt-8">
-				navbar
-			</nav>
-			<a href="{{ path('profile') }}" class="mt-12 flex items-center gap-3">
-				<div class="h-12 w-12 rounded-full flex items-center justify-center bg-primary text-white">
-					{{ app.user.fullName|first|upper }}
-				</div>
-				<div class="flex flex-col gap-1">
-					<p class="leading-none font-semibold truncate">
-						{{ app.user.fullName }}
-					</p>
-					<p class="label-sm-regular text-muted">
-						{{ roles[app.user.role.value] }}
-					</p>
-				</div>
-			</a>
 		</aside>
-		<main class="flex-1 px-[30px] py-8 ml-[364px] flex flex-col">
-			{% set breadcrumbs %}
-			{% block breadcrumbs %}{% endblock %}
-			{% endset %}
-			{% if breadcrumbs|trim is not empty %}
-				<header>
-					{{ breadcrumbs|raw }}
-				</header>
-			{% endif %}
+		<main class="flex-1 px-[30px] py-8 ml-[112px] flex flex-col">
 			<div class="flex-1"> {% block body %}{% endblock %}</div>
 		</main>
 		<div {{ react_component('components/ToastProvider', { message: { error: app.flashes('error'), success: app.flashes('success'), info: app.flashes('info'), warning: app.flashes('warning'), } }) }}></div>
