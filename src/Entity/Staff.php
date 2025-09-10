@@ -175,6 +175,11 @@ class Staff extends AbstractUser
             ->moderationHistories
             ->filter(fn(ModerationHistory $mh) => $mh->isAccepted() || $mh->isRejected());
         $count = $d->count();
+        
+        if ($count === 0) {
+            return 0;
+        }
+        
         $avg = round($d->reduce(fn($acc, ModerationHistory $mh) => $acc + $mh->getModerationTime(), 0) / $count);
 
         return (int) $avg;
@@ -191,9 +196,11 @@ class Staff extends AbstractUser
             ->filter(fn(ServiceRequest $sr) => $sr->getAcceptedItemCount() || $sr->getRejectedItemCount());
 
         $count = $d->count();
+        
         if ($count === 0) {
             return 0;
         }
+        
         $avg = round($d->reduce(fn($acc, ServiceRequest $sr) => $acc + $sr->getModerationTime(), 0) / $count);
 
         return (int) $avg;
