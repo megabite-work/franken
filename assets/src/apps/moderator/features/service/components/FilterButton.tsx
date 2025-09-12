@@ -7,7 +7,7 @@ import {
 import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
 import { SelectField } from "@/components/ui/select";
-import { PROPERTY_TYPES, SERVICE_TYPES } from "@/apps/admin/constants/options";
+import { SERVICE_TYPES } from "@/apps/admin/constants/options";
 import RangeDatePickerField from "@/components/RangeDatepickerField";
 import { DateRange } from "react-day-picker";
 import { format } from "date-fns";
