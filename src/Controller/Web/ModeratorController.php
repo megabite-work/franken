@@ -91,10 +91,4 @@ class ModeratorController extends AbstractController
             'announcement' => $action($id, $announcementId),
         ]);
     }
-
-    #[Route('/moderator-role/test', name: 'role_test', methods: ['GET'])]
-    public function moderatorRoleTest(): Response
-    {
-        return $this->render('moderator/service/list.html.twig');
-    }
 }
