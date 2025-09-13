@@ -10,40 +10,46 @@
 			<h2 class="heading-2">
 				E’lon ma’lumotlari
 			</h2>
-            <span class="text-[16px] leading-[100%] font-bold py-1.5 px-4 rounded-full bg-accent-cyan">TOP</span>
+			{% if announcement.topExpiredAt > "now"|date %}
+				<span class="text-[16px] leading-[100%] font-bold py-1.5 px-4 rounded-full bg-accent-cyan">TOP</span>
+			{% endif %}
 		</div>
-        <div class="mt-4 flex items-center gap-8">
-            <p class="paragraph-sm">E’lon joylashtirilgan vaqt:
-                <span class="text-muted">{{ announcement.sendModerationAt|date('d.m.y H:i') }}</span>
-            </p>
-            <p class="paragraph-sm">Mulkdor:
-                <a href="#" class="font-bold underline link-transition hover:!text-primary">{{ announcement.user.fullName }}</a>
-            </p>
-            <p class="paragraph-sm">Kontakt raqam:
-                <span class="text-muted">{{ announcement.user.phone }}</span>
-            </p>
+		<div class="mt-4 flex items-center gap-8">
+			<p class="paragraph-sm">E’lon joylashtirilgan vaqt:
+				<span class="text-muted">{{ announcement.sendModerationAt|date('d.m.y H:i') }}</span>
+			</p>
+			<p class="paragraph-sm">Mulkdor:
+				<a href="#" class="font-bold underline link-transition hover:!text-primary">{{ announcement.user.fullName }}</a>
+			</p>
+			<p class="paragraph-sm">Kontakt raqam:
+				<span class="text-muted">{{ announcement.user.phone }}</span>
+			</p>
 		</div>
-        <div class="mt-4 flex items-center gap-4">
-            <div class="flex items-center gap-1">
-                <span {{ react_component('components/Icons', { name: 'eye', className: "size-6 text-muted" }) }} class="size-6"></span>
-                <p class="paragraph-sm">
-                    {{ announcement.views }} marta ko’rilgan
-                </p>
-            </div>
+		<div class="mt-4 flex items-center gap-4">
 			<div class="flex items-center gap-1">
-                <span {{ react_component('components/Icons', { name: 'address-card', className: "size-6 text-muted" }) }} class="size-6"></span>
-                <p class="paragraph-sm">
-					Kontakt raqam {{ announcement.accessCount }} marta sotib olingan
-                </p>
-            </div>
+				<span {{ react_component('components/Icons', { name: 'eye', className: "size-6 text-muted" } ) }} class="size-6"></span>
+				<p class="paragraph-sm">
+					{{ announcement.views }}
+					marta ko’rilgan
+				</p>
+			</div>
 			<div class="flex items-center gap-1">
-                <span {{ react_component('components/Icons', { name: 'money-bill', className: "size-6 text-muted" }) }} class="size-6"></span>
-                <p class="paragraph-sm">
-					Ilova e’lonlari o’rtacha narxidan {{ announcement.avgPercentage }}% ga qimmat.
-                </p>
-            </div>
+				<span {{ react_component('components/Icons', { name: 'address-card', className: "size-6 text-muted" } ) }} class="size-6"></span>
+				<p class="paragraph-sm">
+					Kontakt raqam
+					{{ announcement.accessCount }}
+					marta sotib olingan
+				</p>
+			</div>
+			<div class="flex items-center gap-1">
+				<span {{ react_component('components/Icons', { name: 'money-bill', className: "size-6 text-muted" } ) }} class="size-6"></span>
+				<p class="paragraph-sm">
+					Ilova e’lonlari o’rtacha narxidan
+					{{ announcement.avgPercentage }}% ga qimmat.
+				</p>
+			</div>
 		</div>
-        <div class="divider my-4"></div>
+		<div class="divider my-4"></div>
 		<h4 class="heading-4 mb-4">360° video va rasmlar</h4>
 		<div {{ react_component('components/GalleryCarousel') }} class="min-h-[153px] mb-8 max-w-[calc(100vw-424px)]"></div>
 		<div class="grid grid-cols-3 gap-4">
@@ -150,7 +156,7 @@
 							<p class="paragraph-sm font-semibold">Qo’shimcha tafsilotlar</p>
 							<p class="paragraph-sm !text-muted">Rublda ham sotaman</p>
 						</div>
-						<div {{ react_component('apps/admin/features/announcement/components/EditButton', { url: { submit: '', redirect: '' }, input: { name: 'additional_details', label: 'Qo’shimcha tafsilotlar' }, disabled: false }) }} class="size-8"></div>
+						<div {{ react_component('apps/admin/features/announcement/components/EditButton', { url: { submit: '', redirect: '' } , input: { name: 'additional_details' , label: 'Qo’shimcha tafsilotlar' }, disabled: false }) }} class="size-8"></div>
 					</li>
 				</ul>
 			</div>
