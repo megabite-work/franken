@@ -118,13 +118,14 @@ class AnnouncementController extends AbstractController
     public function show(int $id, Request $request, GetAnnouncementByIdAction $action): JsonResponse
     {
         $this->existsValidate($id, Announcement::class);
-        $d = $request->headers->get('Device-Token');
         $deviceToken = null;
         if ($request->headers->has('Device-Token')) {
             $deviceToken = $request->headers->get('Device-Token');
             $this->existsValidate($deviceToken, UserDevice::class, 'deviceToken');
-        } else {
+        } elseif ($this->getUser()) {
             $deviceToken = $this->getUser();
+        } else {
+            throw new ErrorException('Announcement', 'User or device token not found');
         }
 
         return $this->successResponse($action($id, $deviceToken));
