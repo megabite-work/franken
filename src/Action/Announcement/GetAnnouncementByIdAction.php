@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Action\Announcement;
 
+use App\Dto\Announcement\AnnouncementAvgDto;
 use App\Dto\Announcement\AnnouncementDto;
 use App\Entity\AbstractUser;
 use App\Entity\User;
@@ -26,10 +27,12 @@ final class GetAnnouncementByIdAction
             $announcement->setFavorite($user)
                 ->setHasUserAnnouncementAccess($user);
         }
-        if (is_string($user) || null === $user || $user instanceof User) {
+        if (is_string($user) || $user instanceof User) {
             $announcement->incrementView($user);
             $this->em->flush();
         }
+        $avg = AnnouncementAvgDto::fromArray($this->repo->getAnnouncementAvgPrice());
+        $announcement->setAvg($avg);
 
         return AnnouncementDto::forShowAction($announcement);
     }

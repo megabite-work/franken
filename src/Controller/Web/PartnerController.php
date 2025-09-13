@@ -2,13 +2,13 @@
 
 namespace App\Controller\Web;
 
-use App\Action\Service\GetAllServiceEntitiesForAdminAction;
 use App\Action\Partner\GetAllPartnerServiceRequestItemsAction;
 use App\Action\Partner\GetAllPartnersAction;
 use App\Action\Partner\GetPartnerByIdAction;
+use App\Action\Service\GetAllServiceEntitiesForAdminAction;
 use App\Dto\Partner\PartnerQueryDto;
-use App\Dto\Service\ServiceQueryDto;
 use App\Dto\Partner\PartnerServiceRequestItemQueryDto;
+use App\Dto\Service\ServiceQueryDto;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
@@ -23,8 +23,11 @@ class PartnerController extends AbstractController
     ) {}
 
     #[Route('', name: 'list', methods: ['GET'])]
-    public function list(#[MapQueryString] PartnerQueryDto $dto, GetAllPartnersAction $action, GetAllServiceEntitiesForAdminAction $serviceAction): Response
-    {
+    public function list(
+        #[MapQueryString] PartnerQueryDto $dto,
+        GetAllPartnersAction $action,
+        GetAllServiceEntitiesForAdminAction $serviceAction
+    ): Response {
         $list = $action($dto);
         $partners = $list->data;
         $count = 0;
@@ -56,8 +59,12 @@ class PartnerController extends AbstractController
     }
 
     #[Route('/{id}', name: 'view', methods: ['GET'])]
-    public function view(int $id, GetAllPartnerServiceRequestItemsAction $action, #[MapQueryString] PartnerServiceRequestItemQueryDto $dto, GetPartnerByIdAction $getPartnerByIdAction): Response
-    {
+    public function view(
+        int $id,
+        GetAllPartnerServiceRequestItemsAction $action,
+        #[MapQueryString] PartnerServiceRequestItemQueryDto $dto,
+        GetPartnerByIdAction $getPartnerByIdAction
+    ): Response {
         $list = $action($id, $dto);
         $partner = $getPartnerByIdAction($id);
         $serviceRequestItems = $list->data;

@@ -20,26 +20,26 @@
                 <a href="#" class="font-bold underline link-transition hover:!text-primary">{{ announcement.user.fullName }}</a>
             </p>
             <p class="paragraph-sm">Kontakt raqam:
-                <span class="text-muted">+99899 887 23 12</span>
+                <span class="text-muted">{{ announcement.user.phone }}</span>
             </p>
 		</div>
         <div class="mt-4 flex items-center gap-4">
             <div class="flex items-center gap-1">
                 <span {{ react_component('components/Icons', { name: 'eye', className: "size-6 text-muted" }) }} class="size-6"></span>
                 <p class="paragraph-sm">
-                    1 244 marta ko’rilgan
+                    {{ announcement.views }} marta ko’rilgan
                 </p>
             </div>
 			<div class="flex items-center gap-1">
                 <span {{ react_component('components/Icons', { name: 'address-card', className: "size-6 text-muted" }) }} class="size-6"></span>
                 <p class="paragraph-sm">
-					Kontakt raqam 344 marta sotib olingan
+					Kontakt raqam {{ announcement.accessCount }} marta sotib olingan
                 </p>
             </div>
 			<div class="flex items-center gap-1">
                 <span {{ react_component('components/Icons', { name: 'money-bill', className: "size-6 text-muted" }) }} class="size-6"></span>
                 <p class="paragraph-sm">
-					Ilova e’lonlari o’rtacha narxidan 2% ga qimmat.
+					Ilova e’lonlari o’rtacha narxidan {{ announcement.avgPercentage }}% ga qimmat.
                 </p>
             </div>
 		</div>
@@ -127,7 +127,7 @@
 					</li>
 					<li class="flex flex-col gap-1 py-3">
 						<p class="paragraph-sm font-semibold">Qo’shimcha tafsilotlar</p>
-						<p class="paragraph-sm !text-muted">Yangi metro qurilyapti</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.details|join(', ') }}</p>
 					</li>
 					<li class="flex flex-col gap-1 py-3 pb-0">
 						<p class="paragraph-sm font-semibold">Lokatsiya</p>

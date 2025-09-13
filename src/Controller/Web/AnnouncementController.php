@@ -41,10 +41,10 @@ class AnnouncementController extends AbstractController
     }
 
     #[Route(path: '/{id}', methods: ['GET'], name: 'view')]
-    public function view(int $id): Response
+    public function view(int $id, GetAnnouncementByIdAction $action): Response
     {
         return $this->render('admin/announcement/view.html.twig', [
-            'announcement' => null,
+            'announcement' => $action($id),
         ]);
     }
 
