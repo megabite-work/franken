@@ -179,4 +179,12 @@ class RealEstate
 
         return $this;
     }
+
+    public function getleftHour(): int
+    {
+        $diff = (new \DateTimeImmutable())->diff($this->getUpdatedAt());
+        $hoursPassed = ($diff->days * 24) + $diff->h;
+
+        return max(0, (self::DEFAULT_ACTIVE_DATE * 24) - $hoursPassed);
+    }
 }

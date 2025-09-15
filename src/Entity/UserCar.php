@@ -12,6 +12,7 @@ class UserCar
     use TimestampableEntity;
 
     public const FETCH_SERVICE_KEY = 'UC_A/U';
+    public const DEFAULT_ACTIVE_DATE = 10;
     public const YHXBB_FUEL_TYPES = [
         '1' => 'ГБАСПГ',
         '2' => 'ГБАСНГ',
@@ -251,5 +252,13 @@ class UserCar
         $this->categoryId = $categoryId;
 
         return $this;
+    }
+
+    public function getleftHour(): int
+    {
+        $diff = (new \DateTimeImmutable())->diff($this->getUpdatedAt());
+        $hoursPassed = ($diff->days * 24) + $diff->h;
+
+        return max(0, (self::DEFAULT_ACTIVE_DATE * 24) - $hoursPassed);
     }
 }

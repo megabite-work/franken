@@ -34,6 +34,8 @@ final readonly class UserCarDto
         public ?string $regDate,
         #[OA\Property(type: 'string', example: 'Tashkent YHXB')]
         public ?string $division,
+        #[OA\Property(type: 'float', example: 142)]
+        public ?int $leftHour,
         #[OA\Property(type: 'string', example: 'Rahmonov Karimjon')]
         public ?string $owner,
         #[OA\Property(type: 'string', example: 'Toshkent shahar Yunusobod tumani Yunusobod ko\'chasi 45 uy')]
@@ -56,6 +58,7 @@ final readonly class UserCarDto
                 regNumber: $entity->getRegNumber(),
                 regDate: $entity->getRegDate(),
                 division: $entity->getDivision(),
+                leftHour: $entity->getLeftHour(),
                 owner: $entity->getOwner(),
                 ownerAddress: $entity->getOwnerAddress(),
             )

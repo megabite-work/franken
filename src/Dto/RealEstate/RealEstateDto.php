@@ -34,6 +34,8 @@ final readonly class RealEstateDto
         public ?float $extraLandArea,
         #[OA\Property(type: 'float', example: 80)]
         public ?float $percentage,
+        #[OA\Property(type: 'float', example: 142)]
+        public ?int $leftHour,
         #[OA\Property(type: 'boolean', example: false)]
         public ?bool $isActive,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
@@ -54,6 +56,7 @@ final readonly class RealEstateDto
                 landArea: $entity->getLandArea(),
                 extraLandArea: $entity->getExtraLandArea(),
                 percentage: $entity->getPercentage(),
+                leftHour: $entity->getleftHour(),
                 isActive: $entity->isActive(),
                 createdAt: $entity->getCreatedAt(),
             )
