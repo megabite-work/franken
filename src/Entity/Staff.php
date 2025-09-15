@@ -113,6 +113,11 @@ class Staff extends AbstractUser
         return array_map(fn($t) => ModeratorType::tryFrom($t), $this->types);
     }
 
+    public function getModeratorType(): ModeratorType
+    {
+        return $this->getTypes()[0];
+    }
+
     public function setTypes(array $types): static
     {
         $this->types = array_map(fn($t) => $t->value, $types);

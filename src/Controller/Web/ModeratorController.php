@@ -91,4 +91,32 @@ class ModeratorController extends AbstractController
             'announcement' => $action($id, $announcementId),
         ]);
     }
+
+    #[Route('/{id}/moderations/{announcementId}/announcement', name: 'announcement_detail', methods: ['GET'])]
+    public function announcementDetail(int $id, int $announcementId, GetAnnouncementByModeratorAction $action): Response
+    {
+        return $this->render('moderator/announcement/view.html.twig', [
+            'id' => $id,
+            'announcement' => $action($id, $announcementId),
+        ]);
+    }
+
+    #[Route('/{id}/moderations', name: 'moderation_list', methods: ['GET'])]
+    public function moderationList(
+        #[MapQueryString] ModerationsQueryDto $dto,
+        int $id,
+        GetAllModerationsAction $action,
+        GetStaffByIdAction $getStaffByIdAction
+    ): Response {
+        $moderator = $getStaffByIdAction($id);
+        $dto->moderatorType = $moderator->type->value;
+        $list = $action($id, $dto);
+
+        return $this->render("moderator/{$moderator->type->value}/list.html.twig", [
+            'id' => $id,
+            'moderator' => $moderator,
+            'moderations' => $list->data,
+            'pagination' => $list->pagination,
+        ]);
+    }
 }

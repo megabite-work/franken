@@ -1,11 +1,10 @@
 {% extends 'moderator/base.html.twig' %}
 {% set sort = app.request.query.get('sort')|default(null) %}
-{% set requests = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
 
 {% block body %}
 	<div>
 		<h2 class="heading-2 mb-8">
-			Holida Ravshanova
+			{{ moderator.fullName }}
 		</h2>
 		<div class="mt-6 mb-4 flex items-center justify-between">
 			<div class="flex flex-col gap-2">
@@ -47,35 +46,35 @@
 					</tr>
 				</thead>
 				<tbody>
-					{% for request in requests %}
+					{% for moderation in moderations %}
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular font-bold">{{ request.slug }}</p>
-									<p class="label-sm-regular !text-muted">{{ request.createdAt|date('d.m.y H:i') }}</p>
+									<p class="label-sm-regular font-bold">{{ moderation.slug }}</p>
+									<p class="label-sm-regular !text-muted">{{ moderation.createdAt|date('d.m.y H:i') }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									{% for item in request.items %}
+									{% for item in moderation.items %}
 										<p class="label-sm-regular font-bold">{{ item.serviceTitle.uz }}</p>
 									{% endfor %}
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">{{ request.object }}</p>
+									<p class="label-sm-regular">{{ moderation.object }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ request.user.fullName }}</a>
-									<p class="label-sm-regular !text-muted">{{ request.user.phone }}</p>
+									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ moderation.user.fullName }}</a>
+									<p class="label-sm-regular !text-muted">{{ moderation.user.phone }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									{% for item in request.items %}
+									{% for item in moderation.items %}
 										<p class="label-sm-regular !text-[#D67507] flex items-center gap-2">
 											<span class="inline-block w-3 h-3 rounded-full bg-[#D67507]"></span>
 											{{ item.statusName }}
@@ -88,19 +87,21 @@
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									{% for item in request.items %}
+									{% for item in moderation.items %}
 										<p class="label-sm-regular">{{ item.price ?? item.priceOption }}</p>
 									{% endfor %}
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular">40 000</p>
+									{% for item in moderation.items %}
+										<p class="label-sm-regular">{{ item.commision }}</p>
+									{% endfor %}
 								</div>
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="w-max">
-									{% for item in [1, 2] %}
+									{% for item in moderation.items %}
 										<div class="py-2 border-b border-input-disabled last:border-b-0 last:pb-0 first:pt-0 flex gap-2 items-center">
 											<div {{ react_component('apps/moderator/components/RejectButton') }}></div>
 											<div {{ react_component('apps/moderator/components/CompleteButton') }}></div>
@@ -110,7 +111,7 @@
 							</td>
 						</tr>
 					{% endfor %}
-					{% if requests|length == 0 %}
+					{% if moderations|length == 0 %}
 						<tr>
 							<td colspan="7">
 								{% include 'partial/no-data.html.twig' %}

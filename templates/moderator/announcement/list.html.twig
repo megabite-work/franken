@@ -1,6 +1,5 @@
 {% extends 'moderator/base.html.twig' %}
 {% set sort = app.request.query.get('sort')|default(null) %}
-{% set requests = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] %}
 
 {% set statusColor = {
     'pending': 'warning',
@@ -46,26 +45,26 @@
 					</tr>
 				</thead>
 				<tbody>
-					{% for request in requests %}
+					{% for moderation in moderations %}
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
-								<a href="/moderators/moderator-role/test/1" class="label-sm-regular font-bold underline link-transition hover:!text-primary">KMS5436660</a>
+								<a href="{{ path('announcement_detail', {'id': id, 'announcementId': moderation.id}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ moderation.slug }}</a>
 							</td>
 							<td class="py-6 px-3">
-								<p class="label-sm-regular">12:33, 12.05.2024</p>
+								<p class="label-sm-regular">{{ moderation.sendModerationAt|date('H:i d.m.Y') }}</p>
 							</td>
 							<td class="py-6 px-3">
-								<p class="label-sm-regular">12:33, 12.05.2024</p>
+								<p class="label-sm-regular">{{ moderation.acceptedAt ? moderation.acceptedAt|date('H:i d.m.Y') : '-' }}</p>
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-2 w-full justify-between">
-									<p class="label-sm-regular">Jarayonda (2 kun)</p>
+									<p class="label-sm-regular">{{ moderation.status }} (2 kun)</p>
 									<span {{ react_component('components/Icons', {'name': 'snowflake', className: 'size-6 text-[#75B1FF]'}) }} class="size-6"></span>
 								</div>
 							</td>
 						</tr>
 					{% endfor %}
-					{% if requests|length == 0 %}
+					{% if moderations|length == 0 %}
 						<tr>
 							<td colspan="7">
 								{% include 'partial/no-data.html.twig' %}

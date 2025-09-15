@@ -9,11 +9,11 @@ use App\Entity\Service;
 use App\Enum\ModeratorType;
 use Symfony\Component\Validator\Constraints as Assert;
 
-final readonly class ModerationsQueryDto
+final class ModerationsQueryDto
 {
     public function __construct(
         #[Assert\Choice(callback: [ModeratorType::class, 'values'])]
-        public string $moderatorType,
+        public ?string $moderatorType = null,
         #[Assert\Choice(choices: Service::TYPES)]
         public ?string $serviceType = null,
         #[Assert\Date]
