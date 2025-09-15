@@ -87,7 +87,7 @@ final class UpdateAnnouncementStatusAction
         } elseif (Announcement::STATUS_NOT_ACTIVE === $dto->status && Announcement::STATUS_ACTIVE === $announcement->getStatus()) {
             $announcement->setStoppedAt(new \DateTimeImmutable());
         } elseif (Announcement::STATUS_DELETED === $dto->status) {
-            $announcement->setDeletedAt(new \DateTime());
+            $announcement->setDeletedAt(new \DateTime())->setMessage($dto->message);
         } elseif (Announcement::STATUS_ACTIVE === $dto->status && Announcement::STATUS_NOT_ACTIVE === $announcement->getStatus()) {
             $announcement->setStoppedAt(null);
         } elseif ($moderator && $moderator instanceof Staff) {
@@ -157,6 +157,7 @@ final class UpdateAnnouncementStatusAction
                     $user->setBonus($bonus);
                 }
                 $mh->setStatus(ModerationHistory::STATUS_REJECTED);
+                $announcement->setMessage($dto->message);
             }
             $this->em->persist($mh);
         }
