@@ -23,7 +23,7 @@ class TariffRepository extends ServiceEntityRepository
     {
         $this->getEntityManager()->createQueryBuilder()
             ->update('App\Entity\Tariff', 't')
-            ->set('t.used', 0)
+            ->set('t.isActive', false)
             ->where('ut.expiresAt IS NOT NULL')
             ->andWhere('ut.expiresAt < :now')
             ->setParameter('now', new \DateTimeImmutable())
@@ -31,10 +31,20 @@ class TariffRepository extends ServiceEntityRepository
             ->execute();
     }
 
-    public function findAllByQuery(TariffQueryDto $dto): Paginator
+    public function findAllByQueryForAdmin(TariffQueryDto $dto): Paginator
     {
         $qb = $this->createQueryBuilder('t')
             ->select('t');
+        $qb = $this->filter($qb, $dto);
+
+        return new Paginator($qb, $dto->page, $dto->perPage);
+    }
+
+    public function findAllByQuery(TariffQueryDto $dto): Paginator
+    {
+        $qb = $this->createQueryBuilder('t')
+            ->select('t')
+            ->where('t.isActive = true');
         $qb = $this->filter($qb, $dto);
 
         return new Paginator($qb, $dto->page, $dto->perPage);

@@ -2,7 +2,7 @@
 
 namespace App\Controller\Web;
 
-use App\Action\Tariff\GetAllTariffsAction;
+use App\Action\Tariff\GetAllTariffsForAdminAction;
 use App\Dto\Tariff\TariffQueryDto;
 use App\Entity\Tariff;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -14,7 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class TariffController extends AbstractController
 {
     #[Route('', name: 'list', methods: ['GET'])]
-    public function list(#[MapQueryString] TariffQueryDto $dto, GetAllTariffsAction $action): Response
+    public function list(#[MapQueryString] TariffQueryDto $dto, GetAllTariffsForAdminAction $action): Response
     {
         $list = $action($dto);
         $type = $dto->types[0] ?? Tariff::TYPE_BASE;
