@@ -48,7 +48,7 @@
 					{% for moderation in moderations %}
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
-								<a href="{{ path('announcement_detail', {'id': id, 'announcementId': moderation.id}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ moderation.slug }}</a>
+								<a href="{{ path('moderator_announcement_detail', {'id': id, 'announcementId': moderation.id}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ moderation.slug }}</a>
 							</td>
 							<td class="py-6 px-3">
 								<p class="label-sm-regular">{{ moderation.sendModerationAt|date('H:i d.m.Y') }}</p>
