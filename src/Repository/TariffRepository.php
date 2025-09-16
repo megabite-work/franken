@@ -54,6 +54,7 @@ class TariffRepository extends ServiceEntityRepository
             $qb->andWhere('t.type IN (:type)')
                 ->setParameter('type', $dto->types);
         }
+        $qb->orderBy('t.type', 'ASC')->addOrderBy('t.limit', 'ASC');
 
         return $qb;
     }
