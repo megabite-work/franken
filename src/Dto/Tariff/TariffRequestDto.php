@@ -45,7 +45,7 @@ final readonly class TariffRequestDto
         #[OA\Property(type: 'string', example: Tariff::TYPE_VIEW)]
         public ?string $type,
         #[Groups(['create', 'update'])]
-        #[Assert\DateTime(format: 'd.m.Y', groups: ['create', 'update'])]
+        #[Assert\Type(['string', 'null'], groups: ['create', 'update'])]
         #[OA\Property(type: 'string', example: '01.01.2025', format: 'date')]
         public ?string $expiresAt = null,
         #[Groups(['create', 'update'])]
@@ -190,11 +190,11 @@ final readonly class TariffRequestDto
                 ->addViolation();
         }
 
-        if (null === $this->expiresAt || !\DateTime::createFromFormat('d.m.Y', $this->expiresAt)) {
-            $context->buildViolation('Expires at must be a valid datetime.')
-                ->atPath('expiresAt')
-                ->addViolation();
-        }
+        // if (null === $this->expiresAt || !\DateTime::createFromFormat('d.m.Y', $this->expiresAt)) {
+        //     $context->buildViolation('Expires at must be a valid datetime.')
+        //         ->atPath('expiresAt')
+        //         ->addViolation();
+        // }
         if (null === $this->isActive) {
             $context->buildViolation('Is active cannot be null.')
                 ->atPath('isActive')
