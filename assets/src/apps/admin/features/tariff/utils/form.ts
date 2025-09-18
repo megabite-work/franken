@@ -60,17 +60,4 @@ export const validationSchema: ZodType<FormValues> = z
         message: "Required",
       });
     }
-
-    if (
-      (data.type === TariffType.BASE ||
-        data.type === TariffType.POST ||
-        data.type === TariffType.TOP) &&
-      !data.expires_at
-    ) {
-      ctx.addIssue({
-        path: ["expires_at"],
-        code: z.ZodIssueCode.custom,
-        message: "Required",
-      });
-    }
   });
