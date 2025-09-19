@@ -21,11 +21,10 @@ type Props = {
   label?: string;
   date?: Date;
   setDate?: (date?: Date) => void;
-  floatLabel?: boolean;
   error?: boolean;
 };
 
-const DatepickerField = ({ label, date, setDate }: Props) => {
+const DatepickerField = ({ label, date, setDate, error }: Props) => {
   const [open, setOpen] = useState(false);
   const [month, setMonth] = useState<Date | undefined>(date);
   const [value, setValue] = useState(formatDate(date));
@@ -66,6 +65,9 @@ const DatepickerField = ({ label, date, setDate }: Props) => {
           />
         </PopoverContent>
       </Popover>
+      {error && (
+        <span className="text-sm text-red-500 mt-2 pl-2">Required</span>
+      )}
     </div>
   );
 };

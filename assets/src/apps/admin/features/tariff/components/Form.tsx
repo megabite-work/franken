@@ -185,7 +185,6 @@ const Form = ({
             <DatepickerField
               {...field}
               label="Muddati"
-              floatLabel
               date={field.value ? new Date(field.value) : undefined}
               setDate={(date) => {
                 field.onChange(date ? date.getTime() : undefined);
