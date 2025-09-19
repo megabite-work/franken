@@ -41,3 +41,11 @@ export const getDefaultValues = ({
     is_active: true,
   };
 };
+
+export const isHiddenOtherField = (attribute?: Attribute) => {
+  if (!attribute) return false;
+
+  const hiddenIds: number[] = [1, 3, 5];
+
+  return hiddenIds.includes(attribute.id);
+};

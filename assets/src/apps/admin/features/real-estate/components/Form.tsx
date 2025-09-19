@@ -10,7 +10,11 @@ import Chip from "@/components/Chip";
 import { AttributeUpdatePayload, Attribute } from "../types/real-estate.types";
 import apiClient from "@/utils/api";
 import { Loader2Icon } from "lucide-react";
-import { getDefaultValues, validationSchema } from "../utils/form";
+import {
+  getDefaultValues,
+  isHiddenOtherField,
+  validationSchema,
+} from "../utils/form";
 import { redirectWithParams } from "@/apps/admin/utils/url";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Option } from "@/types";
@@ -163,20 +167,22 @@ const Form = ({ url, close, attribute, input_types }: Props) => {
           </RadioGroup>
         )}
       />
-      <Controller
-        name="has_other_field"
-        control={control}
-        render={({ field }) => (
-          <div className="flex items-center gap-3">
-            <Checkbox
-              id="has_other_field"
-              checked={field.value}
-              onCheckedChange={field.onChange}
-            />
-            <Label htmlFor="has_other_field">"Boshqa" parametri</Label>
-          </div>
-        )}
-      />
+      {!isHiddenOtherField(attribute) && (
+        <Controller
+          name="has_other_field"
+          control={control}
+          render={({ field }) => (
+            <div className="flex items-center gap-3">
+              <Checkbox
+                id="has_other_field"
+                checked={field.value}
+                onCheckedChange={field.onChange}
+              />
+              <Label htmlFor="has_other_field">"Boshqa" parametri</Label>
+            </div>
+          )}
+        />
+      )}
       <div className="flex justify-end gap-3 mt-6">
         <Button
           type="button"
