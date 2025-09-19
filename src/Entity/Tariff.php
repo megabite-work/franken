@@ -164,7 +164,7 @@ class Tariff
 
     public function setExpiresAt(?string $expiresAt): self
     {
-        $this->expiresAt = (new \DateTimeImmutable($expiresAt))->setTime(23, 59, 59);
+        $this->expiresAt = $expiresAt ? (new \DateTimeImmutable($expiresAt))->setTime(23, 59, 59) : null;
 
         return $this;
     }
