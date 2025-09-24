@@ -12,7 +12,9 @@ use App\Enum\InputType;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+#[IsGranted('ROLE_ADMIN')]
 #[Route('/real-estates', format: 'html', name: 'real_estate_')]
 final class RealEstateController extends AbstractController
 {

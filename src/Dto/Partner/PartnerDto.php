@@ -32,9 +32,7 @@ final readonly class PartnerDto
         public ?float  $commission = 0,
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool   $isActive = true,
-    )
-    {
-    }
+    ) {}
 
     public static function forCreateAction(?Partner $entity): ?self
     {
@@ -86,6 +84,24 @@ final readonly class PartnerDto
                 sum: $entity->getPartnerSummServiceRequestItem(),
                 commission: $entity->getPartnerCommissionServiceRequestItem(),
                 isActive: $entity->isActive(),
+            )
+            : null;
+    }
+
+    public static function forModeratorAction(?Partner $entity): ?self
+    {
+        return $entity
+            ? new self(
+                id: $entity->getId(),
+                login: $entity->getLogin(),
+                fullName: $entity->getFullName(),
+                isActive: $entity->isActive(),
+                services: null,
+                count: null,
+                acceptedCount: null,
+                rejectedCount: null,
+                sum: null,
+                commission: null,
             )
             : null;
     }
