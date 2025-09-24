@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Action\Partner;
 
 use App\Dto\Partner\PartnerDto;
-use App\Dto\Partner\PartnerQueryDto;
 use App\Repository\PartnerRepository;
 
 final class GetAllPartnersListAction
@@ -15,7 +14,7 @@ final class GetAllPartnersListAction
     ) {
     }
 
-    public function __invoke(PartnerQueryDto $dto): array
+    public function __invoke(): array
     {
         $data = $this->repo->findAll();
 
