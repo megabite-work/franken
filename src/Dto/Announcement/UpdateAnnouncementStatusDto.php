@@ -41,8 +41,7 @@ final readonly class UpdateAnnouncementStatusDto
         #[OA\Property(type: 'array', items: new OA\Items(type: 'integer'), example: [1, 2])]
         public ?array $tariffIds,
         #[Groups(['admin', 'client'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['admin', 'client'])]
-        #[Assert\Length(min: 3, max: 255, groups: ['admin', 'client'])]
+        #[Assert\Length(max: 255, groups: ['admin', 'client'])]
         #[OA\Property(type: 'string', example: 'Message')]
         public ?string $message = null,
     ) {}
