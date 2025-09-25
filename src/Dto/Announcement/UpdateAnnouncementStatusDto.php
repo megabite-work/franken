@@ -34,12 +34,8 @@ final readonly class UpdateAnnouncementStatusDto
         )]
         public string $status,
         #[Groups(['client'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['client'])]
-        #[Assert\When(
-            expression: 'this.status === "sent_to_moderation"',
-            constraints: [
-                new Assert\All([new Exists(Tariff::class, groups: ['client'])], groups: ['client']),
-            ],
+        #[Assert\All(
+            constraints: [new Exists(Tariff::class, groups: ['client'])],
             groups: ['client']
         )]
         #[OA\Property(type: 'array', items: new OA\Items(type: 'integer'), example: [1, 2])]
@@ -49,6 +45,5 @@ final readonly class UpdateAnnouncementStatusDto
         #[Assert\Length(min: 3, max: 255, groups: ['admin', 'client'])]
         #[OA\Property(type: 'string', example: 'Message')]
         public ?string $message = null,
-    ) {
-    }
+    ) {}
 }

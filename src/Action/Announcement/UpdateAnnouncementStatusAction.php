@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Action\Announcement;
 
 use App\Dto\Announcement\UpdateAnnouncementStatusDto;
-use App\Entity\AbstractUser;
 use App\Entity\Announcement;
 use App\Entity\AnnouncementHistory;
 use App\Entity\Bonus;
@@ -43,6 +42,9 @@ final class UpdateAnnouncementStatusAction
                 $announcementHistory = AnnouncementHistory::createTopOrPostHistory($announcement, 0, AnnouncementHistory::TYPE_POST, false);
                 $this->em->persist($announcementHistory);
             } else {
+                if (empty($dto->tariffIds)) {
+                    throw new ErrorException('Announcement', 'Tariff ids is required', 400);
+                }
                 $tariffs = $this->em->getRepository(Tariff::class)->findBy(['id' => $dto->tariffIds]);
                 $totalPrice = \array_reduce($tariffs, fn($carry, Tariff $item) => $carry + $item->getTotalPrice(), 0);
 
