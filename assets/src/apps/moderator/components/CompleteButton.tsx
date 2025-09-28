@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckIcon } from "@/components/Icons";
 import Button from "@/components/ui/button";
 import {
@@ -10,37 +12,86 @@ import {
 } from "@/components/ui/dialog";
 import apiClient from "@/utils/api";
 import { Loader2 } from "lucide-react";
-import { redirectWithParams } from "@/apps/admin/utils/url";
-import { Option } from "@/types";
 import { Controller, useForm } from "react-hook-form";
 import { SelectField } from "@/components/ui/select";
 import PriceField from "@/components/PriceField";
 import NumericField from "@/components/NumericField";
+import { PartnerType } from "@/apps/admin/features/partner/types/partner.types";
+import { ModeratorType } from "@/apps/admin/features/moderator/types/moderator.types";
+import { redirectWithParams } from "@/apps/admin/utils/url";
 
 type Props = {
+  id: number;
+  moderator_type: ModeratorType;
   url: {
     submit: string;
-    redirect: string;
+    redirect?: string;
   };
   disabled?: boolean;
+  partners: PartnerType[];
 };
 
-const CompleteButton = ({ url, disabled }: Props) => {
+type FormValues = {
+  id: number;
+  moderator_type: ModeratorType;
+  partner_id: string;
+  price: number;
+  commission: number;
+};
+
+const validationSchema = z.object({
+  id: z.number(),
+  moderator_type: z.nativeEnum(ModeratorType),
+  partner_id: z.string().min(1),
+  price: z.number(),
+  commission: z.number(),
+});
+
+const CompleteButton = ({
+  id,
+  moderator_type,
+  url,
+  disabled,
+  partners = [],
+}: Props) => {
   const [open, setOpen] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const form = useForm();
-  const { control } = form;
+  const form = useForm<FormValues>({
+    defaultValues: {
+      id,
+      moderator_type,
+      partner_id: "",
+      price: 0,
+      commission: 0,
+    },
+    resolver: zodResolver(validationSchema),
+  });
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = form;
 
-  const handleComplete = () => {
+  const onSubmit = (data: FormValues) => {
+    const body = {
+      ...data,
+      partner_id: Number(data.partner_id),
+    };
     setIsLoading(true);
     apiClient
-      .delete(url.submit)
+      .patch(url.submit, body)
       .then(() => {
-        redirectWithParams({
-          params: {},
-          pathname: url.redirect,
-        });
+        if (url.redirect) {
+          redirectWithParams({
+            pathname: url.redirect,
+            params: {},
+          });
+
+          return;
+        }
+
+        window.location.reload();
       })
       .catch(() => {})
       .finally(() => {
@@ -59,21 +110,28 @@ const CompleteButton = ({ url, disabled }: Props) => {
         <DialogHeader>
           <DialogTitle>Arizani yakunlash</DialogTitle>
         </DialogHeader>
-        <form className="mt-4 flex flex-col gap-2">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="mt-4 flex flex-col gap-2"
+        >
           <Controller
-            name="types.0"
+            name="partner_id"
             control={control}
             render={({ field }) => (
               <SelectField
                 placeholder="Hamkorni tanlang"
-                options={reasons}
+                options={partners.map((partner) => ({
+                  label: partner.fullName,
+                  value: partner.id.toString(),
+                }))}
                 value={field.value}
                 onValueChange={field.onChange}
+                error={!!errors.partner_id}
               />
             )}
           />
           <Controller
-            name="types.0"
+            name="price"
             control={control}
             render={({ field }) => (
               <PriceField
@@ -89,7 +147,7 @@ const CompleteButton = ({ url, disabled }: Props) => {
             )}
           />
           <Controller
-            name="types.1"
+            name="commission"
             control={control}
             render={({ field }) => (
               <NumericField
@@ -111,7 +169,7 @@ const CompleteButton = ({ url, disabled }: Props) => {
             >
               Bekor qilish
             </Button>
-            <Button className="w-max" onClick={handleComplete}>
+            <Button type="submit" className="w-max">
               {isLoading && <Loader2 className="size-5 animate-spin" />}
               Tasdiqlash
             </Button>
@@ -123,26 +181,3 @@ const CompleteButton = ({ url, disabled }: Props) => {
 };
 
 export default CompleteButton;
-
-const reasons: Option[] = [
-  {
-    value: "reason_1",
-    label: "Xizmat qimmatlik qildi",
-  },
-  {
-    value: "reason_2",
-    label: "Muddati kelishilmadi",
-  },
-  {
-    value: "reason_3",
-    label: "Sifati ma’qul kelmadi",
-  },
-  {
-    value: "reason_4",
-    label: "Shartlari ma’qul kelmadi",
-  },
-  {
-    value: "other",
-    label: "Boshqa",
-  },
-];
