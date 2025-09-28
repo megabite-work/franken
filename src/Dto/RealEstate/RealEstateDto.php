@@ -34,12 +34,14 @@ final readonly class RealEstateDto
         public ?float $extraLandArea,
         #[OA\Property(type: 'float', example: 80)]
         public ?float $percentage,
-        #[OA\Property(type: 'float', example: 142)]
-        public ?int $leftHour,
         #[OA\Property(type: 'boolean', example: false)]
         public ?bool $isActive,
         #[OA\Property(type: 'string', example: '2025-01-01 00:00:00')]
         public ?\DateTimeInterface $createdAt,
+        #[OA\Property(type: 'float', example: 142)]
+        public ?int $leftHour,
+        #[OA\Property(type: 'float', example: 240)]
+        public ?int $term = 240,
     ) {}
 
     public static function fromEntity(?RealEstate $entity): ?static
