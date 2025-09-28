@@ -46,5 +46,8 @@ final readonly class UpsertAttributeCategoryDealTypeValueDto
         #[Groups(['upsert'])]
         #[Assert\NotNull(groups: ['upsert'])]
         public ?bool $isActive = false,
+        #[Groups(['upsert'])]
+        #[Assert\NotNull(groups: ['upsert'])]
+        public ?bool $isRequired = true,
     ) {}
 }

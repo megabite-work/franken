@@ -9,6 +9,7 @@ use App\Entity\Announcement;
 use App\Entity\AnnouncementHistory;
 use App\Entity\Bonus;
 use App\Entity\ModerationHistory;
+use App\Entity\Partner;
 use App\Entity\ServiceRequestItem;
 use App\Entity\Staff;
 use App\Entity\Tariff;
@@ -102,7 +103,7 @@ final class AcceptAction
     {
         $entity = $this->serviceRequestItemRepository->find($dto->id);
         $entity->setStatus(ServiceRequestItem::STATUS_ACCEPTED)
-            ->setPartner($this->em->getReference(Staff::class, $dto->partnerId))
+            ->setPartner($this->em->getReference(Partner::class, $dto->partnerId))
             ->setPrice($dto->price)
             ->setCommission($dto->commission);
     }
