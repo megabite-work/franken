@@ -29,6 +29,8 @@ final readonly class AttributeCategoryDealTypeDto
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isActive,
         #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $isRequired,
+        #[OA\Property(type: 'boolean', example: true)]
         public ?bool $hasOtherField,
         #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: ['qiymat', "значение", "қиймат"])]
         public ?array $values,
@@ -46,6 +48,7 @@ final readonly class AttributeCategoryDealTypeDto
                 type: $entity->getType(),
                 viewType: $entity->getViewType(),
                 isActive: $entity->isActive(),
+                isRequired: $entity->isRequired(),
                 hasOtherField: $entity->hasOtherField(),
                 values: $entity->getValuesForClient(),
             )

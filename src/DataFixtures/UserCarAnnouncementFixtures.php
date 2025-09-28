@@ -21,37 +21,37 @@ class UserCarAnnouncementFixtures extends Fixture implements DependentFixtureInt
 
     public function load(ObjectManager $manager): void
     {
-        foreach ($this->getData() as $item) {
-            foreach (DealType::cases() as $dealType) {
-                $entity = (new UserCarAnnouncement())
-                    ->setImages($item['images'])
-                    ->setPrice($item['price'])
-                    ->setCurrency($item['currency'])
-                    ->setVideos($item['videos'])
-                    ->setAddress($item['address'])
-                    ->setLocation($item['location'])
-                    ->setUser($this->em->getReference(User::class, $item['user']))
-                    ->setUserCar($this->em->getReference(UserCar::class, $item['userCarId']))
-                    ->setCategory($this->em->getReference(Category::class, $item['category']))
-                    ->setDetails($item['details'])
-                    ->setPriceOptions($item['priceOptions'])
-                    ->setFuelType($item['fuelType'])
-                    ->setEngineSize($item['engineSize'])
-                    ->setEngineType($item['engineType'])
-                    ->setTransmission($item['transmission'])
-                    ->setBodyType($item['bodyType'])
-                    ->setManufacturingYear($item['manufacturingYear'])
-                    ->setColor($item['color'])
-                    ->setState($item['state'])
-                    ->setDrivenKm($item['drivenKm'])
-                    ->setSendModerationAt(new \DateTimeImmutable())
-                    ->setDealType($dealType)
-                    ->setSlug($dealType);
-                $manager->persist($entity);
-            }
-        }
+        // foreach ($this->getData() as $item) {
+        //     foreach (DealType::cases() as $dealType) {
+        //         $entity = (new UserCarAnnouncement())
+        //             ->setImages($item['images'])
+        //             ->setPrice($item['price'])
+        //             ->setCurrency($item['currency'])
+        //             ->setVideos($item['videos'])
+        //             ->setAddress($item['address'])
+        //             ->setLocation($item['location'])
+        //             ->setUser($this->em->getReference(User::class, $item['user']))
+        //             ->setUserCar($this->em->getReference(UserCar::class, $item['userCarId']))
+        //             ->setCategory($this->em->getReference(Category::class, $item['category']))
+        //             ->setDetails($item['details'])
+        //             ->setPriceOptions($item['priceOptions'])
+        //             ->setFuelType($item['fuelType'])
+        //             ->setEngineSize($item['engineSize'])
+        //             ->setEngineType($item['engineType'])
+        //             ->setTransmission($item['transmission'])
+        //             ->setBodyType($item['bodyType'])
+        //             ->setManufacturingYear($item['manufacturingYear'])
+        //             ->setColor($item['color'])
+        //             ->setState($item['state'])
+        //             ->setDrivenKm($item['drivenKm'])
+        //             ->setSendModerationAt(new \DateTimeImmutable())
+        //             ->setDealType($dealType)
+        //             ->setSlug($dealType);
+        //         $manager->persist($entity);
+        //     }
+        // }
 
-        $manager->flush();
+        // $manager->flush();
     }
 
     public function getData(): array

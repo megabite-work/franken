@@ -57,6 +57,9 @@ class AttributeCategoryDealType
     private ?bool $isActive = false;
 
     #[ORM\Column(nullable: true)]
+    private ?bool $isRequired = false;
+
+    #[ORM\Column(nullable: true)]
     private ?bool $hasOtherField = false;
 
     #[ORM\Column(type: 'json_unicode', options: ['jsonb' => true], nullable: true)]
@@ -236,6 +239,18 @@ class AttributeCategoryDealType
     public function setHasOtherField(?bool $hasOtherField): self
     {
         $this->hasOtherField = $hasOtherField;
+
+        return $this;
+    }
+
+    public function isRequired(): ?bool
+    {
+        return $this->isRequired;
+    }
+
+    public function setIsRequired(?bool $isRequired): self
+    {
+        $this->isRequired = $isRequired;
 
         return $this;
     }

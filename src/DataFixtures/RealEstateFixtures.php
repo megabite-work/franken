@@ -4,6 +4,7 @@ namespace App\DataFixtures;
 
 use App\Entity\Announcement;
 use App\Entity\Category;
+use App\Entity\ModerationHistory;
 use App\Entity\RealEstate;
 use App\Entity\Tariff;
 use App\Entity\User;
@@ -11,6 +12,7 @@ use App\Entity\UserTariff;
 use App\Entity\UserTransaction;
 use App\Enum\AnnouncementType;
 use App\Enum\UserRole;
+use App\Factory\ModerationHistoryFactory;
 use App\Factory\PartnerFactory;
 use App\Factory\RealEstateAnnouncementFactory;
 use App\Factory\ServiceFactory;
@@ -102,6 +104,12 @@ class RealEstateFixtures extends Fixture implements DependentFixtureInterface
 
             ]);
 
+            ModerationHistoryFactory::createMany(5, fn($i) => [
+                'announcement' => RealEstateAnnouncementFactory::random(['status' => Announcement::STATUS_SENT_TO_MODERATION]),
+                'moderator' => StaffFactory::random(['role' => UserRole::MODERATOR]),
+
+            ]);
+
             // active 5 announcements
             RealEstateAnnouncementFactory::createMany(5, fn($i) => [
                 'realEstate' => $entity,
@@ -123,6 +131,14 @@ class RealEstateFixtures extends Fixture implements DependentFixtureInterface
                 'status' => UserTransaction::STATUS_SUCCESS,
                 'announcement' => RealEstateAnnouncementFactory::random(['status' => Announcement::STATUS_ACTIVE]),
                 'tariff' => $tariff,
+
+            ]);
+
+            ModerationHistoryFactory::createMany(5, fn($i) => [
+                'announcement' => RealEstateAnnouncementFactory::random(['status' => Announcement::STATUS_ACTIVE]),
+                'moderator' => StaffFactory::random(['role' => UserRole::MODERATOR]),
+                'finishedAt' => (new \DateTime())->modify("+{$i} day"),
+                'status' => ModerationHistory::STATUS_ACCEPTED
 
             ]);
 

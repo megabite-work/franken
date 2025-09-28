@@ -4,7 +4,6 @@ namespace App\DataFixtures;
 
 use App\Entity\Attribute;
 use App\Entity\AttributeCategoryDealType;
-use App\Entity\AttributeValue;
 use App\Entity\Category;
 use App\Enum\DealType;
 use App\Enum\InputType;
@@ -42,6 +41,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                     ->setIsActive(true)
                     ->setValues($attribute['values'])
                     ->setHasOtherField($attribute['hasOtherField'])
+                    ->setIsRequired($attribute['isRequired'])
             );
             $manager->persist(
                 (new AttributeCategoryDealType())
@@ -54,6 +54,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                     ->setIsActive(true)
                     ->setValues($attribute['values'])
                     ->setHasOtherField($attribute['hasOtherField'])
+                    ->setIsRequired($attribute['isRequired'])
             );
         }
 
@@ -73,6 +74,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_MAIN,
                 'position' => 1,
                 'hasOtherField' => false,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Turar joy qavatligi', 'ru' => 'Количество этажей', 'uzc' => 'Турар жой қаватлиги'],
@@ -84,6 +86,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_MAIN,
                 'position' => 2,
                 'hasOtherField' => false,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Xonalar soni', 'ru' => 'Количество комнат', 'uzc' => 'Хоналар сони'],
@@ -95,6 +98,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_MAIN,
                 'position' => 3,
                 'hasOtherField' => false,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Qurilish tafsilotlari', 'ru' => 'Материалы строительства', 'uzc' => 'Қурилиш тафсилотлари'],
@@ -106,6 +110,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_MAIN,
                 'position' => 4,
                 'hasOtherField' => true,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Xonadon tafsilotlari', 'ru' => 'Основные характеристики', 'uzc' => 'Хонадон тафсилотлари'],
@@ -116,7 +121,8 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'values' => [['title' => 'Torets', 'is_active' => true], ['title' => 'Balkon', 'is_active' => true], ['title' => 'Studiya', 'is_active' => true], ['title' => 'Kladovka', 'is_active' => true], ['title' => 'Mansarda', 'is_active' => true], ['title' => "Yerto'la", 'is_active' => true], ['title' => "Boshqa", 'is_active' => true]],
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 1,
-                'hasOtherField' => true,
+                'hasOtherField' => false,
+                'isRequired' => false
             ],
             [
                 'title' => ['uz' => "Ta'miri va jihozlari", 'ru' => 'Ремонт и оборудование', 'uzc' => 'Таъмири ва жиҳозлари'],
@@ -128,6 +134,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 2,
                 'hasOtherField' => true,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Infratuzilma', 'ru' => 'Инфраструктура', 'uzc' => 'Инфратузилма'],
@@ -139,6 +146,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 3,
                 'hasOtherField' => false,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => "Qo'shimcha qulayliklar", 'ru' => 'Дополнительные удобства', 'uzc' => 'Additional comforts'],
@@ -150,6 +158,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 4,
                 'hasOtherField' => true,
+                'isRequired' => false
             ],
             [
                 'title' => ['uz' => 'Yaqin obyektlar', 'ru' => 'Объекты на территории', 'uzc' => 'Яқин объектлар'],
@@ -161,6 +170,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_LOCATION,
                 'position' => 1,
                 'hasOtherField' => true,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => "Qo'shimcha shartlar", 'ru' => 'Дополнительные условия', 'uzc' => 'Қўшимча шартлар'],
@@ -172,6 +182,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_PRICE,
                 'position' => 1,
                 'hasOtherField' => true,
+                'isRequired' => false
             ],
 
             [
@@ -184,6 +195,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_MAIN,
                 'position' => 1,
                 'hasOtherField' => false,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Xonalar soni', 'ru' => 'Количество комнат', 'uzc' => 'Хоналар сони'],
@@ -195,6 +207,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_MAIN,
                 'position' => 2,
                 'hasOtherField' => false,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Qurilish tafsilotlari', 'ru' => 'Материалы строительства', 'uzc' => 'Қурилиш тафсилотлари'],
@@ -206,6 +219,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_MAIN,
                 'position' => 3,
                 'hasOtherField' => true,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Qurilgan stili', 'ru' => 'Стиль строительства', 'uzc' => 'Қурилган стили'],
@@ -217,6 +231,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_MAIN,
                 'position' => 4,
                 'hasOtherField' => true,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Individual turar joy tafsilotlari', 'ru' => 'Индивидуальные детали размещения', 'uzc' => 'Индивидуал турар жой тафсилотлари'],
@@ -228,6 +243,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 1,
                 'hasOtherField' => true,
+                'isRequired' => false
             ],
             [
                 'title' => ['uz' => "Ta'miri va jihozlari", 'ru' => 'Ремонт и оборудование', 'uzc' => 'Таъмири ва жиҳозлари'],
@@ -239,6 +255,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 2,
                 'hasOtherField' => true,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Infratuzilma', 'ru' => 'Инфраструктура', 'uzc' => 'Инфратузилма'],
@@ -250,6 +267,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 3,
                 'hasOtherField' => false,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => "Qo'shimcha qulayliklar", 'ru' => 'Дополнительные удобства', 'uzc' => 'Additional comforts'],
@@ -261,6 +279,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 4,
                 'hasOtherField' => true,
+                'isRequired' => false
             ],
             [
                 'title' => ['uz' => 'Yaqin obyektlar', 'ru' => 'Объекты на территории', 'uzc' => 'Яқин объектлар'],
@@ -272,6 +291,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_LOCATION,
                 'position' => 1,
                 'hasOtherField' => true,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => "Qo'shimcha shartlar", 'ru' => 'Дополнительные условия', 'uzc' => 'Қўшимча шартлар'],
@@ -283,6 +303,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_PRICE,
                 'position' => 1,
                 'hasOtherField' => true,
+                'isRequired' => false
             ],
 
             [
@@ -295,6 +316,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_MAIN,
                 'position' => 1,
                 'hasOtherField' => false,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Xonalar soni', 'ru' => 'Количество комнат', 'uzc' => 'Хоналар сони'],
@@ -306,6 +328,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_MAIN,
                 'position' => 2,
                 'hasOtherField' => false,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Qurilish tafsilotlari', 'ru' => 'Материалы строительства', 'uzc' => 'Қурилиш тафсилотлари'],
@@ -317,6 +340,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_MAIN,
                 'position' => 3,
                 'hasOtherField' => true,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Biznes ixtisosligi', 'ru' => 'Бизнес-сектор', 'uzc' => 'Бизнес ихтисослиги'],
@@ -328,6 +352,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_MAIN,
                 'position' => 4,
                 'hasOtherField' => true,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => "Noturar joy tafsilotlari", 'ru' => 'Подробности о нестационарном жилье', 'uzc' => 'Нотурар жой тафсилотлари'],
@@ -339,6 +364,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 1,
                 'hasOtherField' => true,
+                'isRequired' => false
             ],
             [
                 'title' => ['uz' => "Ta'miri va jihozlari", 'ru' => 'Ремонт и оборудование', 'uzc' => 'Таъмири ва жиҳозлари'],
@@ -350,6 +376,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 2,
                 'hasOtherField' => true,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => 'Infratuzilma', 'ru' => 'Инфраструктура', 'uzc' => 'Инфратузилма'],
@@ -361,6 +388,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 3,
                 'hasOtherField' => false,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => "Qo'shimcha qulayliklar", 'ru' => 'Дополнительные удобства', 'uzc' => 'Additional comforts'],
@@ -372,6 +400,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 4,
                 'hasOtherField' => true,
+                'isRequired' => false
             ],
             [
                 'title' => ['uz' => 'Yaqin obyektlar', 'ru' => 'Объекты на территории', 'uzc' => 'Яқин объектлар'],
@@ -383,6 +412,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_LOCATION,
                 'position' => 1,
                 'hasOtherField' => true,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => "Qo'shimcha shartlar", 'ru' => 'Дополнительные условия', 'uzc' => 'Қўшимча шартлар'],
@@ -394,6 +424,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_PRICE,
                 'position' => 1,
                 'hasOtherField' => true,
+                'isRequired' => false
             ],
 
 
@@ -407,6 +438,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 1,
                 'hasOtherField' => true,
+                'isRequired' => false
             ],
             [
                 'title' => ['uz' => 'Infratuzilma', 'ru' => 'Инфраструктура', 'uzc' => 'Инфратузилма'],
@@ -418,6 +450,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 2,
                 'hasOtherField' => false,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => "Qo'shimcha qulayliklar", 'ru' => 'Дополнительные удобства', 'uzc' => 'Additional comforts'],
@@ -429,6 +462,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_ADDITIONAL,
                 'position' => 3,
                 'hasOtherField' => true,
+                'isRequired' => false
             ],
             [
                 'title' => ['uz' => 'Yaqin obyektlar', 'ru' => 'Объекты на территории', 'uzc' => 'Яқин объектлар'],
@@ -440,6 +474,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_LOCATION,
                 'position' => 1,
                 'hasOtherField' => true,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => "Qo'shimcha shartlar", 'ru' => 'Дополнительные условия', 'uzc' => 'Қўшимча шартлар'],
@@ -451,6 +486,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_PRICE,
                 'position' => 1,
                 'hasOtherField' => true,
+                'isRequired' => false
             ],
 
             [
@@ -463,6 +499,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_LOCATION,
                 'position' => 1,
                 'hasOtherField' => true,
+                'isRequired' => true
             ],
             [
                 'title' => ['uz' => "Qo'shimcha shartlar", 'ru' => 'Дополнительные условия', 'uzc' => 'Қўшимча шартлар'],
@@ -474,6 +511,7 @@ class AttributeFixtures extends Fixture implements DependentFixtureInterface
                 'viewType' => AttributeCategoryDealType::VIEW_TYPE_PRICE,
                 'position' => 1,
                 'hasOtherField' => true,
+                'isRequired' => false
             ],
         ];
     }

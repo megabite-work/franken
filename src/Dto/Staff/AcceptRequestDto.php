@@ -30,10 +30,10 @@ final readonly class AcceptRequestDto
         #[Assert\Positive]
         public ?float $price = null,
         #[Assert\NotBlank(allowNull: true)]
-        #[Assert\Positive]
+        #[Assert\PositiveOrZero]
         public float $commission = 0,
     ) {}
-
+        
     #[Assert\Callback]
     public function validate(ExecutionContextInterface $context, mixed $payload): void
     {

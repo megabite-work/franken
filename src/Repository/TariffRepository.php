@@ -44,7 +44,9 @@ class TariffRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('t')
             ->select('t')
-            ->where('t.isActive = true');
+            ->where('t.isActive = true')
+            ->andWhere('t.expiresAt IS NULL OR t.expiresAt > :now')
+            ->setParameter('now', new \DateTimeImmutable());
         $qb = $this->filter($qb, $dto);
 
         return new Paginator($qb, $dto->page, $dto->perPage);

@@ -20,6 +20,7 @@ final readonly class AttributeCategoryDealTypeForAdminDashboardDto
         public ?InputType $type,
         public ?bool $hasOtherField,
         public ?bool $isActive,
+        public ?bool $isRequired,
     ) {}
 
     public static function fromEntity(?AttributeCategoryDealType $entity): ?static
@@ -36,6 +37,7 @@ final readonly class AttributeCategoryDealTypeForAdminDashboardDto
                 type: $entity->getType(),
                 hasOtherField: $entity->hasOtherField(),
                 isActive: $entity->isActive(),
+                isRequired: $entity->isRequired(),
             )
             : null;
     }
