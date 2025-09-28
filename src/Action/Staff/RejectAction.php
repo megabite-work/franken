@@ -48,6 +48,8 @@ final class RejectAction
                 'user' => $user,
                 'status' => UserTransaction::STATUS_PENDING,
             ]);
+
+        $moderator = $this->em->getRepository(Staff::class)->find($moderator->getId());
         $this->em->persist(new ModerationHistory($announcement, $moderator));
 
         if (Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {

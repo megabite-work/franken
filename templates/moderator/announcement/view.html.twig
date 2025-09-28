@@ -22,10 +22,12 @@
 					<p class="paragraph-sm !text-muted">({{ announcement.user.phone }})</p>
 				</div>
 			</div>
-			<div class="flex items-center gap-2">
-				<div {{ react_component('apps/moderator/features/post/components/RejectButton', { id: announcement.id, url: { submit: '/web/admin/moderators/reject' }, moderator_type: 'announcement', disabled: false }) }} class="min-h-8"></div>
-				<div {{ react_component('apps/moderator/features/post/components/ApproveButton') }} class="min-h-8"></div>
-			</div>
+			{% if announcement.status != 'rejected' and announcement.status != 'accepted' %}
+				<div class="flex items-center gap-2">
+					<div {{ react_component('apps/moderator/features/post/components/RejectButton', { id: announcement.id, url: { submit: '/web/admin/moderators/reject' }, moderator_type: 'announcement', disabled: false }) }} class="min-h-8"></div>
+					<div {{ react_component('apps/moderator/features/post/components/CompleteButton', { id: announcement.id, url: { submit: '/web/admin/moderators/accept' }, moderator_type: 'announcement', partners: partners, disabled: false }) }} class="min-h-8"></div>
+				</div>
+			{% endif %}
 		</div>
         <div class="divider my-4"></div>
 		<h4 class="heading-4 mb-4">360° video va rasmlar</h4>
