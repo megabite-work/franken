@@ -43,8 +43,8 @@ const validationSchema = z.object({
   id: z.number(),
   moderator_type: z.nativeEnum(ModeratorType),
   partner_id: z.string().min(1),
-  price: z.number(),
-  commission: z.number(),
+  price: z.number().positive(),
+  commission: z.number().positive(),
 });
 
 const CompleteButton = ({
@@ -102,7 +102,11 @@ const CompleteButton = ({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button className="flex items-center gap-2 text-success label-sm-regular cursor-pointer">
+        <button
+          type="button"
+          disabled={disabled}
+          className="flex items-center gap-2 text-success label-sm-regular cursor-pointer"
+        >
           <CheckIcon className="size-4 text-inherit" /> Tasdiqlash
         </button>
       </DialogTrigger>

@@ -12,7 +12,6 @@ import { DateRange } from "react-day-picker";
 import { format } from "date-fns";
 import { getParamsFromUrl, redirectWithParams } from "@/apps/admin/utils/url";
 import { Controller, useForm } from "react-hook-form";
-import { AdditionalServiceType } from "@/apps/admin/features/additional-service/types/additional-service.types";
 import { STATUS_TYPES } from "@/apps/admin/constants/options";
 
 type FormValues = {

@@ -18,20 +18,18 @@
 					<span class="text-muted">{{ announcement.sendModerationAt|date('d.m.y H:i') }}</span>
 				</p>
 				<div class="flex items-center gap-2">
-					<p class="paragraph-sm">Mulkdor:
-						<a href="#" class="font-bold underline link-transition hover:!text-primary">{{ announcement.user.fullName }}</a>
-					</p>
+					<p class="paragraph-sm">Mulkdor: {{ announcement.user.fullName }}</p>
 					<p class="paragraph-sm !text-muted">({{ announcement.user.phone }})</p>
 				</div>
 			</div>
 			<div class="flex items-center gap-2">
-				<div {{ react_component('apps/moderator/features/post/components/RejectButton') }} class="min-h-8"></div>
+				<div {{ react_component('apps/moderator/features/post/components/RejectButton', { id: announcement.id, url: { submit: '/web/admin/moderators/reject' }, moderator_type: 'announcement', disabled: false }) }} class="min-h-8"></div>
 				<div {{ react_component('apps/moderator/features/post/components/ApproveButton') }} class="min-h-8"></div>
 			</div>
 		</div>
         <div class="divider my-4"></div>
 		<h4 class="heading-4 mb-4">360° video va rasmlar</h4>
-		<div {{ react_component('components/GalleryCarousel') }} class="min-h-[153px] mb-8 max-w-[calc(100vw-172px)]"></div>
+		<div {{ react_component('components/GalleryCarousel', { items: announcement.images }) }} class="min-h-[153px] mb-8 max-w-[calc(100vw-172px)]"></div>
 		<div class="grid grid-cols-3 gap-4">
 			<div class="flex flex-col gap-4">
 				<h4 class="heading-4">Asosiy va qo’shimcha ma’lumotlar</h4>

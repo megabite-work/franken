@@ -19,13 +19,8 @@ type Props = {
   items: Array<Item>;
 };
 
-const mockItems: Item[] = Array.from({ length: 20 }, (_, index) => ({
-  subtype: "main",
-  url: `https://picsum.photos/200/300?random=${index}`,
-  title: `Description ${index}`,
-}));
-
-function GalleryCarousel({ items = mockItems }: Props) {
+function GalleryCarousel({ items }: Props) {
+  console.log(items);
   const [open, setOpen] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<Item>(items[0]);
 
