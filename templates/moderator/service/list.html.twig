@@ -1,6 +1,16 @@
 {% extends 'moderator/base.html.twig' %}
 {% set sort = app.request.query.get('sort')|default(null) %}
 
+{% set statusColor = {
+    'pending': '#ffd84d',
+    'accepted': '#008557',
+    'cancelled': '#ca244d',
+    'rejected': '#ca244d',
+    'in_progress': '#D67507',
+    'completed': '#008557',
+    }
+%}
+
 {% block body %}
 	<div>
 		<h2 class="heading-2 mb-8">
@@ -34,10 +44,10 @@
 						<th class="heading-5 py-3 px-3">
 							<p>Status</p>
 						</th>
-						<th class="heading-5 py-3 px-3">
+						<th class="heading-5 py-3 px-3 whitespace-nowrap">
 							<p>Narx ()</p>
 						</th>
-						<th class="heading-5 py-3 px-3">
+						<th class="heading-5 py-3 px-3 whitespace-nowrap">
 							<p>Komissiya ()</p>
 						</th>
 						<th class="heading-5 py-3 px-3 pr-6 rounded-r">
@@ -50,14 +60,14 @@
 						<tr class="border-b border-input last:border-transparent">
 							<td class="py-6 px-3 pl-6">
 								<div class="flex flex-col gap-2">
-									<p class="label-sm-regular font-bold">{{ moderation.slug }}</p>
+									<a href="#" class="label-sm-regular underline font-bold link-transition hover:!text-primary whitespace-nowrap">{{ moderation.slug }}</a>
 									<p class="label-sm-regular !text-muted">{{ moderation.createdAt|date('d.m.y H:i') }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
-								<div class="flex flex-col gap-2">
+								<div class="flex flex-col divide-y divide-input-disabled">
 									{% for item in moderation.items %}
-										<p class="label-sm-regular font-bold">{{ item.serviceTitle.uz }}</p>
+										<p class="label-sm-regular font-bold py-1.5 first:pt-0 last:pb-0">{{ item.serviceTitle.uz }}</p>
 									{% endfor %}
 								</div>
 							</td>
@@ -68,19 +78,19 @@
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
-									<a href="#" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ moderation.user.fullName }}</a>
+									<a href="#" class="label-sm-regular font-medium link-transition hover:!text-primary">{{ moderation.user.fullName }}</a>
 									<p class="label-sm-regular !text-muted">{{ moderation.user.phone }}</p>
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
 									{% for item in moderation.items %}
-										<p class="label-sm-regular !text-[#D67507] flex items-center gap-2">
-											<span class="inline-block w-3 h-3 rounded-full bg-[#D67507]"></span>
+										<p class="label-sm-regular flex items-center gap-2 whitespace-nowrap" style="color: {{ statusColor[item.status] }};">
+											<span class="inline-block w-3 h-3 rounded-full" style="background-color: {{ statusColor[item.status] }};"></span>
 											{{ item.statusName }}
-											(31 kun)</p>
-										{% if item.status == 'cancelled' %}
-											<p class="label-sm-regular !text-muted">{{ item.message }}</p>
+										</p>
+										{% if item.status == 'cancelled' or item.status == 'rejected' %}
+											<p class="label-sm-regular">{{ item.message }}</p>
 										{% endif %}
 									{% endfor %}
 								</div>
@@ -88,24 +98,31 @@
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
 									{% for item in moderation.items %}
-										<p class="label-sm-regular">{{ item.price ?? item.priceOption }}</p>
+										<p class="label-sm-regular">{{ item.price ?? item.priceOption ?? "-" }}</p>
 									{% endfor %}
 								</div>
 							</td>
 							<td class="py-6 px-3">
 								<div class="flex flex-col gap-2">
 									{% for item in moderation.items %}
-										<p class="label-sm-regular">{{ item.commision }}</p>
+										<p class="label-sm-regular">{{ item.commision ?? "-" }}</p>
 									{% endfor %}
 								</div>
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="w-max">
 									{% for item in moderation.items %}
-										<div class="py-2 border-b border-input-disabled last:border-b-0 last:pb-0 first:pt-0 flex gap-2 items-center">
-											<div {{ react_component('apps/moderator/components/RejectButton') }}></div>
-											<div {{ react_component('apps/moderator/components/CompleteButton') }}></div>
+										{% if item.status == 'in_progress' %}
+											<div class="py-2 border-b border-input-disabled last:border-b-0 last:pb-0 first:pt-0 flex gap-2 items-center">
+												<div {{ react_component('apps/moderator/components/RejectButton', {'id': moderation.id, 'moderator_type': moderator.type.value, url: { 'submit': '/web/admin/moderators/reject'  }}) }}></div>
+												<div {{ react_component('apps/moderator/components/CompleteButton', {'partners': partners, 'id': moderation.id, 'moderator_type': moderator.type.value, url: { 'submit': '/web/admin/moderators/accept'  }}) }}></div>
+											</div>
+										{% else %}
+											<div class="py-2 border-b border-input-disabled last:border-b-0 last:pb-0 first:pt-0 flex gap-2 items-center text-muted-foreground">
+												-
+											</div>
 										</div>
+										{% endif %}
 									{% endfor %}
 								</div>
 							</td>
@@ -113,7 +130,7 @@
 					{% endfor %}
 					{% if moderations|length == 0 %}
 						<tr>
-							<td colspan="7">
+							<td colspan="8">
 								{% include 'partial/no-data.html.twig' %}
 							</td>
 						</tr>

@@ -2,13 +2,14 @@
 {% set sort = app.request.query.get('sort')|default(null) %}
 
 {% set statusColor = {
-    'pending': 'warning',
-    'accepted': 'secondary',
-    'cancelled': 'success',
-    'rejected': 'danger',
-    'in_progress': '[#D67507]',
-    'completed': 'success',
-    'payed': 'info',
+	'active': '#008557',
+	'send_to_moderation': '#ffd84d',
+    'pending': '#ffd84d',
+    'accepted': '#008557',
+    'cancelled': '#ca244d',
+    'rejected': '#ca244d',
+    'in_progress': '#D67507',
+    'completed': '#008557',
     }
 %}
 
@@ -58,7 +59,7 @@
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-2 w-full justify-between">
-									<p class="label-sm-regular">{{ moderation.status }} (2 kun)</p>
+									<p class="label-sm-regular" style="color: {{ statusColor[moderation.status] }};">{{ moderation.status }}</p>
 									<span {{ react_component('components/Icons', {'name': 'snowflake', className: 'size-6 text-[#75B1FF]'}) }} class="size-6"></span>
 								</div>
 							</td>

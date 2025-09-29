@@ -7,23 +7,23 @@ import {
 import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
 import { SelectField } from "@/components/ui/select";
-import { SERVICE_TYPES } from "@/apps/admin/constants/options";
 import RangeDatePickerField from "@/components/RangeDatepickerField";
 import { DateRange } from "react-day-picker";
 import { format } from "date-fns";
 import { getParamsFromUrl, redirectWithParams } from "@/apps/admin/utils/url";
 import { Controller, useForm } from "react-hook-form";
+import { STATUS_TYPES } from "@/apps/admin/constants/options";
 
 type FormValues = {
   date?: DateRange;
-  is_active?: string;
-  type?: string;
+  status?: string;
+  service_type?: string;
 };
 
 const FilterButton = () => {
   const [open, setOpen] = useState(false);
 
-  const params = getParamsFromUrl(["is_active", "from", "to", "type"]);
+  const params = getParamsFromUrl(["status", "from", "to", "service_type"]);
 
   const defaultValues: FormValues = {
     ...params,
@@ -76,32 +76,32 @@ const FilterButton = () => {
           />
           <Controller
             control={control}
-            name="is_active"
+            name="status"
             render={({ field }) => (
               <SelectField
                 placeholder="Status"
-                options={[
-                  {
-                    label: "Aktiv",
-                    value: "true",
-                  },
-                  {
-                    label: "Nofaol",
-                    value: "false",
-                  },
-                ]}
+                options={STATUS_TYPES}
                 value={field.value}
                 onValueChange={(value) => field.onChange(value)}
               />
             )}
           />
           <Controller
-            name="type"
+            name="service_type"
             control={control}
             render={({ field }) => (
               <SelectField
                 placeholder="Xizmat turi"
-                options={SERVICE_TYPES}
+                options={[
+                  {
+                    value: "sale",
+                    label: "Sotuv",
+                  },
+                  {
+                    value: "management",
+                    label: "Boshqaruv",
+                  },
+                ]}
                 value={field.value || undefined}
                 onValueChange={field.onChange}
               />

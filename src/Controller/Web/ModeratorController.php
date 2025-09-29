@@ -9,6 +9,7 @@ use App\Action\Staff\GetAnnouncementByModeratorAction;
 use App\Action\Staff\GetStaffByIdAction;
 use App\Dto\Staff\ModerationsQueryDto;
 use App\Dto\Staff\StaffQueryDto;
+use App\Dto\Service\ServiceQueryDto;
 use App\Enum\ModeratorType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,6 +20,10 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[Route(path: '/moderators', name: 'moderator_')]
 class ModeratorController extends AbstractController
 {
+    public function __construct(
+        public ServiceQueryDto $service,
+    ) {}
+
     #[IsGranted('ROLE_ADMIN')]
     #[Route('', name: 'list', methods: ['GET'])]
     public function list(#[MapQueryString] StaffQueryDto $dto, GetAllModeratorsAction $action): Response
@@ -101,11 +106,15 @@ class ModeratorController extends AbstractController
 
     #[IsGranted('ROLE_MODERATOR')]
     #[Route('/{id}/moderations/{announcementId}/announcement', name: 'announcement_detail', methods: ['GET'])]
-    public function announcementDetail(int $id, int $announcementId, GetAnnouncementByModeratorAction $action): Response
+    public function announcementDetail(int $id, int $announcementId, GetAnnouncementByModeratorAction $action, GetStaffByIdAction $getStaffByIdAction, GetAllPartnersListAction $getAllPartnersListAction,): Response
     {
+        $moderator = $getStaffByIdAction($id);
+        $partners = $moderator->type === ModeratorType::SERVICE ? $getAllPartnersListAction() : [];
+
         return $this->render('moderator/announcement/view.html.twig', [
             'id' => $id,
             'announcement' => $action($id, $announcementId),
+            'partners' => $partners,
         ]);
     }
 
@@ -116,7 +125,7 @@ class ModeratorController extends AbstractController
         int $id,
         GetAllModerationsAction $action,
         GetStaffByIdAction $getStaffByIdAction,
-        GetAllPartnersListAction $getAllPartnersListAction
+        GetAllPartnersListAction $getAllPartnersListAction,
     ): Response {
         $moderator = $getStaffByIdAction($id);
         $dto->moderatorType = $moderator->type->value;

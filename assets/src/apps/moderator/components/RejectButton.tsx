@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import z, { ZodType } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { XIcon } from "@/components/Icons";
 import Button from "@/components/ui/button";
 import {
@@ -10,37 +12,92 @@ import {
 } from "@/components/ui/dialog";
 import apiClient from "@/utils/api";
 import { Loader2 } from "lucide-react";
-import { redirectWithParams } from "@/apps/admin/utils/url";
 import { Option } from "@/types";
 import { Controller, useForm } from "react-hook-form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { ModeratorType } from "@/apps/admin/features/moderator/types/moderator.types";
+import { redirectWithParams } from "@/apps/admin/utils/url";
 
 type Props = {
+  id: number;
+  moderator_type: ModeratorType;
   url: {
     submit: string;
-    redirect: string;
+    redirect?: string;
   };
   disabled?: boolean;
 };
 
-const RejectButton = ({ url, disabled }: Props) => {
+type FormValues = {
+  moderator_type: ModeratorType;
+  message: string;
+  other_message: string;
+};
+
+const defaultValues: FormValues = {
+  moderator_type: ModeratorType.SERVICE,
+  message: "",
+  other_message: "",
+};
+
+const validationSchema: ZodType<FormValues> = z
+  .object({
+    moderator_type: z.nativeEnum(ModeratorType),
+    message: z.string().min(1, "At least one reason is required"),
+    other_message: z.string().max(200, "At most 200 characters are allowed"),
+  })
+  .superRefine((data, ctx) => {
+    if (data.message === "other" && !data.other_message) {
+      ctx.addIssue({
+        path: ["other_message"],
+        code: z.ZodIssueCode.custom,
+        message: "Message is required",
+      });
+    }
+  });
+
+const RejectButton = ({ id, url, moderator_type, disabled }: Props) => {
   const [open, setOpen] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const form = useForm();
-  const { control } = form;
+  const form = useForm<FormValues>({
+    defaultValues,
+    resolver: zodResolver(validationSchema),
+  });
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+    watch,
+  } = form;
+  const hasOtherMessage = watch("message") === "other";
 
-  const handleReject = () => {
+  const onSubmit = (data: FormValues) => {
+    const { message, other_message } = data;
+    const body = {
+      id: id,
+      moderator_type,
+      message:
+        message === "other"
+          ? other_message
+          : reasons.find((reason) => reason.value === message)?.label,
+    };
     setIsLoading(true);
     apiClient
-      .delete(url.submit)
+      .patch(url.submit, body)
       .then(() => {
-        redirectWithParams({
-          params: {},
-          pathname: url.redirect,
-        });
+        if (url.redirect) {
+          redirectWithParams({
+            pathname: url.redirect,
+            params: {},
+          });
+
+          return;
+        }
+
+        window.location.reload();
       })
       .catch(() => {})
       .finally(() => {
@@ -51,7 +108,11 @@ const RejectButton = ({ url, disabled }: Props) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button className="flex items-center gap-2 text-error label-sm-regular cursor-pointer">
+        <button
+          type="button"
+          disabled={disabled}
+          className="flex items-center gap-2 text-error label-sm-regular cursor-pointer"
+        >
           <XIcon className="size-4 text-inherit" /> Rad etish
         </button>
       </DialogTrigger>
@@ -59,37 +120,50 @@ const RejectButton = ({ url, disabled }: Props) => {
         <DialogHeader>
           <DialogTitle>Rad etish sababi</DialogTitle>
         </DialogHeader>
-        <form className="mt-4 flex flex-col gap-2">
-          <Controller
-            name="types.0"
-            control={control}
-            render={({ field }) => (
-              <RadioGroup
-                value={field.value}
-                onValueChange={(e) => {}}
-                className="flex flex-col gap-5"
-              >
-                {reasons.map((item) => (
-                  <div className="flex items-center w-full gap-2">
-                    <RadioGroupItem id={item.value} value={item.value} />
-                    <Label htmlFor={item.value}>{item.label}</Label>
-                  </div>
-                ))}
-              </RadioGroup>
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="mt-4 flex flex-col gap-2"
+        >
+          <>
+            <Controller
+              name="message"
+              control={control}
+              render={({ field }) => (
+                <RadioGroup
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  className="flex flex-col gap-5"
+                >
+                  {reasons.map((reason) => (
+                    <div
+                      key={reason.value}
+                      className="flex items-center w-full gap-2"
+                    >
+                      <RadioGroupItem id={reason.value} value={reason.value} />
+                      <Label htmlFor={reason.value}>{reason.label}</Label>
+                    </div>
+                  ))}
+                </RadioGroup>
+              )}
+            />
+            {errors.message && (
+              <p className="text-sm text-red-500">{errors.message.message}</p>
             )}
-          />
-          <Controller
-            name="types.0"
-            control={control}
-            render={({ field }) => (
-              <Textarea
-                placeholder="Sababini yozing (200 simvolgacha)"
-                maxLength={200}
-                className="h-25"
-                {...field}
-              />
-            )}
-          />
+          </>
+          {hasOtherMessage && (
+            <Controller
+              name="other_message"
+              control={control}
+              render={({ field }) => (
+                <Textarea
+                  placeholder="Sababini yozing (200 simvolgacha)"
+                  maxLength={200}
+                  className="h-25"
+                  {...field}
+                />
+              )}
+            />
+          )}
           <div className="flex justify-end gap-3 mt-14">
             <Button
               type="button"
@@ -99,7 +173,7 @@ const RejectButton = ({ url, disabled }: Props) => {
             >
               Bekor qilish
             </Button>
-            <Button className="w-max" onClick={handleReject}>
+            <Button type="submit" className="w-max" disabled={isLoading}>
               {isLoading && <Loader2 className="size-5 animate-spin" />}
               Tasdiqlash
             </Button>
@@ -114,19 +188,19 @@ export default RejectButton;
 
 const reasons: Option[] = [
   {
-    value: "reason_1",
+    value: "Xizmat qimmatlik qildi",
     label: "Xizmat qimmatlik qildi",
   },
   {
-    value: "reason_2",
+    value: "Muddati kelishilmadi",
     label: "Muddati kelishilmadi",
   },
   {
-    value: "reason_3",
+    value: "Sifati ma’qul kelmadi",
     label: "Sifati ma’qul kelmadi",
   },
   {
-    value: "reason_4",
+    value: "Shartlari ma’qul kelmadi",
     label: "Shartlari ma’qul kelmadi",
   },
   {
