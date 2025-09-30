@@ -1,5 +1,5 @@
-export type Option = {
-  value: string;
+export type Option<T = string> = {
+  value: T;
   label: string;
   icon?: React.ReactNode;
   children?: Option[];
