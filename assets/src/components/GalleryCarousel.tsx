@@ -20,7 +20,6 @@ type Props = {
 };
 
 function GalleryCarousel({ items }: Props) {
-  console.log(items);
   const [open, setOpen] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<Item>(items[0]);
 

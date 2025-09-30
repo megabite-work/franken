@@ -1,20 +1,21 @@
 import getIcon from "@/components/Icons";
 import { Option } from "@/types";
+import { Status } from "@/types/status";
 
-export const STATUS_TYPES: Option[] = [
-  { value: "created", label: "Created" },
-  { value: "sent_to_moderation", label: "Sent to moderation" },
-  { value: "accepted", label: "Accepted" },
-  { value: "rejected", label: "Rejected" },
+export const STATUS_TYPES: Option<Status>[] = [
+  { value: Status.STATUS_CREATED, label: "Created" },
+  { value: Status.STATUS_SENT_TO_MODERATION, label: "Sent to moderation" },
+  { value: Status.STATUS_ACCEPTED, label: "Accepted" },
+  { value: Status.STATUS_REJECTED, label: "Rejected" },
   {
-    value: "active",
+    value: Status.STATUS_ACTIVE,
     label: "Aktiv",
     icon: getIcon({ name: "check", className: "size-6 text-success" }),
   },
-  { value: "not_active", label: "Noaktiv" },
-  { value: "deleted", label: "Deleted" },
-  { value: "expired", label: "Expired" },
-];
+  { value: Status.STATUS_NOT_ACTIVE, label: "Noaktiv" },
+  { value: Status.STATUS_DELETED, label: "Deleted" },
+  { value: Status.STATUS_EXPIRED, label: "Expired" },
+] as const;
 
 export const PROPERTY_TYPES: Option[] = [
   { value: "estate", label: "Ko’chmas mulk" },
@@ -52,7 +53,7 @@ export const REAL_ESTATE_SERVICES: Option[] = [
   { label: "Avtomobilni yuvish", value: "car_wash" },
   { label: "Elektr xizmatlari", value: "electrical" },
   { label: "O’t o'chdirish xizmati", value: "fire_service" },
-];
+] as const;
 
 export const VEHICLE_SERVICES: Option[] = [
   { label: "Avtoremont", value: "avtoremont" },

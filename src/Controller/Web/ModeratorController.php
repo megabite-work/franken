@@ -106,15 +106,11 @@ class ModeratorController extends AbstractController
 
     #[IsGranted('ROLE_MODERATOR')]
     #[Route('/{id}/moderations/{announcementId}/announcement', name: 'announcement_detail', methods: ['GET'])]
-    public function announcementDetail(int $id, int $announcementId, GetAnnouncementByModeratorAction $action, GetStaffByIdAction $getStaffByIdAction, GetAllPartnersListAction $getAllPartnersListAction,): Response
+    public function announcementDetail(int $id, int $announcementId, GetAnnouncementByModeratorAction $action): Response
     {
-        $moderator = $getStaffByIdAction($id);
-        $partners = $moderator->type === ModeratorType::SERVICE ? $getAllPartnersListAction() : [];
-
         return $this->render('moderator/announcement/view.html.twig', [
             'id' => $id,
             'announcement' => $action($id, $announcementId),
-            'partners' => $partners,
         ]);
     }
 
