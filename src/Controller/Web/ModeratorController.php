@@ -7,9 +7,9 @@ use App\Action\Staff\GetAllModerationsAction;
 use App\Action\Staff\GetAllModeratorsAction;
 use App\Action\Staff\GetAnnouncementByModeratorAction;
 use App\Action\Staff\GetStaffByIdAction;
+use App\Dto\Service\ServiceQueryDto;
 use App\Dto\Staff\ModerationsQueryDto;
 use App\Dto\Staff\StaffQueryDto;
-use App\Dto\Service\ServiceQueryDto;
 use App\Enum\ModeratorType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -113,7 +113,7 @@ class ModeratorController extends AbstractController
             'announcement' => $action($id, $announcementId),
         ]);
     }
-
+    
     #[IsGranted('ROLE_MODERATOR')]
     #[Route('/{id}/moderations', name: 'moderation_list', methods: ['GET'])]
     public function moderationList(

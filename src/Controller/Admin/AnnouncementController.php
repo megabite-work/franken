@@ -7,10 +7,12 @@ namespace App\Controller\Admin;
 use App\Action\Announcement\GetAllAnnouncementsForDashboardAction;
 use App\Action\Announcement\GetAnnouncementByIdAction;
 use App\Action\Announcement\UpdateAnnouncementStatusAction;
+use App\Action\Announcement\UpdateRealEstateAnnouncementForModeratorAction;
 use App\Controller\AbstractController;
 use App\Dto\Announcement\AnnouncementDto;
 use App\Dto\Announcement\AnnouncementQueryDto;
 use App\Dto\Announcement\UpdateAnnouncementStatusDto;
+use App\Dto\Announcement\UpdateRealEstateAnnouncementForModeratorDto;
 use App\Dto\Response\ErrorResponse;
 use App\Entity\Announcement;
 use Nelmio\ApiDocBundle\Attribute\Model;
@@ -97,6 +99,45 @@ class AnnouncementController extends AbstractController
         $user = $this->getUser();
 
         return $this->successResponse($action($id, $user));
+    }
+
+    #[Route(path: "/{id<\d+>}/moderate", methods: ['PATCH'])]
+    #[OA\Patch(
+        summary: 'Update announcement for moderation',
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(
+                ref: new Model(type: UpdateRealEstateAnnouncementForModeratorDto::class, groups: ['update'])
+            ),
+            description: 'Announcement data.',
+            required: true
+        ),
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function moderate(
+        int $id,
+        #[MapRequestPayload(
+            serializationContext: ['groups' => ['update']],
+            validationGroups: ['update']
+        )]
+        UpdateRealEstateAnnouncementForModeratorDto $dto,
+        UpdateRealEstateAnnouncementForModeratorAction $action,
+    ): JsonResponse {
+        $this->existsValidate($id, Announcement::class);
+        $action($id, $dto);
+
+        return $this->emptyResponse();
     }
 
     #[Route(path: "/{id<\d+>}", methods: ['PATCH'])]
