@@ -25,7 +25,7 @@ final readonly class GetAllModerationsAction
             ? Announcement::class
             : ServiceRequest::class;
 
-        $paginator = $this->em->getRepository($class)->findAllByModerator($id, $dto);
+        $paginator = $this->em->getRepository($class)->findAllModerationsByModerator($id, $dto);
         $data = $paginator->getData();
 
         \array_walk_recursive($data, function (&$entity) use ($class) {

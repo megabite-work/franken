@@ -230,6 +230,27 @@ class AnnouncementRepository extends ServiceEntityRepository
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
+    public function findAllModerationsByModerator(int $id, ModerationsQueryDto $dto): Paginator
+    {
+        $qb = $this->createQueryBuilder('a')
+            ->select('a')
+            ->leftJoin('a.moderationHistories', 'mh')
+            ->leftJoin('mh.moderator', 'm')
+            ->where('m.id = :id')
+            ->setParameter('id', $id)
+            ->andWhere('a.status = :status')
+            ->setParameter('status', Announcement::STATUS_SENT_TO_MODERATION);
+
+        if ($dto->from) {
+            $qb->andWhere('mh.createdAt >= :from ')->setParameter('from', (new \DateTime($dto->from))->setTime(0, 0, 0)->format('Y-m-d H:i:s'));
+        }
+        if ($dto->to) {
+            $qb->andWhere('mh.createdAt <= :to')->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
+        }
+
+        return new Paginator($qb, $dto->page, $dto->perPage);
+    }
+
     public function findByModerator(int $id, int $moderatorId): ?Announcement
     {
         return $this->createQueryBuilder('a')
