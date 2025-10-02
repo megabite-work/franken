@@ -49,8 +49,9 @@ class UserTransactionRepository extends ServiceEntityRepository
     public function getSummaryByUser(int $userId): array
     {
         $sql = "SELECT 
-                COALESCE(SUM(CASE WHEN type = :type THEN amount END), 0) as totalInputAmount,
-                COALESCE(SUM(CASE WHEN type != :type THEN amount END), 0) as totalOutputAmount,
+                COALESCE(SUM(CASE WHEN type = :input THEN amount END), 0) as totalInputAmount,
+                COALESCE(SUM(CASE WHEN type = :output THEN amount END), 0) as totalOutputAmount,
+                COALESCE(SUM(CASE WHEN type = :reserved THEN amount END), 0) as totalReservedAmount,
                 COUNT(*) as count
             FROM user_transaction
             WHERE user_id = :userId AND status = :status";
@@ -60,7 +61,9 @@ class UserTransactionRepository extends ServiceEntityRepository
             ->getConnection()
             ->executeQuery($sql, [
                 'userId' => $userId,
-                'type' => UserTransaction::INPUT,
+                'input' => UserTransaction::INPUT,
+                'output' => UserTransaction::OUTPUT,
+                'reserved' => UserTransaction::RESERVED,
                 'status' => UserTransaction::STATUS_SUCCESS
             ])
             ->fetchAssociative();
