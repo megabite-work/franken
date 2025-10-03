@@ -12,23 +12,23 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 
-import { Item } from "./GalleryCarousel";
 import { cn } from "@/lib/utils";
+import { UploadedFile } from "@/types/file";
 
 type Props = {
   open: boolean;
   setOpen: (open: boolean) => void;
-  items: Item[];
-  selectedItem: Item;
-  setSelectedItem: (item: Item) => void;
+  files: UploadedFile[];
+  selectedFile: UploadedFile;
+  setSelectedFile: (file: UploadedFile) => void;
 };
 
 const GalleryCarouselModal = ({
   open,
   setOpen,
-  items,
-  selectedItem,
-  setSelectedItem,
+  files,
+  selectedFile,
+  setSelectedFile,
 }: Props) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -42,8 +42,8 @@ const GalleryCarouselModal = ({
         </DialogHeader>
         <div className="flex flex-col gap-4 w-[768px]">
           <img
-            src={selectedItem.url}
-            alt={selectedItem.title}
+            src={selectedFile.url}
+            alt={selectedFile.title}
             className="w-full h-[585px] object-cover rounded-[8px]"
           />
           <Carousel
@@ -53,7 +53,7 @@ const GalleryCarouselModal = ({
             className="w-full"
           >
             <CarouselContent>
-              {items.map((item, index) => (
+              {files.map((file, index) => (
                 <CarouselItem
                   key={index}
                   className="basis-[134px] shrink-0 grow-0"
@@ -62,17 +62,17 @@ const GalleryCarouselModal = ({
                     <button
                       type="button"
                       className="cursor-pointer relative"
-                      onClick={() => setSelectedItem(item)}
+                      onClick={() => setSelectedFile(file)}
                     >
                       <img
-                        src={item.url}
-                        alt={item.title}
+                        src={file.url}
+                        alt={file.title}
                         loading="lazy"
                         className={cn(
                           "object-cover w-full h-[88px] rounded-[8px]"
                         )}
                       />
-                      {item.url !== selectedItem.url && (
+                      {file.url !== selectedFile.url && (
                         <div className="absolute inset-0 bg-black/60 rounded-[8px]"></div>
                       )}
                     </button>
