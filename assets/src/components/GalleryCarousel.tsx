@@ -13,14 +13,14 @@ import { Loader2 } from "lucide-react";
 import { UploadedFile } from "@/types/file";
 
 type Props = {
-  files: Array<UploadedFile>;
+  files?: Array<UploadedFile>;
   url: {
     submit: string;
   };
 };
 
 function GalleryCarousel(props: Props) {
-  const { files: defaultFiles, url } = props;
+  const { files: defaultFiles = [], url } = props;
   const [open, setOpen] = useState<boolean>(false);
   const [files, setFiles] = useState<Array<UploadedFile>>(defaultFiles);
   const [selectedFile, setSelectedFile] = useState<UploadedFile>(files[0]);
@@ -45,6 +45,10 @@ function GalleryCarousel(props: Props) {
         setIsLoading(null);
       });
   };
+
+  if (files.length === 0) {
+    return null;
+  }
 
   return (
     <>

@@ -31,7 +31,9 @@
 		</div>
         <div class="divider my-4"></div>
 		<h4 class="heading-4 mb-4">360° video va rasmlar</h4>
-		<div {{ react_component('components/GalleryCarousel', { items: announcement.images, url: { 'submit': path('announcement_moderate', {'id': announcement.id}) } }) }} class="min-h-[153px] mb-8 max-w-[calc(100vw-172px)]"></div>
+		{% if announcement.images|length > 0 %}
+			<div {{ react_component('components/GalleryCarousel', { files: announcement.images, url: { 'submit': path('announcement_moderate', {'id': announcement.id}) } }) }} class="min-h-[153px] mb-8 max-w-[calc(100vw-172px)]"></div>
+		{% endif %}
 		<div class="grid grid-cols-3 gap-4">
 			<div class="flex flex-col gap-4">
 				<h4 class="heading-4">Asosiy va qo’shimcha ma’lumotlar</h4>
@@ -66,7 +68,7 @@
                             <p class="paragraph-sm font-semibold">Qurilish materiallari</p>
                             <p class="paragraph-sm !text-muted">{{ announcement.buildingMaterials|join(', ') }}</p>
 						</div>
-						<div {{ react_component('apps/moderator/features/post/components/EditButton', { url: { submit: '', redirect: '' }, input: { name: 'additional_details', label: 'Qo’shimcha tafsilotlar' }, disabled: false }) }} class="size-8"></div>
+						<div {{ react_component('apps/moderator/features/post/components/EditButton', { url: { 'submit': path('announcement_moderate', {'id': announcement.id}) }, name: 'building_materials', label: 'Qurilish materiallari', 'defaultValues': announcement.buildingMaterials, disabled: false }) }} class="size-8"></div>
 					</li>
 					<li class="flex flex-col gap-1 py-3">
 						<p class="paragraph-sm font-semibold">Uy tafsilotlari</p>
@@ -77,7 +79,7 @@
                             <p class="paragraph-sm font-semibold">Qo’shimcha tafsilotlar</p>
                             <p class="paragraph-sm !text-muted">{{ announcement.details|join(', ') }}</p>
 						</div>
-						<div {{ react_component('apps/moderator/features/post/components/EditButton', { url: { submit: '', redirect: '' }, input: { name: 'additional_details', label: 'Qo’shimcha tafsilotlar' }, disabled: false }) }} class="size-8"></div>
+						<div {{ react_component('apps/moderator/features/post/components/EditButton', { url: { 'submit': path('announcement_moderate', {'id': announcement.id}) }, name: 'details', label: 'Qo’shimcha tafsilotlar', 'defaultValues': announcement.details, disabled: false }) }} class="size-8"></div>
 					</li>
 					<li class="flex flex-col gap-1 py-3">
 						<p class="paragraph-sm font-semibold">Honadon tafsilotlari</p>
@@ -117,13 +119,6 @@
 						<p class="paragraph-sm font-semibold">Yaqin obyektlar</p>
 						<p class="paragraph-sm !text-muted">{{ announcement.surroundingObjects|join(', ') }}</p>
 					</li>
-                    <li class="flex items-center justify-between gap-1 py-3">
-						<div class="flex flex-col gap-1">
-                            <p class="paragraph-sm font-semibold">Qo’shimcha tafsilotlar</p>
-                            <p class="paragraph-sm !text-muted">Yangi metro qurilyapti</p>
-						</div>
-						<div {{ react_component('apps/moderator/features/post/components/EditButton', { url: { submit: '', redirect: '' }, input: { name: 'additional_details', label: 'Qo’shimcha tafsilotlar' }, disabled: false }) }} class="size-8"></div>
-					</li>
 					<li class="flex flex-col gap-1 py-3 pb-0">
 						<p class="paragraph-sm font-semibold">Lokatsiya</p>
 						<div {{ react_component('apps/admin/features/moderator/components/Map') }} class="min-h-[100px]"></div>
@@ -133,20 +128,13 @@
 				<ul class="flex flex-col p-5 bg-accent rounded-[8px] overflow-hidden divide-y divide-input">
 					<li class="flex flex-col gap-1 py-3 pt-0">
 						<p class="paragraph-sm font-semibold">Narxi</p>
-						<p class="paragraph-sm !text-muted">{{ announcement.price.uzs }}</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.price.uzs|number_format(2, '.', ' ') }} so'm</p>
 					</li>
 					{% for option in announcement.priceOptions %}
 						<li class="flex flex-col gap-1 py-3">
 							<p class="paragraph-sm font-semibold">{{ option }}</p>
 						</li>
 					{% endfor %}
-					<li class="flex items-center justify-between gap-1 py-3">
-						<div class="flex flex-col gap-1">
-							<p class="paragraph-sm font-semibold">Qo’shimcha tafsilotlar</p>
-							<p class="paragraph-sm !text-muted">Rublda ham sotaman</p>
-						</div>
-						<div {{ react_component('apps/moderator/features/post/components/EditButton', { url: { submit: '', redirect: '' }, input: { name: 'additional_details', label: 'Qo’shimcha tafsilotlar' }, disabled: false }) }} class="size-8"></div>
-					</li>
 				</ul>
 			</div>
 			<div class="flex flex-col gap-4">
