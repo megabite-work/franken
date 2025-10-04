@@ -18,15 +18,14 @@ type Props = {
     submit: string;
     redirect: string;
   };
-  input: {
+  field: {
     name: string;
     label: string;
   };
-  announcement: any;
   disabled?: boolean;
 };
 
-const EditButton = ({ url, input, announcement, disabled }: Props) => {
+const EditButton = ({ url, field, disabled }: Props) => {
   const [open, setOpen] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
@@ -62,12 +61,12 @@ const EditButton = ({ url, input, announcement, disabled }: Props) => {
         <form className="pt-4">
           <div className="flex flex-col gap-2">
             <label
-              htmlFor={input.name}
+              htmlFor={field.name}
               className="label-sm-regular font-semibold"
             >
-              {input.label}
+              {field.label}
             </label>
-            <Input id={input.name} />
+            <Input id={field.name} />
           </div>
           <div className="flex justify-end gap-3 mt-12">
             <Button

@@ -22,7 +22,7 @@ use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route(path: '/announcements', format: 'json')]
+#[Route(path: '/announcements', format: 'json', name: 'announcement_')]
 #[OA\Tag(name: 'Admin Announcements')]
 class AnnouncementController extends AbstractController
 {
@@ -101,7 +101,7 @@ class AnnouncementController extends AbstractController
         return $this->successResponse($action($id, $user));
     }
 
-    #[Route(path: "/{id<\d+>}/moderate", methods: ['PATCH'])]
+    #[Route(path: "/{id<\d+>}/moderate", methods: ['PATCH'], name: 'moderate')]
     #[OA\Patch(
         summary: 'Update announcement for moderation',
         requestBody: new OA\RequestBody(

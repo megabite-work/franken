@@ -8,29 +8,52 @@ import {
 import GalleryCarouselModal from "./GalleryCarouselModal";
 import Button from "./ui/button";
 import { TrashIcon } from "./Icons";
-
-export type Item = {
-  subtype: string;
-  url: string;
-  title: string;
-};
+import apiClient from "@/utils/api";
+import { Loader2 } from "lucide-react";
+import { UploadedFile } from "@/types/file";
 
 type Props = {
-  items: Array<Item>;
+  files: Array<UploadedFile>;
+  url: {
+    submit: string;
+  };
 };
 
-function GalleryCarousel({ items }: Props) {
+function GalleryCarousel(props: Props) {
+  const { files: defaultFiles, url } = props;
   const [open, setOpen] = useState<boolean>(false);
-  const [selectedItem, setSelectedItem] = useState<Item>(items[0]);
+  const [files, setFiles] = useState<Array<UploadedFile>>(defaultFiles);
+  const [selectedFile, setSelectedFile] = useState<UploadedFile>(files[0]);
+  const [isLoading, setIsLoading] = useState<UploadedFile | null>(null);
+
+  const handleDelete = (file: UploadedFile) => {
+    setIsLoading(file);
+
+    const images = files.filter((i) => i.url !== file.url);
+
+    const body = {
+      images,
+    };
+
+    apiClient
+      .patch(url.submit, body)
+      .then(() => {
+        setFiles(images);
+      })
+      .catch(() => {})
+      .finally(() => {
+        setIsLoading(null);
+      });
+  };
 
   return (
     <>
       <GalleryCarouselModal
         open={open}
         setOpen={setOpen}
-        items={items}
-        selectedItem={selectedItem}
-        setSelectedItem={setSelectedItem}
+        files={files}
+        selectedFile={selectedFile}
+        setSelectedFile={setSelectedFile}
       />
       <Carousel
         opts={{
@@ -39,13 +62,13 @@ function GalleryCarousel({ items }: Props) {
         className="w-full max-w-min"
       >
         <CarouselContent>
-          {items.map((item, index) => (
+          {files.map((item, index) => (
             <CarouselItem key={index} className="basis-[172px] shrink-0 grow-0">
               <div className="flex flex-col gap-1">
                 <div
                   className="cursor-pointer group rounded-[8px] overflow-hidden relative"
                   onClick={() => {
-                    setSelectedItem(item);
+                    setSelectedFile(item);
                     setOpen(true);
                   }}
                 >
@@ -56,9 +79,15 @@ function GalleryCarousel({ items }: Props) {
                       size="icon-sm"
                       onClick={(e) => {
                         e.stopPropagation();
+                        handleDelete(item);
                       }}
+                      disabled={isLoading?.url === item.url}
                     >
-                      <TrashIcon />
+                      {isLoading?.url === item.url ? (
+                        <Loader2 className="size-4 animate-spin" />
+                      ) : (
+                        <TrashIcon />
+                      )}
                     </Button>
                   </div>
                   <img
