@@ -99,6 +99,11 @@ class ServiceRequestRepository extends ServiceEntityRepository
         return new Paginator($qb, $dto->page, $dto->perPage);
     }
 
+    public function findAllModerationsByModerator(int $id, ModerationsQueryDto $dto): Paginator
+    {
+        return $this->findAllByModerator($id, $dto);
+    }
+
     private function moderationsFilter(QueryBuilder $qb, ModerationsQueryDto $dto): QueryBuilder
     {
         if ($dto->status) {
