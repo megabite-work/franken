@@ -234,6 +234,9 @@ final readonly class AnnouncementDto
         #[Groups(['admin', 'car', 'estate'])]
         #[OA\Property(type: 'boolean', example: true)]
         public ?bool $isReposition = null,
+        #[Groups(['admin', 'car', 'estate'])]
+        #[OA\Property(type: 'boolean', example: true)]
+        public ?bool $isFrozen = null,
         #[OA\Property(type: 'array', items: new OA\Items(type: 'string'), example: [])]
         public ?array $attributes = null,
     ) {}
@@ -479,7 +482,7 @@ final readonly class AnnouncementDto
                     'house_details' => $entity->getHouseDetails(),
                     'home_plan' => $entity->getHomePlan(),
                     'equipment' => $entity->getEquipment(),
-                ],
+                ]
             )
             : null;
     }
@@ -580,6 +583,7 @@ final readonly class AnnouncementDto
                 reactivationAt: $entity->getReactivationAt(),
                 usageDays: $entity->getUsageDays(),
                 allowedDays: $entity->getAllowedDays(),
+                isFrozen: $entity->isFrozen(),
                 avgPercentage: null,
                 reservedAmount: null,
                 price: null,
@@ -687,6 +691,7 @@ final readonly class AnnouncementDto
                 reactivationAt: $entity->getReactivationAt(),
                 usageDays: $entity->getUsageDays(),
                 allowedDays: $entity->getAllowedDays(),
+                isFrozen: $entity->isFrozen(),
                 reservedAmount: null,
                 moderator: null,
                 fuelType: null,
@@ -749,6 +754,7 @@ final readonly class AnnouncementDto
                 reactivationAt: $entity->getReactivationAt(),
                 usageDays: $entity->getUsageDays(),
                 allowedDays: $entity->getAllowedDays(),
+                isFrozen: $entity->isFrozen(),
                 area: null,
                 reservedAmount: null,
                 surroundingObjects: null,
@@ -792,6 +798,7 @@ final readonly class AnnouncementDto
                 reactivationAt: $entity->getReactivationAt(),
                 usageDays: $entity->getUsageDays(),
                 allowedDays: $entity->getAllowedDays(),
+                isFrozen: $entity->isFrozen(),
                 avgPercentage: null,
                 address: null,
                 user: null,

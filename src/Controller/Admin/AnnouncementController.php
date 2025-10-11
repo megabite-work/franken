@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Action\Announcement\GetAllAnnouncementsForDashboardAction;
 use App\Action\Announcement\GetAnnouncementByIdAction;
+use App\Action\Announcement\ToggleAnnouncementFrozenAction;
 use App\Action\Announcement\UpdateAnnouncementStatusAction;
 use App\Action\Announcement\UpdateRealEstateAnnouncementForModeratorAction;
 use App\Controller\AbstractController;
@@ -21,6 +22,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route(path: '/announcements', format: 'json', name: 'announcement_')]
 #[OA\Tag(name: 'Admin Announcements')]
@@ -216,5 +218,33 @@ class AnnouncementController extends AbstractController
         GetAllAnnouncementsForDashboardAction $action,
     ): JsonResponse {
         return $this->indexResponse($action($dto));
+    }
+
+    #[IsGranted('ROLE_ADMIN')]
+    #[Route(path: "/{id<\d+>}/frozen", methods: ['PATCH'])]
+    #[OA\Patch(
+        summary: 'Toggle announcement frozen',
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function frozen(
+        int $id,
+        ToggleAnnouncementFrozenAction $action,
+    ): JsonResponse {
+        $this->existsValidate($id, Announcement::class);
+        $action($id);
+
+        return $this->emptyResponse();
     }
 }

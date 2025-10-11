@@ -73,6 +73,9 @@ abstract class Announcement
     #[ORM\Column]
     protected ?int $views = 0;
 
+    #[ORM\Column(options: ['default' => false])]
+    protected ?bool $isFrozen = false;
+
     #[ORM\Column(nullable: true)]
     protected ?string $status = self::STATUS_CREATED;
 
@@ -620,5 +623,17 @@ abstract class Announcement
         }
 
         return $reactivationAt;
+    }
+
+    public function isFrozen(): ?bool
+    {
+        return $this->isFrozen;
+    }
+
+    public function setIsFrozen(?bool $isFrozen): self
+    {
+        $this->isFrozen = $isFrozen;
+
+        return $this;
     }
 }

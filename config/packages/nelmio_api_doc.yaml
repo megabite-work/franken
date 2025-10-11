@@ -85,8 +85,8 @@ nelmio_api_doc:
         admin:
             path_patterns:
                 - ^/web/admin/
-            name_patterns:
-                - ^app_admin_
+            # name_patterns:
+            #     - ^app_admin_
             documentation:
                 components:
                     securitySchemes:
