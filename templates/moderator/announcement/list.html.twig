@@ -59,7 +59,7 @@
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-2 w-full justify-between">
-									<div {{ react_component('components/StatusLabel', {'status': moderation.status, 'hasCircle': true}) }} class="min-h-6"></div>
+									<div {{ react_component('components/StatusLabel', {'status': moderation.status, 'date': moderation.acceptedAt, 'hasCircle': true}) }} class="min-h-6"></div>
 									{% if false %}
 										<span {{ react_component('components/Icons', {'name': 'snowflake', className: 'size-6 text-[#75B1FF]'}) }} class="size-6"></span>
 									{% endif %}
