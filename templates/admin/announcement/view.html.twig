@@ -51,7 +51,7 @@
 		</div>
 		<div class="divider my-4"></div>
 		<h4 class="heading-4 mb-4">360° video va rasmlar</h4>
-		<div {{ react_component('components/GalleryCarousel') }} class="min-h-[153px] mb-8 max-w-[calc(100vw-424px)]"></div>
+		<div {{ react_component('components/GalleryCarousel', { hidden: true, images: announcement.images, videos: announcement.videos }) }} class="min-h-[153px] mb-8 max-w-[calc(100vw-424px)]"></div>
 		<div class="grid grid-cols-3 gap-4">
 			<div class="flex flex-col gap-4">
 				<h4 class="heading-4">Asosiy va qo’shimcha ma’lumotlar</h4>
@@ -156,7 +156,6 @@
 							<p class="paragraph-sm font-semibold">Qo’shimcha tafsilotlar</p>
 							<p class="paragraph-sm !text-muted">Rublda ham sotaman</p>
 						</div>
-						<div {{ react_component('apps/admin/features/announcement/components/EditButton', { url: { submit: '', redirect: '' } , input: { name: 'additional_details' , label: 'Qo’shimcha tafsilotlar' }, disabled: false }) }} class="size-8"></div>
 					</li>
 				</ul>
 			</div>

@@ -1,18 +1,21 @@
 import React from "react";
-import { IMapState } from "yandex-maps";
 import { YMaps, Map as YandexMap, Placemark } from "@pbe/react-yandex-maps";
 import { cn } from "@/lib/utils";
 
 type Props = {
   className?: string;
-  defaultState?: IMapState;
+  location?: {
+    latitude: number;
+    longitude: number;
+  };
 };
 
-const Map = ({ className, defaultState }: Props) => {
+const Map = ({ className, location }: Props) => {
+  if (!location) return null;
+
   const state = {
-    center: [55.751574, 37.573856],
     zoom: 13,
-    ...defaultState,
+    center: [location?.latitude, location?.longitude],
   };
 
   return (
