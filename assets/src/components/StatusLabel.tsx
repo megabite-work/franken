@@ -2,10 +2,11 @@ import React from "react";
 import { STATUS_TYPES } from "@/apps/admin/constants/options";
 import { Status } from "@/types/status";
 import { cn } from "@/lib/utils";
+import { timeDiff } from "@/utils/date";
 
 type Props = {
   status: Status;
-  count?: number;
+  createdAt?: string;
   hasCircle?: boolean;
 };
 
@@ -21,7 +22,8 @@ const STATUS_COLORS: Record<Status, string> = {
 };
 
 const StatusLabel = (props: Props) => {
-  const { status, count, hasCircle } = props;
+  const { status, createdAt, hasCircle } = props;
+  console.log({ props });
   const foundStatus = STATUS_TYPES.find((option) => option.value === status);
 
   if (!foundStatus) return null;
@@ -38,7 +40,7 @@ const StatusLabel = (props: Props) => {
         className={cn("label-sm-regular")}
         style={{ color: STATUS_COLORS[status] }}
       >
-        {foundStatus.label} {count ? `(${count})` : ""}
+        {foundStatus.label} {createdAt ? `(${timeDiff(createdAt)})` : ""}
       </p>
     </div>
   );
