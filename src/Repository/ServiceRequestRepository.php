@@ -116,6 +116,9 @@ class ServiceRequestRepository extends ServiceEntityRepository
         if ($dto->to) {
             $qb->andWhere('mh.createdAt <= :to')->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
         }
+        if ($dto->slug) {
+            $qb->andWhere('LOWER(sr.slug) LIKE :slug')->setParameter('slug', '%' . mb_strtolower($dto->slug) . '%');
+        }
 
         return $qb;
     }
