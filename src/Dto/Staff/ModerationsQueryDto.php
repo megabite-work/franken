@@ -21,6 +21,7 @@ final class ModerationsQueryDto
         #[Assert\Date]
         public ?string $to = null,
         public ?string $status = null,
+        public ?string $slug = null,
         #[Assert\Positive]
         public int $page = 1,
         #[Assert\Positive]

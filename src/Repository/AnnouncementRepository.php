@@ -238,8 +238,6 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->leftJoin('mh.moderator', 'm')
             ->where('m.id = :id')
             ->setParameter('id', $id)
-            ->andWhere('a.status = :status')
-            ->setParameter('status', Announcement::STATUS_SENT_TO_MODERATION)
             ->orderBy('mh.startedAt', 'DESC');
 
         if ($dto->from) {
@@ -247,6 +245,12 @@ class AnnouncementRepository extends ServiceEntityRepository
         }
         if ($dto->to) {
             $qb->andWhere('mh.finishedAt <= :to')->setParameter('to', (new \DateTime($dto->to))->setTime(23, 59, 59)->format('Y-m-d H:i:s'));
+        }
+        if ($dto->slug) {
+            $qb->andWhere('LOWER(a.slug) LIKE :slug')->setParameter('slug', '%' . mb_strtolower($dto->slug) . '%');
+        }
+        if ($dto->status) {
+            $qb->andWhere('a.status = :status')->setParameter('status', $dto->status);
         }
 
         return new Paginator($qb, $dto->page, $dto->perPage);
