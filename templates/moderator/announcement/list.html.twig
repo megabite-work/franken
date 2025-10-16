@@ -52,14 +52,14 @@
 								<a href="{{ path('moderator_announcement_detail', {'id': id, 'announcementId': moderation.id}) }}" class="label-sm-regular font-bold underline link-transition hover:!text-primary">{{ moderation.slug }}</a>
 							</td>
 							<td class="py-6 px-3">
-								<p class="label-sm-regular">{{ moderation.sendModerationAt|date('H:i d.m.Y') }}</p>
+								<p class="label-sm-regular">{{ moderation.startedAt|date('H:i d.m.Y') }}</p>
 							</td>
 							<td class="py-6 px-3">
-								<p class="label-sm-regular">{{ moderation.acceptedAt ? moderation.acceptedAt|date('H:i d.m.Y') : '-' }}</p>
+								<p class="label-sm-regular">{{ moderation.finishedAt ? moderation.finishedAt|date('H:i d.m.Y') : '-' }}</p>
 							</td>
 							<td class="py-6 px-3 pr-6">
 								<div class="flex items-center gap-2 w-full justify-between">
-									<div {{ react_component('components/StatusLabel', {'status': moderation.status, 'createdAt': moderation.acceptedAt, 'hasCircle': true}) }} class="min-h-6"></div>
+									<div {{ react_component('components/StatusLabel', {'status': moderation.status, 'createdAt': moderation.finishedAt, 'hasCircle': true}) }} class="min-h-6"></div>
 									{% if false %}
 										<span {{ react_component('components/Icons', {'name': 'snowflake', className: 'size-6 text-[#75B1FF]'}) }} class="size-6"></span>
 									{% endif %}

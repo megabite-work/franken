@@ -556,6 +556,27 @@ abstract class Announcement
             : $this->getModerationHistories()->last()?->getModerator();
     }
 
+    public function getModeratorHistoryStartedAt(): ?\DateTimeInterface
+    {
+        return $this->getModerationHistories()->isEmpty()
+            ? null
+            : $this->getModerationHistories()->last()?->getStartedAt();
+    }
+
+    public function getModeratorHistoryFinishedAt(): ?\DateTimeInterface
+    {
+        return $this->getModerationHistories()->isEmpty()
+            ? null
+            : $this->getModerationHistories()->last()?->getFinishedAt();
+    }
+
+    public function getModeratorHistoryStatus(): ?string
+    {
+        return $this->getModerationHistories()->isEmpty()
+            ? null
+            : $this->getModerationHistories()->last()?->getStatus();
+    }
+
     public function getUserFullName(): string
     {
         return $this->getUser()->getFullName();

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Dto\Announcement;
 
+use App\Dto\Announcement\AnnouncementForModeratorDto;
 use App\Dto\Category\CategoryDto;
 use App\Dto\Staff\StaffDto;
 use App\Dto\User\UserDto;
@@ -449,8 +450,9 @@ final readonly class AnnouncementDto
                 usageDays: $entity->getUsageDays(),
                 allowedDays: $entity->getAllowedDays(),
                 topExpiredAt: $entity->getTopExpiredAt(),
+                isFrozen: $entity->isFrozen(),
+                moderationHistories: AnnouncementForModeratorDto::fromCollection($entity->getModerationHistories()),
                 avgPercentage: null,
-                moderationHistories: null,
                 createdAt: null,
                 moderator: null,
                 stoppedAt: null,
@@ -528,6 +530,8 @@ final readonly class AnnouncementDto
                 usageDays: $entity->getUsageDays(),
                 allowedDays: $entity->getAllowedDays(),
                 topExpiredAt: $entity->getTopExpiredAt(),
+                isFrozen: $entity->isFrozen(),
+                moderationHistories: AnnouncementForModeratorDto::fromCollection($entity->getModerationHistories()),
                 avgPercentage: null,
                 area: null,
                 surroundingObjects: null,
@@ -552,7 +556,6 @@ final readonly class AnnouncementDto
                 stoppedAt: null,
                 deletedAt: null,
                 histories: null,
-                moderationHistories: null,
             )
             : null;
     }
@@ -692,6 +695,7 @@ final readonly class AnnouncementDto
                 usageDays: $entity->getUsageDays(),
                 allowedDays: $entity->getAllowedDays(),
                 isFrozen: $entity->isFrozen(),
+                moderationHistories: AnnouncementForModeratorDto::fromCollection($entity->getModerationHistories()),
                 reservedAmount: null,
                 moderator: null,
                 fuelType: null,
@@ -703,7 +707,6 @@ final readonly class AnnouncementDto
                 color: null,
                 state: null,
                 drivenKm: null,
-                moderationHistories: null,
             )
             : null;
     }
@@ -755,6 +758,7 @@ final readonly class AnnouncementDto
                 usageDays: $entity->getUsageDays(),
                 allowedDays: $entity->getAllowedDays(),
                 isFrozen: $entity->isFrozen(),
+                moderationHistories: AnnouncementForModeratorDto::fromCollection($entity->getModerationHistories()),
                 area: null,
                 reservedAmount: null,
                 surroundingObjects: null,
@@ -774,7 +778,6 @@ final readonly class AnnouncementDto
                 homePlan: null,
                 equipment: null,
                 moderator: null,
-                moderationHistories: null,
             )
             : null;
     }
@@ -799,6 +802,7 @@ final readonly class AnnouncementDto
                 usageDays: $entity->getUsageDays(),
                 allowedDays: $entity->getAllowedDays(),
                 isFrozen: $entity->isFrozen(),
+                moderationHistories: AnnouncementForModeratorDto::fromCollection($entity->getModerationHistories()),
                 avgPercentage: null,
                 address: null,
                 user: null,
@@ -845,7 +849,6 @@ final readonly class AnnouncementDto
                 color: null,
                 state: null,
                 drivenKm: null,
-                moderationHistories: null,
             )
             : null;
     }

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Action\Staff;
 
-use App\Dto\Announcement\AnnouncementDto;
+use App\Dto\Announcement\AnnouncementForModeratorDto;
 use App\Dto\Response\ListResponse;
 use App\Dto\ServiceRequest\ServiceRequestDto;
 use App\Dto\Staff\ModerationsQueryDto;
@@ -30,7 +30,7 @@ final readonly class GetAllModerationsAction
 
         \array_walk_recursive($data, function (&$entity) use ($class) {
             $entity = Announcement::class === $class
-                ? AnnouncementDto::forModerator($entity)
+                ? AnnouncementForModeratorDto::forModerator($entity)
                 : ServiceRequestDto::fromEntity($entity);
         });
 

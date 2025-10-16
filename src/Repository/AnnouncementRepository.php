@@ -8,6 +8,7 @@ use App\Dto\Staff\ModerationsQueryDto;
 use App\Entity\Announcement;
 use App\Entity\AnnouncementHistory;
 use App\Entity\CurrencyRate;
+use App\Entity\ModerationHistory;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserCarAnnouncement;
 use App\Entity\UserFavorite;
@@ -232,9 +233,12 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     public function findAllModerationsByModerator(int $id, ModerationsQueryDto $dto): Paginator
     {
-        $qb = $this->createQueryBuilder('a')
-            ->select('a')
-            ->leftJoin('a.moderationHistories', 'mh')
+        $qb = $this
+            ->getEntityManager()
+            ->createQueryBuilder()
+            ->from(ModerationHistory::class, 'mh')
+            ->select('mh, a')
+            ->leftJoin('mh.announcement', 'a')
             ->leftJoin('mh.moderator', 'm')
             ->where('m.id = :id')
             ->setParameter('id', $id)
@@ -250,7 +254,7 @@ class AnnouncementRepository extends ServiceEntityRepository
             $qb->andWhere('LOWER(a.slug) LIKE :slug')->setParameter('slug', '%' . mb_strtolower($dto->slug) . '%');
         }
         if ($dto->status) {
-            $qb->andWhere('a.status = :status')->setParameter('status', $dto->status);
+            $qb->andWhere('mh.status = :status')->setParameter('status', $dto->status);
         }
 
         return new Paginator($qb, $dto->page, $dto->perPage);
@@ -258,7 +262,7 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     public function findByModerator(int $id, int $moderatorId): ?Announcement
     {
-        return $this->createQueryBuilder('a')
+        return $this->createQueryBuilder('mh')
             ->select('a, mh')
             ->join('a.moderationHistories', 'mh')
             ->join('mh.moderator', 'm')
