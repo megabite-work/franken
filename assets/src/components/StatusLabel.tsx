@@ -3,10 +3,12 @@ import { STATUS_TYPES } from "@/apps/admin/constants/options";
 import { Status } from "@/types/status";
 import { cn } from "@/lib/utils";
 import { timeDiff } from "@/utils/date";
+import { DetailedDate } from "@/types/date";
+import { parse } from "date-fns";
 
 type Props = {
   status: Status;
-  createdAt?: string;
+  createdAt?: DetailedDate;
   hasCircle?: boolean;
 };
 
@@ -23,7 +25,6 @@ const STATUS_COLORS: Record<Status, string> = {
 
 const StatusLabel = (props: Props) => {
   const { status, createdAt, hasCircle } = props;
-  console.log({ props });
   const foundStatus = STATUS_TYPES.find((option) => option.value === status);
 
   if (!foundStatus) return null;
@@ -40,7 +41,12 @@ const StatusLabel = (props: Props) => {
         className={cn("label-sm-regular")}
         style={{ color: STATUS_COLORS[status] }}
       >
-        {foundStatus.label} {createdAt ? `(${timeDiff(createdAt)})` : ""}
+        {foundStatus.label}{" "}
+        {createdAt
+          ? `(${timeDiff(
+              parse(createdAt.date, "yyyy-MM-dd HH:mm:ss.SSSSSS", new Date())
+            )})`
+          : ""}
       </p>
     </div>
   );

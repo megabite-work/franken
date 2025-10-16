@@ -24,7 +24,7 @@
 				</div>
 			</div>
 			<div class="flex items-center gap-2">
-				<div {{ react_component('apps/admin/features/moderator/components/AdStopButton') }} class="min-h-10"></div>
+				<div {{ react_component('apps/admin/features/moderator/components/FreezeButton', { isFrozen: announcement.isFrozen, url: { submit: path('announcement_frozen', {'id': announcement.id}) } }) }} class="min-h-10"></div>
 			</div>
 		</div>
 		<hr class="mt-6 mb-4 border-input">

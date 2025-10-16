@@ -221,7 +221,7 @@ class AnnouncementController extends AbstractController
     }
 
     #[IsGranted('ROLE_ADMIN')]
-    #[Route(path: "/{id<\d+>}/frozen", methods: ['PATCH'])]
+    #[Route(path: "/{id<\d+>}/frozen", methods: ['PATCH'], name: 'frozen')]
     #[OA\Patch(
         summary: 'Toggle announcement frozen',
         responses: [

@@ -1,4 +1,5 @@
 import { NullToOptional } from "@/apps/admin/types/node";
+import { DetailedDate } from "@/types/date";
 
 export enum TariffBillingCycle {
   MONTHLY = "month",
@@ -26,11 +27,7 @@ export type Tariff = {
   billingCycle: TariffBillingCycle;
   type: TariffType;
   isActive: boolean;
-  expiresAt: {
-    date: string;
-    timezone_type: number;
-    timezone: string;
-  };
+  expiresAt: DetailedDate;
 };
 
 export type TariffCreateType = {
