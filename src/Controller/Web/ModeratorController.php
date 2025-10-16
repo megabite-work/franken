@@ -98,6 +98,11 @@ class ModeratorController extends AbstractController
     #[Route('/{id}/ad-posting/{announcementId}', name: 'ad_posting_detail', methods: ['GET'])]
     public function adPostingDetail(int $id, int $announcementId, GetAnnouncementByModeratorAction $action): Response
     {
+        $announcement = $action($id, $announcementId);
+        if ($announcement === null) {
+            return $this->redirectToRoute('moderator_ad_posting_list', ['id' => $id, 'moderator_type'=> 'announcement']);
+        }
+        
         return $this->render('admin/moderator/ad-posting-detail.html.twig', [
             'id' => $id,
             'announcement' => $action($id, $announcementId),

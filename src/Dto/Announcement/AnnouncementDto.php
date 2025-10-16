@@ -452,6 +452,7 @@ final readonly class AnnouncementDto
                 topExpiredAt: $entity->getTopExpiredAt(),
                 isFrozen: $entity->isFrozen(),
                 moderationHistories: AnnouncementForModeratorDto::fromCollection($entity->getModerationHistories()),
+                histories: AnnouncementHistoryDto::fromCollection($entity->getHistories()),
                 avgPercentage: null,
                 createdAt: null,
                 moderator: null,
@@ -466,7 +467,6 @@ final readonly class AnnouncementDto
                 color: null,
                 state: null,
                 drivenKm: null,
-                histories: null,
                 attributes: [
                     'price_options' => $entity->getPriceOptions(),
                     'details' => $entity->getDetails(),
@@ -532,6 +532,7 @@ final readonly class AnnouncementDto
                 topExpiredAt: $entity->getTopExpiredAt(),
                 isFrozen: $entity->isFrozen(),
                 moderationHistories: AnnouncementForModeratorDto::fromCollection($entity->getModerationHistories()),
+                histories: AnnouncementHistoryDto::fromCollection($entity->getHistories()),
                 avgPercentage: null,
                 area: null,
                 surroundingObjects: null,
@@ -555,7 +556,6 @@ final readonly class AnnouncementDto
                 sendModerationAt: null,
                 stoppedAt: null,
                 deletedAt: null,
-                histories: null,
             )
             : null;
     }

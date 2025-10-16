@@ -263,8 +263,9 @@ class AnnouncementRepository extends ServiceEntityRepository
     public function findByModerator(int $id, int $moderatorId): ?Announcement
     {
         return $this->createQueryBuilder('a')
-            ->select('a, mh')
+            ->select('a, mh , ah')
             ->join('a.moderationHistories', 'mh')
+            ->leftJoin('a.histories', 'ah')
             ->join('mh.moderator', 'm')
             ->where('m.id = :mid')
             ->setParameter('mid', $moderatorId)
