@@ -4,7 +4,8 @@ import { Status } from "@/types/status";
 
 export const STATUS_TYPES: Option<Status>[] = [
   { value: Status.STATUS_CREATED, label: "Created" },
-  { value: Status.STATUS_SENT_TO_MODERATION, label: "Pending" },
+  { value: Status.STATUS_SENT_TO_MODERATION, label: "Sent to moderation" },
+  { value: Status.STATUS_PENDING, label: "Pending" },
   { value: Status.STATUS_ACCEPTED, label: "Accepted" },
   { value: Status.STATUS_REJECTED, label: "Rejected" },
   {

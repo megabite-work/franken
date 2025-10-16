@@ -15,6 +15,7 @@ type Props = {
 const STATUS_COLORS: Record<Status, string> = {
   [Status.STATUS_CREATED]: "#6E7375",
   [Status.STATUS_SENT_TO_MODERATION]: "#D67507",
+  [Status.STATUS_PENDING]: "#D67507",
   [Status.STATUS_ACCEPTED]: "#008557",
   [Status.STATUS_REJECTED]: "#CA244D",
   [Status.STATUS_ACTIVE]: "#008557",
@@ -23,11 +24,20 @@ const STATUS_COLORS: Record<Status, string> = {
   [Status.STATUS_EXPIRED]: "#CA244D",
 };
 
+const TIME_DIFF_STATUSES = [
+  Status.STATUS_SENT_TO_MODERATION,
+  Status.STATUS_PENDING,
+];
+
 const StatusLabel = (props: Props) => {
   const { status, createdAt, hasCircle } = props;
   const foundStatus = STATUS_TYPES.find((option) => option.value === status);
 
+  console.log({ props });
+
   if (!foundStatus) return null;
+
+  const showTimeDiff = TIME_DIFF_STATUSES.includes(status);
 
   return (
     <div className="flex items-center gap-2">
@@ -42,7 +52,7 @@ const StatusLabel = (props: Props) => {
         style={{ color: STATUS_COLORS[status] }}
       >
         {foundStatus.label}{" "}
-        {createdAt
+        {showTimeDiff && createdAt
           ? `(${timeDiff(
               parse(createdAt.date, "yyyy-MM-dd HH:mm:ss.SSSSSS", new Date())
             )})`
