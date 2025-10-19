@@ -82,7 +82,7 @@ const RejectButton = ({ id, url, moderator_type, disabled }: Props) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="destructive" size="sm">
+        <Button variant="destructive" size="sm" disabled={disabled}>
           <XIcon className="size-4 text-inherit" /> Rad etish
         </Button>
       </DialogTrigger>

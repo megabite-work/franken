@@ -13,7 +13,7 @@
 			</h2>
 			<div class="flex items-center gap-2 min-h-10">
 				<div {{ react_component('components/SearchInput', {'name': 'search'} ) }}></div>
-				<div {{ react_component('apps/admin/features/customer/components/FilterButton') }}></div>
+				<div {{ react_component('apps/admin/features/customer/components/FilterButton', {'url': {'redirect': path('customer_list')}}) }}></div>
 				<div {{ react_component('components/DownloadButton') }}></div>
 			</div>
 		</div>
