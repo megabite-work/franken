@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { DateRange } from "react-day-picker";
-import { addDays } from "date-fns";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,51 +7,68 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Button from "@/components/ui/button";
 import { FilterIcon } from "@/components/Icons";
-import RangeDatepickerField from "@/components/RangeDatepickerField";
 import { Label } from "@/components/ui/label";
 import { SelectField } from "@/components/ui/select";
 import PriceField from "@/components/PriceField";
 import { Controller, useForm } from "react-hook-form";
 import { Checkbox } from "@/components/ui/checkbox";
+import { getParamsFromUrl, redirectWithParams } from "@/apps/admin/utils/url";
+import RangeDatePickerField from "@/components/RangeDatepickerField";
+import { format } from "date-fns";
 
 type FormValues = {
-  period: DateRange;
-  currentBalance: {
-    min?: number;
-    max?: number;
-  };
-  spentBalance: {
-    min?: number;
-    max?: number;
-  };
-  identification?: number;
-  guest: boolean;
-  notification: boolean;
+  date?: DateRange;
+  used_balance_from?: number;
+  used_balance_to?: number;
+  balance_from?: number;
+  balance_to?: number;
+  is_identified?: string;
+  is_guest?: boolean;
+  is_enabled_push_notification?: boolean;
 };
 
-const defaultValues: FormValues = {
-  period: {
-    from: new Date(2025, 0, 20),
-    to: addDays(new Date(2025, 0, 20), 20),
-  },
-  currentBalance: {
-    min: undefined,
-    max: undefined,
-  },
-  spentBalance: {
-    min: undefined,
-    max: undefined,
-  },
-  identification: undefined,
-  guest: false,
-  notification: false,
+type Props = {
+  url: {
+    redirect: string;
+  };
 };
-const FilterButton = () => {
+
+const FilterButton = ({ url }: Props) => {
   const [open, setOpen] = useState<boolean>(false);
-  const [date, setDate] = useState<DateRange | undefined>({
-    from: new Date(2025, 0, 20),
-    to: addDays(new Date(2025, 0, 20), 20),
-  });
+
+  const params = getParamsFromUrl([
+    "dateFrom",
+    "dateTo",
+    "usedBalanceFrom",
+    "usedBalanceTo",
+    "balanceFrom",
+    "balanceTo",
+    "is_identified",
+    "is_enabled_push_notification",
+    "is_guest",
+  ]);
+
+  const defaultValues: FormValues = {
+    date: {
+      from: params.dateFrom ? new Date(params.dateFrom as string) : undefined,
+      to: params.dateTo ? new Date(params.dateTo as string) : undefined,
+    },
+    used_balance_from: params.usedBalanceFrom
+      ? Number(params.usedBalanceFrom)
+      : undefined,
+    used_balance_to: params.usedBalanceTo
+      ? Number(params.usedBalanceTo)
+      : undefined,
+    balance_from: params.balanceFrom ? Number(params.balanceFrom) : undefined,
+    balance_to: params.balanceTo ? Number(params.balanceTo) : undefined,
+    is_identified: params.is_identified
+      ? (params.is_identified as string)
+      : undefined,
+    is_guest: params.is_guest ? params.is_guest === "true" : undefined,
+    is_enabled_push_notification: params.is_enabled_push_notification
+      ? params.is_enabled_push_notification === "true"
+      : undefined,
+  };
 
   const handleOpenChange = (open: boolean) => {
     setOpen(open);
@@ -63,7 +79,21 @@ const FilterButton = () => {
   });
 
   const onSubmit = (data: FormValues) => {
-    console.log(data);
+    const { date, is_guest, is_enabled_push_notification, ...rest } = data;
+
+    const params = {
+      ...rest,
+      is_guest: is_guest ? "true" : is_guest === false ? "false" : undefined,
+      is_enabled_push_notification: is_enabled_push_notification
+        ? "true"
+        : is_enabled_push_notification === false
+        ? "false"
+        : undefined,
+      from: data.date?.from ? format(data.date.from, "yyyy-MM-dd") : undefined,
+      to: data.date?.to ? format(data.date.to, "yyyy-MM-dd") : undefined,
+    };
+
+    redirectWithParams({ params });
   };
 
   return (
@@ -78,10 +108,17 @@ const FilterButton = () => {
         <form className="flex flex-col gap-2" onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-col gap-2">
             <Label className="label-sm-regular font-semibold">Davr</Label>
-            <RangeDatepickerField
-              popoverContentProps={{ align: "end" }}
-              date={date}
-              setDate={setDate}
+            <Controller
+              control={control}
+              name="date"
+              render={({ field }) => (
+                <RangeDatePickerField
+                  popoverContentProps={{ align: "end" }}
+                  date={field.value}
+                  setDate={(date) => field.onChange(date)}
+                  placeholder="Dan - Gacha"
+                />
+              )}
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -90,26 +127,28 @@ const FilterButton = () => {
             </Label>
             <div className="flex items-center gap-2">
               <Controller
-                name="spentBalance.min"
+                name="used_balance_from"
                 control={control}
-                render={({ field }) => (
+                render={({ field: { onChange, ...field } }) => (
                   <PriceField
                     label="Dan"
                     className="w-[150px]"
                     floatLabel
                     {...field}
+                    onValueChange={(value) => onChange(value.floatValue)}
                   />
                 )}
               />
               <Controller
-                name="spentBalance.max"
+                name="used_balance_to"
                 control={control}
-                render={({ field }) => (
+                render={({ field: { onChange, ...field } }) => (
                   <PriceField
                     label="Gacha"
                     className="w-[150px]"
                     floatLabel
                     {...field}
+                    onValueChange={(value) => onChange(value.floatValue)}
                   />
                 )}
               />
@@ -121,77 +160,80 @@ const FilterButton = () => {
             </Label>
             <div className="flex items-center gap-2">
               <Controller
-                name="currentBalance.min"
+                name="balance_from"
                 control={control}
-                render={({ field }) => (
+                render={({ field: { onChange, ...field } }) => (
                   <PriceField
                     label="Dan"
                     className="w-[150px]"
                     floatLabel
                     {...field}
+                    onValueChange={(value) => onChange(value.floatValue)}
                   />
                 )}
               />
               <Controller
-                name="currentBalance.max"
+                name="balance_to"
                 control={control}
-                render={({ field }) => (
+                render={({ field: { onChange, ...field } }) => (
                   <PriceField
                     label="Gacha"
                     className="w-[150px]"
                     floatLabel
                     {...field}
+                    onValueChange={(value) => onChange(value.floatValue)}
                   />
                 )}
               />
             </div>
           </div>
           <Controller
-            name="identification"
+            name="is_identified"
             control={control}
             render={({ field }) => (
               <SelectField
+                placeholder="Identifikatsiya holati"
                 options={[
                   {
                     label: "Identifikatsiyadan o'tgan",
-                    value: "passed",
+                    value: "true",
                   },
                   {
                     label: "Identifikatsiyadan o'tmagan",
-                    value: "not-passed",
+                    value: "false",
                   },
                 ]}
-                placeholder="Identifikatsiya holati"
-                onValueChange={field.onChange}
+                value={field.value}
+                onValueChange={(value) => field.onChange(value)}
               />
             )}
           />
           <div className="flex flex-col gap-2 mt-4">
             <Controller
-              name="guest"
+              name="is_guest"
               control={control}
               render={({ field }) => (
                 <div className="flex items-center gap-3">
                   <Checkbox
-                    id="guest"
+                    id="is_guest"
                     checked={field.value}
                     onCheckedChange={field.onChange}
                   />
-                  <Label htmlFor="guest">Mehmon</Label>
+                  <Label htmlFor="is_guest">Mehmon</Label>
                 </div>
               )}
             />
             <Controller
-              name="notification"
+              name="is_enabled_push_notification"
               control={control}
               render={({ field }) => (
                 <div className="flex items-center gap-3">
                   <Checkbox
-                    id="notification"
+                    id="is_enabled_push_notification"
                     checked={field.value}
                     onCheckedChange={field.onChange}
                   />
-                  <Label htmlFor="notification">
+                  <Label htmlFor="is_enabled_push_notification">
                     Push bildirishnomalar yoqillgan
                   </Label>
                 </div>
@@ -199,15 +241,10 @@ const FilterButton = () => {
             />
           </div>
           <div className="flex gap-2 mt-4">
-            <Button
-              size="lg"
-              variant="secondary"
-              className="w-max"
-              onClick={() => handleOpenChange(false)}
-            >
-              Bekor qilish
+            <Button size="lg" variant="secondary" className="w-max" asChild>
+              <a href={url.redirect}>Bekor qilish</a>
             </Button>
-            <Button size="lg" className="w-max">
+            <Button type="submit" size="lg" className="w-max">
               Filterni qo'llash
             </Button>
           </div>
