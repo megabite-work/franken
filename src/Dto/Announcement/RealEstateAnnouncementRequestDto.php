@@ -273,7 +273,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Groups(['create', 'update'])]
         #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\Url(groups: ['create', 'update'])]
-        #[Exists(File::class, field: 'fileName', groups: ['create', 'update'])]
+        #[Exists(File::class, field: 'path', groups: ['create', 'update'])]
         #[OA\Property(
             type: 'string',
             format: 'uri',
