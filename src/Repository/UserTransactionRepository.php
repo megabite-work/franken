@@ -25,7 +25,8 @@ class UserTransactionRepository extends ServiceEntityRepository
             ->select('ut', 't', 'a')
             ->leftJoin('ut.tariff', 't')
             ->leftJoin('ut.announcement', 'a')
-            ->join('ut.user', 'u');
+            ->join('ut.user', 'u')
+            ->orderBy('ut.id', 'DESC');
         $qb = $this->filter($qb, $dto);
 
         return new Paginator($qb, $dto->page, $dto->perPage);
