@@ -607,15 +607,17 @@ abstract class Announcement
         return $this->transactions;
     }
 
-    public function getReservedAmount()
+    public function getReservedAmount(): float
     {
-        $lastTransaction = $this->getTransactions()->last();
-
-        if ($lastTransaction && $lastTransaction?->getType() === UserTransaction::RESERVED) {
-            return $lastTransaction->getAmount();
-        }
-
-        return 0;
+        return $this
+            ->getTransactions()
+            ->filter(function (UserTransaction $transaction): bool {
+                return $transaction->getType() === UserTransaction::RESERVED
+                    && $transaction->getStatus() === UserTransaction::STATUS_PENDING;
+            })
+            ->reduce(function (float $carry, UserTransaction $transaction): float {
+                return $carry + $transaction->getAmount();
+            }, 0.0);
     }
 
     public function getUsageDays(): int
