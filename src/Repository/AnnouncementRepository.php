@@ -264,9 +264,9 @@ class AnnouncementRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('a')
             ->select('a, mh , ah')
-            ->join('a.moderationHistories', 'mh')
+            ->leftJoin('a.moderationHistories', 'mh')
             ->leftJoin('a.histories', 'ah')
-            ->join('mh.moderator', 'm')
+            ->leftJoin('mh.moderator', 'm')
             ->where('m.id = :mid')
             ->setParameter('mid', $moderatorId)
             ->andWhere('a.id = :id')
