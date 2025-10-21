@@ -611,7 +611,7 @@ abstract class Announcement
     {
         $lastTransaction = $this->getTransactions()->last();
 
-        if ($lastTransaction && $lastTransaction?->getStatus() === UserTransaction::RESERVED) {
+        if ($lastTransaction && $lastTransaction?->getType() === UserTransaction::RESERVED) {
             return $lastTransaction->getAmount();
         }
 

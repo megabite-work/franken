@@ -12,6 +12,7 @@ use App\Dto\UserTransaction\UserTransactionDto;
 use App\Dto\UserTransaction\UserTransactionQueryDto;
 use App\Dto\UserTransaction\UserTransactionRequestDto;
 use App\Dto\UserTransaction\UserTransactionSummaryDto;
+use App\Entity\User;
 use App\Entity\UserTransaction;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
@@ -88,7 +89,7 @@ class UserTransactionController extends AbstractController
     )]
     public function summary(int $id, GetUserTransactionSummaryForClientAction $action): JsonResponse
     {
-        $this->existsValidate($id, UserTransaction::class);
+        $this->existsValidate($id, User::class);
 
         return $this->successResponse($action($id));
     }
