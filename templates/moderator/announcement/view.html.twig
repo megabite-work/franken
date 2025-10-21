@@ -63,7 +63,7 @@
 								<p class="paragraph-sm !text-muted">{{ announcement.buildingMaterials|join(', ') ?: '-' }}</p>
 							</div>
 							{% if not isHidden %}
-								<div {{ react_component('apps/moderator/features/post/components/EditButton', { url: { 'submit': path('announcement_moderate', {'id': announcement.id}) }, name: 'building_materials', label: 'Qurilish materiallari', 'defaultValues': announcement.buildingMaterials, disabled: isFrozen, hidden: isHidden }) }} class="size-8"></div>
+								<div {{ react_component('apps/moderator/features/post/components/EditButton', { url: { 'submit': '/announcements/' ~ announcement.id ~ '/moderate' }, name: 'building_materials', label: 'Qurilish materiallari', 'defaultValues': announcement.buildingMaterials, disabled: isFrozen, hidden: isHidden }) }} class="size-8"></div>
 							{% endif %}
 						</li>
 					</ul>
@@ -148,7 +148,7 @@
 							<p class="paragraph-sm !text-muted">{{ announcement.details|join(', ') ?: '-' }}</p>
 						</div>
 						{% if not isHidden %}
-							<div {{ react_component('apps/moderator/features/post/components/EditButton', { url: { 'submit': path('announcement_moderate', {'id': announcement.id}) }, name: 'details', label: 'Qo’shimcha tafsilotlar', 'defaultValues': announcement.details, disabled: isFrozen, hidden: isHidden }) }} class="size-8"></div>
+							<div {{ react_component('apps/moderator/features/post/components/EditButton', { url: { 'submit': '/announcements/' ~ announcement.id ~ '/moderate' }, name: 'details', label: 'Qo’shimcha tafsilotlar', 'defaultValues': announcement.details, disabled: isFrozen, hidden: isHidden }) }} class="size-8"></div>
 						{% endif %}
 					</li>
 				</ul>
