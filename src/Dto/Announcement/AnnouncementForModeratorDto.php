@@ -11,6 +11,7 @@ final class AnnouncementForModeratorDto
 {
     public function __construct(
         public ?int $id,
+        public ?int $announcementId,
         public ?string $slug,
         public ?string $status,
         public ?\DateTimeInterface $startedAt,
@@ -22,6 +23,7 @@ final class AnnouncementForModeratorDto
         return $entity
             ? new self(
                 id: $entity->getId(),
+                announcementId: $entity->getAnnouncement()->getId(),
                 slug: $entity->getAnnouncement()->getSlug(),
                 status: $entity->getStatus(),
                 startedAt: $entity->getStartedAt(),
