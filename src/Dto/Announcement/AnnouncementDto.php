@@ -9,6 +9,7 @@ use App\Dto\Category\CategoryDto;
 use App\Dto\Staff\StaffDto;
 use App\Dto\User\UserDto;
 use App\Entity\Announcement;
+use App\Entity\AttributeCategoryDealType;
 use App\Entity\CurrencyRate;
 use App\Entity\RealEstateAnnouncement;
 use App\Entity\UserCarAnnouncement;
@@ -402,6 +403,17 @@ final readonly class AnnouncementDto
 
     public static function forEstateShowAction(?RealEstateAnnouncement $entity): ?static
     {
+        $attributes = ['main' => [], 'additional' => [], 'location' => [], 'price' => []];
+        $entity->getCategory()
+            ->getAttributeCategoryDealTypes()
+            ->map(
+                function (AttributeCategoryDealType $acdt) use (&$attributes, $entity) {
+                    $key = $acdt->getAttribute()->getKey();
+                    $getter = self::propertyToGetter($acdt->getAttribute()->getKey());
+                    $attributes[$acdt->getViewType()][$key] = $entity->$getter();
+                }
+            );
+
         return $entity
             ? new static(
                 id: $entity->getId(),
@@ -467,24 +479,25 @@ final readonly class AnnouncementDto
                 color: null,
                 state: null,
                 drivenKm: null,
-                attributes: [
-                    'price_options' => $entity->getPriceOptions(),
-                    'details' => $entity->getDetails(),
-                    'surrounding_objects' => $entity->getSurroundingObjects(),
-                    'infrastructures' => $entity->getInfrastructures(),
-                    'additional_facility' => $entity->getAdditionalFacility(),
-                    'floor_count' => $entity->getFloorCount(),
-                    'floor' => $entity->getFloor(),
-                    'room_count' => $entity->getRoomCount(),
-                    'gate_count' => $entity->getGateCount(),
-                    'bussiness_type' => $entity->getBussinessType(),
-                    'building_materials' => $entity->getBuildingMaterials(),
-                    'building_style' => $entity->getBuildingStyle(),
-                    'home_details' => $entity->getHomeDetails(),
-                    'house_details' => $entity->getHouseDetails(),
-                    'home_plan' => $entity->getHomePlan(),
-                    'equipment' => $entity->getEquipment(),
-                ]
+                attributes: $attributes,
+                // attributes: [
+                //     'price_options' => $entity->getPriceOptions(),
+                //     'details' => $entity->getDetails(),
+                //     'surrounding_objects' => $entity->getSurroundingObjects(),
+                //     'infrastructures' => $entity->getInfrastructures(),
+                //     'additional_facility' => $entity->getAdditionalFacility(),
+                //     'floor_count' => $entity->getFloorCount(),
+                //     'floor' => $entity->getFloor(),
+                //     'room_count' => $entity->getRoomCount(),
+                //     'gate_count' => $entity->getGateCount(),
+                //     'bussiness_type' => $entity->getBussinessType(),
+                //     'building_materials' => $entity->getBuildingMaterials(),
+                //     'building_style' => $entity->getBuildingStyle(),
+                //     'home_details' => $entity->getHomeDetails(),
+                //     'house_details' => $entity->getHouseDetails(),
+                //     'home_plan' => $entity->getHomePlan(),
+                //     'equipment' => $entity->getEquipment(),
+                // ]
             )
             : null;
     }
@@ -933,5 +946,14 @@ final readonly class AnnouncementDto
                 )
             )
         );
+    }
+
+    private static function propertyToGetter(string $property): string
+    {
+        $camel = str_replace('_', ' ', $property);
+        $camel = ucwords($camel);
+        $camel = str_replace(' ', '', $camel);
+
+        return 'get' . $camel;
     }
 }

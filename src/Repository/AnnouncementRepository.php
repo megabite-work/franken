@@ -111,9 +111,11 @@ class AnnouncementRepository extends ServiceEntityRepository
 
     public function findById(int $id): ?Announcement
     {
-        $dql = 'SELECT a, c, u, f, ac, h,t
+        $dql = 'SELECT a,c,u,f,ac,h,t,acdt,att
             FROM App\Entity\Announcement a
             JOIN a.category c
+            LEFT JOIN c.attributeCategoryDealTypes acdt WITH acdt.dealType = a.dealType
+            LEFT JOIN acdt.attribute att
             JOIN a.user u
             LEFT JOIN a.favorites f
             LEFT JOIN a.announcementAccesses ac
