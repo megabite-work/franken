@@ -195,7 +195,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
-                new Assert\Length(min: 3, max: 255, groups: ['create', 'update']),
+                new Assert\Length(max: 255, groups: ['create', 'update']),
             ],
             groups: ['create', 'update']
         )]
@@ -211,7 +211,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
-                new Assert\Length(min: 3, max: 255, groups: ['create', 'update']),
+                new Assert\Length(max: 255, groups: ['create', 'update']),
             ],
             groups: ['create', 'update']
         )]
@@ -227,7 +227,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
-                new Assert\Length(min: 3, max: 255, groups: ['create', 'update']),
+                new Assert\Length(max: 255, groups: ['create', 'update']),
             ],
             groups: ['create', 'update']
         )]
@@ -243,7 +243,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
-                new Assert\Length(min: 3, max: 255, groups: ['create', 'update']),
+                new Assert\Length(max: 255, groups: ['create', 'update']),
             ],
             groups: ['create', 'update']
         )]
@@ -259,7 +259,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
-                new Assert\Length(min: 3, max: 255, groups: ['create', 'update']),
+                new Assert\Length(max: 255, groups: ['create', 'update']),
             ],
             groups: ['create', 'update']
         )]
@@ -331,7 +331,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
-                new Assert\Length(min: 3, max: 255, groups: ['create', 'update']),
+                new Assert\Length(max: 255, groups: ['create', 'update']),
             ],
             groups: ['create', 'update']
         )]
@@ -347,7 +347,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
-                new Assert\Length(min: 3, max: 255, groups: ['create', 'update']),
+                new Assert\Length(max: 255, groups: ['create', 'update']),
             ],
             groups: ['create', 'update']
         )]
@@ -363,7 +363,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
-                new Assert\Length(min: 3, max: 255, groups: ['create', 'update']),
+                new Assert\Length(max: 255, groups: ['create', 'update']),
             ],
             groups: ['create', 'update']
         )]
@@ -379,7 +379,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
-                new Assert\Length(min: 3, max: 255, groups: ['create', 'update']),
+                new Assert\Length(max: 255, groups: ['create', 'update']),
             ],
             groups: ['create', 'update']
         )]
@@ -395,7 +395,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
-                new Assert\Length(min: 3, max: 255, groups: ['create', 'update']),
+                new Assert\Length(max: 255, groups: ['create', 'update']),
             ],
             groups: ['create', 'update']
         )]
@@ -411,7 +411,7 @@ final readonly class RealEstateAnnouncementRequestDto
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
-                new Assert\Length(min: 3, max: 255, groups: ['create', 'update']),
+                new Assert\Length(max: 255, groups: ['create', 'update']),
             ],
             groups: ['create', 'update']
         )]
