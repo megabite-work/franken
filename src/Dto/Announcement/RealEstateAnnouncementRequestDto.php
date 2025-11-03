@@ -94,7 +94,6 @@ final readonly class RealEstateAnnouncementRequestDto
                 new Assert\Collection(
                     fields: [
                         'subtype' => new Assert\Optional([
-                            new Assert\NotBlank(allowNull: true, groups: ['create', 'update']),
                             new Assert\Length(max: 255, groups: ['create', 'update']),
                             new Assert\Choice(choices: ['main', 'room', 'other'], groups: ['create', 'update']),
                         ], groups: ['create', 'update']),
@@ -179,7 +178,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?float $area,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\Positive(groups: ['create', 'update'])]
         #[Assert\Range(min: 0, max: 1000000000, groups: ['create', 'update'])]
         #[OA\Property(
@@ -191,7 +189,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?float $landArea,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
@@ -207,7 +204,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?array $surroundingObjects,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
@@ -223,7 +219,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?array $priceOptions,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
@@ -239,7 +234,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?array $details,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
@@ -255,7 +249,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?array $infrastructures,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
@@ -271,7 +264,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?array $additionalFacility,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\Url(groups: ['create', 'update'])]
         #[Exists(File::class, field: 'path', groups: ['create', 'update'])]
         #[OA\Property(
@@ -282,7 +274,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?string $planningImage,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\Range(min: 0, max: 100, groups: ['create', 'update'])]
         #[OA\Property(
             type: 'integer',
@@ -291,7 +282,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?int $floorCount,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\Range(min: 0, max: 100, groups: ['create', 'update'])]
         #[OA\Property(
             type: 'integer',
@@ -300,7 +290,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?int $floor,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\Range(min: 0, max: 100, groups: ['create', 'update'])]
         #[OA\Property(
             type: 'integer',
@@ -309,7 +298,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?int $roomCount,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\Range(min: 0, max: 20, groups: ['create', 'update'])]
         #[OA\Property(
             type: 'integer',
@@ -318,8 +306,7 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?int $gateCount,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
-        #[Assert\Length(min: 0, max: 255, groups: ['create', 'update'])]
+        #[Assert\Length(max: 255, groups: ['create', 'update'])]
         #[OA\Property(
             type: 'string',
             description: 'Type of the building',
@@ -327,7 +314,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?string $bussinessType,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
@@ -343,7 +329,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?array $buildingMaterials,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
@@ -359,7 +344,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?array $buildingStyle,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
@@ -375,7 +359,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?array $homeDetails,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
@@ -391,7 +374,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?array $houseDetails,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
@@ -407,7 +389,6 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?array $homePlan,
         #[Groups(['create', 'update'])]
-        #[Assert\NotBlank(allowNull: true, groups: ['create', 'update'])]
         #[Assert\All(
             constraints: [
                 new Assert\NotNull(groups: ['create', 'update']),
