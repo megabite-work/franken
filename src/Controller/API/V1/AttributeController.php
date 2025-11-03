@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\API\V1;
 
 use App\Action\AttributeCategoryDealType\GetAllAttributeCategoryDealTypesAction;
-use App\Action\Attribute\GetAttributeCategoryDealTypeByIdAction;
+use App\Action\AttributeCategoryDealType\GetAttributeCategoryDealTypeByIdAction;
 use App\Controller\AbstractController;
 use App\Dto\AttributeCategoryDealType\AttributeCategoryDealTypeDto;
 use App\Dto\AttributeCategoryDealType\AttributeCategoryDealTypeQueryDto;
