@@ -17,6 +17,7 @@ npm-debug.log*
 yarn-error.log*
 
 /var/
+/vendor/
 .env.dev
 .env.test
 .env.dev

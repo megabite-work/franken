@@ -1,3 +1,15 @@
+FROM ghcr.io/abdullayevbahrom/mulkim-php:8.3-fpm-alpine3.22 AS backend
+
+WORKDIR /var/www/html
+
+COPY ./composer.json ./composer.lock ./
+
+COPY ./ ./
+
+RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader && \
+  php bin/console lexik:jwt:generate-keypair --skip-if-exists && \
+  chown -R www-data:www-data /var/www/html
+
 FROM node:22-alpine AS frontend
 
 WORKDIR /app
@@ -8,22 +20,15 @@ RUN npm ci
 
 COPY ./ ./
 
+COPY --from=backend /var/www/html/vendor ./vendor
+
 RUN npm run build
 
-FROM ghcr.io/abdullayevbahrom/mulkim-php:8.3-fpm-alpine3.22 AS prod
-
-COPY ./composer.* ./
-
-RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader
-
-COPY ./ ./
+FROM backend AS prod
 
 COPY --from=frontend /app/public/build ./public/build
 
-RUN php bin/console lexik:jwt:generate-keypair --skip-if-exists && \
-  chown -R www-data:www-data /var/www/html
-
-FROM prod AS dev
+FROM backend AS dev
 
 COPY ./docker/php/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
 
