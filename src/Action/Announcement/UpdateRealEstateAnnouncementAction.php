@@ -42,6 +42,7 @@ final class UpdateRealEstateAnnouncementAction
             ->setInfrastructures($dto->infrastructures)
             ->setPriceOptions($dto->priceOptions)
             ->setSurroundingObjects($dto->surroundingObjects)
+            ->setLocationDetails($dto->locationDetails)
             ->setVideos($dto->videos)
             ->setImages($dto->images)
             ->setEquipment($dto->equipment)

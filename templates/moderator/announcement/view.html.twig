@@ -123,6 +123,10 @@
 						<p class="paragraph-sm font-semibold">Yaqin obyektlar</p>
 						<p class="paragraph-sm !text-muted">{{ announcement.surroundingObjects|join(', ') ?: '-' }}</p>
 					</li>
+					<li class="flex flex-col gap-1 py-3">
+						<p class="paragraph-sm font-semibold">Yaqin obyektlar</p>
+						<p class="paragraph-sm !text-muted">{{ announcement.locationDetails ?: '-' }}</p>
+					</li>
 					<li class="flex flex-col gap-1 py-3 pb-0">
 						<p class="paragraph-sm font-semibold">Lokatsiya</p>
 						<div {{ react_component('apps/admin/features/moderator/components/Map', { location: announcement.location }) }} class="min-h-[100px]">-</div>

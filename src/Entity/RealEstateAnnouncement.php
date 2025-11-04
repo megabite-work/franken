@@ -23,6 +23,9 @@ class RealEstateAnnouncement extends Announcement
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $planningImage = null;
 
+    #[ORM\Column(type: 'text', nullable: true)]
+    private ?string $locationDetails = null;
+
     #[ORM\Column(nullable: true)]
     private ?int $floorCount = null;
 
@@ -306,6 +309,18 @@ class RealEstateAnnouncement extends Announcement
     public function setHouseDetails(?array $houseDetails): self
     {
         $this->houseDetails = $houseDetails;
+
+        return $this;
+    }
+
+    public function getLocationDetails(): ?string
+    {
+        return $this->locationDetails;
+    }
+
+    public function setLocationDetails(?string $locationDetails): self
+    {
+        $this->locationDetails = $locationDetails;
 
         return $this;
     }

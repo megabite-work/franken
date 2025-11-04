@@ -274,6 +274,14 @@ final readonly class RealEstateAnnouncementRequestDto
         )]
         public ?string $planningImage,
         #[Groups(['create', 'update'])]
+        #[Assert\Type(type: 'string', groups: ['create', 'update'])]
+        #[OA\Property(
+            type: 'string',
+            description: 'location details',
+            example: 'Near the central park'
+        )]
+        public ?string $locationDetails,
+        #[Groups(['create', 'update'])]
         #[Assert\Range(min: 0, max: 100, groups: ['create', 'update'])]
         #[OA\Property(
             type: 'integer',

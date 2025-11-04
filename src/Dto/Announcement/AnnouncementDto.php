@@ -78,6 +78,9 @@ final readonly class AnnouncementDto
         #[OA\Property(type: 'string', example: RealEstateAnnouncement::STATUS_CREATED)]
         public ?string $status,
         #[Groups(['estate', 'car', 'client', 'admin'])]
+        #[OA\Property(type: 'string', example: 'Metro qurilyapti')]
+        public ?string $locationDetails,
+        #[Groups(['estate', 'car', 'client', 'admin'])]
         #[OA\Property(type: 'string', example: 'Yaratildi')]
         public ?string $statusName,
         #[Groups(['estate', 'car', 'client', 'admin'])]
@@ -295,6 +298,7 @@ final readonly class AnnouncementDto
                 usageDays: $entity->getUsageDays(),
                 allowedDays: $entity->getAllowedDays(),
                 surroundingObjects: null,
+                locationDetails: null,
                 priceOptions: null,
                 details: null,
                 infrastructures: null,
@@ -374,6 +378,7 @@ final readonly class AnnouncementDto
                 floor: null,
                 roomCount: null,
                 surroundingObjects: null,
+                locationDetails: null,
                 infrastructures: null,
                 additionalFacility: null,
                 planningImage: null,
@@ -432,6 +437,7 @@ final readonly class AnnouncementDto
                 details: $entity->getDetails(),
                 area: $entity->getArea(),
                 surroundingObjects: $entity->getSurroundingObjects(),
+                locationDetails: $entity->getLocationDetails(),
                 infrastructures: $entity->getInfrastructures(),
                 additionalFacility: $entity->getAdditionalFacility(),
                 planningImage: $entity->getPlanningImage(),
@@ -462,7 +468,6 @@ final readonly class AnnouncementDto
                 usageDays: $entity->getUsageDays(),
                 allowedDays: $entity->getAllowedDays(),
                 topExpiredAt: $entity->getTopExpiredAt(),
-                isFrozen: $entity->isFrozen(),
                 moderationHistories: AnnouncementForModeratorDto::fromCollection($entity->getModerationHistories()),
                 histories: AnnouncementHistoryDto::fromCollection($entity->getHistories()),
                 avgPercentage: null,
@@ -479,25 +484,8 @@ final readonly class AnnouncementDto
                 color: null,
                 state: null,
                 drivenKm: null,
+                isFrozen: $entity->isFrozen(),
                 attributes: $attributes,
-                // attributes: [
-                //     'price_options' => $entity->getPriceOptions(),
-                //     'details' => $entity->getDetails(),
-                //     'surrounding_objects' => $entity->getSurroundingObjects(),
-                //     'infrastructures' => $entity->getInfrastructures(),
-                //     'additional_facility' => $entity->getAdditionalFacility(),
-                //     'floor_count' => $entity->getFloorCount(),
-                //     'floor' => $entity->getFloor(),
-                //     'room_count' => $entity->getRoomCount(),
-                //     'gate_count' => $entity->getGateCount(),
-                //     'bussiness_type' => $entity->getBussinessType(),
-                //     'building_materials' => $entity->getBuildingMaterials(),
-                //     'building_style' => $entity->getBuildingStyle(),
-                //     'home_details' => $entity->getHomeDetails(),
-                //     'house_details' => $entity->getHouseDetails(),
-                //     'home_plan' => $entity->getHomePlan(),
-                //     'equipment' => $entity->getEquipment(),
-                // ]
             )
             : null;
     }
@@ -549,6 +537,7 @@ final readonly class AnnouncementDto
                 avgPercentage: null,
                 area: null,
                 surroundingObjects: null,
+                locationDetails: null,
                 infrastructures: null,
                 additionalFacility: null,
                 planningImage: null,
@@ -610,6 +599,7 @@ final readonly class AnnouncementDto
                 area: null,
                 views: null,
                 surroundingObjects: null,
+                locationDetails: null,
                 priceOptions: null,
                 details: null,
                 infrastructures: null,
@@ -673,6 +663,7 @@ final readonly class AnnouncementDto
                 details: $entity->getDetails(),
                 area: $entity->getArea(),
                 surroundingObjects: $entity->getSurroundingObjects(),
+                locationDetails: $entity->getLocationDetails(),
                 infrastructures: $entity->getInfrastructures(),
                 additionalFacility: $entity->getAdditionalFacility(),
                 planningImage: $entity->getPlanningImage(),
@@ -775,6 +766,7 @@ final readonly class AnnouncementDto
                 area: null,
                 reservedAmount: null,
                 surroundingObjects: null,
+                locationDetails: null,
                 infrastructures: null,
                 additionalFacility: null,
                 planningImage: null,
@@ -833,6 +825,7 @@ final readonly class AnnouncementDto
                 area: null,
                 views: null,
                 surroundingObjects: null,
+                locationDetails: null,
                 priceOptions: null,
                 details: null,
                 infrastructures: null,
@@ -902,6 +895,7 @@ final readonly class AnnouncementDto
                 area: null,
                 views: null,
                 surroundingObjects: null,
+                locationDetails: null,
                 priceOptions: null,
                 details: null,
                 infrastructures: null,
