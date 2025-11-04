@@ -38,7 +38,7 @@ dc_down:
 ##################
 
 app_bash:
-	@$(APP) bash
+	@$(APP) sh
 
 db_bash:
 	@$(DB) bash
@@ -84,7 +84,7 @@ load-fixtures:
 	@echo "Load fixtures"
 	@echo "WAIT 20 seconds for the database to be ready"
 	@echo "====================="
-	@sleep 20
+# 	@sleep 20
 	@$(APP) php ./bin/console d:d:d --force
 	@$(APP) php ./bin/console d:d:c
 	@$(APP) php ./bin/console d:m:m -n
