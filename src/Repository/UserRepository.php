@@ -75,11 +75,12 @@ class UserRepository extends ServiceEntityRepository implements UserLoaderInterf
             LEFT JOIN u.announcements a
             LEFT JOIN u.realEstates re
             LEFT JOIN u.userCars uc
-            WHERE u.id = :id';
+            WHERE u.id = :id AND a.status = :status';
 
         return $this->getEntityManager()
             ->createQuery($dql)
             ->setParameter('id', $id)
+            ->setParameter('status', 'active')
             ->getOneOrNullResult();
     }
 
