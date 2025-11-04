@@ -69,9 +69,12 @@ class UserRepository extends ServiceEntityRepository implements UserLoaderInterf
 
     public function findMe(int $id)
     {
-        $dql = 'SELECT u, i
+        $dql = 'SELECT u, i, a, re, uc
             FROM App\Entity\User u
-            LEFT JOIN u.identification i
+            LEFT JOIN u.identification i,
+            LEFT JOIN u.announcements a
+            LEFT JOIN u.realEstates re
+            LEFT JOIN u.userCars uc
             WHERE u.id = :id';
 
         return $this->getEntityManager()

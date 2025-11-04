@@ -250,6 +250,11 @@ class User extends AbstractUser
         return $this->getAnnouncements()->count();
     }
 
+    public function getEstateCount(): int
+    {
+        return $this->getRealEstates()->count() + $this->getUserCars()->count();
+    }
+
     public function getAnnouncementAccessCount(): int
     {
         return $this->getAnnouncementAccesses()->count();

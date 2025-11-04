@@ -26,6 +26,10 @@ final readonly class UserDto
         public ?string $phone,
         #[OA\Property(type: 'float', example: 10000)]
         public ?float $balance,
+        #[OA\Property(type: 'integer', example: 2)]
+        public ?int $estateCount,
+        #[OA\Property(type: 'integer', example: 3)]
+        public ?int $announcementCount,
         #[OA\Property(type: 'string', enum: UserLanguage::class)]
         public ?UserLanguage $lang,
         #[OA\Property(type: 'string', enum: UserRole::class)]
@@ -50,6 +54,8 @@ final readonly class UserDto
                 fullName: $entity->getFullName(),
                 phone: $entity->getPhone(),
                 balance: $entity->getBalance(),
+                estateCount: $entity->getEstateCount(),
+                announcementCount: $entity->getAnnouncementCount(),
                 lang: $entity->getLang(),
                 role: $entity->getRole(),
                 bonus: $entity->getBonus(),
@@ -76,6 +82,8 @@ final readonly class UserDto
                 isIdentified: $entity->isIdentified(),
                 isFirstAnnouncement: $entity->isFirstAnnouncement(),
                 identification: null,
+                estateCount: null,
+                announcementCount: null,
             )
             : null;
     }
@@ -90,6 +98,8 @@ final readonly class UserDto
                 fullName: $entity->getFullName(),
                 phone: $entity->getPhone(),
                 balance: null,
+                estateCount: null,
+                announcementCount: null,
                 role: null,
                 lang: null,
                 bonus: null,
