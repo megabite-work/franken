@@ -32,12 +32,16 @@ class ModerationHistory
     #[ORM\Column]
     private ?string $status = null;
 
+    // #[ORM\Column]
+    private ?string $announcementStatus = null;
+
     public function __construct(Announcement $announcement, Staff $moderator)
     {
         $this->startedAt = new \DateTimeImmutable();
         $this->announcement = $announcement;
         $this->moderator = $moderator;
         $this->status = self::STATUS_PENDING;
+        $this->announcementStatus = $announcement->getStatusName();
     }
 
     public function getId(): ?int
