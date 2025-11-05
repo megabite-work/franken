@@ -63,7 +63,7 @@ final class Version20250825032731 extends AbstractMigration
         $this->addSql('CREATE TABLE location (id SERIAL NOT NULL, parent_id INT DEFAULT NULL, title JSONB NOT NULL, code VARCHAR(255) NOT NULL, is_active BOOLEAN NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_5E9E89CB727ACA70 ON location (parent_id)');
         $this->addSql('CREATE TABLE message (id SERIAL NOT NULL, title VARCHAR(255) NOT NULL, body TEXT DEFAULT NULL, image VARCHAR(255) NOT NULL, is_published BOOLEAN NOT NULL, device_count INT NOT NULL, click_count INT NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
-        $this->addSql('CREATE TABLE moderation_history (id SERIAL NOT NULL, announcement_id INT DEFAULT NULL, moderator_id INT DEFAULT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, finished_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, status VARCHAR(255) NOT NULL, announcement_status VARCHAR(255) NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE moderation_history (id SERIAL NOT NULL, announcement_id INT DEFAULT NULL, moderator_id INT DEFAULT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, finished_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, status VARCHAR(255) NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_CF9BBD4913AEA17 ON moderation_history (announcement_id)');
         $this->addSql('CREATE INDEX IDX_CF9BBD4D0AFA354 ON moderation_history (moderator_id)');
         $this->addSql('COMMENT ON COLUMN moderation_history.started_at IS \'(DC2Type:datetime_immutable)\'');
