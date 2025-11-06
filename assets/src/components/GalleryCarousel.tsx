@@ -15,7 +15,7 @@ import VideoPlayerModal from "./VideoPlayerModal";
 
 type Props = {
   images?: Array<UploadedFile>;
-  videos?: Array<UploadedFile>;
+  videos?: Array<UploadedFile> | null;
   url?: {
     submit: string;
   };
@@ -24,7 +24,10 @@ type Props = {
 };
 
 function GalleryCarousel(props: Props) {
-  const { images = [], videos = [], url, disabled, hidden } = props;
+  const { url, disabled, hidden } = props;
+  const images = props.images ?? [];
+  const videos = props.videos ?? [];
+  
   const [open, setOpen] = useState<{
     image: boolean;
     video: boolean;

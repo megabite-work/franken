@@ -88,9 +88,7 @@
 								<div class="flex flex-col gap-2">
 									<a href="#" class="table-link">{{ announcement.moderatorFullName }}</a>
 									<p class="label-sm-regular">{{ announcement.statusName }}</p>
-									{% if announcement.isActive %}
-										<div {{ react_component('components/Switch', {'checked': announcement.isActive } ) }}></div>
-									{% endif %}
+									<div {{ react_component('apps/admin/features/announcement/components/Switch', {'checked': announcement.isActive, url: { submit: '/web/admin/announcements/' ~ announcement.id ~ '/toggle' } } ) }}></div>
 								</div>
 							</td>
 							<td class="py-6 px-3 align-top">

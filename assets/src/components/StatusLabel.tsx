@@ -33,8 +33,6 @@ const StatusLabel = (props: Props) => {
   const { status, createdAt, hasCircle } = props;
   const foundStatus = STATUS_TYPES.find((option) => option.value === status);
 
-  console.log({ props });
-
   if (!foundStatus) return null;
 
   const showTimeDiff = TIME_DIFF_STATUSES.includes(status);

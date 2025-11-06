@@ -3,19 +3,19 @@ import { Option } from "@/types";
 import { Status } from "@/types/status";
 
 export const STATUS_TYPES: Option<Status>[] = [
-  { value: Status.STATUS_CREATED, label: "Created" },
-  { value: Status.STATUS_SENT_TO_MODERATION, label: "Sent to moderation" },
-  { value: Status.STATUS_PENDING, label: "Pending" },
-  { value: Status.STATUS_ACCEPTED, label: "Accepted" },
-  { value: Status.STATUS_REJECTED, label: "Rejected" },
+  { value: Status.STATUS_CREATED, label: "Yaratildi" },
+  { value: Status.STATUS_SENT_TO_MODERATION, label: "Moderatsiyada" },
+  { value: Status.STATUS_PENDING, label: "Jarayonda" },
+  { value: Status.STATUS_ACCEPTED, label: "Qabul qilingan" },
+  { value: Status.STATUS_REJECTED, label: "Rad qilingan" },
   {
     value: Status.STATUS_ACTIVE,
     label: "Aktiv",
     icon: getIcon({ name: "check", className: "size-6 text-success" }),
   },
   { value: Status.STATUS_NOT_ACTIVE, label: "Noaktiv" },
-  { value: Status.STATUS_DELETED, label: "Deleted" },
-  { value: Status.STATUS_EXPIRED, label: "Expired" },
+  { value: Status.STATUS_DELETED, label: "O’chirilgan" },
+  { value: Status.STATUS_EXPIRED, label: "Muddati tugagan" },
 ] as const;
 
 export const PROPERTY_TYPES: Option[] = [

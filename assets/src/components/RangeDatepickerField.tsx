@@ -11,6 +11,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { CloseIcon } from "./Icons";
 
 type Props = React.HTMLAttributes<HTMLDivElement> & {
   popoverContentProps?: React.ComponentProps<typeof PopoverPrimitive.Content>;
@@ -62,6 +63,13 @@ const RangeDatePickerField = ({
           align="start"
           {...popoverContentProps}
         >
+          <div className="flex px-3 pt-3 justify-end">
+            <PopoverPrimitive.PopoverClose asChild>
+              <Button variant="outline" size="icon">
+                <CloseIcon className="size-4 hover:text-destructive" />
+              </Button>
+            </PopoverPrimitive.PopoverClose>
+          </div>
           <Calendar
             initialFocus
             mode="range"

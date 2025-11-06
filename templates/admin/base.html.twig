@@ -33,16 +33,19 @@
 						label: "Transport sotuvi",
 						route: path('announcement_list', {'type': 'car', 'deal_type' : 'sale'}),
 						active: currentType == 'car' and currentDealType == 'sale',
+						disabled: true,
 					},
 					{
 						label: "Ko'chmas mulk ijarasi",
 						route: path('announcement_list', {'type': 'estate', 'deal_type' : 'rent'}),
 						active: currentType == 'estate' and currentDealType == 'rent',
+						disabled: true,
 					},
 					{
 						label: "Transport ijarasi",
 						route: path('announcement_list', {'type': 'car', 'deal_type' : 'rent'}),
 						active: currentType == 'car' and currentDealType == 'rent',
+						disabled: true,
 					},
 				]
 			},
@@ -55,12 +58,14 @@
 			{
 				label: "Transport parametrlari",
 				icon: 'car',
+				disabled: true,
 			},
 			{
 				label: "Qo'shimcha xizmatlar",
 				icon: 'money-paper',
 				route: path('additional_service_list', { 'announcement_type': 'estate' }),
 				active: currentRoute starts with 'additional_service_',
+				disabled: true,
 			},
 			{
 				label: "Tariflar",
@@ -73,6 +78,7 @@
 				icon: 'address-book',
 				route: path('message_list'),
 				active: currentRoute starts with 'message_',
+				disabled: true,
 			},
 			{
 				label: "Moderatorlar",
@@ -85,12 +91,14 @@
 				icon: 'bag',
 				route: path('partner_list', { 'service_type': 'estate' }),
 				active: currentRoute starts with 'partner_',
+				disabled: true,
 			},
 			{
 				label: "Ilova bannerlari",
 				icon: 'banner',
 				route: path('banner_list'),
 				active: currentRoute starts with 'banner_',
+				disabled: true,
 			},
 			{
 				label: "Bonuslar",
@@ -114,12 +122,14 @@
 				icon: 'mail',
 				route: path('application_additional_service_list'),
 				active: currentRoute starts with 'application_',
+				disabled: true,
 			},
 			{
 				label: "Arzon uylar",
 				icon: 'home-fire',
 				route: path('affordable_property_list', { 'cheap': true }),
 				active: currentRoute starts with 'affordable_property_',
+				disabled: true,
 				count: 2
 			},
 			{
@@ -132,6 +142,7 @@
 				label: "Bozorni o'rganish",
 				icon: 'search',
 				active: isActiveResearch,
+				disabled: true,
 				items: [
 					{
 						label: "Ko’chmas mulk sotuvi",
@@ -160,6 +171,7 @@
 				icon: 'statistics',
 				route: path('statistics_index'),
 				active: currentRoute starts with 'statistics_',
+				disabled: true,
 			}
 		]
 	},
@@ -214,7 +226,7 @@
 								{% for item in menu.items %}
 									{% if item.items is defined %}
 										<div class="px-4 {% if item.active is defined and item.active %}bg-white rounded-md shadow-card{% endif %}">
-											<button data-dropdown-toggle data-dropdown-id="dropdown-{{ loop.index }}" type="button" class="flex items-center justify-between gap-3 py-3 w-full cursor-pointer">
+											<button data-dropdown-toggle data-dropdown-id="dropdown-{{ loop.index }}" type="button" class="flex items-center justify-between gap-3 py-3 w-full cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed" {% if item.disabled is defined and item.disabled %}disabled{% endif %}>
 												<div class="flex items-center gap-3">
 													<span {{ react_component('components/Icons', { name: item.icon, className: "size-6 link-transition group-hover:text-primary" } ) }} class="size-6"></span>
 													<span class="label-sm-regular">
@@ -227,19 +239,25 @@
 												<div class="overflow-hidden">
 													<ul class="flex flex-col gap-4 pl-9 pt-1 pb-6">
 														{% for item in item.items %}
-															<a href="{{ item.route }}" class="label-sm-regular link-transition hover:!text-primary {% if item.active is defined and item.active %}!text-primary{% endif %}">
-																{{ item.label }}
-															</a>
+															{% if item.disabled is defined and item.disabled %}
+																<button type="button" class="inline-block disabled:opacity-50 disabled:cursor-not-allowed label-sm-regular text-inherit text-left" disabled>
+																	{{ item.label }}
+																</button>
+															{% else %}
+																<a href="{{ item.route }}" class="label-sm-regular link-transition hover:!text-primary {% if item.active is defined and item.active %}!text-primary{% endif %}">
+																	{{ item.label }}
+																</a>
+															{% endif %}
 														{% endfor %}
 													</ul>
 												</div>
 											</div>
 										</div>
 									{% else %}
-										<div>
-											<a href="{{ item.route | default('#') }}" class="flex items-center gap-3 py-3 pl-4 group {% if item.active is defined and item.active %}!text-primary bg-white rounded-md px-4 shadow-card{% endif %}">
-												<span {{ react_component('components/Icons', { name: item.icon, className: "size-6 link-transition text-inherit group-hover:text-primary" } ) }} class="size-6"></span>
-												<span class="label-sm-regular link-transition text-inherit group-hover:!text-primary {% if item.active is defined and item.active %}!text-primary{% endif %}">
+										<button type="button" class="block disabled:opacity-50 disabled:cursor-not-allowed w-full" {% if item.disabled is defined and item.disabled %}disabled{% endif %}>
+											<a {% if item.disabled is defined and item.disabled %}{% else %}href="{{ item.route | default('#') }}"{% endif %} class="flex items-center gap-3 py-3 pl-4 group {% if item.active is defined and item.active %}!text-primary bg-white rounded-md px-4 shadow-card{% endif %}">
+												<span {{ react_component('components/Icons', { name: item.icon, className: item.disabled ? "size-6 text-inherit" : "size-6 link-transition text-inherit group-hover:text-primary" } ) }} class="size-6"></span>
+												<span class="label-sm-regular text-inherit {% if item.active is defined and item.active %}!text-primary{% endif %} {% if item.disabled is defined and item.disabled %}{% else %}group-hover:!text-primary link-transition{% endif %}">
 													{{ item.label }}
 												</span>
 												{% if item.count is defined %}
@@ -248,7 +266,7 @@
 													</span>
 												{% endif %}
 											</a>
-										</div>
+										</button>
 									{% endif %}
 								{% endfor %}
 							</li>

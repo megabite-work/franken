@@ -24,7 +24,7 @@
 					<p class="paragraph-sm !text-muted">({{ announcement.user.phone }})</p>
 				</div>
 			</div>
-			{% if announcement.status != 'rejected' and announcement.status != 'accepted' %}
+			{% if announcement.status != 'rejected' and announcement.status != 'active' %}
 				<div class="flex items-center gap-2">
 					<div {{ react_component('apps/moderator/features/post/components/RejectButton', { id: announcement.id, url: { submit: '/web/admin/moderators/reject' }, moderator_type: 'announcement', disabled: isFrozen, hidden: isHidden }) }} class="min-h-8"></div>
 					<div {{ react_component('apps/moderator/features/post/components/CompleteButton', { id: announcement.id, url: { submit: '/web/admin/moderators/accept' }, moderator_type: 'announcement', disabled: isFrozen, hidden: isHidden }) }} class="min-h-8"></div>
