@@ -38,6 +38,9 @@ class AnnouncementHistory
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeImmutable $endedAt = null;
 
+    #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
+    private ?array $data = null;
+
     public function __construct()
     {
         $this->startedAt = new \DateTimeImmutable();

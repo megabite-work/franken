@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Event;
+
+use Symfony\Contracts\EventDispatcher\Event;
+
+final class AnnouncementChangedEvent extends Event
+{
+    public function __construct(
+        private int $announcementId,
+        private string $type,
+    ) {}
+
+    public function getAnnouncementId(): int
+    {
+        return $this->announcementId;
+    }
+
+    public function getType(): string
+    {
+        return $this->type;
+    }
+}

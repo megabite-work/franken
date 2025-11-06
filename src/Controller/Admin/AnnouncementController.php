@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Action\Announcement\AnnouncementActivatedAndDeactivatedAction;
 use App\Action\Announcement\GetAllAnnouncementsForDashboardAction;
 use App\Action\Announcement\GetAnnouncementByIdAction;
 use App\Action\Announcement\ToggleAnnouncementFrozenAction;
@@ -147,7 +148,7 @@ class AnnouncementController extends AbstractController
         summary: 'Update announcement status',
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
-                ref: new Model(type: UpdateAnnouncementStatusDto::class, groups: ['admin'])
+                ref: new Model(type: UpdateAnnouncementStatusDto::class, groups: ['moderator'])
             ),
             description: 'Announcement data.',
             required: true
@@ -168,8 +169,8 @@ class AnnouncementController extends AbstractController
     )]
     public function updateStatus(
         #[MapRequestPayload(
-            serializationContext: ['groups' => ['admin']],
-            validationGroups: ['admin']
+            serializationContext: ['groups' => ['moderator']],
+            validationGroups: ['moderator']
         )]
         UpdateAnnouncementStatusDto $dto,
         int $id,
@@ -177,6 +178,45 @@ class AnnouncementController extends AbstractController
     ): JsonResponse {
         $this->existsValidate($id, Announcement::class);
         $action($id, $dto, $this->getUser());
+
+        return $this->emptyResponse();
+    }
+
+    #[Route(path: "/{id<\d+>}/toggle", methods: ['PATCH'])]
+    #[OA\Patch(
+        summary: 'Activated or deactivated announcement',
+        requestBody: new OA\RequestBody(
+            content: new OA\JsonContent(
+                ref: new Model(type: UpdateAnnouncementStatusDto::class, groups: ['admin'])
+            ),
+            description: 'Announcement data.',
+            required: true
+        ),
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: 'Successfully.',
+            ),
+            new OA\Response(
+                response: 400,
+                description: 'Bad request.',
+                content: new OA\JsonContent(
+                    ref: new Model(type: ErrorResponse::class),
+                )
+            ),
+        ]
+    )]
+    public function toggle(
+        #[MapRequestPayload(
+            serializationContext: ['groups' => ['admin']],
+            validationGroups: ['admin']
+        )]
+        UpdateAnnouncementStatusDto $dto,
+        int $id,
+        AnnouncementActivatedAndDeactivatedAction $action,
+    ): JsonResponse {
+        $this->existsValidate($id, Announcement::class);
+        $action($id, $dto);
 
         return $this->emptyResponse();
     }
