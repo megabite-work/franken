@@ -17,7 +17,7 @@ final class JsonbHasKey extends FunctionNode
         $parser->match(TokenType::T_OPEN_PARENTHESIS);
         $this->field = $parser->ArithmeticPrimary();
         $parser->match(TokenType::T_COMMA);
-        $this->key = $parser->ArithmeticPrimary();
+        $this->key = $parser->StringPrimary();
         $parser->match(TokenType::T_CLOSE_PARENTHESIS);
     }
 

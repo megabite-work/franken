@@ -334,7 +334,7 @@ class AnnouncementRepository extends ServiceEntityRepository
 
         return (float) $this->getQueryForAdminDashboard($dto)
             ->select("SUM(JSONB_FLOAT(h.data, 'price')) AS total")
-            ->andWhere("JSONB_HAS_KEY(h.data, :type)")
+            ->andWhere("JSONB_HAS_KEY(h.data, :type) = true")
             ->andWhere('h.type = :htype')
             ->setParameter('htype', AnnouncementHistory::TYPE_STATUS)
             ->setParameter('type', $type)
@@ -346,7 +346,7 @@ class AnnouncementRepository extends ServiceEntityRepository
     {
         return (int) $this->getQueryForAdminDashboard($dto)
             ->select('COUNT(h.id) as count')
-            ->andWhere("JSONB_HAS_KEY(h.data, 'top')")
+            ->andWhere("JSONB_HAS_KEY(h.data, 'top') = true")
             ->andWhere("h.type = :htype")
             ->setParameter('htype', AnnouncementHistory::TYPE_STATUS)
             ->getQuery()
