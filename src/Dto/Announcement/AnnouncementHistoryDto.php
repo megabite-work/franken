@@ -13,10 +13,17 @@ final readonly class AnnouncementHistoryDto
         public ?int $id,
         public ?string $type,
         public ?float $price,
+        public ?float $postPrice,
+        public ?float $topPrice,
         public ?float $percentage,
         public ?bool $isReserved,
         public ?bool $isTop,
-        public ?string $period,
+        public ?bool $isPost,
+        public ?string $postPeriod,
+        public ?string $topPeriod,
+        public ?string $status,
+        public ?string $statusName,
+        public ?\DateTimeInterface $createdAt,
     ) {}
 
     public static function forAnnouncementDashboard(?AnnouncementHistory $entity): ?static
@@ -26,20 +33,19 @@ final readonly class AnnouncementHistoryDto
                 id: $entity->getId(),
                 type: $entity->getType(),
                 price: $entity->getPrice(),
+                postPrice: $entity->getPostPrice(),
+                topPrice: $entity->getTopPrice(),
                 percentage: $entity->getPercentage(),
                 isReserved: $entity->isReserved(),
                 isTop: $entity->isTop(),
-                period: $entity->getPeriod(),
+                isPost: $entity->isPost(),
+                postPeriod: $entity->getPostPeriod(),
+                topPeriod: $entity->getTopPeriod(),
+                status: $entity->getStatus(),
+                statusName: $entity->getStatusName(),
+                createdAt: $entity->getCreatedAt(),
             )
             : null;
-    }
-
-    public static function fromEntities(array $entities = []): array
-    {
-        return array_map(
-            fn(AnnouncementHistory $entity): AnnouncementHistoryDto => static::forAnnouncementDashboard($entity),
-            $entities
-        );
     }
 
     public static function fromCollection(Collection $entities): array

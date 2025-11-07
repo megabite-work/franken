@@ -11,9 +11,11 @@ use App\Entity\ServiceRequestItem;
 use App\Entity\Staff;
 use App\Entity\UserTransaction;
 use App\Enum\ModeratorType;
+use App\Event\AnnouncementChangedEvent;
 use App\Repository\AnnouncementRepository;
 use App\Repository\ServiceRequestItemRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 final class RejectAction
 {
@@ -21,6 +23,7 @@ final class RejectAction
         private EntityManagerInterface $em,
         private AnnouncementRepository $announcementRepository,
         private ServiceRequestItemRepository $serviceRequestItemRepository,
+        private EventDispatcherInterface $dispatcher,
     ) {}
 
     public function __invoke(RejectRequestDto $dto, Staff $moderator): void
@@ -30,8 +33,6 @@ final class RejectAction
             ModeratorType::SERVICE => $this->rejectServiceRequestItem($dto),
             default => null,
         };
-
-        $this->em->flush();
     }
 
     private function rejectAnnouncement(RejectRequestDto $dto, Staff $moderator)
@@ -63,6 +64,9 @@ final class RejectAction
                 $user->setBonus($bonus);
             }
         }
+
+        $this->em->flush();
+        $this->dispatcher->dispatch(new AnnouncementChangedEvent($announcement->getId()));
     }
 
     private function rejectServiceRequestItem(RejectRequestDto $dto)
@@ -70,5 +74,6 @@ final class RejectAction
         $entity = $this->serviceRequestItemRepository->find($dto->id);
         $entity->setStatus(ServiceRequestItem::STATUS_REJECTED)
             ->setMessage($dto->message);
+        $this->em->flush();
     }
 }

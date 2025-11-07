@@ -22,19 +22,22 @@
 			] } %}
 		<div class="mt-6 mb-4 flex items-center justify-between">
 			<div class="flex flex-col gap-2">
-				<h3 class="heading-3">Jami: {{ price + topPrice }}</h3>
+				<h3 class="heading-3">Jami:
+					{{ price + topPrice }}</h3>
 				<div class="flex items-center gap-12">
 					<p class="label-xs-regular !text-muted">E’lonlar:
 						<b class="!text-foreground">{{ price }}</b>
 					</p>
 					<p class="label-xs-regular !text-muted">Toplar:
-						<b class="!text-foreground">{{ topPrice }} ({{ topCount }} ta)</b>
+						<b class="!text-foreground">{{ topPrice }}
+							({{ topCount }}
+							ta)</b>
 					</p>
 				</div>
 			</div>
 			<div class="flex items-center gap-2">
 				<div {{ react_component('components/SearchInput', {'name': 'search'} ) }}></div>
-				<div {{ react_component('apps/admin/features/announcement/components/FilterButton', {'locations': locations, 'categories': categories, 'types': types, url: { redirect: path('announcement_list', { type: type, deal_type: deal_type }) } }) }}></div>
+				<div {{ react_component('apps/admin/features/announcement/components/FilterButton', {'locations': locations, 'categories': categories, 'types': types, url: { redirect: path('announcement_list', { type: type, deal_type: deal_type } ) } }) }}></div>
 				<div {{ react_component('components/SortButton', {'options': [{'value': 'latest', 'label': 'Avval yangilari'} , {'value' : null , 'label' : 'Avval eskilari' }, {'value' : 'expensive_than_avg' , 'label' : 'Ko’p daromadli e’lonlar' }], 'defaultValue' : sort}) }}></div>
 				<div {{ react_component('components/DownloadButton') }}></div>
 			</div>
@@ -94,14 +97,18 @@
 							<td class="py-6 px-3 align-top">
 								<div class="flex flex-col gap-3">
 									{% for history in announcement.histories %}
-										<div class="flex flex-col gap-2">
-											<p class="label-sm-regular">{{ history.price }}</p>
-											<p class="label-xs-regular !text-muted-foreground">{{ history.period }}</p>
-											{% if history.isTop %}
-												<span class="text-[11px] leading-[100%] font-bold py-[3px] px-2 rounded-full bg-accent-cyan w-max">TOP</span>
-											{% endif %}
-										</div>
-										<div class="divider"></div>
+										{% if history.isPost %}
+											<div class="flex flex-col gap-2">
+												<p class="label-sm-regular">{{ history.postPrice }}</p>
+												<p class="label-xs-regular !text-muted-foreground">{{ history.postPeriod }}</p>
+												{% if history.isTop %}
+													<p class="label-sm-regular">{{ history.topPrice }}</p>
+													<p class="label-xs-regular !text-muted-foreground">{{ history.topPeriod }}</p>
+													<span class="text-[11px] leading-[100%] font-bold py-[3px] px-2 rounded-full bg-accent-cyan">TOP</span>
+												{% endif %}
+											</div>
+											<div class="divider"></div>
+										{% endif %}
 									{% endfor %}
 								</div>
 							</td>

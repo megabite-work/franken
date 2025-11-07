@@ -15,4 +15,23 @@ class AnnouncementHistoryRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, AnnouncementHistory::class);
     }
+
+    public function getLastPriceByAnnouncement(int $announcmentId): float
+    {
+        return $this
+            ->getEntityManager()
+            ->createQuery(
+                'SELECT ah
+                FROM App\Entity\AnnouncementHistory ah
+                JOIN ah.announcement a
+                WHERE a.id = :aId
+                AND ah.type = :type
+                ORDER BY ah.id DESC'
+            )
+            ->setParameter('aId', $announcmentId)
+            ->setParameter('type', AnnouncementHistory::TYPE_PRICE)
+            ->setMaxResults(1)
+            ->getOneOrNullResult()
+            ?->getPrice() ?? 0;
+    }
 }

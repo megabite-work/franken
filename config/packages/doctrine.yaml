@@ -39,6 +39,7 @@ doctrine:
                 JSONB_INT: App\Doctrine\Functions\JsonbInt
                 JSONB_FLOAT: App\Doctrine\Functions\JsonbFloat
                 JSONB_NUMERIC: App\Doctrine\Functions\JsonbNumeric
+                JSONB_HAS_KEY: App\Doctrine\Functions\JsonbHasKey
 
 when@test:
     doctrine:

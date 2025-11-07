@@ -36,7 +36,7 @@ final class Version20250825032731 extends AbstractMigration
         $this->addSql('CREATE INDEX IDX_1EBC9D0FA76ED395 ON announcement_access (user_id)');
         $this->addSql('CREATE INDEX IDX_1EBC9D0F913AEA17 ON announcement_access (announcement_id)');
         $this->addSql('COMMENT ON COLUMN announcement_access.started_at IS \'(DC2Type:datetime_immutable)\'');
-        $this->addSql('CREATE TABLE announcement_history (id SERIAL NOT NULL, announcement_id INT DEFAULT NULL, price DOUBLE PRECISION NOT NULL, percentage DOUBLE PRECISION NOT NULL, "type" VARCHAR(255) NOT NULL, is_reserved BOOLEAN NOT NULL, started_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, ended_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, data JSONB DEFAULT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE announcement_history (id SERIAL NOT NULL, announcement_id INT DEFAULT NULL, "type" VARCHAR(255) NOT NULL, data JSONB DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_DB1B2D81913AEA17 ON announcement_history (announcement_id)');
         $this->addSql('COMMENT ON COLUMN announcement_history.started_at IS \'(DC2Type:datetime_immutable)\'');
         $this->addSql('COMMENT ON COLUMN announcement_history.ended_at IS \'(DC2Type:datetime_immutable)\'');

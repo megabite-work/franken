@@ -4,13 +4,18 @@ namespace App\Entity;
 
 use App\Repository\AnnouncementHistoryRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Timestampable\Traits\TimestampableEntity;
 
 #[ORM\Entity(repositoryClass: AnnouncementHistoryRepository::class)]
 class AnnouncementHistory
 {
+    use TimestampableEntity;
+
     public const TYPE_PRICE = 'price';
     public const TYPE_POST = 'post';
     public const TYPE_TOP = 'top';
+    public const TYPE_STATUS = 'status';
+    public const TYPE_MODERATION = 'moderation';
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -20,31 +25,11 @@ class AnnouncementHistory
     #[ORM\ManyToOne(targetEntity: Announcement::class, inversedBy: 'histories')]
     private ?Announcement $announcement = null;
 
-    #[ORM\Column]
-    private ?float $price = 0;
-
-    #[ORM\Column]
-    private ?float $percentage = 0;
-
     #[ORM\Column(length: 255, name: '`type`')]
     private ?string $type = self::TYPE_PRICE;
 
-    #[ORM\Column]
-    private bool $isReserved = false;
-
-    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
-    private ?\DateTimeImmutable $startedAt = null;
-
-    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
-    private ?\DateTimeImmutable $endedAt = null;
-
     #[ORM\Column(type: 'json_unicode', nullable: true, options: ['jsonb' => true])]
     private ?array $data = null;
-
-    public function __construct()
-    {
-        $this->startedAt = new \DateTimeImmutable();
-    }
 
     public function getId(): ?int
     {
@@ -65,12 +50,36 @@ class AnnouncementHistory
 
     public function getPrice(): ?float
     {
-        return $this->price;
+        return $this->getData()['price'] ?? null;
     }
 
     public function setPrice(?float $price): self
     {
-        $this->price = $price;
+        $this->getData()['price'] = $price;
+
+        return $this;
+    }
+
+    public function getStatus(): ?string
+    {
+        return $this->getData()['status'] ?? null;
+    }
+
+    public function setStatus(?string $status): self
+    {
+        $this->getData()['status'] = $status;
+
+        return $this;
+    }
+
+    public function getStatusName(): ?string
+    {
+        return $this->getData()['status_name'] ?? null;
+    }
+
+    public function setStatusName(?string $statusName): self
+    {
+        $this->getData()['status_name'] = $statusName;
 
         return $this;
     }
@@ -87,69 +96,98 @@ class AnnouncementHistory
         return $this;
     }
 
-    public function isTop(): bool
+    public function isReserved(): ?bool
     {
-        return $this->type === self::TYPE_TOP;
-    }
-
-    public function isEnded(): bool
-    {
-        return $this->getEndedAt() !== null;
-    }
-
-    public function isReserved(): bool
-    {
-        return $this->isReserved;
+        return $this->getData()['is_reserved'] ?? null;
     }
 
     public function setReserved(bool $isReserved): self
     {
-        $this->isReserved = $isReserved;
+        $this->getData()['is_reserved'] = $isReserved;
 
         return $this;
     }
 
-    public function getStartedAt(): ?\DateTimeImmutable
+    public function isTop(): bool
     {
-        return $this->startedAt;
+        return !empty($this->getData()['top']);
     }
 
-    public function getPeriod(): ?string
+    public function isPost(): bool
     {
-        $format = $this->isEnded() ? 'd.m.y' : 'd.m.y, H:i';
-
-        return $this->isEnded()
-            ? $this->startedAt->format($format) . '-' . $this->endedAt?->format($format)
-            : $this->startedAt->format($format);
+        return !empty($this->getData()['post']);
     }
 
-    public function setStartedAt(?\DateTimeImmutable $startedAt): self
+    public function getPostPeriod(): ?string
     {
-        $this->startedAt = $startedAt;
+        $format = $this->getPostEndedAt() ? 'd.m.y' : 'd.m.y, H:i';
+
+        return $this->getPostEndedAt() ? $this->getCreatedAt()->format($format) . '-' . $this->getPostEndedAt()?->format($format)
+            : $this->getCreatedAt()->format($format);
+    }
+
+    public function getTopPeriod(): ?string
+    {
+        $format = $this->getTopEndedAt() ? 'd.m.y' : 'd.m.y, H:i';
+
+        return $this->getTopEndedAt() ? $this->getCreatedAt()->format($format) . '-' . $this->getTopEndedAt()?->format($format)
+            : $this->getCreatedAt()->format($format);
+    }
+
+    public function getPostEndedAt(): ?\DateTimeImmutable
+    {
+        return $this->getData()['post']['ended_at'] ? new \DateTimeImmutable($this->getData()['post']['ended_at']) : null;
+    }
+
+    public function getPostPrice(): ?float
+    {
+        return $this->getData()['post']['price'] ?? null;
+    }
+
+    public function getTopPrice(): ?float
+    {
+        return $this->getData()['top']['price'] ?? null;
+    }
+
+    public function getTopEndedAt(): ?\DateTimeImmutable
+    {
+        return $this->getData()['top']['ended_at'] ? new \DateTimeImmutable($this->getData()['top']['ended_at']) : null;
+    }
+
+    public function setPostEndedAt(?\DateTimeImmutable $endedAt): self
+    {
+        $this->getData()['post']['ended_at'] = $endedAt;
 
         return $this;
     }
 
-    public function getEndedAt(): ?\DateTimeImmutable
+    public function setTopEndedAt(?\DateTimeImmutable $endedAt): self
     {
-        return $this->endedAt;
-    }
-
-    public function setEndedAt(?\DateTimeImmutable $endedAt): self
-    {
-        $this->endedAt = $endedAt;
+        $this->getData()['top']['ended_at'] = $endedAt;
 
         return $this;
     }
 
     public function getPercentage(): ?float
     {
-        return $this->percentage;
+        return $this->getData()['percentage'] ?? null;
     }
 
     public function setPercentage(?float $percentage): self
     {
-        $this->percentage = $percentage;
+        $this->getData()['percentage'] = $percentage;
+
+        return $this;
+    }
+
+    public function getData(): ?array
+    {
+        return $this->data;
+    }
+
+    public function setData(?array $data): self
+    {
+        $this->data = $data;
 
         return $this;
     }
@@ -159,23 +197,7 @@ class AnnouncementHistory
         return (new self())
             ->setAnnouncement($announcement)
             ->setPrice($newPrice)
-            ->setPercentage(($oldPrice - $newPrice) / $oldPrice * 100)
-            ->setType(self::TYPE_PRICE)
-            ->setEndedAt(new \DateTimeImmutable());
-    }
-
-    public static function createTopOrPostHistory(
-        Announcement $announcement,
-        float $price,
-        string $type,
-        bool $isReserved = true,
-        ?\DateTimeImmutable $endedAt = null,
-    ): self {
-        return (new self())
-            ->setAnnouncement($announcement)
-            ->setPrice($price)
-            ->setType($type)
-            ->setReserved($isReserved)
-            ->setEndedAt($endedAt);
+            ->setPercentage(round((abs($oldPrice - $newPrice) / $oldPrice) * 100))
+            ->setType(self::TYPE_PRICE);
     }
 }

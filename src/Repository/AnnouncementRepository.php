@@ -129,6 +129,21 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
+    public function findByIdWithHistoryAndModerations(int $id): ?Announcement
+    {
+        $dql = 'SELECT a,h,mh,u
+            FROM App\Entity\Announcement a
+            LEFT JOIN a.histories h
+            LEFT JOIN a.moderationHistories mh
+            JOIN a.user u
+            WHERE a.id = :id';
+
+        return $this->getEntityManager()
+            ->createQuery($dql)
+            ->setParameter('id', $id)
+            ->getOneOrNullResult();
+    }
+
     public function findByIdForSimilar(int $id): ?Announcement
     {
         $dql = 'SELECT a, c
@@ -318,9 +333,11 @@ class AnnouncementRepository extends ServiceEntityRepository
         }
 
         return (float) $this->getQueryForAdminDashboard($dto)
-            ->select('SUM(h.price)')
+            ->select("SUM(JSONB_FLOAT(h.data, 'price')) AS total")
+            ->andWhere("JSONB_HAS_KEY(h.data, :type)")
             ->andWhere('h.type = :htype')
-            ->setParameter('htype', $type)
+            ->setParameter('htype', AnnouncementHistory::TYPE_STATUS)
+            ->setParameter('type', $type)
             ->getQuery()
             ->getSingleScalarResult();
     }
@@ -328,9 +345,10 @@ class AnnouncementRepository extends ServiceEntityRepository
     public function topCount(AnnouncementQueryDto $dto): int
     {
         return (int) $this->getQueryForAdminDashboard($dto)
-            ->select('COUNT(h.id)')
-            ->andWhere('h.type = :htype')
-            ->setParameter('htype', AnnouncementHistory::TYPE_TOP)
+            ->select('COUNT(h.id) as count')
+            ->andWhere("JSONB_HAS_KEY(h.data, 'top')")
+            ->andWhere("h.type = :htype")
+            ->setParameter('htype', AnnouncementHistory::TYPE_STATUS)
             ->getQuery()
             ->getSingleScalarResult();
     }
@@ -501,7 +519,8 @@ class AnnouncementRepository extends ServiceEntityRepository
             ->join('a.category', 'c')
             ->join('a.user', 'u')
             ->leftJoin('a.moderationHistories', 'mh')
-            ->leftJoin('a.histories', 'h');
+            ->leftJoin('a.histories', 'h', 'WITH', 'h.type = :htype')
+            ->setParameter('htype', AnnouncementHistory::TYPE_STATUS);
 
         return $this->filter($qb, $dto);
     }

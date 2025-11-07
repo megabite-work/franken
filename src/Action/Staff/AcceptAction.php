@@ -6,7 +6,6 @@ namespace App\Action\Staff;
 
 use App\Dto\Staff\AcceptRequestDto;
 use App\Entity\Announcement;
-use App\Entity\AnnouncementHistory;
 use App\Entity\Bonus;
 use App\Entity\ModerationHistory;
 use App\Entity\Partner;
@@ -16,9 +15,11 @@ use App\Entity\Tariff;
 use App\Entity\UserTransaction;
 use App\Enum\ModeratorType;
 use App\Enum\UserDefaultCount;
+use App\Event\AnnouncementChangedEvent;
 use App\Repository\AnnouncementRepository;
 use App\Repository\ServiceRequestItemRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 final class AcceptAction
 {
@@ -26,6 +27,7 @@ final class AcceptAction
         private EntityManagerInterface $em,
         private AnnouncementRepository $announcementRepository,
         private ServiceRequestItemRepository $serviceRequestItemRepository,
+        private EventDispatcherInterface $dispatcher,
     ) {}
 
     public function __invoke(AcceptRequestDto $dto, Staff $moderator): void
@@ -35,8 +37,6 @@ final class AcceptAction
             ModeratorType::SERVICE => $this->acceptServiceRequestItem($dto),
             default => null,
         };
-
-        $this->em->flush();
     }
 
     private function acceptAnnouncement(AcceptRequestDto $dto, Staff $moderator)
@@ -52,12 +52,12 @@ final class AcceptAction
                 'user' => $user,
                 'status' => UserTransaction::STATUS_PENDING,
             ]);
-        $announcementHistories = $this->em
-            ->getRepository(AnnouncementHistory::class)
-            ->findBy([
-                'announcement' => $announcement,
-                'endedAt' => null,
-            ]);
+        // $announcementHistories = $this->em
+        //     ->getRepository(AnnouncementHistory::class)
+        //     ->findBy([
+        //         'announcement' => $announcement,
+        //         'endedAt' => null,
+        //     ]);
 
         if (Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
             $mhRepo = $this->em->getRepository(ModerationHistory::class);
@@ -76,26 +76,29 @@ final class AcceptAction
                     }
                     $userTransaction->updateStatusAndUserBalance(UserTransaction::STATUS_SUCCESS);
 
-                    foreach ($announcementHistories as $announcementHistory) {
-                        if ($userTransaction->getTariff()->getType() === $announcementHistory->getType()) {
-                            $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$expiredDay} day"))->setTime(23, 59, 59));
-                        }
-                    }
+                    // foreach ($announcementHistories as $announcementHistory) {
+                    //     if ($userTransaction->getTariff()->getType() === $announcementHistory->getType()) {
+                    //         $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$expiredDay} day"))->setTime(23, 59, 59));
+                    //     }
+                    // }
                 }
 
                 if (empty($userTransactions)) {
-                    $announcementHistory = $this->em
-                        ->getRepository(AnnouncementHistory::class)
-                        ->findOneBy([
-                            'announcement' => $announcement,
-                            'endedAt' => null,
-                            'price' => 0,
-                        ]);
+                    // $announcementHistory = $this->em
+                    //     ->getRepository(AnnouncementHistory::class)
+                    //     ->findOneBy([
+                    //         'announcement' => $announcement,
+                    //         'endedAt' => null,
+                    //         'price' => 0,
+                    //     ]);
                     $defaultExpiredDays = $this->em->getRepository(Bonus::class)->findOneBy(['key' => UserDefaultCount::DURATION->value])->getValue();
-                    $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
+                    // $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
                     $announcement->setExpiredAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
                 }
             }
+
+            $this->em->flush();
+            $this->dispatcher->dispatch(new AnnouncementChangedEvent($announcement->getId()));
         }
     }
 
@@ -106,5 +109,7 @@ final class AcceptAction
             ->setPartner($this->em->getReference(Partner::class, $dto->partnerId))
             ->setPrice($dto->price)
             ->setCommission($dto->commission);
+
+        $this->em->flush();
     }
 }

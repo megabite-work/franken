@@ -6,7 +6,6 @@ namespace App\Action\Announcement;
 
 use App\Dto\Announcement\UpdateAnnouncementStatusDto;
 use App\Entity\Announcement;
-use App\Entity\AnnouncementHistory;
 use App\Entity\Bonus;
 use App\Entity\ModerationHistory;
 use App\Entity\Staff;
@@ -14,21 +13,25 @@ use App\Entity\Tariff;
 use App\Entity\UserTransaction;
 use App\Enum\ModeratorScope;
 use App\Enum\UserDefaultCount;
+use App\Event\AnnouncementChangedEvent;
 use App\Exception\ErrorException;
 use App\Repository\AnnouncementRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 final class UpdateAnnouncementStatusAction
 {
     public function __construct(
         private EntityManagerInterface $em,
         private AnnouncementRepository $repo,
+        private EventDispatcherInterface $dispatcher,
     ) {}
 
     public function __invoke(int $id, UpdateAnnouncementStatusDto $dto, ?Staff $moderator = null): void
     {
         $announcement = $this->repo->findById($id);
         $user = $announcement->getUser();
+        $event = new AnnouncementChangedEvent($announcement->getId());
 
         if (
             Announcement::STATUS_SENT_TO_MODERATION === $dto->status
@@ -39,8 +42,8 @@ final class UpdateAnnouncementStatusAction
                 $limit = (int) $bonus['post'] - 1;
                 $bonus['post'] = $limit > 0 ? $limit : 0;
                 $user->setBonus($bonus);
-                $announcementHistory = AnnouncementHistory::createTopOrPostHistory($announcement, 0, AnnouncementHistory::TYPE_POST, false);
-                $this->em->persist($announcementHistory);
+                // $announcementHistory = AnnouncementHistory::createTopOrPostHistory($announcement, 0, AnnouncementHistory::TYPE_POST, false);
+                // $this->em->persist($announcementHistory);
             } else {
                 if (empty($dto->tariffIds)) {
                     throw new ErrorException('Announcement', 'Tariff ids is required', 400);
@@ -54,14 +57,15 @@ final class UpdateAnnouncementStatusAction
 
                 foreach ($tariffs as $tariff) {
                     $userTransaction = UserTransaction::createReserved($user, $tariff, $announcement);
-                    $announcementHistory = AnnouncementHistory::createTopOrPostHistory($announcement, $tariff->getTotalPrice(), $tariff->getType());
-                    $this->em->persist($announcementHistory);
+                    // $announcementHistory = AnnouncementHistory::createTopOrPostHistory($announcement, $tariff->getTotalPrice(), $tariff->getType());
+                    // $this->em->persist($announcementHistory);
                     $this->em->persist($userTransaction);
                 }
             }
             $moderator = $this->getModerator($announcement);
             $this->em->persist(new ModerationHistory($announcement, $moderator));
             $announcement->setSendModerationAt(new \DateTimeImmutable())->setPayedAt(new \DateTimeImmutable());
+            $event = new AnnouncementChangedEvent($announcement->getId(), $dto->tariffIds);
         } elseif (Announcement::STATUS_CREATED === $dto->status && Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
             $userTransactions = $this->em
                 ->getRepository(UserTransaction::class)
@@ -71,16 +75,16 @@ final class UpdateAnnouncementStatusAction
                     'user' => $user,
                     'status' => UserTransaction::STATUS_PENDING,
                 ]);
-            $announcementHistories = $this->em
-                ->getRepository(AnnouncementHistory::class)
-                ->findBy([
-                    'announcement' => $announcement,
-                    'endedAt' => null,
-                ]);
+            // $announcementHistories = $this->em
+            //     ->getRepository(AnnouncementHistory::class)
+            //     ->findBy([
+            //         'announcement' => $announcement,
+            //         'endedAt' => null,
+            //     ]);
 
-            foreach ($announcementHistories as $announcementHistory) {
-                $announcementHistory->setEndedAt(new \DateTimeImmutable());
-            }
+            // foreach ($announcementHistories as $announcementHistory) {
+            //     $announcementHistory->setEndedAt(new \DateTimeImmutable());
+            // }
 
             foreach ($userTransactions as $userTransaction) {
                 $userTransaction->updateStatusAndUserBalance(UserTransaction::STATUS_CENCELLED);
@@ -95,11 +99,11 @@ final class UpdateAnnouncementStatusAction
         } elseif ($moderator && $moderator instanceof Staff) {
             $moderator = $this->em->find(Staff::class, $moderator->getId());
             $mh = $this->em->getRepository(ModerationHistory::class)->findOneBy(['announcement' => $announcement, 'moderator' => $moderator, 'status' => ModerationHistory::STATUS_PENDING], ['id' => 'DESC']);
-            
+
             if (!$mh) {
                 throw new ErrorException('Announcement', 'Moderation history not found');
             }
-            
+
             $userTransactions = $this->em
                 ->getRepository(UserTransaction::class)
                 ->findBy([
@@ -108,12 +112,12 @@ final class UpdateAnnouncementStatusAction
                     'user' => $user,
                     'status' => UserTransaction::STATUS_PENDING,
                 ]);
-            $announcementHistories = $this->em
-                ->getRepository(AnnouncementHistory::class)
-                ->findBy([
-                    'announcement' => $announcement,
-                    'endedAt' => null,
-                ]);
+            // $announcementHistories = $this->em
+            //     ->getRepository(AnnouncementHistory::class)
+            //     ->findBy([
+            //         'announcement' => $announcement,
+            //         'endedAt' => null,
+            //     ]);
 
             if (Announcement::STATUS_ACCEPTED === $dto->status && Announcement::STATUS_SENT_TO_MODERATION === $announcement->getStatus()) {
                 $announcement->setAcceptedAt(new \DateTimeImmutable());
@@ -127,23 +131,23 @@ final class UpdateAnnouncementStatusAction
                         }
                         $userTransaction->updateStatusAndUserBalance(UserTransaction::STATUS_SUCCESS);
 
-                        foreach ($announcementHistories as $announcementHistory) {
-                            if ($userTransaction->getTariff()->getType() === $announcementHistory->getType()) {
-                                $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$expiredDay} day"))->setTime(23, 59, 59));
-                            }
-                        }
+                        // foreach ($announcementHistories as $announcementHistory) {
+                        //     if ($userTransaction->getTariff()->getType() === $announcementHistory->getType()) {
+                        //         $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$expiredDay} day"))->setTime(23, 59, 59));
+                        //     }
+                        // }
                     }
 
                     if (empty($userTransactions)) {
-                        $announcementHistory = $this->em
-                            ->getRepository(AnnouncementHistory::class)
-                            ->findOneBy([
-                                'announcement' => $announcement,
-                                'endedAt' => null,
-                                'price' => 0,
-                            ]);
+                        // $announcementHistory = $this->em
+                        //     ->getRepository(AnnouncementHistory::class)
+                        //     ->findOneBy([
+                        //         'announcement' => $announcement,
+                        //         'endedAt' => null,
+                        //         'price' => 0,
+                        //     ]);
                         $defaultExpiredDays = $this->em->getRepository(Bonus::class)->findOneBy(['key' => UserDefaultCount::DURATION])->getValue();
-                        $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
+                        // $announcementHistory->setEndedAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
                         $announcement->setExpiredAt((new \DateTimeImmutable("+{$defaultExpiredDays} day"))->setTime(23, 59, 59));
                     }
                 }
@@ -166,6 +170,7 @@ final class UpdateAnnouncementStatusAction
 
         $announcement->setStatus($dto->status);
         $this->em->flush();
+        $this->dispatcher->dispatch($event);
     }
 
     private function getModerator(Announcement $announcement): Staff

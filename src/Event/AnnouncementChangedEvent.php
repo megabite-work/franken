@@ -10,7 +10,7 @@ final class AnnouncementChangedEvent extends Event
 {
     public function __construct(
         private int $announcementId,
-        private string $type,
+        private ?array $tariffIds = null,
     ) {}
 
     public function getAnnouncementId(): int
@@ -18,8 +18,8 @@ final class AnnouncementChangedEvent extends Event
         return $this->announcementId;
     }
 
-    public function getType(): string
+    public function getTariffIds(): ?array
     {
-        return $this->type;
+        return $this->tariffIds;
     }
 }

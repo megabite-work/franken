@@ -7,6 +7,7 @@ use App\Enum\DealType;
 use App\Repository\AnnouncementRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity;
@@ -26,13 +27,13 @@ abstract class Announcement
     use SoftDeleteableEntity;
 
     public const STATUS_CREATED = 'created';
-    public const STATUS_SENT_TO_MODERATION = 'sent_to_moderation';
     public const STATUS_ACCEPTED = 'accepted';
-    public const STATUS_REJECTED = 'rejected';
     public const STATUS_ACTIVE = 'active';
     public const STATUS_DELETED = 'deleted';
     public const STATUS_NOT_ACTIVE = 'not_active';
     public const STATUS_EXPIRED = 'expired';
+    public const STATUS_SENT_TO_MODERATION = 'sent_to_moderation';
+    public const STATUS_REJECTED = 'rejected';
     public const STATUSES = [
         self::STATUS_CREATED,
         self::STATUS_SENT_TO_MODERATION,
@@ -252,7 +253,7 @@ abstract class Announcement
             static::STATUS_ACTIVE => 'Aktiv',
             static::STATUS_NOT_ACTIVE => 'Nofaol',
             static::STATUS_EXPIRED => 'Muddati tugagan',
-            default => 'Yaratildi',
+            default => 'Qoralamada',
         };
 
         return "$status\n$add";
@@ -432,6 +433,11 @@ abstract class Announcement
     public function getHistories(): Collection
     {
         return $this->histories;
+    }    
+    
+    public function getHistoriesOrderByDesc(): Collection
+    {
+        return $this->histories->matching(Criteria::create()->orderBy(['id' => 'DESC']));
     }
 
     public function isFavorite(): bool
