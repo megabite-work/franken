@@ -24,7 +24,7 @@ final class JsonbHasKey extends FunctionNode
     public function getSql(SqlWalker $sqlWalker): string
     {
         return sprintf(
-            '(%s ? %s)',
+            'jsonb_exists(%s, %s)',
             $this->field->dispatch($sqlWalker),
             $this->key->dispatch($sqlWalker)
         );
