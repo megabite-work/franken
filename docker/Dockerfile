@@ -21,10 +21,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     chmod 755 /var/log/php && \
     chmod 1777 /tmp && \
     groupmod -o -g ${PGID} www-data && \
-    usermod -o -u ${PUID} -g ${PGID} www-data && \
-    mkdir -p /app /var/www/.cache/composer && \
-    chown -R ${PUID}:${PGID} /app /var/www/.cache/composer && \
-    chmod -R 775 /app /var/www/.cache/composer
+    usermod -o -u ${PUID} -g ${PGID} www-data
 
 WORKDIR /app
 
@@ -83,6 +80,8 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
 EXPOSE 80 443 443/udp
 
 CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
+
+USER www-data
 
 FROM base AS dev
 

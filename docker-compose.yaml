@@ -38,9 +38,9 @@ services:
     platform: linux/amd64
     restart: unless-stopped
     environment:
-      POSTGRES_USER: "${DATABASE_USER:-postgres}"
-      POSTGRES_PASSWORD: "${DATABASE_PASSWORD:-postgres}"
-      POSTGRES_DB: "${DATABASE_NAME:-example}"
+      POSTGRES_USER: "${DB_USER:-postgres}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-postgres}"
+      POSTGRES_DB: "${DB_NAME:-example}"
     volumes:
       - "db-data:/var/lib/postgresql/data"
 
@@ -49,8 +49,8 @@ services:
     container_name: ${COMPOSE_PROJECT_NAME}-minio
     restart: unless-stopped
     ports:
-      - "${MINIO_PORT:-9000}:9000"
-      - "${MINIO_UI_PORT:-9001}:9001"
+      - "127.0.0.1:${MINIO_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_UI_PORT:-9001}:9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_USER:-admin}
       MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:-secret}

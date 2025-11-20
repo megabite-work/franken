@@ -30,7 +30,7 @@ dc_logs:
 	@$(DC) logs -f
 
 dc_down:
-	@$(DC) down --rmi=local --remove-orphans
+	@$(DC) down -v --rmi=local --remove-orphans
 
 ##################
 # App
