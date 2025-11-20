@@ -3,31 +3,3 @@ controllers:
         path: ../src/Controller/
         namespace: App\Controller
     type: attribute
-
-api_redirect:
-    host: "%api_host%"
-    path: /
-    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController::urlRedirectAction
-    defaults:
-        path: /api/doc
-        permanent: true
-        keepRequestMethod: false
-
-api_login_check:
-    path: /api/auth/login
-api_refresh_token:
-    path: /api/auth/refresh-token
-
-admin_routes:
-    resource: ../src/Controller/Admin/
-    type: attribute
-    prefix: /web/admin
-
-web_routes:
-    resource: ../src/Controller/Web/
-    type: attribute
-
-api_v1_routes:
-    resource: ../src/Controller/API/V1/
-    type: attribute
-    prefix: /api/v1

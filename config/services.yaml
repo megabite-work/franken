@@ -1,66 +1,9 @@
 parameters:
-  api_host: "%env(API_HOST)%"
-  admin_host: "%env(ADMIN_HOST)%"
-  minio:
-    publicEndpoint: "%env(MINIO_PUBLIC_ENDPOINT)%"
-    endpoint: "%env(MINIO_ENDPOINT)%"
-    accessKey: "%env(MINIO_USER)%"
-    secretKey: "%env(MINIO_PASSWORD)%"
-    bucket: "%env(MINIO_BUCKET)%"
-    region: "%env(MINIO_REGION)%"
-    secure: "%env(bool:MINIO_SECURE)%"
-    version: "latest"
-    usePathStyleEndpoint: true
-  click:
-    merchantId: "%env(CLICK_MERCHANT_ID)%"
-    serviceId: "%env(CLICK_SERVICE_ID)%"
-    secretKey: "%env(CLICK_SECRET_KEY)%"
-    merchantUserId: "%env(CLICK_MERCHANT_USER_ID)%"
-  payme:
-    merchantId: "%env(PAYME_MERCHANT_ID)%"
-    login: "%env(PAYME_LOGIN)%"
-    key: "%env(PAYME_KEY)%"
-    testKey: "%env(PAYME_TEST_KEY)%"
-    testMode: "%env(bool:PAYME_TEST_MODE)%"
-    identity: "%env(PAYME_IDENTITY)%"
-    allowedIps: "%env(json:PAYME_ALLOWED_IPS)%"
-  myId:
-    clientId: "%env(MYID_CLIENT_ID)%"
-    clientSecret: "%env(MYID_CLIENT_SECRET)%"
-  clientSdk:
-    clientId: "%env(MYID_CLIENT_ID)%"
-    hashId: "%env(MYID_CLIENT_SDK_HASH_ID)%"
-    hash: "%env(MYID_CLIENT_SDK_HASH)%"
 
 services:
-  _defaults:
-    autowire: true
-    autoconfigure: true
-  App\:
-    resource: "../src/"
-    exclude:
-      - "../src/DependencyInjection/"
-      - "../src/Entity/"
-      - "../src/Kernel.php"
+    _defaults:
+        autowire: true
+        autoconfigure: true
 
-  gedmo.mapping.driver.attribute:
-    class: Gedmo\Mapping\Driver\AttributeReader
-  gedmo.listener.softdeleteable:
-    class: Gedmo\SoftDeleteable\SoftDeleteableListener
-    tags:
-      - { name: doctrine.event_listener, event: "onFlush" }
-      - { name: doctrine.event_listener, event: "loadClassMetadata" }
-    calls:
-      - [setAnnotationReader, ["@gedmo.mapping.driver.attribute"]]
-  api_user_provider:
-    class: App\Security\ApiUserProvider
-    bind:
-      $allowedRoles:
-        - !php/enum App\Enum\UserRole::USER
-  admin_user_provider:
-    class: App\Security\AdminUserProvider
-    bind:
-      $allowedRoles:
-        - !php/enum App\Enum\UserRole::ADMIN
-        - !php/enum App\Enum\UserRole::MODERATOR
-        - !php/enum App\Enum\UserRole::PARTNER
+    App\:
+        resource: '../src/'

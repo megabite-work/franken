@@ -1,32 +1,8 @@
 framework:
-    secret: "%env(APP_SECRET)%"
-    http_client:
-        scoped_clients:
-            playmobile.client:
-                base_uri: "%env(resolve:PLAYMOBILE_ENDPOINT)%"
-                auth_basic: "%env(PLAYMOBILE_AUTH)%"
-                timeout: 10
-                headers:
-                    Content-Type: "application/json"
-            hamkor.client:
-                base_uri: "%env(resolve:HAMKOR_ENDPOINT)%"
-                headers:
-                    Content-Type: "application/json"
-            myId.client:
-                timeout: 30
-                base_uri: "%env(resolve:MYID_BASE_URL)%"
-            userTransport.client:
-                base_uri: "%env(resolve:YHXBB_ENDPOINT)%"
-                headers:
-                    Content-Type: "application/json"
+    secret: '%env(APP_SECRET)%'
 
     session: true
-    trusted_proxies: '%env(TRUSTED_PROXIES)%'
-    trusted_headers:
-        - x-forwarded-for
-        - x-forwarded-proto
-        - x-forwarded-host
-        - x-forwarded-port
+
     #esi: true
     #fragments: true
 

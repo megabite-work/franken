@@ -4,15 +4,14 @@ else
     ENV_FILE := .env
 endif
 
-export ENV_FILE
-
 include $(ENV_FILE)
+export $(shell sed 's/=.*//' $(ENV_FILE))
 
 DC = docker compose --env-file $(ENV_FILE)
 APP = $(DC) exec -u www-data app
 DB = $(DC) exec -it db
 CI = composer install --prefer-dist --no-progress --no-scripts --no-interaction
-CIP = composer install --no-progress --no-scripts --no-interaction --no-dev --optimize-autoloader
+CIP = composer install --prefer-dist --no-progress --no-scripts --no-interaction --no-dev --optimize-autoloader
 
 ##################
 # Docker compose
@@ -31,14 +30,14 @@ dc_logs:
 	@$(DC) logs -f
 
 dc_down:
-	@$(DC) down -v --rmi=local --remove-orphans
+	@$(DC) down --rmi=local --remove-orphans
 
 ##################
 # App
 ##################
 
 app_bash:
-	@$(APP) sh
+	@$(APP) bash
 
 db_bash:
 	@$(DB) bash
@@ -56,22 +55,10 @@ composer: ## Run composer, pass the parameter "c=" to run a given command, examp
 	@$(eval c ?=)
 	@$(APP) composer $(c)
 
-npm-install:
-	@echo "====================="
-	@echo "NPM install"
-	@echo "====================="
-	@$(APP) npm install
-
-npm-build:
-	@echo "====================="
-	@echo "NPM build"
-	@echo "====================="
-	@$(APP) npm run build
-
 app_refresh:
 	@$(APP) $(CIP)
 	@$(APP) php bin/console d:m:m -n
-	@$(APP) php bin/console c:c
+	@$(APP) php bin/console c:c --env=$(APP_ENV)
 
 load-myid-locations:
 	@echo "====================="
@@ -84,14 +71,14 @@ load-fixtures:
 	@echo "Load fixtures"
 	@echo "WAIT 20 seconds for the database to be ready"
 	@echo "====================="
-# 	@sleep 20
+	@sleep 20
 	@$(APP) php ./bin/console d:d:d --force
 	@$(APP) php ./bin/console d:d:c
 	@$(APP) php ./bin/console d:m:m -n
 	@$(APP) php ./bin/console d:f:l -n
 	@$(APP) php ./bin/console app:myid-location:import --file=data/myid_locations.csv
 
-###
+
 deploy:
 	@echo "Pull the latest image"
 	docker compose pull

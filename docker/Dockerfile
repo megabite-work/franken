@@ -1,42 +1,102 @@
-FROM ghcr.io/abdullayevbahrom/mulkim-php:8.3-fpm-alpine3.22 AS backend
+FROM dunglas/frankenphp:latest-php8.3 AS base
 
-WORKDIR /var/www/html
+ARG PUID=1000
+ARG PGID=1000
 
-COPY ./composer.json ./composer.lock ./
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    supervisor && \
+    rm -rf /var/lib/apt/lists/* && \
+    apt-get clean && \
+    install-php-extensions \
+    pdo_pgsql \
+    intl \
+    zip \
+    gd \
+    apcu \
+    redis \
+    mbstring \
+    pcntl && \
+    mkdir -p /var/log/php && \
+    chmod 755 /var/log/php && \
+    chmod 1777 /tmp
 
-COPY ./ ./
-
-RUN composer install --no-progress --no-scripts --no-interaction --optimize-autoloader && \
-  php bin/console lexik:jwt:generate-keypair --skip-if-exists && \
-  chown -R www-data:www-data /var/www/html
-
-FROM node:22-alpine AS frontend
+RUN groupadd -g ${PGID} www-data 2>/dev/null || true && \
+    useradd -u ${PUID} -g www-data -m -s /bin/bash www-data 2>/dev/null || true && \
+    mkdir -p /app && chown -R www-data:www-data /app
 
 WORKDIR /app
 
-COPY ./package*.json ./
+FROM base AS dependencies
 
-RUN npm ci
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-COPY ./ ./
+RUN apt-get install -y --no-install-recommends \
+    git \
+    unzip \
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-get clean
 
-COPY --from=backend /var/www/html/vendor ./vendor
+COPY --chown=www-data:www-data composer.json composer.lock symfony.lock* ./
 
-RUN npm run build
+RUN --mount=type=cache,target=/root/.composer/cache,uid=${PUID} \
+    composer install \
+    --no-dev \
+    --prefer-dist \
+    --no-scripts \
+    --no-autoloader \
+    --no-interaction \
+    --optimize-autoloader
 
-FROM backend AS prod
+COPY --chown=www-data:www-data ./ ./
 
-COPY --from=frontend /app/public/build ./public/build
+RUN composer dump-autoload \
+    --optimize \
+    --classmap-authoritative \
+    --apcu \
+    --no-dev
 
-FROM backend AS dev
+FROM base AS prod
 
-COPY ./docker/php/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
+COPY docker/php/php.ini $PHP_INI_DIR/conf.d/php.ini
+COPY docker/php/opcache.ini $PHP_INI_DIR/conf.d/opcache.ini
+COPY docker/caddy/Caddyfile /etc/caddy/Caddyfile
 
-RUN apk add --no-cache --virtual .build-deps \
-  build-base \
-  autoconf \
-  linux-headers && \
-  pecl install xdebug && \
-  docker-php-ext-enable xdebug && \
-  apk del .build-deps && \
-  rm -rf /tmp/pear /var/cache/apk/*
+COPY --from=dependencies --chown=www-data:www-data /app/vendor ./vendor
+
+COPY --chown=www-data:www-data ./ ./
+
+ENV APP_ENV=prod \
+    APP_DEBUG=0
+
+RUN set -eux; \
+    mkdir -p var/cache var/log; \
+    php bin/console cache:clear --env=prod --no-debug --no-warmup; \
+    php bin/console cache:warmup --env=prod --no-debug; \
+    chmod -R 755 var/; \
+    install-php-extensions opcache
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
+    CMD curl -f http://localhost/health || exit 1
+
+EXPOSE 80 443 443/udp
+
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
+
+FROM base AS dev
+
+RUN install-php-extensions xdebug
+
+COPY docker/php/php.dev.ini $PHP_INI_DIR/conf.d/app.ini
+COPY docker/php/xdebug.ini $PHP_INI_DIR/conf.d/docker-php-ext-xdebug.ini
+COPY docker/caddy/dev.Caddyfile /etc/caddy/Caddyfile
+
+ENV APP_ENV=dev \
+    APP_DEBUG=1 \
+    XDEBUG_MODE=debug
+
+WORKDIR /app
+
+EXPOSE 80 443 443/udp
+
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]

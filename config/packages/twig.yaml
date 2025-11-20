@@ -1,8 +1,0 @@
-twig:
-    file_name_pattern: '*.twig'
-    debug: true
-    strict_variables: false
-
-when@test:
-    twig:
-        strict_variables: true
