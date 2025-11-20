@@ -19,11 +19,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     pcntl && \
     mkdir -p /var/log/php && \
     chmod 755 /var/log/php && \
-    chmod 1777 /tmp
-
-RUN groupadd -g ${PGID} www-data 2>/dev/null || true && \
-    useradd -u ${PUID} -g www-data -m -s /bin/bash www-data 2>/dev/null || true && \
-    mkdir -p /app && chown -R www-data:www-data /app
+    chmod 1777 /tmp && \
+    groupmod -o -g ${PGID} www-data && \
+    usermod -o -u ${PUID} -g ${PGID} www-data && \
+    mkdir -p /app /var/www/.cache/composer && \
+    chown -R ${PUID}:${PGID} /app /var/www/.cache/composer && \
+    chmod -R 775 /app /var/www/.cache/composer
 
 WORKDIR /app
 
@@ -87,6 +88,7 @@ FROM base AS dev
 
 RUN install-php-extensions xdebug
 
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 COPY docker/php/php.dev.ini $PHP_INI_DIR/conf.d/app.ini
 COPY docker/php/xdebug.ini $PHP_INI_DIR/conf.d/docker-php-ext-xdebug.ini
 COPY docker/caddy/dev.Caddyfile /etc/caddy/Caddyfile
@@ -100,3 +102,5 @@ WORKDIR /app
 EXPOSE 80 443 443/udp
 
 CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
+
+USER www-data
