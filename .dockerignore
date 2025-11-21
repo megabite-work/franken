@@ -25,6 +25,8 @@ yarn-error.log*
 /tests/
 /phpunit.xml
 /phpunit.xml.dist
+/.phpunit.cache/
+/.editorconfig
 /phpstan.neon
 /.php-cs-fixer.dist.php
 /.php-cs-fixer.cache
