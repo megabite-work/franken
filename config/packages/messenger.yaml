@@ -1,18 +1,54 @@
 framework:
     messenger:
-        # Uncomment this (and the failed transport below) to send failed messages to this transport for later handling.
-        # failure_transport: failed
+        failure_transport: failed
+        default_bus: command.bus
+        buses:
+            command.bus:
+                middleware:
+                    - validation
+                    - doctrine_transaction
+                    - dispatch_after_current_bus
+
+            query.bus:
+                middleware:
+                    - validation
+                    - dispatch_after_current_bus
+
+            event.bus:
+                default_middleware: allow_no_handlers
+                middleware:
+                    - dispatch_after_current_bus
 
         transports:
-            # https://symfony.com/doc/current/messenger.html#transport-configuration
-            # async: '%env(MESSENGER_TRANSPORT_DSN)%'
-            # failed: 'doctrine://default?queue_name=failed'
-            sync: 'sync://'
+            sync: "sync://"
+
+            async_redis:
+                dsn: "%env(MESSENGER_REDIS_DSN)%"
+                options:
+                    stream:
+                        groups: [] # Redis Streams options (if used)
+                retry_strategy:
+                    max_retries: 5
+                    delay: 1000
+                    multiplier: 2
+                    max_delay: 0
+
+            async_db:
+                dsn: "%env(MESSENGER_DOCTRINE_DSN)%"
+                options:
+                    table_name: messenger_messages
+                retry_strategy:
+                    max_retries: 3
+                    delay: 500
+                    multiplier: 1
+                    max_delay: 0
+
+            failed:
+                dsn: "%env(MESSENGER_DOCTRINE_FAILED_DSN)%"
 
         routing:
             # Route your messages to the transports
             # 'App\Message\YourMessage': async
-
 # when@test:
 #    framework:
 #        messenger:
