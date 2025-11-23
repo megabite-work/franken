@@ -76,7 +76,8 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
-        ]
+        ],
+        "test": "APP_ENV=test bin/phpunit"
     },
     "conflict": {
         "symfony/symfony": "*"
