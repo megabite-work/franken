@@ -29,6 +29,11 @@ class SignatureSubscriber implements EventSubscriberInterface
         }
 
         $request = $event->getRequest();
+        
+        if (str_starts_with($request->getPathInfo(), '/mobile/') === false) {
+            return;
+        }
+
         $path = $request->getPathInfo();
         $body = $request->getContent();
         $timestamp = $request->headers->get('X-Timestamp');

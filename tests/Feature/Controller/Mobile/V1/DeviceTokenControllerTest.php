@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Feature\Controller\Api\V1;
+namespace App\Tests\Feature\Controller\Mobile\V1;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -15,7 +15,7 @@ final class DeviceTokenControllerTest extends WebTestCase
         $token = bin2hex(random_bytes(16));
         $platform = ['ios', 'android'][array_rand(['ios', 'android'])];
         $language = ['uz', 'ru', 'uzc'][array_rand(['uz', 'ru', 'uzc'])];
-        $url = $client->getContainer()->get('router')->generate('api_v1_device_tokens_create');
+        $url = $client->getContainer()->get('router')->generate('mobile_v1_device_tokens_create');
         $body = json_encode([
             'token' => $token,
             'platform' => $platform,

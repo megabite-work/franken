@@ -23,7 +23,7 @@ final class OnboardingFactory extends PersistentObjectFactory
             'description' => self::faker()->text(),
             'image' => self::faker()->imageUrl(),
             'order' => self::faker()->numberBetween(1, 100),
-            'active' => random_int(0, 1) === 1,
+            'active' => (bool) random_int(0, 1),
             'createdAt' => new \DateTimeImmutable(),
             'updatedAt' => new \DateTimeImmutable(),
         ];

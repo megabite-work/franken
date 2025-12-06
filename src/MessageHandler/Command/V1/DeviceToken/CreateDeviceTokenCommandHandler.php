@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\MessageHandler\Command\V1\DeviceToken;
 
-use App\Dto\Api\V1\DeviceToken\CreateDeviceTokenResultDto;
+use App\Dto\Mobile\V1\DeviceToken\CreateDeviceTokenResultDto;
 use App\Entity\DeviceToken;
 use App\Message\Command\V1\DeviceToken\CreateDeviceTokenCommand;
 use Doctrine\ORM\EntityManagerInterface;

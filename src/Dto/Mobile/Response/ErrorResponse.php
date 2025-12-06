@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Dto\Api\Response;
+namespace App\Dto\Mobile\Response;
 
 use OpenApi\Attributes as OA;
 

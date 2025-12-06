@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\Api\V1;
+namespace App\Controller\Mobile\V1;
 
-use App\Controller\Api\AbstractController;
-use App\Dto\Api\V1\DeviceToken\CreateDeviceTokenDto;
+use App\Controller\Mobile\AbstractMobileController;
+use App\Dto\Mobile\V1\DeviceToken\CreateDeviceTokenDto;
 use App\Message\Command\V1\DeviceToken\CreateDeviceTokenCommand;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,7 +15,7 @@ use Symfony\Component\Messenger\Stamp\HandledStamp;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/device-tokens', name: 'device_tokens_', format: 'json', utf8: true)]
-final class DeviceTokenController extends AbstractController
+final class DeviceTokenController extends AbstractMobileController
 {
     #[Route('', name: 'create', methods: ['POST'])]
     public function create(

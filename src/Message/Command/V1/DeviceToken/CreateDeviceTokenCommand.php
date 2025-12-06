@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Message\Command\V1\DeviceToken;
 
-use App\Dto\Api\V1\DeviceToken\CreateDeviceTokenDto;
+use App\Dto\Mobile\V1\DeviceToken\CreateDeviceTokenDto;
 use Symfony\Component\Messenger\Attribute\AsMessage;
 
 #[AsMessage]

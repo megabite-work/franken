@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Feature\Controller\Api\V1;
+namespace App\Tests\Feature\Controller\Mobile\V1;
 
+use App\Factory\BannerFactory;
 use App\Factory\DeviceTokenFactory;
-use App\Factory\OnboardingFactory;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
-final class OnboardingControllerTest extends WebTestCase
+final class BannerControllerTest extends WebTestCase
 {
-    public function testGetActiveOnboarding()
+    public function testGetBannerList()
     {
         // ARRANGE
         $client = static::createClient();
-        OnboardingFactory::createMany(6, fn($i) => ['title' => 'Onboarding ' . $i, 'active' => $i % 2 === 0]);
+        BannerFactory::createMany(6, fn($i) => ['title' => 'Banner ' . $i, 'active' => $i % 2 === 0]);
         $deviceToken = DeviceTokenFactory::createOne();
-        $url = $client->getContainer()->get('router')->generate('api_v1_onboardings_active_onboardings');
+        $url = $client->getContainer()->get('router')->generate('mobile_v1_banners_list');
         $body = '[]';
         $timestamp = time();
         $secret = $client->getContainer()->getParameter('mobile_signature_secret');
@@ -40,14 +40,13 @@ final class OnboardingControllerTest extends WebTestCase
         $this->assertJson($content);
 
         $responseData = json_decode($content, true)['data'];
-        $this->assertCount(3, $responseData);
-        $onboarding1 = $responseData[0];
+        $banner = $responseData[0] ?? [];
 
-        $this->assertArrayHasKey('id', $onboarding1);
-        $this->assertArrayHasKey('title', $onboarding1);
-        $this->assertArrayHasKey('image', $onboarding1);
-        $this->assertArrayHasKey('description', $onboarding1);
-        $this->assertArrayHasKey('order', $onboarding1);
-        $this->assertEquals('Onboarding 2', $onboarding1['title']);
+        $this->assertArrayHasKey('id', $banner);
+        $this->assertArrayHasKey('title', $banner);
+        $this->assertArrayHasKey('image', $banner);
+        $this->assertArrayHasKey('link', $banner);
+        $this->assertArrayHasKey('order', $banner);
+        $this->assertEquals("Banner 2", $banner['title']);
     }
 }

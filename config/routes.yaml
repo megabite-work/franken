@@ -4,10 +4,10 @@ controllers:
         namespace: App\Controller
     type: attribute
 
-api_v1_routes:
+mobile_v1_routes:
     resource:
-        path: ../src/Controller/Api/V1/
-        namespace: App\Controller\Api\V1
+        path: ../src/Controller/Mobile/V1/
+        namespace: App\Controller\Mobile\V1
     type: attribute
-    prefix: /api/v1
-    name_prefix: api_v1_
+    prefix: /mobile/v1
+    name_prefix: mobile_v1_

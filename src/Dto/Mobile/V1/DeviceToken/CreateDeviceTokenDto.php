@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Dto\Api\V1\DeviceToken;
+namespace App\Dto\Mobile\V1\DeviceToken;
 
 use App\Entity\DeviceToken;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;

@@ -34,7 +34,7 @@ class RateLimitSubscriber implements EventSubscriberInterface
 
         $request = $event->getRequest();
 
-        if (str_starts_with($request->getPathInfo(), '/api/') === false) {
+        if (str_starts_with($request->getPathInfo(), '/mobile/') === false) {
             return;
         }
 

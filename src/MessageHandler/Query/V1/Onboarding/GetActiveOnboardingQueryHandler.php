@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\MessageHandler\Query\V1\Onboarding;
 
-use App\Dto\Api\V1\Onboarding\GetActiveOnboardingDto;
+use App\Dto\Mobile\V1\Onboarding\GetActiveOnboardingDto;
 use App\Message\Query\V1\Onboarding\GetActiveOnboardingQuery;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Controller\Api;
+namespace App\Controller\Mobile;
 
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
-abstract class AbstractController extends \Symfony\Bundle\FrameworkBundle\Controller\AbstractController
+abstract class AbstractMobileController extends \Symfony\Bundle\FrameworkBundle\Controller\AbstractController
 {
     public function successResponse(object|array|null $content, int $status = Response::HTTP_OK): JsonResponse
     {

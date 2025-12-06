@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Dto\Api\Response;
+namespace App\Dto\Mobile\Response;
 
 final class ListResponseDto
 {
