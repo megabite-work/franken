@@ -107,4 +107,28 @@ class DeviceToken
 
         return $this;
     }
+
+    public function getPost(): ?int
+    {
+        return $this->data['post'] ?? null;
+    }
+
+    public function setPost(?int $post): self
+    {
+        $this->data['post'] = $post;
+
+        return $this;
+    }
+
+    public function getView(): ?int
+    {
+        return $this->data['view'] ?? null;
+    }
+
+    public function setView(?int $view): self
+    {
+        $this->data['view'] = $view;
+
+        return $this;
+    }
 }

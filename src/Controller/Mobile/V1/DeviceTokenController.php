@@ -7,6 +7,7 @@ namespace App\Controller\Mobile\V1;
 use App\Controller\Mobile\AbstractMobileController;
 use App\Dto\Mobile\V1\DeviceToken\CreateDeviceTokenDto;
 use App\Message\Command\V1\DeviceToken\CreateDeviceTokenCommand;
+use App\Message\Query\V1\DeviceToken\GetDeviceTokenQuery;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
@@ -27,5 +28,17 @@ final class DeviceTokenController extends AbstractMobileController
             ->getResult();
 
         return $this->successResponse($result, Response::HTTP_CREATED);
+    }
+
+    #[Route('/{token}', name: 'show', methods: ['GET'])]
+    public function show(
+        string $token,
+        MessageBusInterface $queryBus
+    ): JsonResponse {
+        $result = $queryBus->dispatch(new GetDeviceTokenQuery($token))
+            ->last(HandledStamp::class)
+            ->getResult();
+
+        return $this->successResponse($result);
     }
 }
