@@ -22,4 +22,14 @@ class DeviceTokenRepository extends ServiceEntityRepository
     {
         return $this->findBy($criteria, null, 2);
     }
+
+    public function existsByToken(string $token): bool
+    {
+        $result = $this->getEntityManager()->getConnection()->executeQuery(
+            'SELECT 1 FROM device_token WHERE token = :token LIMIT 1',
+            ['token' => $token]
+        );
+
+        return $result->rowCount() > 0;
+    }
 }

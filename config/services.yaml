@@ -1,4 +1,5 @@
 parameters:
+    mobile_signature_secret: '%env(MOBILE_SIGNATURE_SECRET)%'
 
 services:
     _defaults:

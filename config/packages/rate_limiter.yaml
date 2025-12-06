@@ -1,0 +1,12 @@
+framework:
+    rate_limiter:
+        device_token:
+            policy: token_bucket
+            limit: 100
+            rate: { interval: "1 minute", amount: 100 }
+            cache_pool: "rate_limiter_cache"
+        ip:
+            policy: token_bucket
+            limit: 30
+            rate: { interval: "1 minute", amount: 30 }
+            cache_pool: "rate_limiter_cache"

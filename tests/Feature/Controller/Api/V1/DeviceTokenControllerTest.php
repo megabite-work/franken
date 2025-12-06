@@ -12,18 +12,30 @@ final class DeviceTokenControllerTest extends WebTestCase
     {
         // ARRANGE
         $client = static::createClient();
-        $device_token = bin2hex(random_bytes(16));
+        $token = bin2hex(random_bytes(16));
         $platform = ['ios', 'android'][array_rand(['ios', 'android'])];
         $language = ['uz', 'ru', 'uzc'][array_rand(['uz', 'ru', 'uzc'])];
+        $url = $client->getContainer()->get('router')->generate('api_v1_device_tokens_create');
+        $body = json_encode([
+            'token' => $token,
+            'platform' => $platform,
+            'language' => $language,
+        ]);
+        $timestamp = time();
+        $secret = $client->getContainer()->getParameter('mobile_signature_secret');
 
         // ACT
         $client->jsonRequest(
             'POST',
-            '/api/v1/device-tokens',
+            $url,
             [
-                'token' => $device_token,
+                'token' => $token,
                 'platform' => $platform,
                 'language' => $language,
+            ],
+            [
+                'HTTP_X_SIGNATURE' => hash_hmac('sha256', "{$url}|{$body}|{$timestamp}", $secret),
+                'HTTP_X_TIMESTAMP' => $timestamp,
             ]
         );
 
@@ -32,14 +44,14 @@ final class DeviceTokenControllerTest extends WebTestCase
         $this->assertResponseStatusCodeSame(201);
         $this->assertResponseHeaderSame('Content-Type', 'application/json');
         $this->assertJson($content);
-        
+
         $responseData = json_decode($content, true)['data'];
 
         $this->assertArrayHasKey('id', $responseData);
         $this->assertArrayHasKey('token', $responseData);
         $this->assertArrayHasKey('platform', $responseData);
         $this->assertArrayHasKey('language', $responseData);
-        $this->assertEquals($device_token, $responseData['token']);
+        $this->assertEquals($token, $responseData['token']);
         $this->assertEquals($platform, $responseData['platform']);
         $this->assertEquals($language, $responseData['language']);
     }

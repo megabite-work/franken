@@ -15,6 +15,21 @@ class DeviceToken
 {
     use TimestampableTrait;
 
+    public const PLATFORM_IOS = 'ios';
+    public const PLATFORM_ANDROID = 'android';
+    public const LANGUAGE_UZ = 'uz';
+    public const LANGUAGE_RU = 'ru';
+    public const LANGUAGE_UZC = 'uzc';
+    public const LANGUAGES = [
+        self::LANGUAGE_UZ,
+        self::LANGUAGE_RU,
+        self::LANGUAGE_UZC,
+    ];
+    public const PLATFORMS = [
+        self::PLATFORM_IOS,
+        self::PLATFORM_ANDROID,
+    ];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -43,13 +58,6 @@ class DeviceToken
     public function getData(): array
     {
         return $this->data;
-    }
-
-    public function setData(array $data): static
-    {
-        $this->data = $data;
-
-        return $this;
     }
 
     public function getUserId(): ?int

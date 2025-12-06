@@ -15,7 +15,9 @@ framework:
                 adapter: cache.adapter.redis
             doctrine.query_cache_pool:
                 adapter: cache.adapter.redis
-            user_profile_cache:
+            device_token_cache:
+                adapter: cache.adapter.redis
+            rate_limiter_cache:
                 adapter: cache.adapter.redis
             phone_verification_code_cache:
                 adapter: cache.adapter.redis
