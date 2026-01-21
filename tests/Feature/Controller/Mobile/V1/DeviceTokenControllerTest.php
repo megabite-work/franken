@@ -9,7 +9,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class DeviceTokenControllerTest extends WebTestCase
 {
-    public function testCreateDeviceToken(): string
+    public function testCreateDeviceToken(): void
     {
         // ARRANGE
         $client = static::createClient();
@@ -55,11 +55,9 @@ final class DeviceTokenControllerTest extends WebTestCase
         $this->assertEquals($token, $responseData['token']);
         $this->assertEquals($platform, $responseData['platform']);
         $this->assertEquals($language, $responseData['language']);
-
-        return $token;
     }
 
-    public function testGetDeviceToken()
+    public function testGetDeviceToken(): void
     {
         // ARRANGE
         $client = static::createClient();

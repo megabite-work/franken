@@ -10,7 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class BannerControllerTest extends WebTestCase
 {
-    public function testGetBannerList()
+    public function testGetBannerList(): void
     {
         // ARRANGE
         $client = static::createClient();

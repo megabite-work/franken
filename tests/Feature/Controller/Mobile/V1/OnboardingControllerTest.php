@@ -10,7 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class OnboardingControllerTest extends WebTestCase
 {
-    public function testGetActiveOnboarding()
+    public function testGetActiveOnboarding(): void
     {
         // ARRANGE
         $client = static::createClient();
